@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277321459300881" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JYW2H5B3SR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JYW2H5B3SR');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>소개글 써주기 — 결정사·소개팅·데이팅 어플 | 해몽이가 써줄게</title>
+<meta name="description" content="결정사·소개팅·데이팅 어플, 어디에 쓸 소개글이든. 용도만 고르면 해몽이가 진지하게·따뜻하게·위트있게 소개글을 써줘요. 무료 체험 가능, 회원가입 없음." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="whatami.kr" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://whatami.kr/profile.html" />
+<meta property="og:title" content="소개글 써주기 — 해몽이가 써줄게" />
+<meta property="og:description" content="결정사·소개팅·어플 소개글, 해몽이가 3가지 분위기로 써줘요. 복사해서 바로 쓰기!" />
+<meta property="og:image" content="https://whatami.kr/images/mascot-og.jpg" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
+    --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
+    --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
+    --peach:#FFB199; --lav:#C9B8FF; --mint:#8ED8C3; --yellow:#FFD166;
+    --shadow:0 12px 32px rgba(232,67,95,.12);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1E191C; --bg2:#251F23; --card:#2B2429; --card2:#33292F;
+      --ink:#FFF3F1; --muted:#C9B8BC; --line:#45373D;
+      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#4A2E38;
+      --shadow:0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;min-height:48px}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
+  .hidden{display:none !important}
+
+  /* HERO */
+  .hero{text-align:center;padding:18px 6px 8px}
+  .hearts{font-size:28px;letter-spacing:6px;margin-bottom:10px}
+  .hero h1{font-size:34px;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
+  .hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:420px}
+  .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 22px}
+  .meta-row span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+  .btn-primary{width:100%;border:none;background:var(--accent);color:#fff;font-size:18px;font-weight:800;border-radius:16px;padding:16px;box-shadow:0 10px 24px rgba(255,92,122,.35)}
+  .btn-primary:active{transform:scale(.99);background:var(--accent-dark)}
+  .btn-ghost{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;border-radius:16px;padding:14px}
+  .note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.6}
+
+  /* MASCOT 해몽이 */
+  .mwhattae{text-align:center;margin:8px 0 2px}
+  .mwhattae img{width:120px;height:150px;object-fit:cover;object-position:50% 30%;border-radius:20px;border:3px solid var(--accent)}
+  .hero .mwhattae p{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--muted)}
+  .mwhattae-sm{text-align:center;margin:4px 0 10px}
+  .mwhattae-sm img{width:64px;height:80px;object-fit:cover;object-position:50% 30%;border-radius:14px;border:2px solid var(--accent)}
+
+  /* INPUT */
+  .input-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:18px}
+  .step-label{font-size:14px;font-weight:900;margin:18px 0 8px}
+  .step-label:first-child{margin-top:0}
+  .step-label .req{color:var(--accent-dark)}
+  .chip-row{display:flex;flex-wrap:wrap;gap:8px}
+  .chip-btn{border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:800;min-height:44px}
+  .chip-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+  .field{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:15px;font-family:inherit;background:var(--bg2);color:var(--ink);outline:none;resize:vertical}
+  .field:focus{border-color:var(--accent)}
+  textarea.field{min-height:84px}
+  .field-hint{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.6}
+
+  /* RESULT */
+  .result-card{margin-top:22px}
+  .result-card > h3{text-align:center;margin:0 0 4px;font-size:18px}
+  .context-line{font-size:13px;color:var(--muted);text-align:center;margin:0 0 4px;line-height:1.7}
+  .context-line b{color:var(--ink)}
+  .tone-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;margin-top:12px}
+  .tone-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .tone-head h4{margin:0;font-size:16.5px}
+  .tone-tag{font-size:11.5px;font-weight:900;background:var(--accent-soft);color:var(--accent-dark);padding:3px 8px;border-radius:999px}
+  .tone-why{font-size:13.5px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+  .draft-box{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px;font-size:15.5px;line-height:1.75;white-space:pre-wrap;word-break:keep-all}
+  .draft-actions{display:flex;gap:8px;margin-top:10px}
+  .draft-actions button{flex:1;border-radius:12px;font-weight:800;font-size:14px;padding:11px;min-height:44px}
+  .btn-copy-sm{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+  .btn-reroll-sm{background:var(--bg2);border:1.5px solid var(--line);color:var(--muted)}
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .share-row button{border-radius:14px;font-weight:800;font-size:15px;padding:13px}
+  .btn-share{background:var(--ink);color:var(--bg);border:none}
+  .btn-copy{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+
+  /* PROFILE PAPER */
+  .profile-paper{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:22px 20px;margin-top:12px;box-shadow:var(--shadow)}
+  .profile-body{font-size:15.5px;line-height:1.95;white-space:pre-wrap;word-break:keep-all}
+  .profile-sign{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);text-align:right}
+
+  /* POLISH (LOCKED, 990원) */
+  .report{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .report-head{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:center}
+  .report-head h3{margin:0;font-size:17px}
+  .price-badge{background:var(--accent);color:#fff;font-size:12px;font-weight:900;padding:5px 9px;border-radius:999px}
+  .polish-sec{padding:16px 20px;border-top:1px dashed var(--line)}
+  .polish-sec h4{margin:0 0 8px;font-size:16px}
+  .polish-note{font-size:13px;color:var(--muted);background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;line-height:1.7}
+  .polish-note b{color:var(--ink)}
+  .check-list{margin:12px 0 0;padding:0;list-style:none}
+  .check-list li{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:8px}
+  .check-list li b{color:var(--accent-dark)}
+  .lock-overlay{padding:18px 20px 20px;text-align:center;background:var(--card2);border-top:1px solid var(--line)}
+  .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+  .unlock-options{display:grid;gap:10px}
+  .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
+
+  /* MORE TESTS */
+  .more-tests{margin-top:26px;text-align:left}
+  .more-tests h3{font-size:17px;margin:0 0 10px}
+  .more-card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px;text-decoration:none;box-shadow:var(--shadow)}
+  .more-card .emoji{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px}
+  .more-card h4{margin:0 0 2px;font-size:15px;color:var(--ink)}
+  .more-card p{margin:0;color:var(--muted);font-size:13px}
+  .more-card .go{margin-left:auto;color:var(--accent);font-weight:900;font-size:18px}
+  .more-card .tag-now{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-dark);padding:5px 9px;border-radius:999px}
+
+  /* MODALS */
+  .modal-back{position:fixed;inset:0;background:rgba(20,12,15,.55);display:none;place-items:end center;z-index:50;padding:0}
+  .modal-back.open{display:grid}
+  .sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 20px 28px;max-height:88vh;overflow:auto}
+  @media(min-width:640px){.modal-back{place-items:center;padding:20px}.sheet{border-radius:24px}}
+  .sheet h3{margin:0 0 8px;font-size:19px}
+  .sheet p{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .sheet .row{display:grid;gap:10px;margin-top:14px}
+  .close-btn{background:none;border:none;color:var(--muted);font-weight:800;width:100%;padding:12px}
+  .pay-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#111827;color:#fff;padding:12px 16px;border-radius:999px;font-size:14px;font-weight:700;display:none;z-index:80;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+  .toast.show{display:block}
+  .info{margin-top:26px;text-align:left}
+  .info h3{font-size:17px;margin:0 0 8px}
+  .info p{font-size:14.5px;color:var(--muted);margin:0 0 10px;line-height:1.7}
+  .info p b{color:var(--ink)}
+  footer.site{margin-top:34px;padding:20px 0 8px;border-top:1px solid var(--line);text-align:center}
+  footer.site .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  footer.site .links a{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-size:13.5px;font-weight:800;text-decoration:none;color:var(--ink)}
+  footer.site p{font-size:12.5px;color:var(--muted);margin:4px 0}
+  @media print{
+    body{background:#fff !important}
+    .hero,#input-section,.more-tests,.info,footer.site,.toast,#modal-pay,#pdf-row,.no-print{display:none !important}
+    .wrap{padding:0}
+    #result-section{display:block !important}
+    .tone-card{box-shadow:none !important;border:1px solid #e5e5e5 !important;break-inside:avoid}
+    .profile-paper{box-shadow:none !important;border:1px solid #e5e5e5 !important;break-inside:avoid}
+    #polish-lock .lock-overlay{display:none !important}
+    #polished-content{display:block !important}
+    #polished-content.hidden{display:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hearts" aria-hidden="true">✍️ ✨ 🍀</div>
+    <div class="mwhattae"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"><p>안녕, 나는 해몽이야! 행운을 가져다줄게 🍀</p></div>
+    <h1>소개글,<br><em>해몽이가 써줄게</em></h1>
+    <p>결정사·소개팅·데이팅 어플, 어디에 쓸 소개글이든. 용도만 고르면 해몽이가 소개글을 써줘요</p>
+    <div class="meta-row"><span>무료 체험</span><span>회원가입 없음</span><span>복사·PDF 저장 가능</span></div>
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-card" id="input-section">
+    <div class="step-label">1. 어디에 쓸 소개글이에요? <span class="req">*</span></div>
+    <div class="chip-row" id="use-chips">
+      <button type="button" class="chip-btn" data-use="agency">🏢 결정사</button>
+      <button type="button" class="chip-btn" data-use="blind">☕ 소개팅</button>
+      <button type="button" class="chip-btn" data-use="app">💘 데이팅 어플</button>
+    </div>
+    <div class="step-label">2. 나이대 (선택)</div>
+    <div class="chip-row" id="age-chips">
+      <button type="button" class="chip-btn" data-age="20대 초반">20대 초반</button>
+      <button type="button" class="chip-btn" data-age="20대 후반">20대 후반</button>
+      <button type="button" class="chip-btn" data-age="30대 초반">30대 초반</button>
+      <button type="button" class="chip-btn" data-age="30대 후반">30대 후반</button>
+      <button type="button" class="chip-btn" data-age="40대">40대</button>
+    </div>
+    <div class="step-label">3. 직업 (선택)</div>
+    <input class="field" id="job" type="text" maxlength="30" placeholder="예) 디자이너, 개발자, 간호사" />
+    <div class="step-label">4. 취미·관심사 (선택)</div>
+    <input class="field" id="hobby" type="text" maxlength="60" placeholder="예) 등산, 요리, 영화 보기" />
+    <div class="step-label">5. 성격 한 줄 (선택)</div>
+    <input class="field" id="personality" type="text" maxlength="40" placeholder="예) 조용하지만 웃긴 사람" />
+    <div class="step-label">6. 어필하고 싶은 점 (선택)</div>
+    <textarea class="field" id="appeal" maxlength="200" placeholder="예) 요리 잘해요, 주말엔 등산 가요"></textarea>
+    <p class="field-hint">적어두면 다듬기 풀버전에 그 내용을 녹여드려요. 비워둬도 괜찮아요.</p>
+    <div class="step-label">7. 원하는 분위기 <span class="req">*</span></div>
+    <div class="chip-row" id="tone-chips">
+      <button type="button" class="chip-btn" data-tone="serious">📝 진지하게</button>
+      <button type="button" class="chip-btn" data-tone="warm">💗 따뜻하게</button>
+      <button type="button" class="chip-btn" data-tone="witty">😄 위트있게</button>
+    </div>
+    <div style="margin-top:18px"><button class="btn-primary" id="btn-generate">✍️ 해몽이가 소개글 써주기</button></div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-section" class="hidden">
+    <div class="result-card">
+      <div class="mwhattae-sm"><img src="images/mascot-haetae-heart.webp" alt="해몽이"></div>
+      <h3>해몽이가 써준 소개글이에요</h3>
+      <p class="context-line" id="result-context"></p>
+      <div id="profile-wrap"></div>
+      <div class="no-print" style="display:grid;gap:10px;margin-top:14px">
+        <button class="btn-ghost" id="btn-regen">🔄 다시 써줘</button>
+      </div>
+      <div class="share-row no-print">
+        <button class="btn-share" id="btn-share">공유하기</button>
+        <button class="btn-copy" id="btn-copy">링크 복사</button>
+      </div>
+    </div>
+
+    <!-- POLISH (LOCKED, 1복구름) -->
+    <div class="report" id="polish-lock">
+      <div class="report-head"><h3>💎 기깔나게 다듬기</h3><span class="price-badge">1복구름 · 990원</span></div>
+      <div id="polished-content" class="hidden"></div>
+      <div class="lock-overlay" id="polish-lock-overlay">
+        <p>여기까지가 무료 초안이에요.<br>3가지 분위기를 더 길고, 더 당신답게 다듬은 풀버전 + 어필 체크는 1복구름으로 열 수 있어요.</p>
+        <div class="unlock-options">
+          <button class="btn-pay" id="btn-pay-unlock">1복구름(990원)으로 다듬기 열기</button>
+        </div>
+        <p style="margin-top:12px;font-size:12px">풀버전 3종 + 어필 체크 + PDF 저장까지. 모든 메뉴 1복구름, 숨은 가격 없어요.</p>
+      </div>
+      <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4">
+        <p style="color:#166B4A;font-weight:800;margin:0">💎 기깔나게 다듬기가 열렸어요! 아래 내용을 확인해보세요.</p>
+      </div>
+    </div>
+    <div style="display:grid;gap:10px;margin-top:12px" id="pdf-row" class="hidden no-print">
+      <button class="btn-ghost" id="btn-pdf">🖨 소개글 PDF로 저장하기</button>
+    </div>
+  </div>
+
+  <div class="info">
+    <h3>해몽이의 소개글은 어떻게 만들어지나요?</h3>
+    <p>용도와 분위기를 고르면, <b>해몽이가 상황별로 준비한 소개글 초안</b> 중에서 골라줘요. <b>진지하게 / 따뜻하게 / 위트있게</b> — 같은 소개글이라도 분위기마다 전해지는 느낌이 달라요. 마음에 드는 걸 골라 복사해서 쓰면 끝이에요.</p>
+    <p>지금은 <b>규칙 기반으로 만든 초안</b>이에요. 진짜 AI가 당신의 말을 이해해서 써주는 건 아니에요. 그래서 쓰기 전에 한 번 더 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요. 뻔한 말은 빼고, 당신만의 이야기로 채웠어요. 더 길고 당신에게 맞게 다듬은 풀버전은 <b>1복구름(990원)</b>으로 열 수 있어요.</p>
+  </div>
+
+  <div class="more-tests">
+    <h3>다른 테스트도 해보기</h3>
+    <a class="more-card" href="https://whatami.kr/today.html">
+      <span class="emoji" aria-hidden="true">🍀</span>
+      <span>
+        <h4>오늘의 운세</h4>
+        <p>매일 무료! 해몽이가 알려주는 오늘의 행운</p>
+      </span>
+      <span class="tag-now">FREE</span>
+    </a>
+    <a class="more-card" href="https://whatami.kr/reply.html">
+      <span class="emoji" aria-hidden="true">💬</span>
+      <span>
+        <h4>곤란한 카톡 답장 써주기</h4>
+        <p>이 답장, 뭐라고 보낼까? 해몽이가 3가지 톤으로 써줘요</p>
+      </span>
+      <span class="tag-now">무료 체험</span>
+    </a>
+    <a class="more-card" href="https://whatami.kr/letter.html">
+      <span class="emoji" aria-hidden="true">💌</span>
+      <span>
+        <h4>연인에게 편지 써주기</h4>
+        <p>고백·사과·기념일·감사, 해몽이가 편지로 대신 전해줘요</p>
+      </span>
+      <span class="tag-now">무료 체험</span>
+    </a>
+    <a class="more-card" href="https://whatami.kr/about.html">
+      <span class="emoji" aria-hidden="true">🔮</span>
+      <span>
+        <h4>테스트 모음 보기</h4>
+        <p>연령대별로 나눈 테스트 전체 목록</p>
+      </span>
+      <span class="go" aria-hidden="true">›</span>
+    </a>
+  </div>
+</div>
+
+<!-- PAY MODAL -->
+<div class="modal-back" id="modal-pay" role="dialog" aria-modal="true" aria-label="결제">
+  <div class="sheet">
+    <h3>기깔나게 다듬기 열기</h3>
+    <p>결제하면 3가지 분위기의 풀버전 소개글 + 어필 체크를 바로 확인할 수 있어요. PDF로 저장해서 결정사·소개팅·어플에 바로 쓸 수 있어요.</p>
+    <p style="color:var(--accent-dark);font-weight:800">풀버전 3종 + 어필 체크 + PDF 저장</p>
+    <div class="pay-row"><span>소개글 기깔나게 다듬기</span><b>990원</b></div>
+    <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">풀버전 3종 · 어필 체크 · PDF 저장</span></div>
+    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">990원</b></div>
+    <div class="row">
+      <button class="btn-primary" id="btn-pay-confirm">990원 결제하고 열기</button>
+      <button class="close-btn" id="pay-close">닫기</button>
+    </div>
+    <p style="font-size:12px;text-align:center;margin-top:6px">이 페이지는 테스트용 데모 결제입니다. 실제 금액은 청구되지 않습니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<footer class="site">
+  <div class="links">
+    <a href="https://whatami.kr/">테스트 홈</a>
+    <a href="https://whatami.kr/about.html">사이트 소개</a>
+    <a href="https://whatami.kr/privacy.html">개인정보처리방침</a>
+    <a href="https://whatami.kr/terms.html">이용약관</a>
+    <a href="https://whatami.kr/contact.html">문의하기</a>
+  </div>
+  <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
+  <p>© 2026 whatami.kr</p>
+</footer>
+<script>
+/* ================= 소개글 써주기 — 규칙 기반 템플릿 엔진 ================= */
+var USES = {agency:'결정사', blind:'소개팅', app:'데이팅 어플'};
+var TONES = {serious:{title:'진지하게', emoji:'📝'}, warm:{title:'따뜻하게', emoji:'💗'}, witty:{title:'위트있게', emoji:'😄'}};
+
+/* 왜 이 분위기가 이 용도에 맞는지 — 용도 × 분위기 (9개) */
+var WHY = {
+  agency: {
+    serious:'결정사는 첫인상보다 신뢰가 중요해요. 진지한 톤이 당신의 진중함을 그대로 보여줘요.',
+    warm:'결정사 프로필도 너무 딱딱하면 안 읽혀요. 따뜻함이 당신의 인간적인 매력을 보여줘요.',
+    witty:'결정사 프로필에서 위트는 양날의 검이에요. 가볍지 않게, 센스 있게 써야 눈에 띄어요.'
+  },
+  blind: {
+    serious:'소개팅은 첫 만남의 어색함을 줄이는 게 먼저예요. 진지한 톤이 상대에게 안정감을 줘요.',
+    warm:'소개팅은 결국 편안함의 승부예요. 따뜻한 톤이 첫 만남의 긴장을 풀어줘요.',
+    witty:'소개팅 자기소개에서 위트는 기억에 남는 가장 빠른 방법이에요. 다만 과하지 않게, 한 스푼만.'
+  },
+  app: {
+    serious:'어플에서는 진지함이 곧 필터예요. 가벼운 만남을 원하는 사람은 여기서 걸러져요.',
+    warm:'어플 프로필은 짧을수록 좋아요. 따뜻한 한 줄이 스와이프를 멈추게 해요.',
+    witty:'어플에서 위트는 스크롤을 멈추게 하는 가장 강력한 훅이에요. 첫 문장이 전부예요.'
+  }
+};
+
+/* 무료 초안 — 용도 × 분위기 × 3개 변형 = 27개
+   구조: g(인사말) + b(본문 2단락) + c(마무리 한 줄)
+   입력한 정보가 있으면 본문 첫 단락 뒤에 정보 문단이 자동으로 들어간다. */
+var PROFILES = {
+  agency: {
+    serious: [
+      {g:'안녕하세요. 프로필을 봐주셔서 감사합니다.', b:['결정사에 가입한 건, 혼자서는 좋은 사람을 만나기가 어렵다고 느껴서예요. 일상에서 만나는 사람이 한정돼 있다 보니, 이렇게 정식으로 인연을 찾아보는 게 맞다고 생각했습니다.','저는 약속을 잘 지키는 사람입니다. 작은 약속도 소홀히 하지 않으려고 노력하고, 상대방의 말을 끝까지 듣는 편이에요. 결혼은 결국 매일의 신뢰라고 생각해서, 거창한 것보다 이런 기본을 중요하게 생각합니다.'], c:'읽어주셔서 감사합니다. 좋은 인연으로 이어지길 바랍니다.'},
+      {g:'안녕하세요. 반갑습니다.', b:['이렇게 프로필을 쓰는 게 아직은 조금 어색하지만, 진심을 담아 적어보겠습니다. 저는 일과 생활을 균형 있게 사는 사람을 찾고 있어요. 서로의 일상을 응원해주면서, 함께 성장하는 관계가 되었으면 좋겠습니다.','제 장점은 꾸준함이라고 생각해요. 시작한 일은 끝까지 해내는 편이고, 힘든 일이 있어도 대화를 통해 풀어가는 스타일입니다. 결혼 생활도 결국 대화와 배려의 연속이라고 믿어요.'], c:'좋은 인연이 되길 바라며, 이 글을 마칩니다.'},
+      {g:'안녕하세요. 만나서 반갑습니다.', b:['저는 안정적인 삶을 중요하게 생각해요. 화려한 것보다는 평범한 하루하루를 소중히 여기고, 소소한 행복을 함께 나눌 수 있는 사람을 찾고 있습니다.','가정적인 면에서는, 주말엔 함께 장을 보고 밥을 지어 먹는 그런 일상을 꿈꿔요. 서로의 가족을 소중히 여기고, 명절에도 함께 챙기는 관계가 되었으면 좋겠습니다. 서로의 일상을 응원해주면서, 함께 성장하는 관계가 되었으면 좋겠어요.'], c:'제 프로필을 끝까지 읽어주셔서 감사합니다.'}
+    ],
+    warm: [
+      {g:'안녕하세요, 반가워요.', b:['프로필을 쓰면서, 어떤 사람을 만나고 싶은지 곰곰이 생각해봤어요. 결국 답은 단순하더라고요. 서로에게 따뜻한 사람이 되고, 함께 있을 때 마음이 편한 사람. 그런 인연을 찾고 있어요.','저는 상대방의 작은 변화도 잘 알아채는 편이에요. 기분이 안 좋아 보이면 먼저 물어보고, 좋은 일이 있으면 같이 기뻐해주는 사람이고 싶어요. 결혼은 결국 서로의 하루를 응원하는 일이라고 생각해요.'], c:'제 글이 조금이나마 따뜻하게 전해졌으면 좋겠어요.'},
+      {g:'안녕하세요. 제 프로필에 와주셔서 감사해요.', b:['저는 사람을 만날 때 첫인상보다, 대화를 나누면서 느껴지는 온기를 더 중요하게 생각해요. 그래서 이 프로필에도 제 진심을 담아 적어봤어요.','주말에는 주로 집에서 쉬면서 재충전하는 편이에요. 가끔은 맛있는 걸 먹으러 나가기도 하고요. 결혼하고 나면, 평범한 주말을 함께 보내는 것만으로도 충분히 행복할 것 같아요.'], c:'좋은 인연으로 이어지길 바라며, 이만 줄일게요.'},
+      {g:'안녕하세요, 처음 뵙겠습니다.', b:['결정사를 통해 만나는 인연이라, 더 신중하게 제 이야기를 적어봤어요. 저는 말보다 행동으로 보여주는 사람이에요. 약속을 지키고, 작은 일에도 정성을 다하는 편이에요.','결혼을 앞두고 가장 중요하게 생각하는 건, 서로를 향한 존중이에요. 다름을 틀림으로 보지 않고, 서로의 방식을 인정해주면서 살아가는 관계가 되었으면 좋겠어요.'], c:'읽어주셔서 감사해요. 좋은 인연이 되길 바라요.'}
+    ],
+    witty: [
+      {g:'안녕하세요! 이 프로필, 생각보다 오래 붙잡고 있었어요.', b:['솔직히 말하면, 자기소개서 쓰는 게 제일 어려웠어요. 일은 열심히 하는데, 제 매력을 글로 표현하는 건 또 다른 일이더라고요. 그래도 진심만큼은 자신 있어요.','제 장점을 하나만 꼽자면, 웃기는 사람을 보면 같이 웃어주는 거예요. 분위기 메이커까진 아니지만, 함께 있으면 편안하다는 말은 자주 들어요. 결혼 생활도 결국 함께 웃는 날이 많아야 하잖아요.'], c:'읽어주셔서 감사해요. 만나서 직접 얘기 나누면, 글보다 훨씬 재미있을 거예요.'},
+      {g:'안녕하세요. 이 글을 쓰고 있는 지금도, 살짝 떨려요.', b:['결정사 프로필을 쓴다는 게, 인생의 중요한 지원서를 쓰는 기분이네요. 그래서 거짓 없이, 있는 그대로 적어봤어요. 저는 평범한 일상을 소중히 여기는 사람이에요.','주말엔 주로 맛집을 찾아다니거나, 집에서 푹 쉬는 편이에요. 결혼하고 나면 둘이서 맛집 리스트를 하나씩 지워나가는 재미도 있을 것 같아요. 함께 먹는 밥이 제일 맛있잖아요.'], c:'제 글이 조금이라도 궁금하게 느껴졌다면, 그걸로 충분해요.'},
+      {g:'안녕하세요, 반갑습니다. 이 프로필의 주인공입니다.', b:['제 소개를 한 줄로 하자면, "믿고 맡길 수 있는 사람"이에요. 약속을 잘 지키고, 맡은 일은 끝까지 해내는 편이거든요. 결혼도 결국 믿음이라고 생각해요.','재미있는 건, 제가 의외로 엉뚱한 면이 있다는 거예요. 진지해 보이지만, 친해지면 장난도 잘 치고 웃음도 많아요. 그 반전 매력은 만나서 직접 확인해주세요.'], c:'끝까지 읽어주셔서 감사해요. 만나 뵐 날을 기대할게요.'}
+    ]
+  },
+  blind: {
+    serious: [
+      {g:'안녕하세요. 소개로 만나게 돼서 반갑습니다.', b:['처음 만나는 자리라 서로 어색할 수 있지만, 편하게 얘기 나누면 금방 친해질 수 있을 거예요. 저는 처음엔 조금 조용해 보일 수 있어도, 친해지면 말도 많고 웃음도 많은 편이에요.','저는 사람을 만날 때, 겉모습보다 대화를 나누면서 느껴지는 편안함을 더 중요하게 생각해요. 오늘 이 만남이 좋은 인연의 시작이 되면 좋겠어요.'], c:'오늘 좋은 시간 보내요. 만나서 반가웠어요.'},
+      {g:'안녕하세요, 반가워요.', b:['소개팅 자리에서 자기소개를 한다는 게 조금 쑥스럽네요. 그래도 솔직하게 적어볼게요. 저는 일상을 소중히 여기는 사람이고, 소소한 행복을 함께 나눌 수 있는 사람을 만나고 싶어요.','주말에는 주로 취미 생활을 하면서 재충전해요. 가끔은 새로운 곳을 찾아다니기도 하고요. 함께하면 더 즐거울 것 같은 일들이 많아서, 그런 걸 같이할 수 있는 사람을 만나고 싶어요.'], c:'오늘 만나서 이야기 나누는 게 기대돼요.'},
+      {g:'안녕하세요. 처음 뵙겠습니다.', b:['소개를 통해 만나게 돼서, 어떤 분일지 궁금했어요. 저는 사람을 판단할 때 첫인상보다, 대화를 나누면서 느껴지는 진심을 더 믿는 편이에요.','저는 약속을 잘 지키고, 상대방의 이야기를 끝까지 듣는 사람이에요. 오늘 이 자리가 서로에게 좋은 기억으로 남으면 좋겠어요. 서로를 알아가면서 천천히 깊어지는 관계가 되면 좋겠어요.'], c:'편하게 얘기 나눠요. 오늘 잘 부탁해요.'}
+    ],
+    warm: [
+      {g:'안녕하세요, 반가워요! 오늘 만나게 돼서 기뻐요.', b:['소개팅이라는 게 사실 조금 떨리기도 하는데, 설레는 마음이 더 커요. 저는 새로운 사람을 만나는 걸 좋아하고, 상대방의 이야기를 듣는 걸 즐기는 편이에요.','제 주변 사람들은 저를 보고 "함께 있으면 편하다"고 자주 말해요. 오늘 이 자리에서도 그런 편안함을 느끼셨으면 좋겠어요. 궁금한 건 뭐든 물어봐 주세요.'], c:'오늘 좋은 시간 보내고, 다음에 또 만나요.'},
+      {g:'안녕하세요. 오늘 이 자리를 마련해준 분께 먼저 감사드려요.', b:['저는 사람을 만날 때, 상대방이 어떤 하루를 보냈는지 궁금해하는 편이에요. 사소한 일상의 이야기가 쌓이다 보면, 서로를 알아가는 재미가 있잖아요.','주말엔 주로 맛있는 걸 먹으러 다니거나, 산책을 하면서 생각을 정리해요. 함께하면 더 즐거울 것 같은 일들이 많아요. 오늘 이 만남이 그 시작이 되면 좋겠어요.'], c:'오늘 만나서 반가웠어요. 좋은 시간 보내요.'},
+      {g:'안녕하세요! 오늘 만나 뵙게 돼서 정말 반가워요.', b:['처음 만나는 자리라 어색할 수도 있지만, 저는 금방 친해지는 편이에요. 상대방의 이야기를 듣는 걸 좋아하고, 제 이야기도 솔직하게 나누는 걸 좋아하거든요.','저는 웃음이 많은 사람이에요. 함께 있으면 자꾸 웃게 된다는 말을 자주 들어요. 오늘 이 자리에서도 많이 웃을 수 있으면 좋겠어요.'], c:'오늘 좋은 인연이 되길 바랄게요. 만나서 반가웠어요.'}
+    ],
+    witty: [
+      {g:'안녕하세요! 소개팅 자기소개, 생각보다 어렵네요.', b:['제 소개를 하자면, 저는 "처음엔 조용한데 친해지면 시끄러운" 타입이에요. 오늘 이 자리에서 그 반전을 직접 확인해보세요. 실망하지 않으실 거예요.','제 취미를 꼽자면, 맛있는 거 먹는 거랑 새로운 곳 가보는 거예요. 함께하면 두 배로 즐거울 것 같은 일들이죠. 오늘 저녁, 그 첫 번째를 같이 해보는 건 어때요?'], c:'오늘 만나서 반가웠어요. 다음엔 더 재미있는 얘기로 만나요.'},
+      {g:'안녕하세요. 이 자기소개, 사실 세 번은 고쳐 썼어요.', b:['그만큼 오늘 이 만남이 기대된다는 뜻이에요. 저는 사람을 만날 때 첫인상보다, 대화가 얼마나 잘 통하는지를 더 중요하게 생각해요. 오늘, 우리 대화가 잘 통하면 좋겠어요.','제 장점은, 상대방의 농담에 잘 웃어준다는 거예요. 웃음이 많은 사람과 있으면, 하루가 훨씬 가벼워지잖아요. 오늘 이 자리에서도 많이 웃을 수 있으면 좋겠어요.'], c:'읽어주셔서 감사해요. 만나서 직접 얘기 나눠요.'},
+      {g:'안녕하세요! 반갑습니다, 이 프로필의 주인공이에요.', b:['솔직히 말하면, 자기소개를 글로 쓰는 게 세상에서 제일 어려워요. 그래서 있는 그대로 적어봤어요. 저는 평범한 일상을 소중히 여기는 사람이고, 함께 웃을 수 있는 사람을 찾고 있어요.','제 반전 매력은, 겉보기엔 차분해 보여도 알고 보면 장난기가 많다는 거예요. 그건 만나서 직접 확인해주세요. 오늘 이 자리가 좋은 시작이 되면 좋겠어요.'], c:'오늘 만나서 반가웠어요. 좋은 시간 보내요.'}
+    ]
+  },
+  app: {
+    serious: [
+      {g:'안녕하세요. 진지한 만남을 찾고 있어요.', b:['가볍게 만나고 헤어지는 관계보다는, 서로를 알아가면서 천천히 깊어지는 관계를 원해요. 프로필을 보고 들어오셨다면, 아마 비슷한 마음이실 거예요.','저는 약속을 잘 지키고, 상대방의 말을 끝까지 듣는 편이에요. 매일의 작은 신뢰가 쌓여서, 좋은 관계가 된다고 믿어요. 처음엔 조금 서먹할 수 있어도, 대화를 나누다 보면 금방 편해질 거예요.'], c:'좋은 인연이 되길 바라요. 편하게 연락 주세요.'},
+      {g:'진지하게, 좋은 사람 만나고 싶어요.', b:['어플에서도 진심인 사람을 찾고 있어요. 저는 일과 생활을 균형 있게 사는 사람이고, 서로의 일상을 응원해주는 관계를 원해요.','제 장점은 꾸준함이에요. 시작한 일은 끝까지 해내고, 힘든 일이 있어도 대화를 통해 풀어가는 스타일이에요. 상대방의 하루가 어땠는지 궁금해하고, 사소한 이야기를 나누는 걸 좋아해요.'], c:'읽어주셔서 감사해요. 좋은 인연이 되면 좋겠어요.'},
+      {g:'안녕하세요. 반갑습니다.', b:['저는 안정적인 삶을 중요하게 생각해요. 화려한 것보다 평범한 하루를 소중히 여기고, 소소한 행복을 함께 나눌 수 있는 사람을 찾고 있어요.','주말엔 함께 장을 보고 밥을 지어 먹는, 그런 일상을 꿈꿔요. 서로의 가족을 소중히 여기면서 살아가는 관계가 되었으면 좋겠어요. 서로의 일상을 응원해주면서, 함께 성장하는 관계가 되었으면 좋겠어요.'], c:'편하게 연락 주세요. 좋은 인연이 되길 바라요.'}
+    ],
+    warm: [
+      {g:'안녕하세요, 반가워요! 프로필 봐주셔서 고마워요.', b:['저는 새로운 사람을 만나는 걸 좋아해요. 상대방의 이야기를 듣는 것도 좋아하고요. 함께 있으면 마음이 편해진다는 말을 자주 들어요.','주말엔 주로 맛있는 걸 먹으러 다니거나 산책을 해요. 함께하면 더 즐거울 일들이 많을 것 같아요. 궁금한 건 뭐든 물어봐 주세요. 당신의 하루에도 그런 편안함이 더해지면 좋겠어요.'], c:'좋은 인연이 되면 좋겠어요. 연락 기다릴게요.'},
+      {g:'안녕하세요! 오늘 하루, 좋은 일 있었나요?', b:['저는 사람을 만날 때 사소한 일상의 이야기를 나누는 걸 좋아해요. 그런 이야기가 쌓이다 보면, 서로를 알아가는 재미가 있잖아요.','저는 웃음이 많은 편이에요. 함께 있으면 자꾸 웃게 된다는 말을 자주 들어요. 당신의 하루에도 그런 웃음이 더해지면 좋겠어요. 함께 있으면 마음이 편해진다는 말도 자주 들어요.'], c:'편하게 연락 주세요. 좋은 인연이 되길 바랄게요.'},
+      {g:'안녕하세요. 제 프로필에 와주셔서 감사해요.', b:['저는 말보다 행동으로 보여주는 사람이에요. 약속을 지키고, 작은 일에도 정성을 다하는 편이에요. 함께 있으면 편안하다는 말을 자주 들어요.','결혼을 앞두고 가장 중요하게 생각하는 건 서로를 향한 존중이에요. 다름을 인정해주면서 살아가는 관계가 되었으면 좋겠어요. 함께 있으면 편안하다는 말을 자주 들어요. 그런 편안함을 당신에게도 전하고 싶어요.'], c:'읽어주셔서 감사해요. 연락 기다릴게요.'}
+    ],
+    witty: [
+      {g:'이 프로필까지 왔다면, 우리 인연은 이미 시작된 거예요.', b:['제 소개를 하자면, "처음엔 조용한데 친해지면 시끄러운" 타입이에요. 그 반전, 직접 확인해보세요. 실망하지 않으실 거예요.','제 취미는 맛있는 거 먹는 거랑 새로운 곳 가보는 거예요. 함께하면 두 배로 즐거울 것 같은 일들이죠. 첫 데이트, 어디로 갈까요? 함께 있으면 편안하다는 말을 자주 들어요. 그 반전 매력은 만나서 직접 확인해주세요.'], c:'연락 주세요. 좋은 인연이 되길 바랄게요.'},
+      {g:'자기소개 쓰는 게 세상에서 제일 어렵네요. (진심)', b:['그래서 있는 그대로 적어봤어요. 저는 평범한 일상을 소중히 여기는 사람이고, 함께 웃을 수 있는 사람을 찾고 있어요.','제 반전 매력은, 겉보기엔 차분해 보여도 알고 보면 장난기가 많다는 거예요. 그건 만나서 직접 확인해주세요. 함께 웃을 수 있는 사람을 찾고 있어요. 오늘 이 자리가 좋은 시작이 되면 좋겠어요.'], c:'편하게 연락 주세요. 만나서 얘기 나눠요.'},
+      {g:'안녕하세요! 이 프로필, 생각보다 오래 붙잡고 있었어요.', b:['솔직히 말하면, 제 매력을 글로 표현하는 게 제일 어려웠어요. 그래도 진심만큼은 자신 있어요. 저는 함께 있으면 편안하다는 말을 자주 들어요.','주말엔 주로 맛집을 찾아다니거나 집에서 푹 쉬어요. 함께 맛집 리스트를 하나씩 지워나가는 재미, 같이 느껴봐요. 함께 있으면 편안하다는 말을 자주 들어요. 만나서 직접 얘기 나누면, 글보다 훨씬 재미있을 거예요.'], c:'연락 기다릴게요. 좋은 인연이 되길 바랄게요.'}
+    ]
+  }
+};
+
+/* 유료 풀버전 — 용도 × 분위기 × 1개씩, 무료 초안보다 길고 깊게 다듬은 버전 (9개)
+   '__INFO__' 자리는 입력한 정보 문단으로 치환된다. */
+var POLISHED = {
+  agency: {
+    serious:{g:'안녕하세요. 프로필을 봐주셔서 감사합니다.', b:['결정사에 가입한 건, 혼자서는 좋은 사람을 만나기가 어렵다고 느껴서예요. 일상에서 만나는 사람이 한정돼 있다 보니, 이렇게 정식으로 인연을 찾아보는 게 맞다고 생각했습니다. 가볍게 만나고 헤어지는 게 아니라, 서로를 알아가면서 천천히 깊어지는 관계를 원해요.','__INFO__','저는 약속을 잘 지키는 사람입니다. 작은 약속도 소홀히 하지 않으려고 노력하고, 상대방의 말을 끝까지 듣는 편이에요. 결혼은 결국 매일의 신뢰라고 생각해서, 거창한 것보다 이런 기본을 중요하게 생각합니다. 힘든 일이 있어도 대화를 통해 풀어가는 스타일이고, 서로의 다름을 인정하면서 살아가는 관계가 되었으면 좋겠어요.','앞으로의 삶을 함께할 사람을 찾고 있어요. 평범한 하루를 소중히 여기고, 소소한 행복을 함께 나눌 수 있는 사람. 주말엔 함께 장을 보고 밥을 지어 먹는, 그런 일상을 꿈꿉니다.'], c:'읽어주셔서 감사합니다. 좋은 인연으로 이어지길 바랍니다.'},
+    warm:{g:'안녕하세요, 반가워요.', b:['프로필을 쓰면서, 어떤 사람을 만나고 싶은지 곰곰이 생각해봤어요. 결국 답은 단순하더라고요. 서로에게 따뜻한 사람이 되고, 함께 있을 때 마음이 편한 사람. 그런 인연을 찾고 있어요.','__INFO__','저는 상대방의 작은 변화도 잘 알아채는 편이에요. 기분이 안 좋아 보이면 먼저 물어보고, 좋은 일이 있으면 같이 기뻐해주는 사람이고 싶어요. 결혼은 결국 서로의 하루를 응원하는 일이라고 생각해요. 상대방의 하루가 어땠는지 궁금해하고, 사소한 일상의 이야기를 나누는 걸 좋아해요.','결혼하고 나면, 평범한 주말을 함께 보내는 것만으로도 충분히 행복할 것 같아요. 서로의 가족을 소중히 여기고, 명절에도 함께 챙기는 관계가 되었으면 좋겠어요.'], c:'제 글이 조금이나마 따뜻하게 전해졌으면 좋겠어요.'},
+    witty:{g:'안녕하세요! 이 프로필, 생각보다 오래 붙잡고 있었어요.', b:['솔직히 말하면, 자기소개서 쓰는 게 제일 어려웠어요. 일은 열심히 하는데, 제 매력을 글로 표현하는 건 또 다른 일이더라고요. 그래도 진심만큼은 자신 있어요. 결정사에 가입한 것도, 진지하게 좋은 인연을 찾고 싶어서예요.','__INFO__','제 장점을 하나만 꼽자면, 웃기는 사람을 보면 같이 웃어주는 거예요. 분위기 메이커까진 아니지만, 함께 있으면 편안하다는 말은 자주 들어요. 결혼 생활도 결국 함께 웃는 날이 많아야 하잖아요. 진지해 보이지만 친해지면 장난도 잘 치고, 웃음도 많은 편이에요.','주말엔 주로 맛집을 찾아다니거나, 집에서 푹 쉬는 편이에요. 결혼하고 나면 둘이서 맛집 리스트를 하나씩 지워나가는 재미도 있을 것 같아요. 함께 먹는 밥이 제일 맛있잖아요.'], c:'읽어주셔서 감사해요. 만나서 직접 얘기 나누면, 글보다 훨씬 재미있을 거예요.'}
+  },
+  blind: {
+    serious:{g:'안녕하세요. 소개로 만나게 돼서 반갑습니다.', b:['처음 만나는 자리라 서로 어색할 수 있지만, 편하게 얘기 나누면 금방 친해질 수 있을 거예요. 저는 처음엔 조금 조용해 보일 수 있어도, 친해지면 말도 많고 웃음도 많은 편이에요.','__INFO__','저는 사람을 만날 때, 겉모습보다 대화를 나누면서 느껴지는 편안함을 더 중요하게 생각해요. 약속을 잘 지키고, 상대방의 이야기를 끝까지 듣는 사람이에요. 오늘 이 만남이 좋은 인연의 시작이 되면 좋겠어요.','오늘은 서로를 알아가는 첫날이니까, 부담 없이 편하게 얘기 나눠요. 궁금한 건 뭐든 물어봐 주세요. 저도 당신의 이야기를 듣고 싶어요.'], c:'오늘 좋은 시간 보내요. 만나서 반가웠어요.'},
+    warm:{g:'안녕하세요, 반가워요! 오늘 만나게 돼서 기뻐요.', b:['소개팅이라는 게 사실 조금 떨리기도 하는데, 설레는 마음이 더 커요. 저는 새로운 사람을 만나는 걸 좋아하고, 상대방의 이야기를 듣는 걸 즐기는 편이에요.','__INFO__','제 주변 사람들은 저를 보고 "함께 있으면 편하다"고 자주 말해요. 오늘 이 자리에서도 그런 편안함을 느끼셨으면 좋겠어요. 궁금한 건 뭐든 물어봐 주세요. 상대방의 하루가 어땠는지 궁금해하고, 사소한 이야기를 나누는 걸 좋아해요.','주말엔 주로 맛있는 걸 먹으러 다니거나, 산책을 하면서 생각을 정리해요. 함께하면 더 즐거울 것 같은 일들이 많아요. 오늘 이 만남이 그 시작이 되면 좋겠어요.'], c:'오늘 좋은 시간 보내고, 다음에 또 만나요.'},
+    witty:{g:'안녕하세요! 소개팅 자기소개, 생각보다 어렵네요.', b:['제 소개를 하자면, 저는 "처음엔 조용한데 친해지면 시끄러운" 타입이에요. 오늘 이 자리에서 그 반전을 직접 확인해보세요. 실망하지 않으실 거예요.','__INFO__','제 취미를 꼽자면, 맛있는 거 먹는 거랑 새로운 곳 가보는 거예요. 함께하면 두 배로 즐거울 것 같은 일들이죠. 오늘 저녁, 그 첫 번째를 같이 해보는 건 어때요? 제 장점은, 상대방의 농담에 잘 웃어준다는 거예요. 웃음이 많은 사람과 있으면, 하루가 훨씬 가벼워지잖아요.','오늘은 서로를 알아가는 첫날이니까, 부담 없이 편하게 얘기 나눠요. 궁금한 건 뭐든 물어봐 주세요. 오늘 이 자리에서 많이 웃을 수 있으면 좋겠어요.'], c:'오늘 만나서 반가웠어요. 다음엔 더 재미있는 얘기로 만나요.'}
+  },
+  app: {
+    serious:{g:'안녕하세요. 진지한 만남을 찾고 있어요.', b:['가볍게 만나고 헤어지는 관계보다는, 서로를 알아가면서 천천히 깊어지는 관계를 원해요. 프로필을 보고 들어오셨다면, 아마 비슷한 마음이실 거예요.','__INFO__','저는 약속을 잘 지키고, 상대방의 말을 끝까지 듣는 편이에요. 매일의 작은 신뢰가 쌓여서, 좋은 관계가 된다고 믿어요. 일과 생활을 균형 있게 사는 사람이고, 서로의 일상을 응원해주는 관계를 원해요.','제 장점은 꾸준함이에요. 시작한 일은 끝까지 해내고, 힘든 일이 있어도 대화를 통해 풀어가는 스타일이에요. 안정적인 삶을 중요하게 생각하고, 평범한 하루를 소중히 여기는 사람이에요.'], c:'좋은 인연이 되길 바라요. 편하게 연락 주세요.'},
+    warm:{g:'안녕하세요, 반가워요! 프로필 봐주셔서 고마워요.', b:['저는 새로운 사람을 만나는 걸 좋아해요. 상대방의 이야기를 듣는 것도 좋아하고요. 함께 있으면 마음이 편해진다는 말을 자주 들어요.','__INFO__','주말엔 주로 맛있는 걸 먹으러 다니거나 산책을 해요. 함께하면 더 즐거울 일들이 많을 것 같아요. 궁금한 건 뭐든 물어봐 주세요. 저는 웃음이 많은 편이에요. 함께 있으면 자꾸 웃게 된다는 말을 자주 들어요.','저는 말보다 행동으로 보여주는 사람이에요. 약속을 지키고, 작은 일에도 정성을 다하는 편이에요. 당신의 하루에도 그런 웃음이 더해지면 좋겠어요.'], c:'좋은 인연이 되면 좋겠어요. 연락 기다릴게요.'},
+    witty:{g:'이 프로필까지 왔다면, 우리 인연은 이미 시작된 거예요.', b:['제 소개를 하자면, "처음엔 조용한데 친해지면 시끄러운" 타입이에요. 그 반전, 직접 확인해보세요. 실망하지 않으실 거예요.','__INFO__','제 취미는 맛있는 거 먹는 거랑 새로운 곳 가보는 거예요. 함께하면 두 배로 즐거울 것 같은 일들이죠. 첫 데이트, 어디로 갈까요? 제 반전 매력은, 겉보기엔 차분해 보여도 알고 보면 장난기가 많다는 거예요.','주말엔 주로 맛집을 찾아다니거나 집에서 푹 쉬어요. 함께 맛집 리스트를 하나씩 지워나가는 재미, 같이 느껴봐요. 솔직히 말하면, 제 매력을 글로 표현하는 게 제일 어려웠어요. 그래도 진심만큼은 자신 있어요.'], c:'연락 주세요. 좋은 인연이 되길 바랄게요.'}
+  }
+};
+
+/* 어필 체크 — 용도별 (유료 전용) */
+var CHECKS = {
+  agency:['"착하고 성실합니다" 같은 말은 결정사 프로필에서 가장 많이 나오는 문장이에요. 대신 구체적인 일화 한 줄이 신뢰를 만들어요.','직업을 너무 자세히 적으면 부담스러울 수 있어요. 회사명보다 "무슨 일을 하는 사람인지"가 중요해요.'],
+  blind:['첫 만남 전 소개글은 너무 길면 안 읽혀요. 핵심만 남기고, 나머지는 만나서 얘기하는 게 좋아요.','"재미있는 사람"이라는 말은 직접 증명하는 게 좋아요. 취미 한 줄이 그 역할을 해요.'],
+  app:['어플 프로필은 첫 2줄이 전부예요. 가장 어필하고 싶은 걸 제일 앞에 두세요.','사진과 소개글이 다른 이야기를 하면 안 돼요. 사진이 밝으면 글도 밝게 맞추는 게 좋아요.']
+};
+
+/* ================= 상태 ================= */
+var state = {use:null, tone:null, age:'', job:'', hobby:'', personality:'', appeal:'', paid:false, variantIdx:{serious:0, warm:0, witty:0}};
+var currentProfile = null;
+
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function truncate(s, n){ return s.length > n ? s.slice(0, n) + '…' : s; }
+function buildInfoPara(info){
+  var parts = [];
+  if(info.age){ parts.push('나이대는 ' + info.age + '예요.'); }
+  if(info.job){ parts.push('직업은 ' + info.job + '이에요.'); }
+  if(info.hobby){ parts.push('쉬는 날엔 주로 ' + info.hobby + '을(를) 즐겨요.'); }
+  if(info.personality){ parts.push('주변 사람들은 저를 "' + info.personality + '"이라고 해요.'); }
+  if(info.appeal){ parts.push('제가 제일 자신 있는 건, ' + info.appeal + '이에요.'); }
+  return parts.join(' ');
+}
+
+/* ================= 소개글 생성 (규칙 기반) =================
+   TODO: 나중에 실제 AI API로 교체할 지점 — 지금은 내장 템플릿만 사용해요.
+   교체 예시:
+     const res = await fetch('https://api.example.com/profile', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({use: use, tone: tone, age: age, job: job, hobby: hobby, personality: personality, appeal: appeal})});
+     const data = await res.json();
+     return data.profile; // {key:'warm', title:'따뜻하게', emoji:'💗', why:'...', text:'...'}
+   이 함수만 교체하면 칩 선택, 렌더링, 복사, 결제, PDF 로직은 그대로 쓸 수 있어요. */
+function generateProfile(use, tone, info){
+  var arr = PROFILES[use][tone];
+  var idx = state.variantIdx[tone] % arr.length;
+  var tpl = arr[idx];
+  var paras = tpl.b.slice();
+  var infoPara = buildInfoPara(info);
+  if(infoPara){ paras.splice(1, 0, infoPara); }
+  var text = tpl.g + '\n\n' + paras.join('\n\n') + '\n\n' + tpl.c;
+  return {key:tone, title:TONES[tone].title, emoji:TONES[tone].emoji, why:WHY[use][tone], text:text};
+}
+function buildPolishedText(use, tone, info){
+  var tpl = POLISHED[use][tone];
+  var infoPara = buildInfoPara(info);
+  var paras = tpl.b.map(function(p){
+    return p === '__INFO__' ? infoPara : p;
+  }).filter(function(p){ return p !== ''; });
+  return tpl.g + '\n\n' + paras.join('\n\n') + '\n\n' + tpl.c;
+}
+function buildContextNote(info){
+  var parts = [];
+  if(info.age){ parts.push('나이대: "' + info.age + '"'); }
+  if(info.job){ parts.push('직업: "' + truncate(info.job, 12) + '"'); }
+  if(info.hobby){ parts.push('취미: "' + truncate(info.hobby, 12) + '"'); }
+  return parts.join(' · ');
+}
+
+/* ================= 렌더링 ================= */
+function renderFree(){
+  var wrap = document.getElementById('profile-wrap');
+  var t = currentProfile;
+  var html = '<div class="tone-card">';
+  html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span></div>';
+  html += '<p class="tone-why">' + escapeHtml(t.why) + '</p>';
+  html += '<div class="profile-paper"><div class="profile-body">' + escapeHtml(t.text) + '</div><div class="profile-sign">— 해몽이가 대신 써준 소개글 ✍️</div></div>';
+  html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy="free">📋 소개글 복사하기</button><button class="btn-reroll-sm" data-reroll="free">↻ 다른 버전</button></div>';
+  html += '</div>';
+  wrap.innerHTML = html;
+}
+function renderPolished(){
+  var box = document.getElementById('polished-content');
+  var html = '';
+  ['serious','warm','witty'].forEach(function(key){
+    var text = buildPolishedText(state.use, key, {age:state.age, job:state.job, hobby:state.hobby, personality:state.personality, appeal:state.appeal});
+    html += '<div class="polish-sec">';
+    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 풀버전</h4>';
+    html += '<p class="tone-why">' + escapeHtml(WHY[state.use][key]) + '</p>';
+    html += '<div class="profile-paper"><div class="profile-body">' + escapeHtml(text) + '</div><div class="profile-sign">— 해몽이가 대신 써준 소개글 ✍️</div></div>';
+    html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 소개글 복사하기</button></div>';
+    html += '</div>';
+  });
+  var notes = [];
+  var info = {age:state.age, job:state.job, hobby:state.hobby, personality:state.personality, appeal:state.appeal};
+  if(info.age){ notes.push('나이대 <b>"' + escapeHtml(info.age) + '"</b>를 소개글에 자연스럽게 녹였어요.'); }
+  if(info.job){ notes.push('직업 <b>"' + escapeHtml(info.job) + '"</b>을 소개글에 반영했어요.'); }
+  if(info.hobby){ notes.push('취미 <b>"' + escapeHtml(truncate(info.hobby, 40)) + '"</b>를 소개글에 녹였어요.'); }
+  if(info.personality){ notes.push('성격 <b>"' + escapeHtml(truncate(info.personality, 40)) + '"</b>을 소개글에 반영했어요.'); }
+  if(info.appeal){ notes.push('어필 포인트 <b>"' + escapeHtml(truncate(info.appeal, 40)) + '"</b>를 소개글에 녹였어요.'); }
+  notes.push('쓰기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
+  html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';
+  html += '<div class="polish-sec"><h4>✅ 어필 체크</h4><ul class="check-list">';
+  CHECKS[state.use].forEach(function(c, i){
+    html += '<li><b>체크 ' + (i + 1) + '.</b> ' + escapeHtml(c) + '</li>';
+  });
+  html += '</ul></div>';
+  box.innerHTML = html;
+}
+function resetPaid(){
+  state.paid = false;
+  document.getElementById('polished-content').classList.add('hidden');
+  document.getElementById('polished-content').innerHTML = '';
+  document.getElementById('polish-lock-overlay').classList.remove('hidden');
+  document.getElementById('polish-unlocked-banner').classList.add('hidden');
+  document.getElementById('pdf-row').classList.add('hidden');
+}
+function doGenerate(){
+  if(!state.use || !state.tone){
+    toast('용도와 분위기를 먼저 골라주세요');
+    return;
+  }
+  state.variantIdx = {serious:0, warm:0, witty:0};
+  resetPaid();
+  state.age = document.querySelector('#age-chips .chip-btn.sel') ? document.querySelector('#age-chips .chip-btn.sel').getAttribute('data-age') : '';
+  state.job = document.getElementById('job').value.trim();
+  state.hobby = document.getElementById('hobby').value.trim();
+  state.personality = document.getElementById('personality').value.trim();
+  state.appeal = document.getElementById('appeal').value.trim();
+  currentProfile = generateProfile(state.use, state.tone, {age:state.age, job:state.job, hobby:state.hobby, personality:state.personality, appeal:state.appeal});
+  var ctx = '<b>' + USES[state.use] + '</b> · <b>' + TONES[state.tone].title + '</b>';
+  var note = buildContextNote({age:state.age, job:state.job, hobby:state.hobby});
+  if(note){ ctx += '<br>' + escapeHtml(note); }
+  document.getElementById('result-context').innerHTML = ctx;
+  renderFree();
+  document.getElementById('result-section').classList.remove('hidden');
+  document.getElementById('result-section').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ================= 공유 / 복사 / 결제 / 기타 ================= */
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+function copyText(text, noLink){
+  var full = noLink ? text : text + '\n👉 ' + location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(full).then(function(){ toast('복사됐어요! 소개글을 붙여넣어보세요'); }).catch(function(){ toast('복사에 실패했어요'); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = full; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('복사됐어요!'); }catch(e){ toast('복사에 실패했어요'); }
+    document.body.removeChild(ta);
+  }
+}
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function unlockReport(paid){
+  state.paid = true;
+  renderPolished();
+  document.getElementById('polish-lock-overlay').classList.add('hidden');
+  document.getElementById('polished-content').classList.remove('hidden');
+  document.getElementById('polish-unlocked-banner').classList.remove('hidden');
+  document.getElementById('pdf-row').classList.remove('hidden');
+  closeModal('modal-pay');
+  toast('기깔나게 다듬기가 열렸어요 💎');
+  document.getElementById('polish-lock').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function shareText(){
+  var lines = ['해몽이가 써준 소개글이에요 ✍️'];
+  if(currentProfile){ lines.push(currentProfile.text); }
+  lines.push('너도 소개글 쓰기 어렵다면, 해몽이에게 맡겨봐!');
+  return lines.join('\n');
+}
+
+/* ================= 이벤트 ================= */
+document.querySelectorAll('#use-chips .chip-btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#use-chips .chip-btn').forEach(function(x){ x.classList.remove('sel'); });
+    b.classList.add('sel');
+    state.use = b.getAttribute('data-use');
+  });
+});
+document.querySelectorAll('#age-chips .chip-btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    var wasSel = b.classList.contains('sel');
+    document.querySelectorAll('#age-chips .chip-btn').forEach(function(x){ x.classList.remove('sel'); });
+    if(!wasSel){ b.classList.add('sel'); }
+  });
+});
+document.querySelectorAll('#tone-chips .chip-btn').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('#tone-chips .chip-btn').forEach(function(x){ x.classList.remove('sel'); });
+    b.classList.add('sel');
+    state.tone = b.getAttribute('data-tone');
+  });
+});
+document.getElementById('btn-generate').addEventListener('click', doGenerate);
+document.getElementById('btn-regen').addEventListener('click', function(){
+  if(!currentProfile) return;
+  state.variantIdx[currentProfile.key]++;
+  currentProfile = generateProfile(state.use, state.tone, {age:state.age, job:state.job, hobby:state.hobby, personality:state.personality, appeal:state.appeal});
+  renderFree();
+  toast('다른 버전으로 다시 써봤어요');
+});
+document.getElementById('profile-wrap').addEventListener('click', function(e){
+  var t = e.target;
+  if(t.hasAttribute('data-copy')){
+    if(currentProfile){ copyText(currentProfile.text, true); }
+  }
+  if(t.hasAttribute('data-reroll')){
+    if(!currentProfile) return;
+    state.variantIdx[currentProfile.key]++;
+    currentProfile = generateProfile(state.use, state.tone, {age:state.age, job:state.job, hobby:state.hobby, personality:state.personality, appeal:state.appeal});
+    renderFree();
+  }
+});
+document.getElementById('polished-content').addEventListener('click', function(e){
+  var t = e.target;
+  if(t.hasAttribute('data-copy-polished')){
+    var key = t.getAttribute('data-copy-polished');
+    copyText(buildPolishedText(state.use, key, {age:state.age, job:state.job, hobby:state.hobby, personality:state.personality, appeal:state.appeal}), true);
+  }
+});
+document.getElementById('btn-share').addEventListener('click', function(){
+  var text = shareText();
+  if(navigator.share){
+    navigator.share({title:'해몽이가 써준 소개글', text:text, url:location.href}).catch(function(){});
+  } else {
+    copyText(text);
+  }
+});
+document.getElementById('btn-copy').addEventListener('click', function(){
+  copyText('결정사·소개팅·어플 소개글, 해몽이가 대신 써줘요 ✍️');
+});
+document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
+document.getElementById('btn-pdf').addEventListener('click', function(){ window.print(); });
+document.querySelectorAll('.modal-back').forEach(function(m){
+  m.addEventListener('click', function(e){ if(e.target===m && m.id==='modal-pay') closeModal(m.id); });
+});
+</script>
+</body>
+</html>
