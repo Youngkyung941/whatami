@@ -1,0 +1,971 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277321459300881" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JYW2H5B3SR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JYW2H5B3SR');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>혈액형 성격 테스트</title>
+<meta name="description" content="일상 속 12가지 상황으로 알아보는 혈액형 성격 테스트. A형·B형·O형·AB형 중 나의 혈액형 성격 유형과 찰떡 궁합을 무료로 확인하세요." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="whatami.kr" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://whatami.kr/blood-type.html" />
+<meta property="og:title" content="혈액형 성격 테스트" />
+<meta property="og:description" content="일상 속 12가지 상황으로 알아보는 혈액형 성격 테스트. A형·B형·O형·AB형 중 나의 혈액형 성격 유형과 찰떡 궁합을 무료로 확인하세요." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
+    --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
+    --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
+    --peach:#FFB199; --lav:#C9B8FF; --mint:#8ED8C3; --yellow:#FFD166;
+    --shadow:0 12px 32px rgba(232,67,95,.12);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1E191C; --bg2:#251F23; --card:#2B2429; --card2:#33292F;
+      --ink:#FFF3F1; --muted:#C9B8BC; --line:#45373D;
+      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#4A2E38;
+      --shadow:0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;min-height:48px}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
+  /* views */
+  .view{display:none}
+  .view.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.view.active{animation:none}}
+
+  /* HOME */
+  .hero{text-align:center;padding:18px 6px 8px}
+  .hearts{font-size:28px;letter-spacing:6px;margin-bottom:10px}
+  .hero h1{font-size:36px;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
+  .hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:420px}
+  .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 22px}
+  .meta-row span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+  .btn-primary{width:100%;border:none;background:var(--accent);color:#fff;font-size:18px;font-weight:800;border-radius:16px;padding:16px;box-shadow:0 10px 24px rgba(255,92,122,.35)}
+  .btn-primary:active{transform:scale(.99);background:var(--accent-dark)}
+  .btn-ghost{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;border-radius:16px;padding:14px}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:18px}
+  .how h3{margin:0 0 12px;font-size:15px}
+  .how ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+  .how li{margin:6px 0}
+  .how b{color:var(--ink)}
+  .types-preview{margin-top:18px}
+  .types-preview h3{font-size:15px;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{font-size:12.5px;font-weight:800;background:var(--card2);border:1px solid var(--line);padding:7px 10px;border-radius:999px}
+  .note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.6}
+
+  /* QUIZ */
+  .progress-wrap{margin:8px 0 18px}
+  .progress-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease;width:0%}
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 20px;box-shadow:var(--shadow)}
+  .q-num{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+  .q-text{font-size:21px;font-weight:800;line-height:1.4;letter-spacing:-.02em;margin:8px 0 6px}
+  .q-sub{font-size:14px;color:var(--muted);margin:0 0 18px}
+  .choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:10px;font-size:15.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .choice:active,.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .choice .badge{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:900}
+  .back-link{background:none;border:none;color:var(--muted);font-weight:700;font-size:14px;padding:12px 6px;min-height:44px}
+
+  /* LOADING */
+  .loading{text-align:center;padding:70px 20px}
+  .heart-pulse{font-size:52px;animation:pulse 1s ease infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+  @media (prefers-reduced-motion: reduce){.heart-pulse{animation:none}}
+  .loading h2{font-size:22px;margin:16px 0 6px}
+  .loading p{color:var(--muted);margin:0}
+
+  /* RESULT */
+  .result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+  .result-head{background:linear-gradient(135deg,#FFD9DE,#FFEEDB);padding:26px 22px 20px;text-align:center;color:#2B2326}
+  @media (prefers-color-scheme: dark){.result-head{background:linear-gradient(135deg,#5A3340,#4A3A2E);color:#FFF3F1}}
+  .result-head .label{font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.7}
+  .mbti-big{font-size:52px;font-weight:900;letter-spacing:.02em;line-height:1;margin:8px 0 4px}
+  .nickname{font-size:22px;font-weight:900}
+  .one-line{font-size:14.5px;opacity:.85;margin-top:6px}
+  .result-body{padding:20px 22px 22px}
+  .result-body p.desc{font-size:15.5px;margin:0 0 16px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+  .tags span{font-size:12.5px;font-weight:800;background:var(--card2);padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+  .stat{margin:12px 0}
+  .stat-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
+  .stat-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+  .stat-bar i{display:block;height:100%;border-radius:999px}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .match-box{border-radius:16px;padding:14px;border:1px solid var(--line)}
+  .match-box.good{background:#EAFBF4}
+  .match-box.bad{background:#FFF1F1}
+  @media (prefers-color-scheme: dark){.match-box.good{background:#1F3D33}.match-box.bad{background:#422A2A}}
+  .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
+  .match-box strong{display:block;font-size:18px;margin:2px 0}
+  .match-box p{font-size:12.5px;margin:0;color:var(--muted);line-height:1.5}
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .share-row button{border-radius:14px;font-weight:800;font-size:15px;padding:13px}
+  .btn-share{background:var(--ink);color:var(--bg);border:none}
+  .btn-copy{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+
+  /* LOCKED REPORT */
+  .report{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .report-head{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:center}
+  .report-head h3{margin:0;font-size:17px}
+  .price-badge{background:var(--accent);color:#fff;font-size:12px;font-weight:900;padding:5px 9px;border-radius:999px}
+  .locked-section{padding:14px 20px;border-top:1px dashed var(--line);position:relative}
+  .locked-section h4{margin:0 0 6px;font-size:15px}
+  .premium-block{border-top:1px dashed var(--line)}
+  .premium-head{padding:16px 20px 4px}
+  .premium-head h3{margin:0;font-size:16px;color:var(--accent-dark)}
+
+  .blur-text{color:transparent;text-shadow:0 0 9px rgba(120,110,115,.55);user-select:none;font-size:14px;line-height:1.7;margin:0}
+  .report.unlocked .blur-text{color:var(--ink);text-shadow:none;user-select:auto}
+  .report.unlocked #lock-overlay{display:none}
+  .lock-overlay{padding:18px 20px 20px;text-align:center;background:var(--card2);border-top:1px solid var(--line)}
+  .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+  .unlock-options{display:grid;gap:10px}
+  .btn-ad{background:#111827;color:#fff;border:none;border-radius:14px;font-weight:800;font-size:15px;padding:14px;display:flex;justify-content:center;gap:8px;align-items:center}
+  @media (prefers-color-scheme: dark){.btn-ad{background:#F3F4F6;color:#111827}}
+  .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
+  .free-tag{font-size:11px;background:var(--yellow);color:#5C4300;padding:2px 7px;border-radius:999px;font-weight:900}
+
+  /* MODALS */
+  .modal-back{position:fixed;inset:0;background:rgba(20,12,15,.55);display:none;place-items:end center;z-index:50;padding:0}
+  .modal-back.open{display:grid}
+  .sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 20px 28px;max-height:88vh;overflow:auto}
+  @media(min-width:640px){.modal-back{place-items:center;padding:20px}.sheet{border-radius:24px}}
+  .sheet h3{margin:0 0 8px;font-size:19px}
+  .sheet p{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .ad-box{background:#111827;color:#fff;border-radius:16px;padding:22px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .ad-box .ad-label{font-size:11px;letter-spacing:.12em;opacity:.6;font-weight:800}
+  .ad-box strong{font-size:20px;line-height:1.35}
+  .ad-box small{opacity:.75}
+  .ad-progress{height:8px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin-top:12px}
+  .ad-progress i{display:block;height:100%;background:#FFD166;width:0%}
+  .countdown{font-weight:900;font-size:14px;margin-top:10px}
+  .sheet .row{display:grid;gap:10px;margin-top:14px}
+  .close-btn{background:none;border:none;color:var(--muted);font-weight:800;width:100%;padding:12px}
+  .pay-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#111827;color:#fff;padding:12px 16px;border-radius:999px;font-size:14px;font-weight:700;display:none;z-index:80;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+  .toast.show{display:block}
+  .hidden{display:none !important}
+  .info{margin-top:26px;text-align:left}
+  .info h3{font-size:17px;margin:0 0 8px}
+  .info p{font-size:14.5px;color:var(--muted);margin:0 0 10px;line-height:1.7}
+  .info p b{color:var(--ink)}
+  .faq{margin-top:8px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:8px}
+  .faq summary{font-weight:800;font-size:14.5px;cursor:pointer}
+  .faq p{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.7}
+  footer.site{margin-top:34px;padding:20px 0 8px;border-top:1px solid var(--line);text-align:center}
+  footer.site .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  footer.site .links a{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-size:13.5px;font-weight:800;text-decoration:none;color:var(--ink)}
+  footer.site p{font-size:12.5px;color:var(--muted);margin:4px 0}
+  .more-tests{margin-top:26px;text-align:left}
+  .more-tests h3{font-size:17px;margin:0 0 10px}
+  .more-card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px;text-decoration:none;box-shadow:var(--shadow)}
+  .more-card .emoji{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px}
+  .more-card h4{margin:0 0 2px;font-size:15px}
+  .more-card p{margin:0;color:var(--muted);font-size:13px}
+  .more-card .go{margin-left:auto;color:var(--accent);font-weight:900;font-size:18px}
+  .more-card.soon{border-style:dashed}
+  .more-card.soon .tag-soon{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--card2);border:1px solid var(--line);padding:5px 9px;border-radius:999px;color:var(--muted)}
+  .more-group{font-size:14px;font-weight:900;color:var(--accent);margin:18px 0 2px}
+  .more-card.current{border-color:var(--accent)}
+  .more-card.current .tag-now{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-dark);padding:5px 9px;border-radius:999px}
+
+  .more-card.current{border-color:var(--accent);background:var(--accent-soft)}
+  .more-card .tag-now{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:900;background:var(--accent);color:#fff;padding:5px 9px;border-radius:999px}
+
+  /* MASCOT 해몽이 */
+  .mwhattae{text-align:center;margin:8px 0 2px}
+  .mwhattae img{width:120px;height:150px;object-fit:cover;object-position:50% 30%;border-radius:20px;border:3px solid var(--accent)}
+  .hero .mwhattae p{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--muted)}
+  .mwhattae-sm{text-align:center;margin:4px 0 10px}
+  .mwhattae-sm img{width:64px;height:80px;object-fit:cover;object-position:50% 30%;border-radius:14px;border:2px solid var(--accent)}
+
+  /* SHARE MODAL (saju-kid style) */
+  .share-mascot{text-align:center;margin-bottom:4px}
+  .share-mascot img{width:120px;height:150px;object-fit:cover;object-position:50% 28%;border-radius:20px;border:3px solid var(--accent)}
+  .share-preview{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+  .share-preview img{width:96px;height:64px;object-fit:cover;object-position:50% 30%;border-radius:10px;flex:none}
+  .share-preview-meta{display:grid;gap:4px;min-width:0}
+  .share-preview-meta b{font-size:14px}
+  .share-preview-meta span{font-size:12px;color:var(--muted);word-break:break-all}
+  .btn-share-modal{width:100%;margin-top:10px;padding:13px;border-radius:14px;border:1.5px solid var(--accent);background:var(--card);color:var(--accent-dark);font-weight:800;font-size:15px;cursor:pointer}
+  .thumb-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .thumb-picker.hidden{display:none}
+  .thumb-opt{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px;cursor:pointer;display:grid;gap:6px;font:inherit}
+  .thumb-opt img{width:100%;height:64px;object-fit:cover;object-position:50% 25%;border-radius:8px}
+  .thumb-opt span{font-size:13px;font-weight:800}
+  .thumb-opt.sel{border-color:var(--accent)}
+  .thumb-note{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+  .share-danger{color:#C0392B !important}
+  .share-note{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .share-note.hidden{display:none}
+  @media print{
+    body{background:#fff !important}
+    footer.site,.toast,#modal-share,#modal-ad,#modal-pay,.view:not(#view-result){display:none !important}
+    #view-result{display:block !important}
+    #view-result .report,#view-result .more-tests,#view-result .share-row,#view-result .btn-share-modal,#view-result .btn-ghost{display:none !important}
+    .result-card{box-shadow:none !important;border:1px solid #e5e5e5 !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hearts" aria-hidden="true">🩸 💗 🩸</div>
+      <div class="mwhattae"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"><p>안녕, 나는 해몽이야! 행운을 가져다줄게 🍀</p></div>
+      <h1>내 혈액형 성격은<br><em>어떤 타입</em>일까?</h1>
+      <p>일상 속 12가지 상황으로 알아보는<br>나의 혈액형 성격 유형 테스트</p>
+      <div class="meta-row"><span>총 12문항</span><span>결과 4가지</span><span>궁합까지 확인</span></div>
+      <button class="btn-primary" id="btn-start">테스트 시작하기 →</button>
+      <p class="note">무료로 결과를 확인할 수 있어요.<br>상세 리포트는 광고를 보거나 990원으로 열 수 있어요.</p>
+    </div>
+
+    <div class="how">
+      <h3>이렇게 진행돼요</h3>
+      <ol>
+        <li><b>일상 상황 12개</b>에 솔직하게 답하기</li>
+        <li>내 <b>혈액형 성격 유형 + 별명</b> 바로 확인</li>
+        <li>결과를 <b>친구·가족에게 공유</b>하고 궁합 비교하기</li>
+        <li>심층 리포트는 <b>광고 보고 무료</b> 또는 <b>990원</b>으로 열기</li>
+      </ol>
+    </div>
+
+    <div class="types-preview">
+      <h3>어떤 결과가 나올까?</h3>
+      <div class="chips">
+        <span>A형 섬세한 완벽주의자</span><span>B형 자유로운 매력쟁이</span>
+        <span>O형 긍정 에너지 리더</span><span>AB형 미스터리한 매력가</span>
+      </div>
+    </div>
+    <div class="info">
+      <h3>이 테스트는 어떤 테스트인가요?</h3>
+      <p>이 테스트는 <b>혈액형으로 알아보는 성격 테스트</b>예요. 일상 속 12가지 상황에 답하면서 나의 혈액형 성격 유형을 확인해요. 혈액형 성격설은 과학적으로 증명된 이론은 아니지만, 한국과 일본에서는 오랫동안 친숙한 대화 소재로 사랑받아왔어요. 이 테스트는 재미로 보는 콘텐츠로, 각 혈액형의 대표적인 성격 특징을 바탕으로 만들었어요.</p>
+      <p>결과에서는 내 혈액형 유형의 별명과 특징, 강점과 주의할 점, 그리고 <b>찰떡 궁합 혈액형</b>까지 확인할 수 있어요. 친구나 가족, 연인과 함께 해보면 서로의 성격을 이해하고 대화하는 데 도움이 돼요. 테스트는 <b>회원가입 없이 무료</b>로 할 수 있고, 기본 결과도 바로 무료로 볼 수 있어요.</p>
+      <p>단, 혈액형으로 성격을 단정할 수는 없어요. 같은 혈액형이라도 사람마다 성격은 모두 다르고, 이 테스트는 재미와 공감을 위한 콘텐츠예요. 결과를 가볍게 즐기고, 친구들과 이야기 나누는 용도로 활용해주세요.</p>
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>혈액형 성격 테스트는 과학적인가요?</summary>
+          <p>아니요, 혈액형과 성격의 연관성은 과학적으로 입증되지 않았어요. 이 테스트는 재미로 보는 콘텐츠예요.</p>
+        </details>
+        <details>
+          <summary>테스트는 정말 무료인가요?</summary>
+          <p>네, 테스트 응시와 기본 결과 확인은 전부 무료예요. 5가지 항목의 심층 리포트만 짧은 광고를 보거나 990원으로 열 수 있어요.</p>
+        </details>
+        <details>
+          <summary>회원가입이나 로그인이 필요한가요?</summary>
+          <p>아니요, 회원가입이나 로그인 없이 바로 테스트할 수 있어요. 답변이나 결과는 기기에만 저장돼요.</p>
+        </details>
+        <details>
+          <summary>결과를 친구에게 공유할 수 있나요?</summary>
+          <p>네, 결과 화면에서 복사 버튼으로 결과를 복사해 친구나 가족에게 공유할 수 있어요.</p>
+        </details>
+      </div>
+    </div>
+            <p style="text-align:center;margin:16px 0 0"><a href="https://whatami.kr/blood-type-guide.html" style="color:var(--accent);font-weight:800">💡 혈액형 성격·연애 가이드 보기 →</a></p>
+    <div class="more-tests">
+      <h3>다른 테스트도 해보기</h3>
+      <a class="more-card" href="https://whatami.kr/about.html">
+        <span class="emoji" aria-hidden="true">🔮</span>
+        <span>
+          <h4>테스트 모음 보기</h4>
+          <p>연령대별로 나눈 테스트 전체 목록</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">10대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/crush.html">
+        <span class="emoji" aria-hidden="true">🥰</span>
+        <span>
+          <h4>짝사랑 테스트</h4>
+          <p>내 짝꿍은 나를 좋아할까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/university.html">
+        <span class="emoji" aria-hidden="true">🎓</span>
+        <span>
+          <h4>내가 갈 수 있는 대학 테스트</h4>
+          <p>공부 스타일로 알아보는 대학</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/dream.html">
+        <span class="emoji" aria-hidden="true">✨</span>
+        <span>
+          <h4>꿈을 이룰 수 있을까 테스트</h4>
+          <p>내 꿈, 이룰 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/salary.html">
+        <span class="emoji" aria-hidden="true">💰</span>
+        <span>
+          <h4>성인되면 얼마 벌까 테스트</h4>
+          <p>내 성향으로 보는 미래 연봉</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-card current">
+        <span class="emoji" aria-hidden="true">🩸</span>
+        <span>
+          <h4>혈액형 성격 테스트</h4>
+          <p>혈액형으로 알아보는 나의 성격</p>
+        </span>
+        <span class="tag-now">지금 보고 있는 테스트</span>
+      </div>
+      <a class="more-card" href="https://whatami.kr/tarot.html">
+        <span class="emoji" aria-hidden="true">🃏</span>
+        <span>
+          <h4>타로 오늘의 운세</h4>
+          <p>오늘 하루를 점쳐보는 타로</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">20대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/">
+        <span class="emoji" aria-hidden="true">🩷</span>
+        <span>
+          <h4>MBTI 연애 테스트</h4>
+          <p>16가지 연애 유형과 찰떡 궁합</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/dating.html">
+        <span class="emoji" aria-hidden="true">💌</span>
+        <span>
+          <h4>이 남자, 연애할 생각 있을까 테스트</h4>
+          <p>그의 호감 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reunion.html">
+        <span class="emoji" aria-hidden="true">💞</span>
+        <span>
+          <h4>재회 가능성 테스트</h4>
+          <p>우리 다시 만날 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">30대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/gaslighting.html">
+        <span class="emoji" aria-hidden="true">🪞</span>
+        <span>
+          <h4>가스라이팅 구별 테스트</h4>
+          <p>나를 조종하는 사람 구별하기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/marriage.html">
+        <span class="emoji" aria-hidden="true">💍</span>
+        <span>
+          <h4>이 남자, 결혼 생각 있을까 테스트</h4>
+          <p>그의 결혼 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/saju.html">
+        <span class="emoji" aria-hidden="true">📜</span>
+        <span>
+          <h4>사주 한 줄 풀이</h4>
+          <p>생년월일로 보는 오늘의 한 줄</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <p class="note">재미로 보는 테스트예요. 혈액형으로 성격을 단정할 수 없으며,<br>성격을 가볍게 돌아보는 용도로 즐겨주세요.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="view">
+    <div class="progress-wrap">
+      <div class="progress-top"><span id="q-count">1 / 12</span><span id="q-percent">8%</span></div>
+      <div class="bar"><i id="progress-bar"></i></div>
+    </div>
+    <div class="q-card">
+      <div class="q-num" id="q-kicker">Question</div>
+      <div class="q-text" id="q-text"></div>
+      <p class="q-sub" id="q-sub"></p>
+      <div id="choices"></div>
+    </div>
+    <button class="back-link" id="btn-back">← 이전 질문으로</button>
+  </section>
+
+  <!-- LOADING -->
+  <section id="view-loading" class="view">
+    <div class="loading">
+      <div class="heart-pulse" aria-hidden="true">🩸</div>
+      <h2>혈액형 성격 분석 중…</h2>
+      <p>답변을 모아 당신만의 혈액형 유형을 찾고 있어요</p>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="view-result" class="view">
+    <div class="mwhattae-sm"><img src="images/mascot-haetae-heart.webp" alt="해몽이 마스코트"></div>
+    <div class="result-card" id="result-card">
+      <div class="result-head">
+        <div class="label">MY BLOOD TYPE</div>
+        <div class="mbti-big" id="r-type">A형</div>
+        <div class="nickname" id="r-nick">섬세한 완벽주의자</div>
+        <div class="one-line" id="r-one"></div>
+      </div>
+      <div class="result-body">
+        <p class="desc" id="r-desc"></p>
+        <div class="tags" id="r-tags"></div>
+
+        <div class="stat"><div class="stat-top"><span>💗 사교성</span><span id="s1-v"></span></div><div class="stat-bar"><i id="s1" style="background:var(--accent)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span id="s2-v"></span></div><div class="stat-bar"><i id="s2" style="background:var(--peach)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span id="s3-v"></span></div><div class="stat-bar"><i id="s3" style="background:var(--lav)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span id="s4-v"></span></div><div class="stat-bar"><i id="s4" style="background:var(--mint)"></i></div></div>
+
+        <div class="match-grid">
+          <div class="match-box good"><small>찰떡 궁합 💚</small><strong id="r-best"></strong><p id="r-best-desc"></p></div>
+          <div class="match-box bad"><small>노력 필요 궁합 💔</small><strong id="r-worst"></strong><p id="r-worst-desc"></p></div>
+        </div>
+
+        <div class="share-row">
+          <button class="btn-share" id="btn-share">결과 공유하기</button>
+          <button class="btn-copy" id="btn-copy">텍스트 복사</button>
+        </div>
+        <button class="btn-share-modal" id="btn-share-modal">🔗 공유 링크 만들기</button>
+      </div>
+    </div>
+
+    <!-- DETAILED REPORT (LOCKED) -->
+    <div class="report" id="report">
+      <div class="report-head"><h3>🔒 심층 성격 리포트</h3><span class="price-badge">990원</span></div>
+
+      <div class="locked-section"><h4>1. 당신이 반복하는 패턴</h4><p class="blur-text" data-key="pattern"></p></div>
+      <div class="locked-section"><h4>2. 사람들이 당신에게 반하는 진짜 이유</h4><p class="blur-text" data-key="charm"></p></div>
+      <div class="locked-section"><h4>3. 꼭 조심할 점</h4><p class="blur-text" data-key="caution"></p></div>
+      <div class="locked-section"><h4>4. 찰떡 궁합, 이렇게 공략하세요</h4><p class="blur-text" data-key="strategy"></p></div>
+      <div class="locked-section"><h4>5. 당신을 위한 한마디</h4><p class="blur-text" data-key="advice"></p></div>
+
+      <div class="premium-block hidden" id="premium-block">
+        <div class="premium-head"><h3>💎 프리미엄 리포트 — 990원 결제 전용</h3></div>
+        <div class="locked-section"><h4 data-premium="p1t">6. 혈액형별 연애 스타일 한눈에 보기</h4><p data-premium="p1b">혈액형으로 보는 연애 스타일은 “재미로 보는 힌트”예요. A형은 신중하고, B형은 솔직하고, O형은 따뜻하고, AB형은 이성적이에요. 물론 혈액형이 사랑을 결정하는 건 아니에요. 과학적 근거가 부족하다는 건 솔직하게 말해야 해요. 하지만 “나는 이런 경향이 있구나” 하고 자신을 돌아보는 거울로는 재미있어요. 중요한 건 혈액형이 아니라, 당신이 어떤 사람인지, 상대를 어떻게 대하는지예요. 혈액형 이야기는 대화의 시작일 뿐이에요. 진짜 사랑은 혈액형이 아니라, 서로를 알아가려는 마음에서 만들어져요.</p></div>
+        <div class="locked-section"><h4 data-premium="p2t">7. 싸웠을 때 혈액형별 화해법</h4><p data-premium="p2b">화해할 때 가장 중요한 건 “말”이에요. “그때 나는 이렇게 느꼈어”라는 말로 시작해보세요. “너는 왜 그래?”가 아니라 “나는”을 주어로 말하면 상대는 방어하지 않아요. 그리고 화해할 때는 “미안해” 한마디가 가장 중요해요. 잘못을 인정하는 건 어려운 일이지만, 그 한마디가 관계를 되돌려요. 화해할 때는 “장소”도 중요해요. 조용하고 둘이만 있는 곳에서 얘기하면, 감정이 덜 격해져요. 직접 만나서 눈을 보고 얘기하면, 진심이 더 잘 전해져요. 화해한 뒤에는 같은 문제로 다시 싸우지 않도록 “다음에는 이렇게 하자”는 약속을 정해보세요. 화해는 끝이 아니라 다음을 위한 시작이에요.</p></div>
+        <div class="locked-section"><h4 data-premium="p3t">8. 오래가는 커플의 비밀</h4><p data-premium="p3b">오래가는 연애를 만드는 비결은 “꾸준한 관심”이에요. 화려한 이벤트보다, 매일의 작은 관심이 관계를 지켜요. “오늘 어땠어?”라는 질문 하나, “밥 먹었어?”라는 메시지 하나요. 그런 작은 관심이 쌓이면 상대는 “나는 사랑받고 있구나” 하고 느껴요. 그리고 “나만의 시간”도 필요해요. 혼자만의 시간을 갖는 건 상대를 멀리하는 게 아니라, 다시 사랑할 힘을 충전하는 거예요. 오래가는 연애는 “함께 있는 시간”과 “혼자 있는 시간”의 균형에서 나와. 작은 정성이 쌓이면, 사랑은 오래가요.</p></div>
+      </div>
+
+      <div class="lock-overlay" id="lock-overlay">
+        <p>여기까지가 무료 결과예요.<br>심층 리포트는 아래 방법 중 하나로 열 수 있어요.</p>
+        <div class="unlock-options">
+          <button class="btn-ad" id="btn-ad-unlock">▶ 광고 보고 무료로 열기 (기본 리포트) <span class="free-tag">FREE · 15초</span></button>
+          <button class="btn-pay" id="btn-pay-unlock">990원으로 프리미엄 리포트 열기</button>
+        </div>
+        <p style="margin-top:8px;font-size:13px;font-weight:800;color:var(--accent-dark)">💎 990원 결제 시 나만을 위한 프리미엄 3개 섹션이 추가로 열려요</p>
+        <p style="margin-top:12px;font-size:12px">광고는 짧은 영상 광고 시청 후 자동으로 열립니다.</p>
+      </div>
+      <div class="lock-overlay hidden" id="unlocked-banner" style="background:#EAFBF4">
+        <p style="color:#166B4A;font-weight:800;margin:0">🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:10px;margin-top:16px">
+      <button class="btn-ghost" id="btn-retry">다시 테스트하기</button>
+    </div>
+
+        <div class="more-tests">
+      <h3>다른 테스트도 해보기</h3>
+      <a class="more-card" href="https://whatami.kr/about.html">
+        <span class="emoji" aria-hidden="true">🔮</span>
+        <span>
+          <h4>테스트 모음 보기</h4>
+          <p>연령대별로 나눈 테스트 전체 목록</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">10대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/crush.html">
+        <span class="emoji" aria-hidden="true">🥰</span>
+        <span>
+          <h4>짝사랑 테스트</h4>
+          <p>내 짝꿍은 나를 좋아할까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/university.html">
+        <span class="emoji" aria-hidden="true">🎓</span>
+        <span>
+          <h4>내가 갈 수 있는 대학 테스트</h4>
+          <p>공부 스타일로 알아보는 대학</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/dream.html">
+        <span class="emoji" aria-hidden="true">✨</span>
+        <span>
+          <h4>꿈을 이룰 수 있을까 테스트</h4>
+          <p>내 꿈, 이룰 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/salary.html">
+        <span class="emoji" aria-hidden="true">💰</span>
+        <span>
+          <h4>성인되면 얼마 벌까 테스트</h4>
+          <p>내 성향으로 보는 미래 연봉</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-card current">
+        <span class="emoji" aria-hidden="true">🩸</span>
+        <span>
+          <h4>혈액형 성격 테스트</h4>
+          <p>혈액형으로 알아보는 나의 성격</p>
+        </span>
+        <span class="tag-now">지금 보고 있는 테스트</span>
+      </div>
+      <a class="more-card" href="https://whatami.kr/tarot.html">
+        <span class="emoji" aria-hidden="true">🃏</span>
+        <span>
+          <h4>타로 오늘의 운세</h4>
+          <p>오늘 하루를 점쳐보는 타로</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">20대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/">
+        <span class="emoji" aria-hidden="true">🩷</span>
+        <span>
+          <h4>MBTI 연애 테스트</h4>
+          <p>16가지 연애 유형과 찰떡 궁합</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/dating.html">
+        <span class="emoji" aria-hidden="true">💌</span>
+        <span>
+          <h4>이 남자, 연애할 생각 있을까 테스트</h4>
+          <p>그의 호감 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reunion.html">
+        <span class="emoji" aria-hidden="true">💞</span>
+        <span>
+          <h4>재회 가능성 테스트</h4>
+          <p>우리 다시 만날 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">30대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/gaslighting.html">
+        <span class="emoji" aria-hidden="true">🪞</span>
+        <span>
+          <h4>가스라이팅 구별 테스트</h4>
+          <p>나를 조종하는 사람 구별하기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/marriage.html">
+        <span class="emoji" aria-hidden="true">💍</span>
+        <span>
+          <h4>이 남자, 결혼 생각 있을까 테스트</h4>
+          <p>그의 결혼 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/saju.html">
+        <span class="emoji" aria-hidden="true">📜</span>
+        <span>
+          <h4>사주 한 줄 풀이</h4>
+          <p>생년월일로 보는 오늘의 한 줄</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <p class="note">친구에게 공유하면 궁합 비교가 더 재밌어요.<br>상대방도 테스트하면 서로의 유형으로 이야기 나눠보세요.</p>
+  </section>
+</div>
+
+<!-- AD MODAL -->
+<div class="modal-back" id="modal-ad" role="dialog" aria-modal="true" aria-label="광고 시청">
+  <div class="sheet">
+    <h3>광고 보고 무료로 열기</h3>
+    <p>광고가 끝날 때까지 기다려주세요. 끝나면 심층 리포트가 자동으로 열립니다.</p>
+    <div class="ad-box">
+      <div class="ad-label">AD · 광고</div>
+      <strong>다른 테스트도<br>함께 확인해보세요 ✨</strong>
+      <small>MBTI 연애 · 타로 · 사주 — 테스트 모음 오픈</small>
+      <div class="ad-progress"><i id="ad-bar"></i></div>
+      <div class="countdown" id="ad-count">15초 후 리포트가 열립니다</div>
+    </div>
+    <button class="close-btn" id="ad-close" disabled style="opacity:.45">광고 시청 중에는 닫을 수 없어요</button>
+  </div>
+</div>
+
+<!-- PAY MODAL -->
+<div class="modal-back" id="modal-pay" role="dialog" aria-modal="true" aria-label="결제">
+  <div class="sheet">
+    <h3>심층 리포트 열기</h3>
+    <p>결제하면 기본 5가지 + 프리미엄 3가지, 총 8가지 심층 분석을 바로 확인할 수 있어요.</p>
+    <p style="color:var(--accent-dark);font-weight:800">프리미엄 리포트: 기본 5개 섹션 + 프리미엄 3개 섹션</p>
+    <div class="pay-row"><span>혈액형 심층 리포트</span><b>990원</b></div>
+    <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">패턴·매력·주의점·공략법·조언</span></div>
+    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">990원</b></div>
+    <div class="row">
+      <button class="btn-primary" id="btn-pay-confirm">990원 결제하고 열기</button>
+      <button class="btn-ghost" id="btn-pay-ad-alt">돈 내기 싫어요 — 광고 보고 무료로 열기</button>
+      <button class="close-btn" id="pay-close">닫기</button>
+    </div>
+    <p style="font-size:12px;text-align:center;margin-top:6px">이 페이지는 테스트용 데모 결제입니다. 실제 금액은 청구되지 않습니다.</p>
+  </div>
+</div>
+
+
+<div class="modal-back" id="modal-share" role="dialog" aria-modal="true" aria-label="공유하기">
+  <div class="sheet">
+    <div class="share-mascot"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"></div>
+    <h3 style="text-align:center">공유하기</h3>
+    <p style="text-align:center">이 결과를 친구에게 공유해봐요</p>
+    <div class="share-preview">
+      <img id="share-thumb-img" src="images/mascot-og.jpg" alt="공유 썸네일 미리보기">
+      <div class="share-preview-meta">
+        <b id="share-thumb-label">썸네일: 해몽이 마스코트</b>
+        <span id="share-link-text">https://whatami.kr/share/&hellip;</span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-primary" id="btn-share-copy">🔗 링크 복사</button>
+      <button class="btn-primary" id="btn-share-app">📤 다른 앱으로 공유</button>
+      <button class="btn-ghost" id="btn-share-pdf">🖨 PDF로 저장하기</button>
+      <button class="btn-ghost" id="btn-share-thumb">🖼 공유 썸네일 변경하기</button>
+      <div class="thumb-picker hidden" id="thumb-picker">
+        <button class="thumb-opt" data-thumb="mascot"><img src="images/mascot-og.jpg" alt="마스코트 썸네일"><span>해몽이 마스코트</span></button>
+        <button class="thumb-opt" data-thumb="default"><img src="images/og-default.jpg" alt="기본 카드 썸네일"><span>기본 카드</span></button>
+        <p class="thumb-note">카카오톡 미리보기는 링크마다 고정된 이미지로 보여요. 여기서 고른 썸네일로 새 링크가 복사돼요. 결과마다 다른 썸네일은 아직 없어요 — 결과별 이미지 57장을 더 만들면 가능해요.</p>
+      </div>
+      <button class="btn-ghost share-danger" id="btn-share-delete">🗑 공유 링크 삭제하기</button>
+      <p class="share-note hidden" id="share-delete-note">이 기기에 저장된 이 결과의 공유 기록을 삭제했어요. 이미 친구에게 보낸 링크는 그대로 열려요 — 공유 기록만 지운 거예요.</p>
+      <button class="close-btn" id="share-close">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<footer class="site">
+  <div class="links">
+    <a href="https://whatami.kr/">테스트 홈</a>
+    <a href="https://whatami.kr/about.html">사이트 소개</a>
+    <a href="https://whatami.kr/privacy.html">개인정보처리방침</a>
+      <a href="https://whatami.kr/terms.html">이용약관</a>
+      <a href="https://whatami.kr/contact.html">문의하기</a>
+  </div>
+  <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
+  <p>© 2026 whatami.kr</p>
+</footer>
+
+<script>
+var QUESTIONS = [
+  {k:"사교성 · 첫 만남", q:"새로운 모임에 처음 나갔을 때 나는?", sub:"솔직한 모습을 골라주세요", a:{t:"먼저 말 걸고 분위기를 띄우는 편", v:"B"}, b:{t:"조용히 관찰하다가 천천히 친해지는 편", v:"A"}},
+  {k:"약속 · 계획 변경", q:"약속이 갑자기 취소됐다면?", sub:"당신의 첫 반응은?", a:{t:"오히려 좋아! 바로 다른 계획을 세운다", v:"O"}, b:{t:"아쉽지만 혼자만의 시간으로 바꾼다", v:"AB"}},
+  {k:"공감 · 위로", q:"친구가 고민을 털어놓을 때 나는?", sub:"먼저 나오는 반응은?", a:{t:"“이렇게 해보는 건 어때?” 해결책부터 제시한다", v:"A"}, b:{t:"“진짜 힘들었겠다…” 공감부터 하고 같이 속상해한다", v:"O"}},
+  {k:"일 처리 · 스타일", q:"일을 할 때 나의 스타일은?", sub:"더 자주 하는 쪽은?", a:{t:"계획을 세우고 단계별로 착착 해나간다", v:"A"}, b:{t:"일단 시작하고 흐름에 따라 움직인다", v:"B"}},
+  {k:"스트레스 · 해소법", q:"스트레스가 쌓였을 때 나는?", sub:"가장 먼저 떠오르는 방법은?", a:{t:"사람 만나서 수다 떨며 풀기", v:"O"}, b:{t:"혼자만의 취미로 조용히 충전하기", v:"AB"}},
+  {k:"쇼핑 · 소비", q:"쇼핑할 때 나는?", sub:"평소 습관에 가까운 쪽은?", a:{t:"비교하고 후기까지 읽어보고 신중하게 고른다", v:"A"}, b:{t:"마음에 끌리면 바로 장바구니에 담는다", v:"B"}},
+  {k:"팀워크 · 역할", q:"팀 프로젝트에서 내 역할은?", sub:"자연스럽게 맡게 되는 역할은?", a:{t:"리더를 맡아 전체를 조율하는 편", v:"O"}, b:{t:"맡은 부분은 완벽하게, 뒤에서 든든히 서포트", v:"AB"}},
+  {k:"여행 · 스타일", q:"여행을 간다면 어떤 스타일?", sub:"당신의 여행 방식은?", a:{t:"맛집·동선까지 미리 짜두는 계획파", v:"A"}, b:{t:"발 닿는 대로 움직이는 즉흥파", v:"B"}},
+  {k:"낯선 사람 · 대화", q:"낯선 사람과 대화할 때 나는?", sub:"솔직하게 골라주세요", a:{t:"먼저 말 거는 게 어렵지 않다", v:"O"}, b:{t:"처음엔 조용하지만 친해지면 의외로 수다쟁이", v:"AB"}},
+  {k:"감정 표현 · 방식", q:"기분이나 감정을 표현할 때 나는?", sub:"더 자주 하는 쪽은?", a:{t:"좋으면 티가 나고, 서운하면 바로 표시가 난다", v:"B"}, b:{t:"속으로 삭이다가 나중에 한 번에 터뜨린다", v:"AB"}},
+  {k:"갈등 · 다툼", q:"친구와 다퉜을 때 나는?", sub:"솔직하게 골라주세요", a:{t:"바로 풀고 넘어가는 게 속 편하다", v:"O"}, b:{t:"시간을 두고 생각을 정리한 뒤 대화한다", v:"A"}},
+  {k:"호기심 · 도전", q:"새로운 취미나 도전 앞에서는?", sub:"당신의 모습은?", a:{t:"이것저것 다 해보는 호기심파", v:"B"}, b:{t:"하나에 깊이 빠지는 몰입파", v:"AB"}}
+];
+
+var RESULTS = {
+  A:{nick:"섬세한 완벽주의자",one:"겉은 조용해도 속은 누구보다 따뜻한, 디테일의 달인",desc:"계획적이고 꼼꼼한 타입이에요. 약속을 소중히 여기고 맡은 일은 끝까지 책임지는 스타일이에요. 처음엔 낯을 가리지만 한 번 친해지면 누구보다 깊고 오래 가는 인연을 만들어요. 완벽을 추구하다 스스로를 몰아붙일 때가 있어요.",tags:["#꼼꼼","#책임감","#완벽주의"],stats:[55,72,84,66],best:"O",bestDesc:"당신의 꼼꼼함을 편안하게 받아주는 긍정 에너지",worst:"B",worstDesc:"즉흥적인 상대의 리듬에 지칠 수 있어요",report:{pattern:"계획대로 안 되면 불안해지고, 혼자서 모든 걸 해결하려다 지치는 패턴이 반복돼요. 남에게 부탁하는 게 미안해서 혼자 끙끙 앓는 경우가 많아요.",charm:"맡은 일은 끝까지 해내는 신뢰감과, 말은 적어도 행동으로 챙기는 다정함. 당신과 함께하면 ‘이 사람은 믿을 수 있다’는 안정감을 느껴요.",caution:"완벽주의가 스스로를 괴롭히는 것. 80점도 충분하다는 걸 스스로에게 허락해주세요. 그리고 서운한 건 쌓지 말고 그때그때 말하는 연습이 필요해요.",strategy:"O형 상대는 당신의 빈틈을 채워주는 밝은 에너지의 소유자예요. 계획에 작은 여유를 남겨두면 상대가 그 안에서 빛나고, 당신도 한결 편해져요.",advice:"꼼꼼함은 당신의 무기지만, 가끔은 ‘대충’도 괜찮아요. 오늘은 계획 없이 흘러가는 하루를 선물해보세요."},premium:{p1t:"6. A형인 당신의 연애 스타일, 더 깊이",p1b:"A형인 당신은 연애에서도 “신중함”이 무기예요. 쉽게 마음을 열지 않지만, 한 번 열면 깊이 사랑하는 타입이거든요. 상대의 기분을 먼저 살피고, 작은 배려를 잊지 않는 모습이 상대에게는 큰 안정감이 돼요. 다만 신중함이 지나치면 상대는 “이 사람은 나에게 마음이 없는 걸까” 하고 불안해할 수 있어요. 그래서 A형에게 필요한 건 “적당한 표현”이에요. 거창한 고백이 아니라, “오늘 네 생각이 났어” 같은 작은 표현이면 충분해요. 상대는 당신의 진심을 확인하고 싶어 하거든요. 그리고 걱정이 많다는 건 상대에게 상처 주기 싫어하는 마음에서 나와. 그 마음 자체가 당신의 가장 큰 매력이에요. 또 하나, A형은 “기억력”이 사랑의 무기예요. 상대가 무심코 말한 걸 기억해뒀다가 챙겨주면, 상대는 “나를 신경 쓰는구나” 하고 느껴요. 생일이나 기념일보다, 사소한 약속을 지키는 게 더 큰 감동이에요. 그리고 A형은 “배려”를 말로도 표현하는 연습이 필요해요. 속으로만 챙기면 상대는 모를 수 있거든요. “네가 좋아할 것 같아서 준비했어” 한마디면, 당신의 배려가 전해져요. 작은 기억이 쌓이면 상대는 당신을 믿기 시작해요. 신중함과 표현의 균형을 찾으면, A형의 사랑은 가장 단단해져요.",p2t:"7. A형인 당신을 위한 화해법",p2b:"A형인 당신과 화해할 때는 “시간”과 “말”이 필요해요. 싸운 뒤에는 바로 해결하려고 하기보다, 서로의 감정이 가라앉을 시간을 주는 게 좋아요. A형은 감정이 올라온 상태에서 말하면 후회할 말을 할 수 있거든요. 시간이 지난 뒤에는 “그때 나는 이렇게 느꼈어”라는 말로 시작해보세요. “너는 왜 그래?”가 아니라 “나는”을 주어로 말하면 상대는 방어하지 않아요. 그리고 화해할 때는 “미안해” 한마디가 가장 중요해요. A형은 잘못을 인정하는 게 어렵지만, 그 한마디가 관계를 되돌려요. 화해한 뒤에는 같은 문제로 다시 싸우지 않도록 “다음에는 이렇게 하자”는 약속을 정해보세요. 또 하나, 화해할 때는 “장소”도 중요해요. 조용하고 둘이만 있는 곳에서 얘기하면, 감정이 덜 격해져요. 사람이 많은 곳이나 전화로는 오해가 생기기 쉬워. 그리고 화해한 뒤에는 “고마워”라는 말도 잊지 마세요. 상대가 화해를 받아줬다는 것 자체에 감사하면, 관계가 더 단단해져요. 고마움은 화해의 마침표예요. 직접 만나서 눈을 보고 얘기하면, 진심이 더 잘 전해져요. 화해는 끝이 아니라 다음을 위한 시작이에요.",p3t:"8. A형이 오래가는 연애를 만드는 법",p3b:"A형이 오래가는 연애를 만드는 비결은 “꾸준한 관심”이에요. 화려한 이벤트보다, 매일의 작은 관심이 관계를 지켜요. “오늘 어땠어?”라는 질문 하나, “밥 먹었어?”라는 메시지 하나요. 그런 작은 관심이 쌓이면 상대는 “나는 사랑받고 있구나” 하고 느껴요. 그리고 A형은 “나만의 시간”도 필요해요. 혼자만의 시간을 갖는 건 상대를 멀리하는 게 아니라, 다시 사랑할 힘을 충전하는 거예요. 상대에게 “혼자만의 시간이 필요해”라고 솔직하게 말하면, 상대도 이해해줄 거예요. 오래가는 연애는 “함께 있는 시간”과 “혼자 있는 시간”의 균형에서 나와. 또 하나, “기념일”을 챙기는 것도 A형의 강점이에요. 화려하게 챙기지 않아도, 작은 메모나 손편지 하나면 충분해요. 상대는 당신이 기억해준다는 것 자체에 감동해요. 그리고 “서로의 다름”을 인정하는 것도 중요해요. 상대와 다르다고 해서 틀린 게 아니에요. 다른 점을 인정하면 싸움이 줄고, 이해가 늘어나요. A형의 신중함이 다른 점을 말로 풀어주면, 관계는 더 단단해져요. 작은 정성이 오래가는 사랑을 만들어요. 당신의 신중함이 관계를 단단하게 만들어줄 거예요."}},
+  B:{nick:"자유로운 매력쟁이",one:"하고 싶은 건 일단 해보는, 매력 넘치는 마이페이스",desc:"호기심 많고 자유로운 영혼이에요. 끌리는 건 바로 도전하고, 사람들과도 거리낌 없이 어울려요. 자기만의 리듬이 확실해서 남 눈치를 잘 안 봐요. 다만 즉흥적인 면이 가끔 약속이나 계획을 흔들 때도 있어요.",tags:["#자유분방","#호기심","#마이페이스"],stats:[88,90,70,92],best:"AB",bestDesc:"서로의 다른 매력을 자극해주는, 지루할 틈 없는 조합",worst:"A",worstDesc:"신중한 상대와 속도 차이로 답답함을 느낄 수 있어요",report:{pattern:"재밌는 건 일단 해보고, 질리면 다음 걸 찾는 패턴. 시작은 누구보다 빠르지만 마무리가 약해 ‘이번엔 끝까지 해보자’는 다짐이 반복돼요.",charm:"솔직하고 꾸밈없는 에너지. 당신과 있으면 지루할 틈이 없고, ‘저 사람은 진짜 자기답게 산다’는 인상을 줘요.",caution:"순간의 기분으로 한 약속을 잊어버리는 것. 작은 약속일수록 메모하는 습관이 신뢰를 지켜줘요.",strategy:"AB형 상대는 당신의 자유로움을 이해하면서도 깊이를 더해줘요. 서로의 다름을 지적하지 말고, 각자의 세계를 존중하면 최고의 케미가 돼요.",advice:"자유는 당신의 가장 큰 매력이에요. 거기에 ‘마무리’ 하나만 더하면 누구도 따라올 수 없는 사람이 돼요."},premium:{p1t:"6. B형인 당신의 연애 스타일, 더 깊이",p1b:"B형인 당신은 연애에서도 “솔직함”이 무기예요. 좋아하면 티가 나고, 싫으면 티가 나는 솔직한 타입이거든요. 상대는 당신의 솔직함에서 “이 사람은 가식이 없구나” 하고 느껴요. 다만 솔직함이 지나치면 상대는 “조금만 부드럽게 말해주면 좋겠다” 하고 느낄 수 있어요. 그래서 B형에게 필요한 건 “한 박자 쉬기”예요. 욱할 때는 바로 말하지 말고 한 번만 숨을 쉬어보세요. 그 한 번의 숨이 관계를 지켜요. 그리고 B형은 “자유”를 사랑해요. 구속받는 느낌이 들면 본능적으로 거리를 두려고 하거든요. 상대에게 “혼자만의 시간이 필요해”라고 솔직하게 말하면, 상대도 이해해줄 거예요. 또 하나, B형은 “재미”가 사랑의 무기예요. 함께 있으면 지루할 틈이 없다는 것. 새로운 데이트 코스, 예상 밖의 이벤트처럼. 상대는 당신과 있으면 하루가 특별하다고 느껴요. 그리고 B형은 “약속”을 지키는 것도 사랑이에요. 자유로운 B형이지만, 약속을 지키면 상대는 당신을 믿기 시작해요. 작은 약속이라도 지키면, 신뢰가 쌓여요. 자유와 신뢰는 반대가 아니에요. 재미와 솔직함이 만나면, 상대는 당신을 놓치고 싶지 않아해요. 당신의 솔직함과 자유로움이 균형을 이루면, B형의 사랑은 가장 뜨거워져요.",p2t:"7. B형인 당신을 위한 화해법",p2b:"B형인 당신과 화해할 때는 “솔직함”이 무기예요. 돌려 말하지 말고, “그때 나는 이렇게 느꼈어”라고 직접 말해보세요. B형은 숨기는 걸 못하거든요. 솔직하게 말하면 상대도 솔직하게 답해줄 거예요. 다만 화해할 때는 “욱하는 말”을 조심해야 해요. 감정이 올라온 상태에서 한 말은 상대가 오래 기억하거든요. 화가 날 때는 한 박자 쉬었다가 말하는 연습을 해보세요. 그리고 화해한 뒤에는 “다음에는 이렇게 하자”는 약속을 정해보세요. 같은 문제로 다시 싸우지 않으려면 약속이 필요해요. B형은 화해가 빠르지만, 같은 실수를 반복하기 쉬워. 약속을 정해두면 같은 싸움을 줄일 수 있어요. 또 하나, 화해할 때는 “행동”도 중요해요. 말로만 “미안해” 하는 것보다, 상대가 좋아하는 간식을 사오거나 함께 산책하는 것처럼. 작은 행동이 당신의 진심을 보여주세요. 그리고 화해할 때는 “웃음”도 도움이 돼요. 너무 무겁게만 얘기하면 둘 다 지쳐요. 가볍게 웃으면서 “우리 또 싸웠네” 하고 말하면, 긴장이 풀려요. 웃음은 화해의 지름길이에요.B형의 진심은 말보다 행동으로 전해져요. 화해는 끝이 아니라 다음을 위한 시작이에요.",p3t:"8. B형이 오래가는 연애를 만드는 법",p3b:"B형이 오래가는 연애를 만드는 비결은 “자유와 신뢰”예요. 서로를 구속하지 않으면서도 믿는 관계. B형은 자유가 있어야 사랑이 커지거든요. 상대에게 “혼자만의 시간이 필요해”라고 솔직하게 말하고, 상대의 자유도 존중해주세요. 그리고 “재미”를 잃지 않는 것도 중요해요. 함께 있으면 지루할 틈이 없다는 것. 새로운 데이트 코스, 예상 밖의 이벤트처럼. 상대는 당신과 있으면 하루가 특별하다고 느껴요. 오래가는 연애는 “함께 있는 시간”과 “혼자 있는 시간”의 균형에서 나와. 또 하나, “서로 다른 점”을 인정하는 것도 중요해요. 상대와 다르다고 해서 틀린 게 아니에요. 다른 점을 인정하면 싸움이 줄고, 이해가 늘어나요. 그리고 “함께하는 시간”을 정해두는 것도 좋아요. 일주일에 한 번은 “우리 시간”으로 정해보세요. 바빠도 그 시간만큼은 서로에게 쓰는 거예요. 정해진 시간이 있으면, 관계가 흔들리지 않아요.B형의 솔직함이 다른 점을 말로 풀어주면, 관계는 더 단단해져요. 당신의 솔직함과 자유로움이 균형을 이루면, B형의 사랑은 가장 뜨겁게 오래가요."}},
+  O:{nick:"긍정 에너지 리더",one:"어디서든 중심이 되는, 밝고 듬직한 분위기 메이커",desc:"낙천적이고 사교적인 타입이에요. 어디서든 사람들과 금방 친해지고, 분위기를 밝게 만드는 힘이 있어요. 결단력도 있어서 리더 역할을 자주 맡아요. 다만 남 챙기느라 정작 본인 마음은 뒤로 미루는 경우가 많아요.",tags:["#긍정","#사교성","#리더십"],stats:[95,85,74,60],best:"A",bestDesc:"당신의 에너지를 세심하게 받아주는 안정형 파트너",worst:"AB",worstDesc:"깊은 속마음을 읽기 어려워 답답할 수 있어요",report:{pattern:"주변 사람을 챙기고 분위기를 띄우는 데 에너지를 쓰다가, 혼자가 되면 갑자기 방전되는 패턴. ‘괜찮아’라고 말하지만 사실 지쳐 있는 경우가 많아요.",charm:"어디서든 사람을 모으는 밝은 에너지와, 어려운 순간에도 ‘어떻게든 된다’는 긍정. 당신 곁에서는 걱정이 절반으로 줄어요.",caution:"남의 기분은 잘 읽으면서 내 기분은 무시하는 것. 가끔은 ‘나도 힘들다’고 말하는 용기가 필요해요.",strategy:"A형 상대는 당신의 밝음을 따뜻하게 지켜줘요. 조급해하지 말고, A형 특유의 세심한 배려를 천천히 받아보세요. 그게 오래 가는 관계의 비결이에요.",advice:"당신의 밝음은 많은 사람을 살려요. 그 빛을 당신 자신에게도 조금 나눠주세요."},premium:{p1t:"6. O형인 당신의 연애 스타일, 더 깊이",p1b:"O형인 당신은 연애에서도 “따뜻함”이 무기예요. 사람을 품어주는 포용력이 있고, 함께 있으면 편안함을 주는 타입이거든요. 상대는 당신과 있으면 “마음이 놓인다” 하고 느껴요. 다만 따뜻함이 지나치면 상대는 “내가 뭘 해도 괜찮겠지” 하고 방심할 수 있어요. 그래서 O형에게 필요한 건 “적당한 선”이에요. “이건 안 돼”라고 말할 줄 아는 것도 사랑이에요. 선을 그으면 상대는 당신을 더 존중하게 돼요. 그리고 O형은 “리더십”이 있어요. 데이트 계획을 세우거나, 힘든 결정을 내리는 걸 잘하거든요. 그 리더십이 상대에게는 안정감이 돼요. 또 하나, O형은 “챙김”이 사랑의 무기예요. 상대의 취향, 일정, 기분까지 기억하고 챙기는 모습에 상대는 감동해요. “오늘 힘들어 보였어” 한마디가 상대에게는 큰 위로예요. 그리고 O형은 “기다림”도 사랑의 일부예요. 상대가 마음 열 때까지 기다려주는 것. 조급하게 재촉하지 않으면, 상대는 편하게 마음을 열어요. 기다림은 O형의 가장 큰 무기예요. 작은 챙김이 쌓이면 상대는 당신을 믿기 시작해요. 당신의 따뜻함과 리더십이 만나면, O형의 사랑은 가장 든든해져요.",p2t:"7. O형인 당신을 위한 화해법",p2b:"O형인 당신과 화해할 때는 “포용”이 무기예요. 상대의 잘못을 먼저 이해하려고 하면, 상대도 마음을 열거든요. “그랬구나, 힘들었겠다” 한마디가 화해의 시작이에요. 다만 화해할 때는 “참는 것”을 조심해야 해요. 서운한 걸 참다가 한 번에 터뜨리면 상대는 당황하거든요. 서운함은 작을 때, 부드럽게 말하는 게 좋아요. “나는 이렇게 느꼈어”라는 말로 시작하면 상대는 방어하지 않아요. 그리고 화해한 뒤에는 “다음에는 이렇게 하자”는 약속을 정해보세요. 같은 문제로 다시 싸우지 않으려면 약속이 필요해요. 화해는 끝이 아니라 다음을 위한 시작이에요. 또 하나, 화해할 때는 “행동”도 중요해요. 말로만 “괜찮아” 하는 것보다, 함께 밥을 먹거나 산책하는 것처럼. 작은 행동이 당신의 진심을 보여주세요. 그리고 화해할 때는 “시간”을 주는 것도 중요해요. 서로의 감정이 가라앉을 시간을 주면, 차분하게 얘기할 수 있어요. 시간을 갖고 얘기하면, 화해가 더 깊어져요.O형의 진심은 말보다 행동으로 전해져요. 당신의 포용력이 관계를 되돌려줄 거예요.",p3t:"8. O형이 오래가는 연애를 만드는 법",p3b:"O형이 오래가는 연애를 만드는 비결은 “꾸준한 챙김”이에요. 화려한 이벤트보다, 매일의 작은 챙김이 관계를 지켜요. “오늘 어땠어?”라는 질문 하나, “밥 먹었어?”라는 메시지 하나요. 그런 작은 챙김이 쌓이면 상대는 “나는 사랑받고 있구나” 하고 느껴요. 그리고 O형은 “선”을 긋는 것도 필요해요. “이건 안 돼”라고 말할 줄 아는 것도 사랑이에요. 선을 그으면 상대는 당신을 더 존중하게 돼요. 오래가는 연애는 “챙김”과 “선”의 균형에서 나와. 또 하나, “기념일”을 챙기는 것도 O형의 강점이에요. 화려하게 챙기지 않아도, 작은 메모나 손편지 하나면 충분해요. 상대는 당신이 기억해준다는 것 자체에 감동해요. 그리고 “서로의 다름”을 인정하는 것도 중요해요. 상대와 다르다고 해서 틀린 게 아니에요. 다른 점을 인정하면 싸움이 줄고, 이해가 늘어나요. O형의 포용력이 다른 점을 받아주면, 관계는 더 단단해져요. 작은 정성이 오래가는 사랑을 만들어요. 당신의 따뜻함이 관계를 단단하게 만들어줄 거예요."}},
+  AB:{nick:"미스터리한 매력가",one:"알수록 새로운 면이 나오는, 매력적인 미스터리",desc:"이성과 감성을 동시에 가진, 가장 독특한 타입이에요. 평소엔 쿨하고 이성적이지만, 친해지면 의외로 감성적이고 깊어요. 자기만의 세계가 뚜렷해서 남에게 쉽게 휘둘리지 않아요. 다만 속마음을 잘 안 보여줘서 ‘무슨 생각인지 모르겠다’는 말을 듣기도 해요.",tags:["#미스터리","#독특함","#이성+감성"],stats:[62,68,88,90],best:"B",bestDesc:"서로의 자유를 존중하며 시너지를 내는 조합",worst:"O",worstDesc:"늘 밝은 상대의 템포가 버거울 수 있어요",report:{pattern:"감정과 이성 사이에서 혼자 오래 고민하는 패턴. 겉으로는 쿨해 보여도 속으로는 이미 수십 번 시뮬레이션을 돌렸어요. 그래서 결정이 늦어지기도 해요.",charm:"알수록 드러나는 반전 매력. 쿨한 겉모습 뒤에 숨은 깊은 감성과 독특한 취향이 상대를 계속 궁금하게 만들어요.",caution:"혼자 생각하는 시간이 길어지면 상대는 ‘나한테 관심 없나?’라고 오해해요. 중간중간 ‘생각 중이야’라는 신호만 줘도 충분해요.",strategy:"B형 상대는 당신의 속도를 재촉하지 않아요. 서로의 세계를 침범하지 않고, 가끔 겹치는 순간을 즐기면 오래 가는 관계가 돼요.",advice:"미스터리는 매력이지만, 가끔은 속마음을 살짝 보여주는 것도 용기예요. 당신의 진짜 모습은 생각보다 훨씬 따뜻하니까요."},premium:{p1t:"6. AB형인 당신의 연애 스타일, 더 깊이",p1b:"AB형인 당신은 연애에서도 “이성”이 무기예요. 감정에 휩쓸리지 않고, 차분하게 상황을 보는 타입이거든요. 상대는 당신의 차분함에서 “이 사람은 믿을 수 있구나” 하고 느껴요. 다만 이성이 지나치면 상대는 “나에게 마음이 없는 걸까” 하고 불안해할 수 있어요. 그래서 AB형에게 필요한 건 “적당한 표현”이에요. 거창한 표현이 아니라, “오늘 네 생각이 났어” 같은 작은 표현이면 충분해요. 상대는 당신의 진심을 확인하고 싶어 하거든요. 그리고 AB형은 “나만의 공간”이 필요해요. 혼자만의 시간을 갖는 건 상대를 멀리하는 게 아니라, 다시 사랑할 힘을 충전하는 거예요. 또 하나, AB형은 “관찰력”이 사랑의 무기예요. 상대의 작은 변화를 알아채는 눈썰미가 있거든요. “오늘 머리 바꿨네” 같은 한마디가 상대에게는 큰 감동이에요. 그리고 AB형은 “솔직함”을 연습하는 것도 좋아요. 감정을 말로 표현하는 게 서툴지만, “오늘 네 생각이 났어” 같은 작은 표현부터 시작해보세요. 작은 표현이 쌓이면, 상대는 당신의 진심을 알게 돼요. 작은 관찰이 쌓이면 상대는 “나를 보고 있구나” 하고 느껴요. 당신의 이성과 표현의 균형이 맞으면, AB형의 사랑은 가장 깊어져요.",p2t:"7. AB형인 당신을 위한 화해법",p2b:"AB형인 당신과 화해할 때는 “차분함”이 무기예요. 감정이 격해진 상태에서는 해결이 안 되거든요. 서로의 감정이 가라앉을 시간을 주고, 차분하게 얘기하는 게 좋아요. “그때 나는 이렇게 느꼈어”라는 말로 시작해보세요. “너는 왜 그래?”가 아니라 “나는”을 주어로 말하면 상대는 방어하지 않아요. 그리고 화해할 때는 “논리”보다 “감정”이 먼저예요. 옳고 그름을 따지기보다, 상대의 감정을 먼저 인정해주세요. “그랬구나, 힘들었겠다” 한마디가 화해의 시작이에요. 화해한 뒤에는 “다음에는 이렇게 하자”는 약속을 정해보세요. 같은 문제로 다시 싸우지 않으려면 약속이 필요해요. 또 하나, 화해할 때는 “시간”을 주는 것도 중요해요. AB형은 혼자 정리할 시간이 필요하거든요. “생각할 시간 좀 줘”라고 말하면, 상대도 기다려줄 거예요. 그리고 화해할 때는 “기록”해두는 것도 도움이 돼요. 싸운 이유와 약속을 메모해두면, 같은 문제로 다시 싸우지 않게 돼요. 기록은 AB형의 가장 큰 무기예요. 시간을 갖고 차분하게 얘기하면, 화해가 더 깊어져요. 화해는 끝이 아니라 다음을 위한 시작이에요.",p3t:"8. AB형이 오래가는 연애를 만드는 법",p3b:"AB형이 오래가는 연애를 만드는 비결은 “이성과 감정의 균형”이에요. 차분하게 상황을 보면서도, 가끔은 감정을 표현하는 것. “오늘 네 생각이 났어” 같은 작은 표현이 관계를 지켜요. 그리고 AB형은 “나만의 공간”도 필요해요. 혼자만의 시간을 갖는 건 상대를 멀리하는 게 아니라, 다시 사랑할 힘을 충전하는 거예요. 상대에게 “혼자만의 시간이 필요해”라고 솔직하게 말하면, 상대도 이해해줄 거예요. 오래가는 연애는 “함께 있는 시간”과 “혼자 있는 시간”의 균형에서 나와. 또 하나, “서로 다른 점”을 인정하는 것도 중요해요. 상대와 다르다고 해서 틀린 게 아니에요. 다른 점을 인정하면 싸움이 줄고, 이해가 늘어나요. 그리고 “나만의 공간”을 존중받는 것도 중요해요. 혼자만의 시간을 갖는 건 상대를 멀리하는 게 아니에요. 상대에게 “혼자만의 시간이 필요해”라고 솔직하게 말하면, 상대도 이해해줄 거예요. 균형이 오래가는 사랑을 만들어요.AB형의 이성이 다른 점을 말로 풀어주면, 관계는 더 단단해져요. 당신의 이성과 표현의 균형이 맞으면, AB형의 사랑은 가장 깊게 오래가요."}}
+};
+
+var current = 0;
+var answers = [];
+var myType = "";
+var adTimer = null;
+
+function showView(id){
+  var views = document.querySelectorAll('.view');
+  for(var i=0;i<views.length;i++) views[i].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  document.getElementById('q-count').textContent = (current+1) + " / " + QUESTIONS.length;
+  var pct = Math.round(((current+1)/QUESTIONS.length)*100);
+  document.getElementById('q-percent').textContent = pct + "%";
+  document.getElementById('progress-bar').style.width = pct + "%";
+  document.getElementById('q-kicker').textContent = q.k;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-sub').textContent = q.sub;
+  var box = document.getElementById('choices');
+  box.innerHTML = "";
+  var opts = [{label:"A", data:q.a},{label:"B", data:q.b}];
+  opts.forEach(function(opt){
+    var btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = '<span class="badge">'+opt.label+'</span><span></span>';
+    btn.querySelectorAll('span')[1].textContent = opt.data.t;
+    btn.addEventListener('click', function(){
+      answers[current] = opt.data.v;
+      if(current < QUESTIONS.length-1){ current++; renderQuestion(); }
+      else { finishQuiz(); }
+    });
+    box.appendChild(btn);
+  });
+  document.getElementById('btn-back').style.visibility = current===0 ? 'hidden' : 'visible';
+}
+
+function finishQuiz(){
+  showView('view-loading');
+  setTimeout(function(){
+    var score = {A:0,B:0,O:0,AB:0};
+    answers.forEach(function(v){ score[v]++; });
+    var order = ["A","B","O","AB"];
+    myType = order[0];
+    order.forEach(function(t){ if(score[t] > score[myType]) myType = t; });
+    renderResult();
+    showView('view-result');
+  }, 1400);
+}
+
+function renderResult(){
+  var r = RESULTS[myType];
+  document.getElementById('r-type').textContent = myType + "형";
+  document.getElementById('r-nick').textContent = r.nick;
+  document.getElementById('r-one').textContent = r.one;
+  document.getElementById('r-desc').textContent = r.desc;
+  var tags = document.getElementById('r-tags'); tags.innerHTML = "";
+  r.tags.forEach(function(t){ var s=document.createElement('span'); s.textContent=t; tags.appendChild(s); });
+  var ids = ['s1','s2','s3','s4'];
+  for(var i=0;i<4;i++){
+    document.getElementById(ids[i]).style.width = r.stats[i] + "%";
+    document.getElementById(ids[i]+'-v').textContent = r.stats[i] + "점";
+  }
+  document.getElementById('r-best').textContent = r.best + "형 · " + RESULTS[r.best].nick;
+  document.getElementById('r-best-desc').textContent = r.bestDesc;
+  document.getElementById('r-worst').textContent = r.worst + "형 · " + RESULTS[r.worst].nick;
+  document.getElementById('r-worst-desc').textContent = r.worstDesc;
+  // locked report content (blurred until unlock)
+  document.querySelectorAll('.blur-text').forEach(function(el){
+    el.textContent = r.report[el.getAttribute('data-key')];
+  });
+  document.querySelectorAll('[data-premium]').forEach(function(el){
+    el.textContent = r.premium[el.getAttribute('data-premium')];
+  });
+  // reset lock state
+  document.getElementById('report').classList.remove('unlocked');
+  document.getElementById('lock-overlay').classList.remove('hidden');
+  document.getElementById('unlocked-banner').classList.add('hidden');
+  document.getElementById('premium-block').classList.add('hidden');
+}
+
+function unlockReport(paid){
+  document.getElementById('report').classList.add('unlocked');
+  document.getElementById('lock-overlay').classList.add('hidden');
+  document.getElementById('unlocked-banner').classList.remove('hidden');
+  if(paid){
+    document.getElementById('premium-block').classList.remove('hidden');
+    document.querySelector('#unlocked-banner p').textContent = '💎 프리미엄 리포트가 열렸어요! 기본 5개 + 프리미엄 3개 섹션을 확인해보세요.';
+    toast('프리미엄 리포트가 열렸어요 💎');
+  } else {
+    document.getElementById('premium-block').classList.add('hidden');
+    document.querySelector('#unlocked-banner p').textContent = '🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.';
+    toast('심층 리포트가 열렸어요 💗');
+  }
+  closeModal('modal-ad'); closeModal('modal-pay');
+  document.getElementById('report').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+function startAd(){
+  closeModal('modal-pay');
+  openModal('modal-ad');
+  var sec = 15;
+  var bar = document.getElementById('ad-bar');
+  var count = document.getElementById('ad-count');
+  var closeBtn = document.getElementById('ad-close');
+  bar.style.transition = 'none'; bar.style.width = '0%';
+  closeBtn.disabled = true; closeBtn.style.opacity = '.45'; closeBtn.textContent = '광고 시청 중에는 닫을 수 없어요';
+  setTimeout(function(){ bar.style.transition = 'width 15s linear'; bar.style.width = '100%'; }, 50);
+  count.textContent = sec + '초 후 리포트가 열립니다';
+  if(adTimer) clearInterval(adTimer);
+  adTimer = setInterval(function(){
+    sec--;
+    if(sec > 0){ count.textContent = sec + '초 후 리포트가 열립니다'; }
+    else {
+      clearInterval(adTimer);
+      count.textContent = '광고 시청 완료!';
+      closeBtn.disabled = false; closeBtn.style.opacity = '1'; closeBtn.textContent = '닫고 리포트 보기';
+      unlockReport(false);
+    }
+  }, 1000);
+}
+
+document.getElementById('btn-start').addEventListener('click', function(){
+  current = 0; answers = [];
+  renderQuestion(); showView('view-quiz');
+});
+document.getElementById('btn-back').addEventListener('click', function(){
+  if(current>0){ current--; renderQuestion(); }
+});
+document.getElementById('btn-retry').addEventListener('click', function(){
+  current = 0; answers = []; showView('view-home');
+});
+document.getElementById('btn-share').addEventListener('click', function(){
+  var r = RESULTS[myType];
+  var text = '내 혈액형 성격은 ' + myType + '형 "' + r.nick + '" 🩸\n' + r.one + '\n너도 테스트해봐!';
+  if(navigator.share){
+    navigator.share({title:'혈액형 성격 테스트', text:text, url:location.href}).catch(function(){});
+  } else {
+    copyText(text);
+  }
+});
+document.getElementById('btn-copy').addEventListener('click', function(){
+  var r = RESULTS[myType];
+  copyText('내 혈액형 성격은 ' + myType + '형 "' + r.nick + '" 🩸 ' + r.one + ' | 찰떡 궁합: ' + r.best + '형');
+});
+function copyText(text){
+  text = text + '\n👉 ' + location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('결과가 복사됐어요! 친구에게 붙여넣어 공유해보세요'); }).catch(function(){ toast('복사에 실패했어요'); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('결과가 복사됐어요!'); }catch(e){ toast('복사에 실패했어요'); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById('btn-ad-unlock').addEventListener('click', startAd);
+document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
+document.getElementById('btn-pay-ad-alt').addEventListener('click', startAd);
+document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
+document.getElementById('ad-close').addEventListener('click', function(){ closeModal('modal-ad'); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.querySelectorAll('.modal-back').forEach(function(m){
+  m.addEventListener('click', function(e){ if(e.target===m && m.id==='modal-pay') closeModal(m.id); });
+});
+var SHARE_SLUG = 'blood-type';
+var SHARE_TEST_NAME = '혈액형 성격 테스트';
+function shareCurrentKey(){ return myType; }
+function sharePageUrl(){
+  var suf = shareThumbPref() === 'default' ? '-d' : '';
+  return 'https://whatami.kr/share/' + SHARE_SLUG + '-' + shareCurrentKey().toLowerCase() + suf + '.html';
+}
+function shareAppText(){
+  var r = RESULTS[shareCurrentKey()];
+  return '내 ' + SHARE_TEST_NAME + ' 결과는 "' + r.nick + '"! ' + r.one;
+}
+/* ===== 공유하기 모달 (saju-kid style) ===== */
+function shareThumbPref(){ try{ return localStorage.getItem('whatami_thumb') || 'mascot'; }catch(e){ return 'mascot'; } }
+function setShareThumbPref(v){ try{ localStorage.setItem('whatami_thumb', v); }catch(e){} }
+function shareThumbImg(v){ return v === 'default' ? 'images/og-default.jpg' : 'images/mascot-og.jpg'; }
+function shareRecord(action){
+  try{
+    var log = JSON.parse(localStorage.getItem('whatami_share_log') || '[]');
+    log.push({test: SHARE_SLUG, key: shareCurrentKey(), url: sharePageUrl(), action: action, ts: Date.now()});
+    localStorage.setItem('whatami_share_log', JSON.stringify(log.slice(-50)));
+  }catch(e){}
+}
+function updateSharePreview(){
+  var pref = shareThumbPref();
+  document.getElementById('share-thumb-img').src = shareThumbImg(pref);
+  document.getElementById('share-thumb-label').textContent = pref === 'default' ? '썸네일: 기본 카드' : '썸네일: 해몽이 마스코트';
+  document.querySelectorAll('#thumb-picker .thumb-opt').forEach(function(b){
+    b.classList.toggle('sel', b.getAttribute('data-thumb') === pref);
+  });
+}
+function openShareModal(){
+  updateSharePreview();
+  document.getElementById('share-link-text').textContent = sharePageUrl();
+  document.getElementById('thumb-picker').classList.add('hidden');
+  document.getElementById('share-delete-note').classList.add('hidden');
+  openModal('modal-share');
+}
+function copyShareLink(){
+  var url = sharePageUrl();
+  var done = function(){ shareRecord('copy'); toast('공유 링크를 복사했어요 🔗'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(function(){ toast('복사에 실패했어요'); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('복사에 실패했어요'); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById('btn-share-modal').addEventListener('click', openShareModal);
+document.getElementById('share-close').addEventListener('click', function(){ closeModal('modal-share'); });
+document.getElementById('modal-share').addEventListener('click', function(e){ if(e.target === this) closeModal('modal-share'); });
+document.getElementById('btn-share-copy').addEventListener('click', copyShareLink);
+document.getElementById('btn-share-app').addEventListener('click', function(){
+  var url = sharePageUrl();
+  if(navigator.share){
+    navigator.share({title: SHARE_TEST_NAME, text: shareAppText(), url: url}).then(function(){ shareRecord('app'); }).catch(function(){});
+  } else { copyShareLink(); }
+});
+document.getElementById('btn-share-pdf').addEventListener('click', function(){ window.print(); });
+document.getElementById('btn-share-thumb').addEventListener('click', function(){
+  document.getElementById('thumb-picker').classList.toggle('hidden');
+});
+document.querySelectorAll('#thumb-picker .thumb-opt').forEach(function(b){
+  b.addEventListener('click', function(){
+    setShareThumbPref(b.getAttribute('data-thumb'));
+    updateSharePreview();
+    document.getElementById('share-link-text').textContent = sharePageUrl();
+    toast(b.getAttribute('data-thumb') === 'default' ? '기본 카드 썸네일로 바꿨어요' : '마스코트 썸네일로 바꿨어요');
+  });
+});
+document.getElementById('btn-share-delete').addEventListener('click', function(){
+  try{
+    var log = JSON.parse(localStorage.getItem('whatami_share_log') || '[]');
+    var key = shareCurrentKey();
+    var kept = log.filter(function(x){ return !(x.test === SHARE_SLUG && x.key === key); });
+    localStorage.setItem('whatami_share_log', JSON.stringify(kept));
+  }catch(e){}
+  toast('이 결과의 공유 기록을 삭제했어요');
+  document.getElementById('share-delete-note').classList.remove('hidden');
+});
+/* 딥링크: 공유 링크(?r=)로 들어오면 해당 결과를 바로 보여주기 */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var rk = q.get('r');
+    if(rk && RESULTS[rk]){ myType = rk; renderResult(); showView('view-result'); }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
