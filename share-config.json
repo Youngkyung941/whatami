@@ -1,0 +1,587 @@
+{
+  "generated_at": "2026-11-27T14:19:36",
+  "thumb_mascot": "https://whatami.kr/images/mascot-og.jpg",
+  "thumb_default": "https://whatami.kr/images/og-default.jpg",
+  "pages": [
+    {
+      "file": "share/mbti-enfp.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ENFP"
+    },
+    {
+      "file": "share/mbti-enfp-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ENFP"
+    },
+    {
+      "file": "share/mbti-enfj.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ENFJ"
+    },
+    {
+      "file": "share/mbti-enfj-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ENFJ"
+    },
+    {
+      "file": "share/mbti-entp.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ENTP"
+    },
+    {
+      "file": "share/mbti-entp-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ENTP"
+    },
+    {
+      "file": "share/mbti-entj.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ENTJ"
+    },
+    {
+      "file": "share/mbti-entj-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ENTJ"
+    },
+    {
+      "file": "share/mbti-esfp.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ESFP"
+    },
+    {
+      "file": "share/mbti-esfp-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ESFP"
+    },
+    {
+      "file": "share/mbti-esfj.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ESFJ"
+    },
+    {
+      "file": "share/mbti-esfj-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ESFJ"
+    },
+    {
+      "file": "share/mbti-estp.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ESTP"
+    },
+    {
+      "file": "share/mbti-estp-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ESTP"
+    },
+    {
+      "file": "share/mbti-estj.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ESTJ"
+    },
+    {
+      "file": "share/mbti-estj-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ESTJ"
+    },
+    {
+      "file": "share/mbti-infp.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=INFP"
+    },
+    {
+      "file": "share/mbti-infp-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=INFP"
+    },
+    {
+      "file": "share/mbti-infj.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=INFJ"
+    },
+    {
+      "file": "share/mbti-infj-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=INFJ"
+    },
+    {
+      "file": "share/mbti-intp.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=INTP"
+    },
+    {
+      "file": "share/mbti-intp-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=INTP"
+    },
+    {
+      "file": "share/mbti-intj.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=INTJ"
+    },
+    {
+      "file": "share/mbti-intj-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=INTJ"
+    },
+    {
+      "file": "share/mbti-isfp.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ISFP"
+    },
+    {
+      "file": "share/mbti-isfp-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ISFP"
+    },
+    {
+      "file": "share/mbti-isfj.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ISFJ"
+    },
+    {
+      "file": "share/mbti-isfj-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ISFJ"
+    },
+    {
+      "file": "share/mbti-istp.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ISTP"
+    },
+    {
+      "file": "share/mbti-istp-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ISTP"
+    },
+    {
+      "file": "share/mbti-istj.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/?r=ISTJ"
+    },
+    {
+      "file": "share/mbti-istj-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/?r=ISTJ"
+    },
+    {
+      "file": "share/crush-yes.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/crush.html?r=YES"
+    },
+    {
+      "file": "share/crush-yes-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/crush.html?r=YES"
+    },
+    {
+      "file": "share/crush-likely.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/crush.html?r=LIKELY"
+    },
+    {
+      "file": "share/crush-likely-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/crush.html?r=LIKELY"
+    },
+    {
+      "file": "share/crush-friend.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/crush.html?r=FRIEND"
+    },
+    {
+      "file": "share/crush-friend-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/crush.html?r=FRIEND"
+    },
+    {
+      "file": "share/crush-notyet.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/crush.html?r=NOTYET"
+    },
+    {
+      "file": "share/crush-notyet-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/crush.html?r=NOTYET"
+    },
+    {
+      "file": "share/university-top.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/university.html?r=top"
+    },
+    {
+      "file": "share/university-top-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/university.html?r=top"
+    },
+    {
+      "file": "share/university-seoul.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/university.html?r=seoul"
+    },
+    {
+      "file": "share/university-seoul-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/university.html?r=seoul"
+    },
+    {
+      "file": "share/university-prac.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/university.html?r=prac"
+    },
+    {
+      "file": "share/university-prac-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/university.html?r=prac"
+    },
+    {
+      "file": "share/university-free.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/university.html?r=free"
+    },
+    {
+      "file": "share/university-free-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/university.html?r=free"
+    },
+    {
+      "file": "share/dream-d1.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/dream.html?r=D1"
+    },
+    {
+      "file": "share/dream-d1-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/dream.html?r=D1"
+    },
+    {
+      "file": "share/dream-d2.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/dream.html?r=D2"
+    },
+    {
+      "file": "share/dream-d2-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/dream.html?r=D2"
+    },
+    {
+      "file": "share/dream-d3.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/dream.html?r=D3"
+    },
+    {
+      "file": "share/dream-d3-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/dream.html?r=D3"
+    },
+    {
+      "file": "share/dream-d4.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/dream.html?r=D4"
+    },
+    {
+      "file": "share/dream-d4-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/dream.html?r=D4"
+    },
+    {
+      "file": "share/salary-h.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/salary.html?r=H"
+    },
+    {
+      "file": "share/salary-h-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/salary.html?r=H"
+    },
+    {
+      "file": "share/salary-s.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/salary.html?r=S"
+    },
+    {
+      "file": "share/salary-s-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/salary.html?r=S"
+    },
+    {
+      "file": "share/salary-g.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/salary.html?r=G"
+    },
+    {
+      "file": "share/salary-g-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/salary.html?r=G"
+    },
+    {
+      "file": "share/salary-f.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/salary.html?r=F"
+    },
+    {
+      "file": "share/salary-f-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/salary.html?r=F"
+    },
+    {
+      "file": "share/blood-type-a.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/blood-type.html?r=A"
+    },
+    {
+      "file": "share/blood-type-a-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/blood-type.html?r=A"
+    },
+    {
+      "file": "share/blood-type-b.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/blood-type.html?r=B"
+    },
+    {
+      "file": "share/blood-type-b-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/blood-type.html?r=B"
+    },
+    {
+      "file": "share/blood-type-o.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/blood-type.html?r=O"
+    },
+    {
+      "file": "share/blood-type-o-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/blood-type.html?r=O"
+    },
+    {
+      "file": "share/blood-type-ab.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/blood-type.html?r=AB"
+    },
+    {
+      "file": "share/blood-type-ab-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/blood-type.html?r=AB"
+    },
+    {
+      "file": "share/dating-lv4.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/dating.html?r=LV4"
+    },
+    {
+      "file": "share/dating-lv4-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/dating.html?r=LV4"
+    },
+    {
+      "file": "share/dating-lv3.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/dating.html?r=LV3"
+    },
+    {
+      "file": "share/dating-lv3-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/dating.html?r=LV3"
+    },
+    {
+      "file": "share/dating-lv2.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/dating.html?r=LV2"
+    },
+    {
+      "file": "share/dating-lv2-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/dating.html?r=LV2"
+    },
+    {
+      "file": "share/dating-lv1.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/dating.html?r=LV1"
+    },
+    {
+      "file": "share/dating-lv1-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/dating.html?r=LV1"
+    },
+    {
+      "file": "share/reunion-high.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/reunion.html?r=HIGH"
+    },
+    {
+      "file": "share/reunion-high-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/reunion.html?r=HIGH"
+    },
+    {
+      "file": "share/reunion-try.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/reunion.html?r=TRY"
+    },
+    {
+      "file": "share/reunion-try-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/reunion.html?r=TRY"
+    },
+    {
+      "file": "share/reunion-wait.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/reunion.html?r=WAIT"
+    },
+    {
+      "file": "share/reunion-wait-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/reunion.html?r=WAIT"
+    },
+    {
+      "file": "share/reunion-letgo.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/reunion.html?r=LETGO"
+    },
+    {
+      "file": "share/reunion-letgo-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/reunion.html?r=LETGO"
+    },
+    {
+      "file": "share/gaslighting-green.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/gaslighting.html?r=GREEN"
+    },
+    {
+      "file": "share/gaslighting-green-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/gaslighting.html?r=GREEN"
+    },
+    {
+      "file": "share/gaslighting-yellow.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/gaslighting.html?r=YELLOW"
+    },
+    {
+      "file": "share/gaslighting-yellow-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/gaslighting.html?r=YELLOW"
+    },
+    {
+      "file": "share/gaslighting-orange.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/gaslighting.html?r=ORANGE"
+    },
+    {
+      "file": "share/gaslighting-orange-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/gaslighting.html?r=ORANGE"
+    },
+    {
+      "file": "share/gaslighting-red.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/gaslighting.html?r=RED"
+    },
+    {
+      "file": "share/gaslighting-red-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/gaslighting.html?r=RED"
+    },
+    {
+      "file": "share/marriage-ready.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/marriage.html?r=ready"
+    },
+    {
+      "file": "share/marriage-ready-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/marriage.html?r=ready"
+    },
+    {
+      "file": "share/marriage-serious.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/marriage.html?r=serious"
+    },
+    {
+      "file": "share/marriage-serious-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/marriage.html?r=serious"
+    },
+    {
+      "file": "share/marriage-early.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/marriage.html?r=early"
+    },
+    {
+      "file": "share/marriage-early-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/marriage.html?r=early"
+    },
+    {
+      "file": "share/marriage-none.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/marriage.html?r=none"
+    },
+    {
+      "file": "share/marriage-none-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/marriage.html?r=none"
+    },
+    {
+      "file": "share/saju-mok.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/saju.html"
+    },
+    {
+      "file": "share/saju-mok-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/saju.html"
+    },
+    {
+      "file": "share/saju-hwa.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/saju.html"
+    },
+    {
+      "file": "share/saju-hwa-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/saju.html"
+    },
+    {
+      "file": "share/saju-to.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/saju.html"
+    },
+    {
+      "file": "share/saju-to-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/saju.html"
+    },
+    {
+      "file": "share/saju-geum.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/saju.html"
+    },
+    {
+      "file": "share/saju-geum-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/saju.html"
+    },
+    {
+      "file": "share/saju-su.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/saju.html"
+    },
+    {
+      "file": "share/saju-su-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/saju.html"
+    },
+    {
+      "file": "share/tarot.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/tarot.html"
+    },
+    {
+      "file": "share/tarot-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/tarot.html"
+    }
+  ]
+}
