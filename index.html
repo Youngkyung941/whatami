@@ -33,11 +33,31 @@
     --shadow:0 12px 32px rgba(232,67,95,.12);
     --radius:20px;
   }
+
+  .chat-hero{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-bottom:16px}
+  .chat-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--bg2)}
+  .chat-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);background:var(--card2)}
+  .chat-who{flex:1;min-width:0}
+  .chat-who b{display:block;font-size:16px}
+  .chat-who span{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);font-weight:700}
+  .chat-who .dot{width:8px;height:8px;border-radius:50%;background:#22C55E;display:inline-block}
+  .chat-tag{font-size:11.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border:1px solid var(--accent);padding:5px 9px;border-radius:999px}
+  .chat-body{padding:16px}
+  .chat-day{text-align:center;margin:2px 0 12px;font-size:11.5px;font-weight:800;color:var(--muted);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:999px;width:fit-content;margin-left:auto;margin-right:auto}
+  .bubble{background:var(--card2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:11px 14px;margin:0 0 8px;max-width:88%;font-size:14.5px;line-height:1.55;color:var(--ink)}
+  .quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
+  .quick-chip{display:inline-block;padding:8px 14px;border:1.5px solid var(--accent);background:var(--card);border-radius:999px;font-size:13.5px;font-weight:800;text-decoration:none;color:var(--accent-dark)}
+  .chat-input{display:flex;align-items:center;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 6px 6px 16px;text-decoration:none}
+  .chat-input span{flex:1;color:var(--muted);font-size:14px}
+  .chat-input b{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;flex:0 0 auto}
+  .tools-main{margin:4px 0 20px}
+  .tools-main h3{margin:0 0 4px;font-size:18px}
+  .tools-sub{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
   @media (prefers-color-scheme: dark){
     :root{
-      --bg:#1E191C; --bg2:#251F23; --card:#2B2429; --card2:#33292F;
-      --ink:#FFF3F1; --muted:#C9B8BC; --line:#45373D;
-      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#4A2E38;
+      --bg:#1E191C; --bg2:#2B2329; --card:#3A2E35; --card2:#443239;
+      --ink:#FFF3F1; --muted:#C9B8BC; --line:#6B5560;
+      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#5E3A49;
       --shadow:0 12px 32px rgba(0,0,0,.35);
     }
   }
@@ -232,62 +252,36 @@
 <div class="wrap">
   <!-- HOME -->
   <section id="view-home" class="view active">
-    <div class="hero">
-      <div class="hearts" aria-hidden="true">💗 💌 💗</div>
-      <div class="mwhattae"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"><p>안녕, 나는 해몽이야! 행운을 가져다줄게 🍀</p></div>
-      <h1>내 연애 스타일은<br><em>어떤 타입</em>일까?</h1>
-      <p>썸부터 연애까지, 실제 연애 상황으로 알아보는<br>나의 MBTI 연애 유형 테스트</p>
-      <div class="meta-row"><span>총 12문항</span><span>결과 16가지</span><span>궁합까지 확인</span></div>
-      <button class="btn-primary" id="btn-start">테스트 시작하기 →</button>
-      <p class="note">무료로 결과를 확인할 수 있어요.<br>상세 리포트는 광고를 보거나 990원으로 열 수 있어요.</p>
-    </div>
-
-    <div class="how">
-      <h3>이렇게 진행돼요</h3>
-      <ol>
-        <li><b>연애 상황 12개</b>에 솔직하게 답하기</li>
-        <li>내 <b>MBTI 연애 유형 + 별명</b> 바로 확인</li>
-        <li>결과를 <b>친구·썸남썸녀에게 공유</b>하고 궁합 비교하기</li>
-        <li>심층 리포트는 <b>광고 보고 무료</b> 또는 <b>990원</b>으로 열기</li>
-      </ol>
-    </div>
-
-    <div class="types-preview">
-      <h3>어떤 결과가 나올까?</h3>
-      <div class="chips">
-        <span>ENFP 불꽃 직진러</span><span>INFP 몽글 감성러</span><span>ENTP 밀당 천재</span>
-        <span>ISFJ 조용한 헌신러</span><span>INTJ 계획형 순정파</span><span>ESFP 분위기 메이커</span>
-        <span>ISTP 무심한 듯 챙기는 타입</span><span>ENFJ 다정 리더</span><span>+ 8가지 더</span>
+    <div class="chat-hero">
+      <div class="chat-head">
+        <img class="chat-avatar" src="images/mascot-haetae.webp" alt="해몽이 마스코트">
+        <div class="chat-who">
+          <b>해몽이</b>
+          <span><i class="dot"></i>온라인 · 지금 답장 가능해요</span>
+        </div>
+        <span class="chat-tag">💬 메신저</span>
+      </div>
+      <div class="chat-body">
+        <div class="chat-day">오늘</div>
+        <div class="bubble">안녕, 나는 해몽이야 🍀</div>
+        <div class="bubble">말하기 어려운 순간이 있지? 카톡 답장, 편지, 자기소개서…<br>뭐든 대신 써줄게. 뭐부터 해볼까?</div>
+        <div class="quick-chips">
+          <a class="quick-chip" href="https://whatami.kr/reply.html">카톡 답장 써줘</a>
+          <a class="quick-chip" href="https://whatami.kr/letter.html">편지 써줘</a>
+          <a class="quick-chip" href="https://whatami.kr/selfintro.html">자기소개서 다듬어줘</a>
+          <a class="quick-chip" href="https://whatami.kr/profile.html">소개글 써줘</a>
+          <a class="quick-chip" href="https://whatami.kr/reunion-letter.html">재회 편지 써줘</a>
+        </div>
+        <a class="chat-input" href="https://whatami.kr/today.html">
+          <span>해몽이에게 메시지 보내기…</span>
+          <b aria-hidden="true">➤</b>
+        </a>
       </div>
     </div>
-    <div class="info">
-      <h3>이 테스트는 어떤 테스트인가요?</h3>
-      <p>이 테스트는 <b>실제 연애 상황 12가지</b>에 답하면서 나의 연애 스타일을 알아보는 MBTI 기반 심리 테스트예요. 썸을 시작할 때 나는 어떻게 행동하는지, 연락이 뜸해지면 어떤 생각을 하는지, 싸웠을 때 어떻게 푸는지를 묻고, 그 답을 모아 <b>16가지 연애 유형</b> 중 하나를 알려줘요.</p>
-      <p>결과에서는 내 연애 유형의 별명과 특징, 연애할 때의 장점과 주의할 점, 그리고 <b>찰떡 궁합 유형</b>까지 확인할 수 있어요. 내 유형을 알면 썸 타는 상대나 연인의 행동을 이해하는 데도 도움이 돼요. 테스트는 <b>회원가입 없이 무료</b>로 할 수 있고, 기본 결과도 바로 무료로 볼 수 있어요.</p>
-      <p>단, 이 테스트는 재미로 보는 콘텐츠예요. MBTI는 성격의 한 단면일 뿐 절대적인 판정이 아니고, 의학이나 심리 진단이 아니에요. 결과를 가볍게 즐기고, 친구들과 이야기 나누는 용도로 활용해주세요.</p>
-      <div class="faq">
-        <h3>자주 묻는 질문</h3>
-        <details>
-          <summary>테스트는 정말 무료인가요?</summary>
-          <p>네, 테스트 응시와 기본 결과 확인은 전부 무료예요. 5가지 항목의 심층 리포트만 짧은 광고를 보거나 990원으로 열 수 있어요.</p>
-        </details>
-        <details>
-          <summary>회원가입이나 로그인이 필요한가요?</summary>
-          <p>아니요, 회원가입이나 로그인 없이 바로 테스트할 수 있어요. 답변이나 결과는 기기에만 저장돼요.</p>
-        </details>
-        <details>
-          <summary>결과는 정확한가요?</summary>
-          <p>이 테스트는 재미로 보는 심리 테스트예요. MBTI 유형을 바탕으로 연애 스타일을 풀어낸 것이고, 전문 심리 검사나 진단이 아니에요.</p>
-        </details>
-        <details>
-          <summary>결과를 친구에게 공유할 수 있나요?</summary>
-          <p>네, 결과 화면에서 복사 버튼으로 결과를 복사해 친구나 썸 타는 사람에게 공유할 수 있어요.</p>
-        </details>
-      </div>
-    </div>
-            <p style="text-align:center;margin:16px 0 0"><a href="https://whatami.kr/types.html" style="color:var(--accent);font-weight:800">💡 MBTI 연애 유형 16가지, 자세히 보기 →</a></p>
-    <div class="more-tests">
-      <h3>다른 테스트도 해보기</h3>
+
+    <div class="tools-main">
+      <h3>해몽이가 대신 써줄게 💌</h3>
+      <p class="tools-sub">말하기 어려운 순간, 해몽이에게 맡겨봐. 무료로 먼저 써보고, 마음에 들면 990원으로 다듬어줘.</p>
       <a class="more-card" href="https://whatami.kr/today.html">
         <span class="emoji" aria-hidden="true">🍀</span>
         <span>
@@ -344,6 +338,62 @@
         </span>
         <span class="go" aria-hidden="true">›</span>
       </a>
+    </div>
+
+    <div class="hero">
+      <h1>내 연애 스타일은<br><em>어떤 타입</em>일까?</h1>
+      <p>썸부터 연애까지, 실제 연애 상황으로 알아보는<br>나의 MBTI 연애 유형 테스트</p>
+      <div class="meta-row"><span>총 12문항</span><span>결과 16가지</span><span>궁합까지 확인</span></div>
+      <button class="btn-primary" id="btn-start">테스트 시작하기 →</button>
+      <p class="note">무료로 결과를 확인할 수 있어요.<br>상세 리포트는 광고를 보거나 990원으로 열 수 있어요.</p>
+    </div>
+
+    <div class="how">
+      <h3>이렇게 진행돼요</h3>
+      <ol>
+        <li><b>연애 상황 12개</b>에 솔직하게 답하기</li>
+        <li>내 <b>MBTI 연애 유형 + 별명</b> 바로 확인</li>
+        <li>결과를 <b>친구·썸남썸녀에게 공유</b>하고 궁합 비교하기</li>
+        <li>심층 리포트는 <b>광고 보고 무료</b> 또는 <b>990원</b>으로 열기</li>
+      </ol>
+    </div>
+
+    <div class="types-preview">
+      <h3>어떤 결과가 나올까?</h3>
+      <div class="chips">
+        <span>ENFP 불꽃 직진러</span><span>INFP 몽글 감성러</span><span>ENTP 밀당 천재</span>
+        <span>ISFJ 조용한 헌신러</span><span>INTJ 계획형 순정파</span><span>ESFP 분위기 메이커</span>
+        <span>ISTP 무심한 듯 챙기는 타입</span><span>ENFJ 다정 리더</span><span>+ 8가지 더</span>
+      </div>
+    </div>
+    <div class="info">
+      <h3>이 테스트는 어떤 테스트인가요?</h3>
+      <p>이 테스트는 <b>실제 연애 상황 12가지</b>에 답하면서 나의 연애 스타일을 알아보는 MBTI 기반 심리 테스트예요. 썸을 시작할 때 나는 어떻게 행동하는지, 연락이 뜸해지면 어떤 생각을 하는지, 싸웠을 때 어떻게 푸는지를 묻고, 그 답을 모아 <b>16가지 연애 유형</b> 중 하나를 알려줘요.</p>
+      <p>결과에서는 내 연애 유형의 별명과 특징, 연애할 때의 장점과 주의할 점, 그리고 <b>찰떡 궁합 유형</b>까지 확인할 수 있어요. 내 유형을 알면 썸 타는 상대나 연인의 행동을 이해하는 데도 도움이 돼요. 테스트는 <b>회원가입 없이 무료</b>로 할 수 있고, 기본 결과도 바로 무료로 볼 수 있어요.</p>
+      <p>단, 이 테스트는 재미로 보는 콘텐츠예요. MBTI는 성격의 한 단면일 뿐 절대적인 판정이 아니고, 의학이나 심리 진단이 아니에요. 결과를 가볍게 즐기고, 친구들과 이야기 나누는 용도로 활용해주세요.</p>
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>테스트는 정말 무료인가요?</summary>
+          <p>네, 테스트 응시와 기본 결과 확인은 전부 무료예요. 5가지 항목의 심층 리포트만 짧은 광고를 보거나 990원으로 열 수 있어요.</p>
+        </details>
+        <details>
+          <summary>회원가입이나 로그인이 필요한가요?</summary>
+          <p>아니요, 회원가입이나 로그인 없이 바로 테스트할 수 있어요. 답변이나 결과는 기기에만 저장돼요.</p>
+        </details>
+        <details>
+          <summary>결과는 정확한가요?</summary>
+          <p>이 테스트는 재미로 보는 심리 테스트예요. MBTI 유형을 바탕으로 연애 스타일을 풀어낸 것이고, 전문 심리 검사나 진단이 아니에요.</p>
+        </details>
+        <details>
+          <summary>결과를 친구에게 공유할 수 있나요?</summary>
+          <p>네, 결과 화면에서 복사 버튼으로 결과를 복사해 친구나 썸 타는 사람에게 공유할 수 있어요.</p>
+        </details>
+      </div>
+    </div>
+            <p style="text-align:center;margin:16px 0 0"><a href="https://whatami.kr/types.html" style="color:var(--accent);font-weight:800">💡 MBTI 연애 유형 16가지, 자세히 보기 →</a></p>
+    <div class="more-tests">
+      <h3>다른 테스트도 해보기</h3>
       <div class="more-group">10대들이 가장 많이 하는 테스트</div>
       <a class="more-card" href="https://whatami.kr/crush.html">
         <span class="emoji" aria-hidden="true">🥰</span>
