@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277321459300881" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JYW2H5B3SR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JYW2H5B3SR');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>꿈을 이룰 수 있을까 테스트</title>
+<meta name="description" content="10대를 위한 꿈 테스트. 12문항으로 알아보는 나의 꿈 추진력과 가능성. 꿈을 이룰 확률과 꿈에 가까워지는 루틴을 무료로 확인하세요." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="whatami.kr" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://whatami.kr/dream.html" />
+<meta property="og:title" content="꿈을 이룰 수 있을까 테스트" />
+<meta property="og:description" content="10대를 위한 꿈 테스트. 12문항으로 알아보는 나의 꿈 추진력과 가능성. 꿈을 이룰 확률과 꿈에 가까워지는 루틴을 무료로 확인하세요." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
+    --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
+    --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
+    --peach:#FFB199; --lav:#C9B8FF; --mint:#8ED8C3; --yellow:#FFD166;
+    --shadow:0 12px 32px rgba(232,67,95,.12);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1E191C; --bg2:#251F23; --card:#2B2429; --card2:#33292F;
+      --ink:#FFF3F1; --muted:#C9B8BC; --line:#45373D;
+      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#4A2E38;
+      --shadow:0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;min-height:48px}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
+  /* views */
+  .view{display:none}
+  .view.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.view.active{animation:none}}
+
+  /* HOME */
+  .hero{text-align:center;padding:18px 6px 8px}
+  .hearts{font-size:28px;letter-spacing:6px;margin-bottom:10px}
+  .hero h1{font-size:36px;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
+  .hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:420px}
+  .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 22px}
+  .meta-row span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+  .btn-primary{width:100%;border:none;background:var(--accent);color:#fff;font-size:18px;font-weight:800;border-radius:16px;padding:16px;box-shadow:0 10px 24px rgba(255,92,122,.35)}
+  .btn-primary:active{transform:scale(.99);background:var(--accent-dark)}
+  .btn-ghost{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;border-radius:16px;padding:14px}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:18px}
+  .how h3{margin:0 0 12px;font-size:15px}
+  .how ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+  .how li{margin:6px 0}
+  .how b{color:var(--ink)}
+  .types-preview{margin-top:18px}
+  .types-preview h3{font-size:15px;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{font-size:12.5px;font-weight:800;background:var(--card2);border:1px solid var(--line);padding:7px 10px;border-radius:999px}
+  .note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.6}
+
+  /* QUIZ */
+  .progress-wrap{margin:8px 0 18px}
+  .progress-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease;width:0%}
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 20px;box-shadow:var(--shadow)}
+  .q-num{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+  .q-text{font-size:21px;font-weight:800;line-height:1.4;letter-spacing:-.02em;margin:8px 0 6px}
+  .q-sub{font-size:14px;color:var(--muted);margin:0 0 18px}
+  .choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:10px;font-size:15.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .choice:active,.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .choice .badge{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:900}
+  .back-link{background:none;border:none;color:var(--muted);font-weight:700;font-size:14px;padding:12px 6px;min-height:44px}
+
+  /* LOADING */
+  .loading{text-align:center;padding:70px 20px}
+  .heart-pulse{font-size:52px;animation:pulse 1s ease infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+  @media (prefers-reduced-motion: reduce){.heart-pulse{animation:none}}
+  .loading h2{font-size:22px;margin:16px 0 6px}
+  .loading p{color:var(--muted);margin:0}
+
+  /* RESULT */
+  .result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+  .result-head{background:linear-gradient(135deg,#FFD9DE,#FFEEDB);padding:26px 22px 20px;text-align:center;color:#2B2326}
+  @media (prefers-color-scheme: dark){.result-head{background:linear-gradient(135deg,#5A3340,#4A3A2E);color:#FFF3F1}}
+  .result-head .label{font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.7}
+  .mbti-big{font-size:52px;font-weight:900;letter-spacing:.02em;line-height:1;margin:8px 0 4px}
+  .nickname{font-size:22px;font-weight:900}
+  .one-line{font-size:14.5px;opacity:.85;margin-top:6px}
+  .result-body{padding:20px 22px 22px}
+  .result-body p.desc{font-size:15.5px;margin:0 0 16px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+  .tags span{font-size:12.5px;font-weight:800;background:var(--card2);padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+  .stat{margin:12px 0}
+  .stat-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
+  .stat-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+  .stat-bar i{display:block;height:100%;border-radius:999px}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .match-box{border-radius:16px;padding:14px;border:1px solid var(--line)}
+  .match-box.good{background:#EAFBF4}
+  .match-box.bad{background:#FFF1F1}
+  @media (prefers-color-scheme: dark){.match-box.good{background:#1F3D33}.match-box.bad{background:#422A2A}}
+  .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
+  .match-box strong{display:block;font-size:18px;margin:2px 0}
+  .match-box p{font-size:12.5px;margin:0;color:var(--muted);line-height:1.5}
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .share-row button{border-radius:14px;font-weight:800;font-size:15px;padding:13px}
+  .btn-share{background:var(--ink);color:var(--bg);border:none}
+  .btn-copy{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+
+  /* LOCKED REPORT */
+  .report{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .report-head{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:center}
+  .report-head h3{margin:0;font-size:17px}
+  .price-badge{background:var(--accent);color:#fff;font-size:12px;font-weight:900;padding:5px 9px;border-radius:999px}
+  .locked-section{padding:14px 20px;border-top:1px dashed var(--line);position:relative}
+  .locked-section h4{margin:0 0 6px;font-size:15px}
+  .blur-text{color:transparent;text-shadow:0 0 9px rgba(120,110,115,.55);user-select:none;font-size:14px;line-height:1.7;margin:0}
+  .report.unlocked .blur-text{color:var(--ink);text-shadow:none;user-select:auto}
+  .report.unlocked #lock-overlay{display:none}
+  
+  .premium-head{padding:16px 20px 2px;font-weight:900;font-size:16px}
+  .premium-section{padding:14px 20px;border-top:1px dashed var(--line)}
+  .premium-section h4{margin:0 0 6px;font-size:15px}
+  .premium-section p{font-size:14px;line-height:1.7;margin:0}
+  .lock-overlay{padding:18px 20px 20px;text-align:center;background:var(--card2);border-top:1px solid var(--line)}
+  .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+  .unlock-options{display:grid;gap:10px}
+  .btn-ad{background:#111827;color:#fff;border:none;border-radius:14px;font-weight:800;font-size:15px;padding:14px;display:flex;justify-content:center;gap:8px;align-items:center}
+  @media (prefers-color-scheme: dark){.btn-ad{background:#F3F4F6;color:#111827}}
+  .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
+  .free-tag{font-size:11px;background:var(--yellow);color:#5C4300;padding:2px 7px;border-radius:999px;font-weight:900}
+
+  /* MODALS */
+  .modal-back{position:fixed;inset:0;background:rgba(20,12,15,.55);display:none;place-items:end center;z-index:50;padding:0}
+  .modal-back.open{display:grid}
+  .sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 20px 28px;max-height:88vh;overflow:auto}
+  @media(min-width:640px){.modal-back{place-items:center;padding:20px}.sheet{border-radius:24px}}
+  .sheet h3{margin:0 0 8px;font-size:19px}
+  .sheet p{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .ad-box{background:#111827;color:#fff;border-radius:16px;padding:22px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .ad-box .ad-label{font-size:11px;letter-spacing:.12em;opacity:.6;font-weight:800}
+  .ad-box strong{font-size:20px;line-height:1.35}
+  .ad-box small{opacity:.75}
+  .ad-progress{height:8px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin-top:12px}
+  .ad-progress i{display:block;height:100%;background:#FFD166;width:0%}
+  .countdown{font-weight:900;font-size:14px;margin-top:10px}
+  .sheet .row{display:grid;gap:10px;margin-top:14px}
+  .close-btn{background:none;border:none;color:var(--muted);font-weight:800;width:100%;padding:12px}
+  .pay-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#111827;color:#fff;padding:12px 16px;border-radius:999px;font-size:14px;font-weight:700;display:none;z-index:80;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+  .toast.show{display:block}
+  .hidden{display:none !important}
+  .info{margin-top:26px;text-align:left}
+  .info h3{font-size:17px;margin:0 0 8px}
+  .info p{font-size:14.5px;color:var(--muted);margin:0 0 10px;line-height:1.7}
+  .info p b{color:var(--ink)}
+  .faq{margin-top:8px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:8px}
+  .faq summary{font-weight:800;font-size:14.5px;cursor:pointer}
+  .faq p{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.7}
+  footer.site{margin-top:34px;padding:20px 0 8px;border-top:1px solid var(--line);text-align:center}
+  footer.site .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  footer.site .links a{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-size:13.5px;font-weight:800;text-decoration:none;color:var(--ink)}
+  footer.site p{font-size:12.5px;color:var(--muted);margin:4px 0}
+  .more-tests{margin-top:26px;text-align:left}
+  .more-tests h3{font-size:17px;margin:0 0 10px}
+  .more-group h4{font-size:14px;font-weight:900;color:var(--muted);margin:16px 0 2px}
+  .more-card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px;text-decoration:none;box-shadow:var(--shadow)}
+  .more-card .emoji{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px}
+  .more-card h4{margin:0 0 2px;font-size:15px}
+  .more-card p{margin:0;color:var(--muted);font-size:13px}
+  .more-card .go{margin-left:auto;color:var(--accent);font-weight:900;font-size:18px}
+  .more-card.soon{border-style:dashed}
+  .more-card.soon .tag-soon{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--card2);border:1px solid var(--line);padding:5px 9px;border-radius:999px;color:var(--muted)}
+  .more-card.now{border-color:var(--accent)}
+  .more-card.now .tag-now{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--accent);color:#fff;padding:5px 9px;border-radius:999px}
+
+  /* MASCOT 해몽이 */
+  .mwhattae{text-align:center;margin:8px 0 2px}
+  .mwhattae img{width:120px;height:150px;object-fit:cover;object-position:50% 30%;border-radius:20px;border:3px solid var(--accent)}
+  .hero .mwhattae p{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--muted)}
+  .mwhattae-sm{text-align:center;margin:4px 0 10px}
+  .mwhattae-sm img{width:64px;height:80px;object-fit:cover;object-position:50% 30%;border-radius:14px;border:2px solid var(--accent)}
+
+  /* SHARE MODAL (saju-kid style) */
+  .share-mascot{text-align:center;margin-bottom:4px}
+  .share-mascot img{width:120px;height:150px;object-fit:cover;object-position:50% 28%;border-radius:20px;border:3px solid var(--accent)}
+  .share-preview{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+  .share-preview img{width:96px;height:64px;object-fit:cover;object-position:50% 30%;border-radius:10px;flex:none}
+  .share-preview-meta{display:grid;gap:4px;min-width:0}
+  .share-preview-meta b{font-size:14px}
+  .share-preview-meta span{font-size:12px;color:var(--muted);word-break:break-all}
+  .btn-share-modal{width:100%;margin-top:10px;padding:13px;border-radius:14px;border:1.5px solid var(--accent);background:var(--card);color:var(--accent-dark);font-weight:800;font-size:15px;cursor:pointer}
+  .thumb-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .thumb-picker.hidden{display:none}
+  .thumb-opt{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px;cursor:pointer;display:grid;gap:6px;font:inherit}
+  .thumb-opt img{width:100%;height:64px;object-fit:cover;object-position:50% 25%;border-radius:8px}
+  .thumb-opt span{font-size:13px;font-weight:800}
+  .thumb-opt.sel{border-color:var(--accent)}
+  .thumb-note{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+  .share-danger{color:#C0392B !important}
+  .share-note{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .share-note.hidden{display:none}
+  @media print{
+    body{background:#fff !important}
+    footer.site,.toast,#modal-share,#modal-ad,#modal-pay,.view:not(#view-result){display:none !important}
+    #view-result{display:block !important}
+    #view-result .report,#view-result .more-tests,#view-result .share-row,#view-result .btn-share-modal,#view-result .btn-ghost{display:none !important}
+    .result-card{box-shadow:none !important;border:1px solid #e5e5e5 !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hearts" aria-hidden="true">✨ 🌟 ✨</div>
+      <div class="mwhattae"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"><p>안녕, 나는 해몽이야! 행운을 가져다줄게 🍀</p></div>
+      <h1>내 꿈,<br><em>이룰 수 있을까?</em></h1>
+      <p>꿈을 향한 나의 추진력과 가능성을 알아보는<br>10대를 위한 꿈 테스트</p>
+      <div class="meta-row"><span>총 12문항</span><span>결과 4가지</span><span>응원 메시지까지</span></div>
+      <button class="btn-primary" id="btn-start">테스트 시작하기 →</button>
+      <p class="note">무료로 결과를 확인할 수 있어요.<br>상세 리포트는 광고를 보거나 990원으로 열 수 있어요.</p>
+    </div>
+
+    <div class="how">
+      <h3>이렇게 진행돼요</h3>
+      <ol>
+        <li><b>꿈에 대한 상황 12개</b>에 솔직하게 답하기</li>
+        <li>내 <b>꿈 이룰 확률 + 별명</b> 바로 확인</li>
+        <li>결과를 <b>친구에게 공유</b>하고 서로 응원하기</li>
+        <li>심층 리포트는 <b>광고 보고 무료</b> 또는 <b>990원</b>으로 열기</li>
+      </ol>
+    </div>
+
+    <div class="types-preview">
+      <h3>어떤 결과가 나올까?</h3>
+      <div class="chips">
+        <span>꿈 향해 질주하는 스타</span><span>꿈을 향해 걷는 도전자</span><span>아직 시동 거는 중</span><span>꿈 지도 다시 그리는 중</span>
+      </div>
+    </div>
+    <div class="info">
+      <h3>이 테스트는 어떤 테스트인가요?</h3>
+      <p>이 테스트는 <b>10대가 꿈을 향해 얼마나 나아가고 있는지</b> 알아보는 심리 테스트예요. 꿈이 얼마나 구체적인지, 매일 조금씩 노력하는지, 포기하고 싶을 때 어떻게 하는지를 묻고, <b>12문항의 답</b>을 모아 꿈 이룰 확률과 추진력 유형을 알려줘요.</p>
+      <p>결과에서는 꿈 추진력, 꾸준함, 계획력, 멘탈 회복력 <b>4가지 점수</b>와 나의 강점, 보완하면 좋은 점을 확인할 수 있어요. 점수가 낮게 나와도 괜찮아요. 꿈은 점수가 아니라 <b>매일의 작은 노력</b>으로 이뤄지니까요. 심층 리포트에서는 꿈에 가까워지는 루틴까지 자세히 알려줘요.</p>
+      <p>단, 이 테스트는 재미로 보는 콘텐츠예요. 미래를 보장하거나 점치는 것이 아니고, 진로나 심리 진단이 아니에요. 결과를 가볍게 즐기고, 꿈을 향해 한 걸음 내딛는 계기로 활용해주세요.</p>
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>테스트는 정말 무료인가요?</summary>
+          <p>네, 테스트 응시와 기본 결과 확인은 전부 무료예요. 5가지 항목의 심층 리포트만 짧은 광고를 보거나 990원으로 열 수 있어요.</p>
+        </details>
+        <details>
+          <summary>회원가입이나 로그인이 필요한가요?</summary>
+          <p>아니요, 회원가입이나 로그인 없이 바로 테스트할 수 있어요. 답변이나 결과는 기기에만 저장돼요.</p>
+        </details>
+        <details>
+          <summary>결과가 낮게 나오면 어떡해요?</summary>
+          <p>괜찮아요. 이 테스트는 지금의 태도를 돌아보는 거예요. 작은 루틴부터 시작하면 결과는 언제든 바뀔 수 있어요. 점수가 낮다고 꿈이 없는 게 아니에요.</p>
+        </details>
+        <details>
+          <summary>친구랑 같이 해도 돼요?</summary>
+          <p>네, 친구와 함께 하면 더 재밌어요. 결과를 공유하고 서로의 꿈을 응원해보세요.</p>
+        </details>
+      </div>
+    </div>
+        <div class="more-tests">
+      <h3>다른 테스트도 해보기</h3>
+      <a class="more-card" href="https://whatami.kr/about.html">
+        <span class="emoji" aria-hidden="true">🔮</span>
+        <span>
+          <h4>테스트 모음 보기</h4>
+          <p>연령대별로 나눈 테스트 전체 목록</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">10대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/crush.html">
+        <span class="emoji" aria-hidden="true">🥰</span>
+        <span>
+          <h4>짝사랑 테스트</h4>
+          <p>내 짝꿍은 나를 좋아할까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/university.html">
+        <span class="emoji" aria-hidden="true">🎓</span>
+        <span>
+          <h4>내가 갈 수 있는 대학 테스트</h4>
+          <p>공부 스타일로 알아보는 대학</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-card current">
+        <span class="emoji" aria-hidden="true">✨</span>
+        <span>
+          <h4>꿈을 이룰 수 있을까 테스트</h4>
+          <p>내 꿈, 이룰 수 있을까?</p>
+        </span>
+        <span class="tag-now">지금 보고 있는 테스트</span>
+      </div>
+      <a class="more-card" href="https://whatami.kr/salary.html">
+        <span class="emoji" aria-hidden="true">💰</span>
+        <span>
+          <h4>성인되면 얼마 벌까 테스트</h4>
+          <p>내 성향으로 보는 미래 연봉</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/blood-type.html">
+        <span class="emoji" aria-hidden="true">🩸</span>
+        <span>
+          <h4>혈액형 성격 테스트</h4>
+          <p>혈액형으로 알아보는 나의 성격</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/tarot.html">
+        <span class="emoji" aria-hidden="true">🃏</span>
+        <span>
+          <h4>타로 오늘의 운세</h4>
+          <p>오늘 하루를 점쳐보는 타로</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">20대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/">
+        <span class="emoji" aria-hidden="true">🩷</span>
+        <span>
+          <h4>MBTI 연애 테스트</h4>
+          <p>16가지 연애 유형과 찰떡 궁합</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/dating.html">
+        <span class="emoji" aria-hidden="true">💌</span>
+        <span>
+          <h4>이 남자, 연애할 생각 있을까 테스트</h4>
+          <p>그의 호감 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reunion.html">
+        <span class="emoji" aria-hidden="true">💞</span>
+        <span>
+          <h4>재회 가능성 테스트</h4>
+          <p>우리 다시 만날 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">30대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/gaslighting.html">
+        <span class="emoji" aria-hidden="true">🪞</span>
+        <span>
+          <h4>가스라이팅 구별 테스트</h4>
+          <p>나를 조종하는 사람 구별하기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/marriage.html">
+        <span class="emoji" aria-hidden="true">💍</span>
+        <span>
+          <h4>이 남자, 결혼 생각 있을까 테스트</h4>
+          <p>그의 결혼 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/saju.html">
+        <span class="emoji" aria-hidden="true">📜</span>
+        <span>
+          <h4>사주 한 줄 풀이</h4>
+          <p>생년월일로 보는 오늘의 한 줄</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <p class="note">이 테스트는 재미로 보는 것이며 미래를 보장하지 않습니다.<br>꿈은 점수가 아니라 매일의 작은 노력으로 이뤄져요.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="view">
+    <div class="progress-wrap">
+      <div class="progress-top"><span id="q-count">1 / 12</span><span id="q-percent">8%</span></div>
+      <div class="bar"><i id="progress-bar"></i></div>
+    </div>
+    <div class="q-card">
+      <div class="q-num" id="q-kicker">Question</div>
+      <div class="q-text" id="q-text"></div>
+      <p class="q-sub" id="q-sub"></p>
+      <div id="choices"></div>
+    </div>
+    <button class="back-link" id="btn-back">← 이전 질문으로</button>
+  </section>
+
+  <!-- LOADING -->
+  <section id="view-loading" class="view">
+    <div class="loading">
+      <div class="heart-pulse" aria-hidden="true">✨</div>
+      <h2>꿈 분석 중…</h2>
+      <p>너의 꿈 추진력을 확인하고 있어요</p>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="view-result" class="view">
+    <div class="mwhattae-sm"><img src="images/mascot-haetae-heart.webp" alt="해몽이 마스코트"></div>
+    <div class="result-card" id="result-card">
+      <div class="result-head">
+        <div class="label">MY DREAM SCORE</div>
+        <div class="mbti-big" id="r-type">92%</div>
+        <div class="nickname" id="r-nick">꿈 향해 질주하는 스타</div>
+        <div class="one-line" id="r-one"></div>
+      </div>
+      <div class="result-body">
+        <p class="desc" id="r-desc"></p>
+        <div class="tags" id="r-tags"></div>
+
+        <div class="stat"><div class="stat-top"><span>💪 꿈 추진력</span><span id="s1-v"></span></div><div class="stat-bar"><i id="s1" style="background:var(--accent)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🔥 꾸준함</span><span id="s2-v"></span></div><div class="stat-bar"><i id="s2" style="background:var(--peach)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🗓️ 계획력</span><span id="s3-v"></span></div><div class="stat-bar"><i id="s3" style="background:var(--lav)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>💛 멘탈 회복력</span><span id="s4-v"></span></div><div class="stat-bar"><i id="s4" style="background:var(--mint)"></i></div></div>
+
+        <div class="match-grid">
+          <div class="match-box good"><small>나의 강점 💪</small><strong id="r-best"></strong><p id="r-best-desc"></p></div>
+          <div class="match-box bad"><small>보완하면 좋은 점 🌱</small><strong id="r-worst"></strong><p id="r-worst-desc"></p></div>
+        </div>
+
+        <div class="share-row">
+          <button class="btn-share" id="btn-share">결과 공유하기</button>
+          <button class="btn-copy" id="btn-copy">텍스트 복사</button>
+        </div>
+        <button class="btn-share-modal" id="btn-share-modal">🔗 공유 링크 만들기</button>
+      </div>
+    </div>
+
+    <!-- DETAILED REPORT (LOCKED) -->
+    <div class="report" id="report">
+      <div class="report-head"><h3>🔒 심층 꿈 리포트</h3><span class="price-badge">990원</span></div>
+
+      <div class="locked-section"><h4>1. 나의 꿈 추진력</h4><p class="blur-text" data-key="drive"></p></div>
+      <div class="locked-section"><h4>2. 나의 강점</h4><p class="blur-text" data-key="strength"></p></div>
+      <div class="locked-section"><h4>3. 약점 보완법</h4><p class="blur-text" data-key="weakfix"></p></div>
+      <div class="locked-section"><h4>4. 꿈에 가까워지는 루틴</h4><p class="blur-text" data-key="routine"></p></div>
+      <div class="locked-section"><h4>5. 나를 위한 한마디</h4><p class="blur-text" data-key="advice"></p></div>
+
+      <div class="premium-block hidden" id="premium-block">
+        <div class="premium-head">💎 프리미엄 리포트 — 990원 결제 전용</div>
+        <div class="premium-section"><h4 data-premium="p1t">🗺️ 꿈을 이루는 단계별 플랜</h4><p data-premium="p1b">꿈을 향해 가는 방법은 “단계를 밟는 것”이야. 꿈이 커 보여도, 오늘 할 수 있는 가장 작은 행동부터 찾아봐. 1단계는 목표를 구체화하는 거야. 날짜와 숫자가 들어간 목표로 바꾸면 방향이 보여. 2단계는 실력을 쌓는 거야. 매일 하는 연습 시간을 정해두고, 그 시간만큼은 누구도 방해하지 못하게 지켜봐. 3단계는 작은 무대에 서는 거야. 학교 발표, 동아리 공연, 공모전처럼 남들 앞에 서는 경험을 쌓는 거야. 4단계는 피드백을 받는 거야. 선생님이나 선배에게 “솔직하게 평가해주세요”라고 물어봐. 각 단계마다 “끝났다”는 표시를 해두면 성취감이 쌓여. 계획이 어긋나도 괜찮아. 속도를 조절하는 거지 멈추는 게 아니야. 오늘 할 일은 하나야. 네 꿈을 날짜와 숫자가 들어간 목표 문장 하나로 적어보는 것. 그 문장이 네 다음 1년의 나침반이 될 거야.</p></div>
+        <div class="premium-section"><h4 data-premium="p2t">🔥 꾸준히 이어가는 힘</h4><p data-premium="p2b">꿈을 오래 좇는 힘은 “쉬는 법”에서 나와. 쉬는 걸 게으름이라고 착각하기 쉬운데, 사실은 그 반대야. 쉬지 않고 달리면 어느 순간 엔진이 멈춰버려. 일주일에 하루는 “완전히 쉬는 날”로 정해둬. 그날은 꿈과 관련된 걸 아예 내려놓고, 좋아하는 걸 하면서 머리를 식히는 거야. 잠도 실력의 일부야. 잠을 줄여서 연습하면 다음 날 집중력이 떨어져서 결국 손해야. 그리고 매일의 연습은 “짧고 굵게”가 좋아. 3시간을 억지로 채우기보다 1시간을 온전히 집중하는 게 실력이 더 빨리 늘어. 지칠 때는 연습량을 줄이는 게 아니라 연습 방식을 바꿔봐. 같은 연습을 다른 방식으로 하면 새로움이 생겨. 슬럼프가 와도 괜찮아. 속도를 줄여서라도 계속 이어가면, 꿈은 매일의 작은 실천이 쌓여서 만드는 결과야.</p></div>
+        <div class="premium-section"><h4 data-premium="p3t">🌟 꿈을 응원하는 사람들 곁에 두기</h4><p data-premium="p3b">꿈을 좇을 때 곁에 둘 사람은 세 종류야. 첫 번째는 “네 꿈을 응원하는 사람”이야. 부모님이나 친구 중에 네 꿈을 진심으로 믿어주는 사람이 있다면, 힘들 때 그 사람한테 말해봐. “요즘 지쳐요”라는 말 한마디가 다시 달릴 힘이 돼. 두 번째는 “같은 꿈을 꾸는 동료”야. 동아리나 학원에서 같은 방향으로 가는 친구를 만나봐. 서로의 연습을 봐주고, 정보를 나누면 혼자서는 못 보는 길이 보여. 세 번째는 “네 실력을 냉정하게 평가해줄 어른”이야. 선생님이나 선배처럼 네 부족한 부분을 솔직하게 말해주는 사람이 필요해. 칭찬만 듣고 있으면 실력이 늘지 않거든. 그리고 가끔은 “꿈과 상관없는 친구”도 필요해. 꿈 얘기 말고 그냥 웃고 떠들 수 있는 친구가 있어야 마음이 쉬어. 네가 달리는 동안, 곁에 있는 사람들이 너를 멀리 데려다줄 거야.</p></div>
+      </div>
+
+      <div class="lock-overlay" id="lock-overlay">
+        <p>여기까지가 무료 결과예요.<br>심층 리포트는 아래 방법 중 하나로 열 수 있어요.</p>
+        <div class="unlock-options">
+          <button class="btn-ad" id="btn-ad-unlock">▶ 광고 보고 무료로 열기 (기본 리포트) <span class="free-tag">FREE · 15초</span></button>
+          <button class="btn-pay" id="btn-pay-unlock">990원으로 프리미엄 리포트 열기</button>
+        </div>
+        <p style="margin-top:12px;font-size:13px;font-weight:800;color:var(--accent-dark)">💎 990원 결제 시 나만을 위한 프리미엄 3개 섹션이 추가로 열려요</p>
+        <p style="margin-top:12px;font-size:12px">광고는 짧은 영상 광고 시청 후 자동으로 열립니다.</p>
+      </div>
+      <div class="lock-overlay hidden" id="unlocked-banner" style="background:#EAFBF4">
+        <p style="color:#166B4A;font-weight:800;margin:0">🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:10px;margin-top:16px">
+      <button class="btn-ghost" id="btn-retry">다시 테스트하기</button>
+    </div>
+
+        <div class="more-tests">
+      <h3>다른 테스트도 해보기</h3>
+      <a class="more-card" href="https://whatami.kr/about.html">
+        <span class="emoji" aria-hidden="true">🔮</span>
+        <span>
+          <h4>테스트 모음 보기</h4>
+          <p>연령대별로 나눈 테스트 전체 목록</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">10대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/crush.html">
+        <span class="emoji" aria-hidden="true">🥰</span>
+        <span>
+          <h4>짝사랑 테스트</h4>
+          <p>내 짝꿍은 나를 좋아할까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/university.html">
+        <span class="emoji" aria-hidden="true">🎓</span>
+        <span>
+          <h4>내가 갈 수 있는 대학 테스트</h4>
+          <p>공부 스타일로 알아보는 대학</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-card current">
+        <span class="emoji" aria-hidden="true">✨</span>
+        <span>
+          <h4>꿈을 이룰 수 있을까 테스트</h4>
+          <p>내 꿈, 이룰 수 있을까?</p>
+        </span>
+        <span class="tag-now">지금 보고 있는 테스트</span>
+      </div>
+      <a class="more-card" href="https://whatami.kr/salary.html">
+        <span class="emoji" aria-hidden="true">💰</span>
+        <span>
+          <h4>성인되면 얼마 벌까 테스트</h4>
+          <p>내 성향으로 보는 미래 연봉</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/blood-type.html">
+        <span class="emoji" aria-hidden="true">🩸</span>
+        <span>
+          <h4>혈액형 성격 테스트</h4>
+          <p>혈액형으로 알아보는 나의 성격</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/tarot.html">
+        <span class="emoji" aria-hidden="true">🃏</span>
+        <span>
+          <h4>타로 오늘의 운세</h4>
+          <p>오늘 하루를 점쳐보는 타로</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">20대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/">
+        <span class="emoji" aria-hidden="true">🩷</span>
+        <span>
+          <h4>MBTI 연애 테스트</h4>
+          <p>16가지 연애 유형과 찰떡 궁합</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/dating.html">
+        <span class="emoji" aria-hidden="true">💌</span>
+        <span>
+          <h4>이 남자, 연애할 생각 있을까 테스트</h4>
+          <p>그의 호감 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reunion.html">
+        <span class="emoji" aria-hidden="true">💞</span>
+        <span>
+          <h4>재회 가능성 테스트</h4>
+          <p>우리 다시 만날 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">30대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/gaslighting.html">
+        <span class="emoji" aria-hidden="true">🪞</span>
+        <span>
+          <h4>가스라이팅 구별 테스트</h4>
+          <p>나를 조종하는 사람 구별하기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/marriage.html">
+        <span class="emoji" aria-hidden="true">💍</span>
+        <span>
+          <h4>이 남자, 결혼 생각 있을까 테스트</h4>
+          <p>그의 결혼 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/saju.html">
+        <span class="emoji" aria-hidden="true">📜</span>
+        <span>
+          <h4>사주 한 줄 풀이</h4>
+          <p>생년월일로 보는 오늘의 한 줄</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <p class="note">친구에게 공유하면 서로의 꿈을 응원할 수 있어요.<br>꿈 이야기는 나눌수록 커져요.</p>
+  </section>
+</div>
+
+<!-- AD MODAL -->
+<div class="modal-back" id="modal-ad" role="dialog" aria-modal="true" aria-label="광고 시청">
+  <div class="sheet">
+    <h3>광고 보고 무료로 열기</h3>
+    <p>광고가 끝날 때까지 기다려주세요. 끝나면 심층 리포트가 자동으로 열립니다.</p>
+    <div class="ad-box">
+      <div class="ad-label">AD · 광고</div>
+      <strong>다른 테스트도<br>함께 해보세요 ✨</strong>
+      <small>짝사랑 · 대학 · 연봉 — 10대 테스트 모음 오픈</small>
+      <div class="ad-progress"><i id="ad-bar"></i></div>
+      <div class="countdown" id="ad-count">15초 후 리포트가 열립니다</div>
+    </div>
+    <button class="close-btn" id="ad-close" disabled style="opacity:.45">광고 시청 중에는 닫을 수 없어요</button>
+  </div>
+</div>
+
+<!-- PAY MODAL -->
+<div class="modal-back" id="modal-pay" role="dialog" aria-modal="true" aria-label="결제">
+  <div class="sheet">
+    <h3>심층 리포트 열기</h3>
+    <p>결제하면 기본 5가지 + 프리미엄 3가지, 총 8가지 심층 분석을 바로 확인할 수 있어요.</p>
+    <p style="font-weight:800;color:var(--ink)">💎 프리미엄 리포트: 기본 5개 섹션 + 프리미엄 3개 섹션</p>
+    <div class="pay-row"><span>꿈 심층 리포트</span><b>990원</b></div>
+    <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">추진력·강점·보완법·루틴·조언</span></div>
+    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">990원</b></div>
+    <div class="row">
+      <button class="btn-primary" id="btn-pay-confirm">990원 결제하고 열기</button>
+      <button class="btn-ghost" id="btn-pay-ad-alt">돈 내기 싫어요 — 광고 보고 무료로 열기</button>
+      <button class="close-btn" id="pay-close">닫기</button>
+    </div>
+    <p style="font-size:12px;text-align:center;margin-top:6px">이 페이지는 테스트용 데모 결제입니다. 실제 금액은 청구되지 않습니다.</p>
+  </div>
+</div>
+
+<div class="modal-back" id="modal-share" role="dialog" aria-modal="true" aria-label="공유하기">
+  <div class="sheet">
+    <div class="share-mascot"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"></div>
+    <h3 style="text-align:center">공유하기</h3>
+    <p style="text-align:center">이 결과를 친구에게 공유해봐요</p>
+    <div class="share-preview">
+      <img id="share-thumb-img" src="images/mascot-og.jpg" alt="공유 썸네일 미리보기">
+      <div class="share-preview-meta">
+        <b id="share-thumb-label">썸네일: 해몽이 마스코트</b>
+        <span id="share-link-text">https://whatami.kr/share/&hellip;</span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-primary" id="btn-share-copy">🔗 링크 복사</button>
+      <button class="btn-primary" id="btn-share-app">📤 다른 앱으로 공유</button>
+      <button class="btn-ghost" id="btn-share-pdf">🖨 PDF로 저장하기</button>
+      <button class="btn-ghost" id="btn-share-thumb">🖼 공유 썸네일 변경하기</button>
+      <div class="thumb-picker hidden" id="thumb-picker">
+        <button class="thumb-opt" data-thumb="mascot"><img src="images/mascot-og.jpg" alt="마스코트 썸네일"><span>해몽이 마스코트</span></button>
+        <button class="thumb-opt" data-thumb="default"><img src="images/og-default.jpg" alt="기본 카드 썸네일"><span>기본 카드</span></button>
+        <p class="thumb-note">카카오톡 미리보기는 링크마다 고정된 이미지로 보여요. 여기서 고른 썸네일로 새 링크가 복사돼요. 결과마다 다른 썸네일은 아직 없어요 — 결과별 이미지 57장을 더 만들면 가능해요.</p>
+      </div>
+      <button class="btn-ghost share-danger" id="btn-share-delete">🗑 공유 링크 삭제하기</button>
+      <p class="share-note hidden" id="share-delete-note">이 기기에 저장된 이 결과의 공유 기록을 삭제했어요. 이미 친구에게 보낸 링크는 그대로 열려요 — 공유 기록만 지운 거예요.</p>
+      <button class="close-btn" id="share-close">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<footer class="site" style="max-width:560px;margin:0 auto;padding:20px 18px 48px">
+  <div class="links">
+    <a href="https://whatami.kr/">테스트 홈</a>
+    <a href="https://whatami.kr/about.html">사이트 소개</a>
+    <a href="https://whatami.kr/privacy.html">개인정보처리방침</a>
+      <a href="https://whatami.kr/terms.html">이용약관</a>
+      <a href="https://whatami.kr/contact.html">문의하기</a>
+  </div>
+  <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
+  <p>© 2026 whatami.kr</p>
+</footer>
+
+<script>
+var QUESTIONS = [
+  {k:"꿈의 선명도", q:"너의 꿈, 지금 얼마나 구체적이야?", sub:"솔직하게 골라봐", a:{t:"하고 싶은 일이 딱 정해져 있어. 어떤 모습으로 살고 싶은지 그려져", v:2}, b:{t:"막연히 '뭔가 되고 싶다'는 생각만 있어", v:1}},
+  {k:"매일의 노력", q:"꿈을 위해 요즘 매일 하는 게 있어?", sub:"작은 것도 괜찮아", a:{t:"매일 조금이라도 해. 공부든 연습이든, 하루도 안 빼먹으려고 해", v:2}, b:{t:"마음은 있는데 자꾸 내일로 미뤄져", v:1}},
+  {k:"포기하고 싶을 때", q:"너무 힘들어서 포기하고 싶어질 때 너는?", sub:"가장 가까운 반응은?", a:{t:"쉬는 건 쉬어도 포기는 안 해. 다음 날 다시 해", v:2}, b:{t:"그만두고 싶다는 생각이 자주 들어. 한 번 놓으면 다시 잡기 힘들어", v:1}},
+  {k:"주변의 반대", q:"'그건 안 될 거야'라는 말을 들으면?", sub:"솔직한 반응을 골라봐", a:{t:"오히려 더 해보고 싶어져. 내 꿈은 내가 제일 잘 알아", v:2}, b:{t:"흔들려. 혹시 정말 안 되는 건 아닐까 걱정돼", v:1}},
+  {k:"계획 세우기", q:"꿈을 이루기 위해 계획을 세워본 적 있어?", sub:"공부 계획도 포함!", a:{t:"올해·이번 달·이번 주 목표를 나눠서 적어두고 체크해", v:2}, b:{t:"계획은 세워도 며칠 못 가. 그냥 그날그날 해", v:1}},
+  {k:"작은 성공", q:"작은 목표를 정하고 이뤄본 경험이 있어?", sub:"시험, 대회, 연습 뭐든 좋아", a:{t:"있어! 작은 목표를 이뤄본 맛을 알아서 계속 도전해", v:2}, b:{t:"거의 없어. 목표를 세워도 중간에 흐지부지돼", v:1}},
+  {k:"시간 사용", q:"자유 시간에 주로 뭐 해?", sub:"하루를 돌아봐봐", a:{t:"꿈이랑 관련된 걸 찾아봐. 영상도 보고 연습도 하고", v:2}, b:{t:"폰 보다가 하루가 가. 꿈 생각은 나중에…", v:1}},
+  {k:"배우는 자세", q:"꿈에 대해 잘 아는 사람을 만나면?", sub:"선생님, 선배, 유튜버 누구든", a:{t:"궁금한 걸 마구 물어보고 배우려고 해", v:2}, b:{t:"신기하긴 한데 그냥 지나쳐", v:1}},
+  {k:"실패했을 때", q:"시험이나 대회에서 떨어졌을 때 너는?", sub:"마음이 어떤지 솔직하게", a:{t:"아쉽지만 뭐가 부족했는지 정리하고 다음을 준비해", v:2}, b:{t:"며칠은 아무것도 하기 싫어. 나랑 안 맞는 건가 싶어", v:1}},
+  {k:"꿈 이야기", q:"친구들 앞에서 내 꿈을 말할 수 있어?", sub:"부끄러움 말고 솔직하게", a:{t:"당당하게 말해. 내 꿈이 자랑스러워", v:2}, b:{t:"웃길까 봐 잘 안 말해. 마음속에만 간직해", v:1}},
+  {k:"꾸준함", q:"한 가지를 오래 해본 적 있어?", sub:"취미, 운동, 악기 뭐든", a:{t:"몇 년째 꾸준히 하는 게 있어. 그게 내 자랑이야", v:2}, b:{t:"시작은 잘하는데 금방 질려서 그만두는 편이야", v:1}},
+  {k:"미래 상상", q:"10년 뒤 내 모습, 상상해본 적 있어?", sub:"눈 감고 떠올려봐", a:{t:"자주 상상해. 그 모습이 되면 어떤 기분일지까지 그려져", v:2}, b:{t:"10년 뒤는 너무 멀어서 상상이 안 돼", v:1}}
+];
+
+var RESULTS = {
+  D1:{nick:"꿈 향해 질주하는 스타",one:"꿈이 선명하고 매일 조금씩 움직이는 당신은 이미 꿈에 가까워요",desc:"꿈이 뭔지 분명히 알고, 그걸 위해 매일 조금씩 행동하는 타입이에요. 계획을 세우고, 작은 목표를 이뤄본 경험도 있어서 '하면 된다'는 감각을 몸으로 알고 있어요. 이런 사람은 꿈이 멀게 느껴져도 결국 도착해요. 지금 속도를 유지하면서 가끔은 쉬어가는 것도 잊지 마세요.",tags:["#꿈직진러","#매일조금씩","#실행력갑"],stats:[95,90,88,85],strong:"꿈을 향한 추진력",strongDesc:"꿈이 선명하고 행동으로 옮기는 속도가 빨라요",weak:"가끔은 쉬는 것도 필요",weakDesc:"달리다가 지치면 잠깐 멈추는 것도 실력이에요",report:{drive:"당신의 꿈 추진력은 최상위권이에요. 꿈을 '언젠가'가 아니라 '지금'으로 가져오는 사람이에요. 하고 싶은 게 생기면 바로 찾아보고, 연습하고, 계획하는 습관이 몸에 배어 있어요. 이 추진력만 유지하면 꿈은 시간문제예요.",strength:"가장 큰 강점은 꿈을 구체적으로 그린다는 거예요. 막연한 소망이 아니라 어떤 모습으로 살고 싶은지, 무엇을 해야 하는지까지 알고 있어요. 그래서 남들이 헤맬 때 당신은 방향을 잃지 않아요.",weakfix:"보완할 점이 있다면 '쉬는 법'이에요. 꿈을 향해 달리다 보면 지치는 순간이 오는데, 그때 무리하면 오래 못 가요. 하루 30분이라도 나를 위한 시간을 정해두면 추진력이 더 오래 유지돼요.",routine:"꿈에 가까워지는 루틴: ① 아침에 오늘 할 일 3가지만 적기 ② 꿈 관련 활동 매일 30분 확보하기 ③ 일주일에 한 번 진짜 잘한 일 스스로 칭찬하기. 거창한 계획보다 이 3가지를 3개월만 이어가면 확실히 달라져요.",advice:"당신은 이미 꿈을 향해 달리고 있어요. 속도가 느려 보여도 멈추지 않는 한 도착해요. 오늘도 작은 한 걸음, 그게 꿈이에요."},premium:{p1t:"6. 질주형의 단계별 플랜",p1b:"꿈을 향해 이미 달리고 있는 너는 속도가 무기야. 그런데 빨리 달리는 사람일수록 어디로 달리는지 방향을 자주 확인해야 해. 1단계는 “목표 구체화”야. “유명해지고 싶어”가 아니라 “2년 안에 이 대회에 나가서 이 상을 받겠다”처럼 날짜와 숫자가 들어간 목표로 바꿔봐. 2단계는 “실력 쌓기”야. 매일 하는 연습 시간을 정해두고, 그 시간만큼은 누구도 방해하지 못하게 지켜봐. 3단계는 “무대에 서기”야. 작은 무대라도 좋아. 학교 발표, 동아리 공연, 공모전처럼 남들 앞에 서는 경험을 쌓는 거야. 4단계는 “피드백 받기”야. 실력이 늘었다는 걸 확인하려면 누군가의 눈이 필요해. 선생님이나 선배에게 “솔직하게 평가해주세요”라고 물어봐. 각 단계마다 “끝났다”는 표시를 해두면 성취감이 쌓여. 체크리스트에 하나씩 줄을 긋는 것만으로도 다음 단계로 갈 힘이 생겨. 계획이 어긋나도 괜찮아. 질주형은 잠깐 멈추는 게 아니라 속도를 조절하는 거야. 멈춘 게 아니라 쉬는 거라는 걸 기억해. 오늘 할 일은 하나야. 네 꿈을 날짜와 숫자가 들어간 목표 문장 하나로 적어보는 것. 그 문장이 네 다음 1년의 나침반이 될 거야.",p2t:"7. 오래 달리는 힘, 쉬는 법",p2b:"오래 달리는 힘은 “쉬는 법”에서 나와. 질주형은 쉬는 걸 게으름이라고 착각하기 쉬운데, 사실은 그 반대야. 쉬지 않고 달리면 어느 순간 엔진이 멈춰버려. 일주일에 하루는 “완전히 쉬는 날”로 정해둬. 그날은 꿈과 관련된 걸 아예 내려놓고, 좋아하는 걸 하면서 머리를 식히는 거야. 잠도 실력의 일부야. 잠을 줄여서 연습하면 다음 날 집중력이 떨어져서 결국 손해야. 그리고 매일의 연습은 “짧고 굵게”가 좋아. 3시간을 억지로 채우기보다 1시간을 온전히 집중하는 게 실력이 더 빨리 늘어. 지칠 때는 연습량을 줄이는 게 아니라 연습 방식을 바꿔봐. 같은 연습을 다른 방식으로 하면 새로움이 생겨. 슬럼프가 와도 괜찮아. 속도를 줄여서라도 계속 이어가면, 꿈은 매일의 작은 실천이 쌓여서 만드는 결과야. 오늘 밤은 일찍 자. 특히 시험이나 발표를 앞둔 주에는 연습량을 줄이고 컨디션 관리에 집중하는 게, 질주형이 가장 자주 놓치는 부분이야. 무리해서 달린 뒤 찾아오는 번아웃은 회복하는 데 몇 주가 걸리니까, 미리 쉬는 게 훨씬 이득이야. 내일의 네가 고마워할 거야.",p3t:"8. 함께 달리는 사람들",p3b:"함께 달리는 사람들은 질주형에게 꼭 필요해. 혼자 달리면 빠르지만, 함께 달리면 멀리 가거든. 첫 번째로 곁에 둘 사람은 “네 꿈을 응원하는 사람”이야. 부모님이나 친구 중에 네 꿈을 진심으로 믿어주는 사람이 있다면, 힘들 때 그 사람한테 말해봐. “요즘 지쳐요”라는 말 한마디가 다시 달릴 힘이 돼. 두 번째는 “같은 꿈을 꾸는 동료”야. 동아리나 학원에서 같은 방향으로 가는 친구를 만나봐. 서로의 연습을 봐주고, 정보를 나누면 혼자서는 못 보는 길이 보여. 세 번째는 “네 실력을 냉정하게 평가해줄 어른”이야. 선생님이나 선배처럼 네 부족한 부분을 솔직하게 말해주는 사람이 필요해. 칭찬만 듣고 있으면 실력이 늘지 않거든. 그리고 가끔은 “꿈과 상관없는 친구”도 필요해. 꿈 얘기 말고 그냥 웃고 떠들 수 있는 친구가 있어야 마음이 쉬어. 그리고 네가 힘들 때 연락할 수 있는 “비상 연락망”을 미리 정해두는 것도 좋아. 지쳤을 때 누구한테 말할지 정해두면, 흔들리는 순간에 혼자 끙끙대지 않게 돼. 네가 달리는 동안, 곁에 있는 사람들이 너를 멀리 데려다줄 거야."}},
+  D2:{nick:"꿈을 향해 걷는 도전자",one:"꿈이 있고 노력도 하는 당신, 가능성이 충분히 열려 있어요",desc:"꿈이 있고, 노력하려는 마음도 있는 타입이에요. 가끔은 미루거나 흔들리기도 하지만, 중요한 순간에는 다시 잡는 힘이 있어요. 지금보다 조금만 더 꾸준해지면 꿈이 훨씬 가까워져요. 당신의 가능성은 이미 충분해요.",tags:["#꿈도전자","#가능성충분","#조금만더"],stats:[78,74,70,76],strong:"흔들려도 다시 잡는 힘",strongDesc:"포기하고 싶을 때도 결국 다시 시작해요",weak:"꾸준함이 조금 아쉬워",weakDesc:"작은 루틴 하나만 정착시키면 달라져요",report:{drive:"당신의 꿈 추진력은 좋은 편이에요. 꿈을 향해 움직이는 힘이 분명히 있어요. 다만 매일 같은 속도로 가기보다, 기분에 따라 속도가 달라지는 편이에요. 추진력을 '매일 조금씩'으로 바꾸면 꿈이 훨씬 빨리 다가와요.",strength:"가장 큰 강점은 회복력이에요. 힘들어도, 실패해도, 결국 다시 시작하는 사람이에요. 이 끈기가 꿈을 이루는 사람들의 공통점이에요. 포기하지 않는다는 것 자체가 이미 큰 재능이에요.",weakfix:"보완할 점은 꾸준함이에요. 큰 목표보다 '매일 20분' 같은 작은 약속부터 지켜보세요. 작은 성공이 쌓이면 자신감이 생기고, 자신감이 생기면 더 오래 달릴 수 있어요.",routine:"꿈에 가까워지는 루틴: ① 매일 같은 시간에 꿈 관련 활동 20분 하기 ② 달력에 한 날만 표시하고 끊기지 않게 이어가기 ③ 친구나 가족에게 꿈을 말하고 응원받기. 3주만 이어가면 습관이 돼요.",advice:"꿈은 재능이 아니라 끈기로 이뤄져요. 당신은 이미 포기하지 않는 사람이에요. 오늘 20분만 해보세요. 그게 내일의 당신을 바꿔요."},premium:{p1t:"6. 도전자형의 단계별 플랜",p1b:"도전자형인 너는 “한 번 해보자”는 마음이 가장 큰 무기야. 그런데 도전은 무작정 뛰어드는 게 아니라 단계를 밟는 거야. 1단계는 “작게 시작하기”야. 꿈이 커 보여도, 오늘 할 수 있는 가장 작은 행동부터 찾아봐. 예를 들어 정보를 찾아보거나, 필요한 물건을 준비하거나, 하루 30분만 연습하는 거야. 2단계는 “기록하기”야. 매일 한 일을 세 줄만 적어봐. 한 줄씩 쌓이는 기록이 “나는 하고 있다”는 증거가 돼. 3단계는 “작은 성공 만들기”야. 큰 목표 말고, 일주일 안에 이룰 수 있는 작은 목표를 세워봐. 작은 성공이 쌓이면 자신감이 생겨. 4단계는 “도움 요청하기”야. 혼자서 다 하려고 하지 마. 선생님이나 선배에게 “이거 어떻게 해요?”라고 물어보는 건 약한 게 아니라 똑똑한 거야. 계획이 어긋나도 괜찮아. 도전자는 실패를 두려워하지 않으니까. 오늘 할 일은 하나야. 네 꿈을 위해 오늘 할 수 있는 가장 작은 행동 하나를 정하는 것. 도전할 때는 “완벽한 준비”를 기다리지 않는 게 중요해. 준비가 다 될 때까지 기다리면 시작은 영원히 미뤄지거든. 70%만 준비됐어도 일단 시작하면, 나머지 30%는 달리면서 채워져. 그 작은 행동이 도전의 시작이야.",p2t:"7. 꾸준함이 아쉬울 때, 작은 약속부터",p2b:"꾸준함이 아쉬운 너에게 필요한 건 “작은 약속”이야. “매일 3시간” 같은 큰 약속은 3일 만에 무너지기 쉬워. 대신 “매일 10분”처럼 작게 약속해봐. 10분은 실패하기 어려울 만큼 작거든. 그리고 약속은 “시간”이 아니라 “행동”으로 정하는 게 좋아. “7시에 공부하기”보다 “밥 먹고 바로 책상 앉기”처럼, 이미 하는 일에 붙이면 훨씬 지켜지기 쉬워. 약속을 지키면 스스로에게 작은 보상을 줘봐. 좋아하는 간식 하나, 좋아하는 영상 하나. 보상이 있으면 내일도 하고 싶어져. 만약 하루를 빼먹어도 괜찮아. “어제 못했으니까 오늘은 두 배”가 아니라 “오늘만 다시 하면 돼”라는 마음으로 돌아오면 돼. 꾸준함은 한 번도 안 빼먹는 게 아니라, 빼먹어도 돌아오는 힘이야. 일주일에 한 번은 이번 주에 지킨 약속을 세어봐. 하나라도 지켰다면 그건 분명한 성장이야. 약속을 지킨 날은 달력에 표시해두면 성취감이 눈에 보여. 일주일, 한 달이 표시로 가득 차면 “나는 꾸준한 사람이구나” 하는 믿음이 생겨. 그 믿음이 다음 달의 꾸준함을 만들어. 오늘, 딱 10분만 약속해봐.",p3t:"8. 흔들릴 때 곁에 둘 사람들",p3b:"흔들릴 때 곁에 둘 사람은 세 종류야. 첫 번째는 “네 도전을 응원하는 사람”이야. 부모님이나 친구 중에 네 꿈을 진심으로 믿어주는 사람이 있다면, 흔들릴 때 그 사람한테 말해봐. “요즘 잘 안 돼요”라는 말 한마디가 다시 일어설 힘이 돼. 두 번째는 “같은 꿈을 꾸는 동료”야. 동아리나 학원에서 같은 방향으로 가는 친구를 만나봐. 서로의 고민을 나누면 “나만 힘든 게 아니구나” 하고 위로가 돼. 세 번째는 “네 실력을 냉정하게 평가해줄 어른”이야. 선생님이나 선배처럼 네 부족한 부분을 솔직하게 말해주는 사람이 필요해. 칭찬만 듣고 있으면 실력이 늘지 않거든. 그리고 가끔은 “꿈과 상관없는 친구”도 필요해. 꿈 얘기 말고 그냥 웃고 떠들 수 있는 친구가 있어야 마음이 쉬어. 흔들릴 때 곁에 있는 사람들이 너를 다시 세워줄 거야. 혼자 버티지 마. 흔들릴 때는 “왜 시작했는지”를 적은 메모를 다시 읽어보는 것도 도움이 돼. 처음의 마음이 적힌 메모는, 지친 너를 다시 일으키는 가장 짧은 처방이야. 말하는 것만으로도 마음이 가벼워져."}},
+  D3:{nick:"아직 시동 거는 중",one:"꿈은 있는데 아직 발걸음이 가벼워요. 작은 루틴부터 시작해봐요",desc:"꿈은 마음속에 있지만, 행동으로 옮기는 게 아직 서툰 타입이에요. 계획은 세우는데 며칠 못 가고, 자유 시간은 흘려보내기 쉬워요. 그렇다고 꿈이 없는 건 아니에요. 시동만 걸리면 당신도 충분히 달릴 수 있어요. 작게 시작하는 게 답이에요.",tags:["#시동거는중","#작게시작","#꿈은있어"],stats:[58,52,55,60],strong:"꿈을 꾸는 마음",strongDesc:"꿈이 있다는 것 자체가 시작이에요",weak:"행동으로 옮기기 어려움",weakDesc:"거창한 계획보다 오늘 10분이 먼저예요",report:{drive:"당신의 꿈 추진력은 아직 시동 단계예요. 꿈에 대한 마음은 있지만, 그 마음을 행동으로 바꾸는 연습이 필요해요. 추진력은 타고나는 게 아니라 '작은 성공'을 반복하면서 길러져요. 지금은 그 연습을 시작할 때예요.",strength:"가장 큰 강점은 꿈을 아직 놓지 않았다는 거예요. 마음속에 꿈이 살아 있다는 것, 그 자체가 출발선이에요. 많은 사람이 꿈을 잊고 사는데, 당신은 아직 꿈꾸고 있어요. 그 마음을 소중히 여겨주세요.",weakfix:"보완할 점은 '시작'이에요. 거창하게 시작하려다 미루게 되거든요. 오늘 10분만 해보세요. 10분이 별거 아닌 것 같지만, 10분이 모이면 1시간이 되고, 1시간이 모이면 실력이 돼요.",routine:"꿈에 가까워지는 루틴: ① 매일 10분, 꿈 관련 일 한 가지만 하기 ② 하기 싫은 날은 5분만 하기(그래도 한 거예요) ③ 한 달 뒤 '내가 한 것' 목록을 보고 스스로 칭찬하기. 작게 시작하면 오래 가요.",advice:"꿈은 크게 시작하는 게 아니라 작게 시작해서 크게 되는 거예요. 오늘 10분, 그거면 충분해요. 시동이 걸리면 당신도 달릴 수 있어요."},premium:{p1t:"6. 시동형의 단계별 플랜",p1b:"시동이 어려운 너는 “시작” 자체가 가장 큰 산이야. 그런데 시작은 거창할 필요가 없어. 1단계는 “준비만 하기”야. 꿈을 위해 필요한 물건을 준비하거나, 정보를 찾아보는 것만으로도 시작이야. 책상 정리, 필요한 앱 설치, 궁금한 것 검색. 준비만 해도 마음이 움직이기 시작해. 2단계는 “5분만 해보기”야. “5분만 하고 그만둘래”라고 정해두면 시작이 훨씬 쉬워져. 신기하게도 5분이 지나면 계속하게 되는 경우가 많아. 3단계는 “매일 같은 시간에 하기”야. 시작 시간을 고정하면 몸이 알아서 움직이기 시작해. 예를 들어 밥 먹고 바로 10분, 자기 전에 10분처럼. 4단계는 “기록하기”야. 매일 한 일을 세 줄만 적어봐. 한 줄씩 쌓이는 기록이 “나는 하고 있다”는 증거가 돼. 계획이 어긋나도 괜찮아. 시동이 걸리기까지 시간이 걸리는 건 당연해. 오늘 할 일은 하나야. 5분만 시작해보는 것. 시동이 안 걸릴 때는 “장소”를 바꿔보는 것도 방법이야. 책상이 싫으면 카페로, 카페가 싫으면 도서관으로. 장소가 바뀌면 기분도 바뀌어서, 시작이 한결 쉬워져. 그 5분이 네 꿈의 시동이 될 거야.",p2t:"7. 시작이 어려운 너를 위한 꾸준함",p2b:"시작이 어려운 너에게 꾸준함은 “작은 약속”에서 시작돼. “매일 3시간” 같은 큰 약속은 시작하기도 전에 무거워져. 대신 “매일 10분”처럼 작게 약속해봐. 10분은 실패하기 어려울 만큼 작거든. 그리고 약속은 “시간”이 아니라 “행동”으로 정하는 게 좋아. “7시에 공부하기”보다 “밥 먹고 바로 책상 앉기”처럼, 이미 하는 일에 붙이면 훨씬 지켜지기 쉬워. 약속을 지키면 스스로에게 작은 보상을 줘봐. 좋아하는 간식 하나, 좋아하는 영상 하나. 보상이 있으면 내일도 하고 싶어져. 만약 하루를 빼먹어도 괜찮아. “어제 못했으니까 오늘은 두 배”가 아니라 “오늘만 다시 하면 돼”라는 마음으로 돌아오면 돼. 꾸준함은 한 번도 안 빼먹는 게 아니라, 빼먹어도 돌아오는 힘이야. 일주일에 한 번은 이번 주에 지킨 약속을 세어봐. 하나라도 지켰다면 그건 분명한 성장이야. 시작이 어려운 날은 “5분 타이머”를 쓰는 게 좋아. 타이머가 울릴 때까지만 한다고 정하면, 부담이 확 줄어들어. 5분이 지나면 대부분 계속하게 되니까, 시작의 문턱을 낮추는 게 핵심이야. 오늘, 딱 10분만 약속해봐.",p3t:"8. 시동을 걸어줄 사람들",p3b:"시동을 걸어줄 사람은 세 종류야. 첫 번째는 “너를 움직이게 하는 사람”이야. 같이 하자고 말해주는 친구, “오늘 같이 연습할래?”라고 먼저 연락하는 동료가 있다면 그 사람이 네 시동이야. 두 번째는 “네 시작을 응원하는 사람”이야. 부모님이나 선생님 중에 네 작은 시작을 알아봐주는 사람이 있다면, 그 사람한테 “오늘 10분 했어요”라고 말해봐. 알아봐주는 사람이 있으면 내일도 하고 싶어져. 세 번째는 “같은 고민을 하는 동료”야. 시작이 어려운 건 너만 그런 게 아니야. 동아리나 학원에서 같은 고민을 하는 친구를 만나면 “나만 그런 게 아니구나” 하고 위로가 돼. 그리고 가끔은 “꿈과 상관없는 친구”도 필요해. 꿈 얘기 말고 그냥 웃고 떠들 수 있는 친구가 있어야 마음이 쉬어. 시동이 걸릴 때까지, 곁에 있는 사람들이 너를 밀어줄 거야. 혼자 끙끙대지 마. 시동을 걸어줄 사람한테는 “같이 하자”고 먼저 말해보는 게 좋아. 혼자 시작하기 어려울 때는, 누군가와 약속을 잡으면 그 약속이 시동이 돼. 약속 시간에 맞춰 움직이다 보면 어느새 하고 있는 네 모습을 발견하게 될 거야. 말하는 것만으로도 마음이 가벼워져."}},
+  D4:{nick:"꿈 지도 다시 그리는 중",one:"꿈이 흐릿한 건 실패가 아니에요. 지금은 나를 알아갈 시간이에요",desc:"꿈이 뭔지 잘 모르겠거나, 예전 꿈이 식어버린 타입이에요. 그래서 점수가 낮게 나왔을 뿐, 당신에게 가능성이 없는 게 아니에요. 꿈이 흐릿할 때는 무작정 달리기보다 나를 알아가는 시간이 먼저예요. 좋아하는 것, 잘하는 것, 해보고 싶은 것을 하나씩 적어보세요.",tags:["#꿈찾기중","#나를알아가는중","#괜찮아"],stats:[42,40,38,55],strong:"솔직하게 나를 보는 용기",strongDesc:"모른다고 말할 수 있는 게 진짜 시작이에요",weak:"꿈이 아직 흐릿함",weakDesc:"좋아하는 것을 하나씩 적어보는 것부터",report:{drive:"당신의 꿈 추진력은 지금 잠시 멈춘 상태예요. 꿈이 흐릿하면 추진력이 나올 수 없어요. 그건 의지가 약해서가 아니라, 방향이 안 보여서예요. 지금 당신에게 필요한 건 노력이 아니라 '탐색'이에요.",strength:"가장 큰 강점은 솔직함이에요. 꿈이 없다고, 모르겠다고 솔직하게 말할 수 있는 사람은 오히려 빨리 꿈을 찾아요. 남의 꿈을 따라가지 않고 내 꿈을 찾으려는 마음, 그게 가장 중요해요.",weakfix:"보완할 점이 있다면 '경험의 폭'이에요. 꿈은 책상에서만 찾을 수 없어요. 관심 가는 동아리, 봉사, 알바, 취미 — 뭐든 해보세요. 해보다 보면 '이건 아니다'와 '이거 재밌다'가 선명해져요.",routine:"꿈에 가까워지는 루틴: ① 일주일에 한 번, 좋아하는 것·잘하는 것·해보고 싶은 것 3줄씩 적기 ② 관심 가는 활동을 한 달에 하나씩 해보기 ③ '이건 내 꿈이 아니다'를 알아차리는 것도 성과로 여기기. 꿈 찾기도 꿈을 이루는 과정이에요.",advice:"꿈이 없다고 조급해하지 마세요. 꿈을 찾는 시간도 꿈을 이루는 시간이에요. 오늘 좋아하는 것 하나만 적어보세요. 그게 당신 꿈 지도의 첫 번째 점이에요."},premium:{p1t:"6. 꿈을 찾는 사람의 단계별 플랜",p1b:"꿈이 아직 흐릿한 너는 “찾는 중”이라는 게 잘못이 아니야. 꿈이 없는 게 아니라, 아직 못 찾은 거야. 1단계는 “좋아하는 것 모으기”야. 좋아하는 과목, 좋아하는 시간, 좋아하는 사람을 적어봐. 좋아하는 게 모이면 그 안에 꿈의 힌트가 숨어 있어. 2단계는 “작게 해보기”야. 관심 가는 걸 하나 골라서 일주일만 해보는 거야. 동아리, 봉사, 알바, 취미. 해보지 않으면 좋아하는지 알 수 없거든. 3단계는 “사람 만나기”야. 어른들이 하는 일을 물어보거나, 직업체험에 가보는 거야. 일하는 어른의 얘기를 들으면 “나도 저렇게 살고 싶다”는 마음이 생길 수 있어. 4단계는 “기록하기”야. 해본 것 중에 뭐가 재미있었는지, 뭐가 지루했는지 적어봐. 기록이 쌓이면 네가 뭘 좋아하는지 보이기 시작해. 꿈은 찾는 게 아니라 만나는 거야. 여러 가지를 만나다 보면 어느 순간 “이거다” 싶은 게 와. 오늘 할 일은 하나야. 좋아하는 것 3개만 적어보는 것. 꿈을 찾을 때는 “싫은 것”도 힌트가 돼. 뭘 싫어하는지 알면, 뭘 좋아하는지도 조금씩 보이기 시작하거든. 싫은 과목, 싫은 시간, 싫은 상황을 적어보는 것도 꿈 찾기의 한 방법이야. 그 3개가 네 꿈의 출발점이 될 거야.",p2t:"7. 꿈이 흐릿할 때 꾸준함을 지키는 법",p2b:"꿈이 흐릿할 때 꾸준함을 지키는 방법은 “작은 약속”이야. 꿈이 없어도 매일 할 수 있는 건 있거든. “매일 10분 책 읽기”처럼, 꿈과 상관없는 작은 약속이라도 좋아. 약속을 지키는 힘이 쌓이면, 꿈이 생겼을 때 그 힘을 쓸 수 있어. 그리고 약속은 “시간”이 아니라 “행동”으로 정하는 게 좋아. “7시에 공부하기”보다 “밥 먹고 바로 책상 앉기”처럼, 이미 하는 일에 붙이면 훨씬 지켜지기 쉬워. 약속을 지키면 스스로에게 작은 보상을 줘봐. 좋아하는 간식 하나, 좋아하는 영상 하나. 보상이 있으면 내일도 하고 싶어져. 만약 하루를 빼먹어도 괜찮아. “어제 못했으니까 오늘은 두 배”가 아니라 “오늘만 다시 하면 돼”라는 마음으로 돌아오면 돼. 꾸준함은 한 번도 안 빼먹는 게 아니라, 빼먹어도 돌아오는 힘이야. 꿈이 흐릿해도 괜찮아. 꿈이 없어도 “매일 하는 작은 일”이 있으면 마음이 안정돼. 매일 10분 책 읽기, 매일 한 줄 일기처럼, 꿈과 상관없는 루틴이 오히려 꿈이 생겼을 때 쓸 힘이 돼. 매일 조금씩 움직이면, 꿈은 어느 순간 너를 찾아올 거야.",p3t:"8. 꿈을 찾을 때 곁에 둘 사람들",p3b:"꿈을 찾을 때 곁에 둘 사람은 세 종류야. 첫 번째는 “여러 가지 경험을 권하는 사람”이야. 부모님이나 선생님 중에 “이것도 해보고 저것도 해봐”라고 말해주는 사람이 있다면, 그 말에 귀 기울여봐. 해보지 않으면 좋아하는지 알 수 없거든. 두 번째는 “일하는 어른”이야. 어른들이 하는 일을 물어보거나, 직업체험에 가보는 거야. 일하는 어른의 얘기를 들으면 “나도 저렇게 살고 싶다”는 마음이 생길 수 있어. 세 번째는 “네 얘기를 들어주는 친구”야. 꿈이 없다고 해서 초조해하지 마. 친구랑 “나는 뭐가 좋을까?”라고 얘기하는 것만으로도 힌트가 생겨. 그리고 가끔은 “꿈 얘기 안 하는 친구”도 필요해. 꿈 얘기 말고 그냥 웃고 떠들 수 있는 친구가 있어야 마음이 쉬어. 꿈은 찾는 게 아니라 만나는 거야. 여러 사람을 만나다 보면 어느 순간 “이거다” 싶은 게 와. 꿈을 찾을 때는 조급해하지 않는 게 가장 중요해. 남들은 다 정한 것 같아 보여도, 사실은 많은 친구들이 너처럼 찾고 있는 중이야. 너만 뒤처진 게 아니라는 걸 기억해. 곁에 있는 사람들이 너를 그 순간으로 데려다줄 거야."}}
+};
+
+var current = 0;
+var answers = [];
+var myKey = "";
+var myScore = 0;
+var adTimer = null;
+
+function showView(id){
+  var views = document.querySelectorAll('.view');
+  for(var i=0;i<views.length;i++) views[i].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  document.getElementById('q-count').textContent = (current+1) + " / " + QUESTIONS.length;
+  var pct = Math.round(((current+1)/QUESTIONS.length)*100);
+  document.getElementById('q-percent').textContent = pct + "%";
+  document.getElementById('progress-bar').style.width = pct + "%";
+  document.getElementById('q-kicker').textContent = q.k;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-sub').textContent = q.sub;
+  var box = document.getElementById('choices');
+  box.innerHTML = "";
+  var opts = [{label:"A", data:q.a},{label:"B", data:q.b}];
+  opts.forEach(function(opt){
+    var btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = '<span class="badge">'+opt.label+'</span><span></span>';
+    btn.querySelectorAll('span')[1].textContent = opt.data.t;
+    btn.addEventListener('click', function(){
+      answers[current] = opt.data.v;
+      if(current < QUESTIONS.length-1){ current++; renderQuestion(); }
+      else { finishQuiz(); }
+    });
+    box.appendChild(btn);
+  });
+  document.getElementById('btn-back').style.visibility = current===0 ? 'hidden' : 'visible';
+}
+
+function finishQuiz(){
+  showView('view-loading');
+  setTimeout(function(){
+    var total = 0;
+    answers.forEach(function(v){ total += v; });
+    myScore = total;
+    myKey = total>=22 ? 'D1' : total>=18 ? 'D2' : total>=14 ? 'D3' : 'D4';
+    renderResult();
+    showView('view-result');
+  }, 1400);
+}
+
+function renderResult(){
+  var r = RESULTS[myKey];
+  var pct = Math.round(myScore/24*100);
+  document.getElementById('r-type').textContent = pct + "%";
+  document.getElementById('r-nick').textContent = r.nick;
+  document.getElementById('r-one').textContent = r.one;
+  document.getElementById('r-desc').textContent = r.desc;
+  var tags = document.getElementById('r-tags'); tags.innerHTML = "";
+  r.tags.forEach(function(t){ var s=document.createElement('span'); s.textContent=t; tags.appendChild(s); });
+  var ids = ['s1','s2','s3','s4'];
+  for(var i=0;i<4;i++){
+    document.getElementById(ids[i]).style.width = r.stats[i] + "%";
+    document.getElementById(ids[i]+'-v').textContent = r.stats[i] + "점";
+  }
+  document.getElementById('r-best').textContent = r.strong;
+  document.getElementById('r-best-desc').textContent = r.strongDesc;
+  document.getElementById('r-worst').textContent = r.weak;
+  document.getElementById('r-worst-desc').textContent = r.weakDesc;
+  document.querySelectorAll('.blur-text').forEach(function(el){
+    el.textContent = r.report[el.getAttribute('data-key')];
+  });
+  document.querySelectorAll('[data-premium]').forEach(function(el){
+    el.textContent = r.premium[el.getAttribute('data-premium')];
+  });
+  document.getElementById('report').classList.remove('unlocked');
+  document.getElementById('lock-overlay').classList.remove('hidden');
+  document.getElementById('unlocked-banner').classList.add('hidden');
+  document.getElementById('premium-block').classList.add('hidden');
+  document.querySelector('#unlocked-banner p').textContent = '🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.';
+}
+
+function unlockReport(paid){
+  document.getElementById('report').classList.add('unlocked');
+  document.getElementById('lock-overlay').classList.add('hidden');
+  document.getElementById('unlocked-banner').classList.remove('hidden');
+  var bannerText = document.querySelector('#unlocked-banner p');
+  if(paid){
+    document.getElementById('premium-block').classList.remove('hidden');
+    bannerText.textContent = '💎 프리미엄 리포트가 열렸어요! 기본 5개 + 프리미엄 3개 섹션을 확인해보세요.';
+  } else {
+    document.getElementById('premium-block').classList.add('hidden');
+    bannerText.textContent = '🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.';
+  }
+  closeModal('modal-ad'); closeModal('modal-pay');
+  toast(paid ? '프리미엄 리포트가 열렸어요 💎' : '심층 리포트가 열렸어요 ✨');
+  document.getElementById('report').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+function startAd(){
+  closeModal('modal-pay');
+  openModal('modal-ad');
+  var sec = 15;
+  var bar = document.getElementById('ad-bar');
+  var count = document.getElementById('ad-count');
+  var closeBtn = document.getElementById('ad-close');
+  bar.style.transition = 'none'; bar.style.width = '0%';
+  closeBtn.disabled = true; closeBtn.style.opacity = '.45'; closeBtn.textContent = '광고 시청 중에는 닫을 수 없어요';
+  setTimeout(function(){ bar.style.transition = 'width 15s linear'; bar.style.width = '100%'; }, 50);
+  count.textContent = sec + '초 후 리포트가 열립니다';
+  if(adTimer) clearInterval(adTimer);
+  adTimer = setInterval(function(){
+    sec--;
+    if(sec > 0){ count.textContent = sec + '초 후 리포트가 열립니다'; }
+    else {
+      clearInterval(adTimer);
+      count.textContent = '광고 시청 완료!';
+      closeBtn.disabled = false; closeBtn.style.opacity = '1'; closeBtn.textContent = '닫고 리포트 보기';
+      unlockReport(false);
+    }
+  }, 1000);
+}
+
+document.getElementById('btn-start').addEventListener('click', function(){
+  current = 0; answers = [];
+  renderQuestion(); showView('view-quiz');
+});
+document.getElementById('btn-back').addEventListener('click', function(){
+  if(current>0){ current--; renderQuestion(); }
+});
+document.getElementById('btn-retry').addEventListener('click', function(){
+  current = 0; answers = []; showView('view-home');
+});
+document.getElementById('btn-share').addEventListener('click', function(){
+  var r = RESULTS[myKey];
+  var pct = Math.round(myScore/24*100);
+  var text = '내 꿈 이룰 확률은 ' + pct + '%! "' + r.nick + '" ✨\n' + r.one + '\n너도 테스트해봐!';
+  if(navigator.share){
+    navigator.share({title:'꿈을 이룰 수 있을까 테스트', text:text, url:location.href}).catch(function(){});
+  } else {
+    copyText(text);
+  }
+});
+document.getElementById('btn-copy').addEventListener('click', function(){
+  var r = RESULTS[myKey];
+  var pct = Math.round(myScore/24*100);
+  copyText('내 꿈 이룰 확률은 ' + pct + '%! "' + r.nick + '" ✨ ' + r.one);
+});
+function copyText(text){
+  text = text + '\n👉 ' + location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('결과가 복사됐어요! 친구에게 붙여넣어 공유해보세요'); }).catch(function(){ toast('복사에 실패했어요'); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('결과가 복사됐어요!'); }catch(e){ toast('복사에 실패했어요'); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById('btn-ad-unlock').addEventListener('click', startAd);
+document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
+document.getElementById('btn-pay-ad-alt').addEventListener('click', startAd);
+document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
+document.getElementById('ad-close').addEventListener('click', function(){ closeModal('modal-ad'); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.querySelectorAll('.modal-back').forEach(function(m){
+  m.addEventListener('click', function(e){ if(e.target===m && m.id==='modal-pay') closeModal(m.id); });
+});
+var SHARE_SLUG = 'dream';
+var SHARE_TEST_NAME = '꿈을 이룰 수 있을까 테스트';
+function shareCurrentKey(){ return myKey; }
+function sharePageUrl(){
+  var suf = shareThumbPref() === 'default' ? '-d' : '';
+  return 'https://whatami.kr/share/' + SHARE_SLUG + '-' + shareCurrentKey().toLowerCase() + suf + '.html';
+}
+function shareAppText(){
+  var r = RESULTS[shareCurrentKey()];
+  return '내 ' + SHARE_TEST_NAME + ' 결과는 "' + r.nick + '"! ' + r.one;
+}
+/* ===== 공유하기 모달 (saju-kid style) ===== */
+function shareThumbPref(){ try{ return localStorage.getItem('whatami_thumb') || 'mascot'; }catch(e){ return 'mascot'; } }
+function setShareThumbPref(v){ try{ localStorage.setItem('whatami_thumb', v); }catch(e){} }
+function shareThumbImg(v){ return v === 'default' ? 'images/og-default.jpg' : 'images/mascot-og.jpg'; }
+function shareRecord(action){
+  try{
+    var log = JSON.parse(localStorage.getItem('whatami_share_log') || '[]');
+    log.push({test: SHARE_SLUG, key: shareCurrentKey(), url: sharePageUrl(), action: action, ts: Date.now()});
+    localStorage.setItem('whatami_share_log', JSON.stringify(log.slice(-50)));
+  }catch(e){}
+}
+function updateSharePreview(){
+  var pref = shareThumbPref();
+  document.getElementById('share-thumb-img').src = shareThumbImg(pref);
+  document.getElementById('share-thumb-label').textContent = pref === 'default' ? '썸네일: 기본 카드' : '썸네일: 해몽이 마스코트';
+  document.querySelectorAll('#thumb-picker .thumb-opt').forEach(function(b){
+    b.classList.toggle('sel', b.getAttribute('data-thumb') === pref);
+  });
+}
+function openShareModal(){
+  updateSharePreview();
+  document.getElementById('share-link-text').textContent = sharePageUrl();
+  document.getElementById('thumb-picker').classList.add('hidden');
+  document.getElementById('share-delete-note').classList.add('hidden');
+  openModal('modal-share');
+}
+function copyShareLink(){
+  var url = sharePageUrl();
+  var done = function(){ shareRecord('copy'); toast('공유 링크를 복사했어요 🔗'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(function(){ toast('복사에 실패했어요'); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('복사에 실패했어요'); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById('btn-share-modal').addEventListener('click', openShareModal);
+document.getElementById('share-close').addEventListener('click', function(){ closeModal('modal-share'); });
+document.getElementById('modal-share').addEventListener('click', function(e){ if(e.target === this) closeModal('modal-share'); });
+document.getElementById('btn-share-copy').addEventListener('click', copyShareLink);
+document.getElementById('btn-share-app').addEventListener('click', function(){
+  var url = sharePageUrl();
+  if(navigator.share){
+    navigator.share({title: SHARE_TEST_NAME, text: shareAppText(), url: url}).then(function(){ shareRecord('app'); }).catch(function(){});
+  } else { copyShareLink(); }
+});
+document.getElementById('btn-share-pdf').addEventListener('click', function(){ window.print(); });
+document.getElementById('btn-share-thumb').addEventListener('click', function(){
+  document.getElementById('thumb-picker').classList.toggle('hidden');
+});
+document.querySelectorAll('#thumb-picker .thumb-opt').forEach(function(b){
+  b.addEventListener('click', function(){
+    setShareThumbPref(b.getAttribute('data-thumb'));
+    updateSharePreview();
+    document.getElementById('share-link-text').textContent = sharePageUrl();
+    toast(b.getAttribute('data-thumb') === 'default' ? '기본 카드 썸네일로 바꿨어요' : '마스코트 썸네일로 바꿨어요');
+  });
+});
+document.getElementById('btn-share-delete').addEventListener('click', function(){
+  try{
+    var log = JSON.parse(localStorage.getItem('whatami_share_log') || '[]');
+    var key = shareCurrentKey();
+    var kept = log.filter(function(x){ return !(x.test === SHARE_SLUG && x.key === key); });
+    localStorage.setItem('whatami_share_log', JSON.stringify(kept));
+  }catch(e){}
+  toast('이 결과의 공유 기록을 삭제했어요');
+  document.getElementById('share-delete-note').classList.remove('hidden');
+});
+/* 딥링크: 공유 링크(?r=)로 들어오면 해당 결과를 바로 보여주기 */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var rk = q.get('r');
+    if(rk && RESULTS[rk]){ myKey = rk; renderResult(); showView('view-result'); }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
