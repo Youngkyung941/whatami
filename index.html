@@ -1,0 +1,1078 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277321459300881" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JYW2H5B3SR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JYW2H5B3SR');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>MBTI 연애 테스트</title>
+<meta name="description" content="썸부터 연애까지, 실제 연애 상황 12문항으로 알아보는 MBTI 연애 유형 테스트. 16가지 연애 유형과 찰떡 궁합을 무료로 확인하세요." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="whatami.kr" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://whatami.kr/" />
+<meta property="og:title" content="MBTI 연애 테스트" />
+<meta property="og:description" content="썸부터 연애까지, 실제 연애 상황 12문항으로 알아보는 MBTI 연애 유형 테스트. 16가지 연애 유형과 찰떡 궁합을 무료로 확인하세요." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
+    --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
+    --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
+    --peach:#FFB199; --lav:#C9B8FF; --mint:#8ED8C3; --yellow:#FFD166;
+    --shadow:0 12px 32px rgba(232,67,95,.12);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1E191C; --bg2:#251F23; --card:#2B2429; --card2:#33292F;
+      --ink:#FFF3F1; --muted:#C9B8BC; --line:#45373D;
+      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#4A2E38;
+      --shadow:0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;min-height:48px}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
+  /* views */
+  .view{display:none}
+  .view.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.view.active{animation:none}}
+
+  /* HOME */
+  .hero{text-align:center;padding:18px 6px 8px}
+  .hearts{font-size:28px;letter-spacing:6px;margin-bottom:10px}
+  .hero h1{font-size:36px;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
+  .hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:420px}
+  .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 22px}
+  .meta-row span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+  .btn-primary{width:100%;border:none;background:var(--accent);color:#fff;font-size:18px;font-weight:800;border-radius:16px;padding:16px;box-shadow:0 10px 24px rgba(255,92,122,.35)}
+  .btn-primary:active{transform:scale(.99);background:var(--accent-dark)}
+  .btn-ghost{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;border-radius:16px;padding:14px}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:18px}
+  .how h3{margin:0 0 12px;font-size:15px}
+  .how ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+  .how li{margin:6px 0}
+  .how b{color:var(--ink)}
+  .types-preview{margin-top:18px}
+  .types-preview h3{font-size:15px;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{font-size:12.5px;font-weight:800;background:var(--card2);border:1px solid var(--line);padding:7px 10px;border-radius:999px}
+  .note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.6}
+
+  /* QUIZ */
+  .progress-wrap{margin:8px 0 18px}
+  .progress-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease;width:0%}
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 20px;box-shadow:var(--shadow)}
+  .q-num{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+  .q-text{font-size:21px;font-weight:800;line-height:1.4;letter-spacing:-.02em;margin:8px 0 6px}
+  .q-sub{font-size:14px;color:var(--muted);margin:0 0 18px}
+  .choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:10px;font-size:15.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .choice:active,.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .choice .badge{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:900}
+  .back-link{background:none;border:none;color:var(--muted);font-weight:700;font-size:14px;padding:12px 6px;min-height:44px}
+
+  /* LOADING */
+  .loading{text-align:center;padding:70px 20px}
+  .heart-pulse{font-size:52px;animation:pulse 1s ease infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+  @media (prefers-reduced-motion: reduce){.heart-pulse{animation:none}}
+  .loading h2{font-size:22px;margin:16px 0 6px}
+  .loading p{color:var(--muted);margin:0}
+
+  /* RESULT */
+  .result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+  .result-head{background:linear-gradient(135deg,#FFD9DE,#FFEEDB);padding:26px 22px 20px;text-align:center;color:#2B2326}
+  @media (prefers-color-scheme: dark){.result-head{background:linear-gradient(135deg,#5A3340,#4A3A2E);color:#FFF3F1}}
+  .result-head .label{font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.7}
+  .mbti-big{font-size:52px;font-weight:900;letter-spacing:.02em;line-height:1;margin:8px 0 4px}
+  .nickname{font-size:22px;font-weight:900}
+  .one-line{font-size:14.5px;opacity:.85;margin-top:6px}
+  .result-body{padding:20px 22px 22px}
+  .result-body p.desc{font-size:15.5px;margin:0 0 16px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+  .tags span{font-size:12.5px;font-weight:800;background:var(--card2);padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+  .stat{margin:12px 0}
+  .stat-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
+  .stat-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+  .stat-bar i{display:block;height:100%;border-radius:999px}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .match-box{border-radius:16px;padding:14px;border:1px solid var(--line)}
+  .match-box.good{background:#EAFBF4}
+  .match-box.bad{background:#FFF1F1}
+  @media (prefers-color-scheme: dark){.match-box.good{background:#1F3D33}.match-box.bad{background:#422A2A}}
+  .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
+  .match-box strong{display:block;font-size:18px;margin:2px 0}
+  .match-box p{font-size:12.5px;margin:0;color:var(--muted);line-height:1.5}
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .share-row button{border-radius:14px;font-weight:800;font-size:15px;padding:13px}
+  .btn-share{background:var(--ink);color:var(--bg);border:none}
+  .btn-copy{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+
+  /* LOCKED REPORT */
+  .report{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .report-head{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:center}
+  .report-head h3{margin:0;font-size:17px}
+  .price-badge{background:var(--accent);color:#fff;font-size:12px;font-weight:900;padding:5px 9px;border-radius:999px}
+  .locked-section{padding:14px 20px;border-top:1px dashed var(--line);position:relative}
+  .locked-section h4{margin:0 0 6px;font-size:15px}
+  .premium-block{border-top:1px dashed var(--line)}
+  .premium-head{padding:16px 20px 4px}
+  .premium-head h3{margin:0;font-size:16px;color:var(--accent-dark)}
+
+  .blur-text{color:transparent;text-shadow:0 0 9px rgba(120,110,115,.55);user-select:none;font-size:14px;line-height:1.7;margin:0}
+  .report.unlocked .blur-text{color:var(--ink);text-shadow:none;user-select:auto}
+  .report.unlocked #lock-overlay{display:none}
+  .lock-overlay{padding:18px 20px 20px;text-align:center;background:var(--card2);border-top:1px solid var(--line)}
+  .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+  .unlock-options{display:grid;gap:10px}
+  .btn-ad{background:#111827;color:#fff;border:none;border-radius:14px;font-weight:800;font-size:15px;padding:14px;display:flex;justify-content:center;gap:8px;align-items:center}
+  @media (prefers-color-scheme: dark){.btn-ad{background:#F3F4F6;color:#111827}}
+  .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
+  .free-tag{font-size:11px;background:var(--yellow);color:#5C4300;padding:2px 7px;border-radius:999px;font-weight:900}
+
+  /* MODALS */
+  .modal-back{position:fixed;inset:0;background:rgba(20,12,15,.55);display:none;place-items:end center;z-index:50;padding:0}
+  .modal-back.open{display:grid}
+  .sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 20px 28px;max-height:88vh;overflow:auto}
+  @media(min-width:640px){.modal-back{place-items:center;padding:20px}.sheet{border-radius:24px}}
+  .sheet h3{margin:0 0 8px;font-size:19px}
+  .sheet p{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .ad-box{background:#111827;color:#fff;border-radius:16px;padding:22px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .ad-box .ad-label{font-size:11px;letter-spacing:.12em;opacity:.6;font-weight:800}
+  .ad-box strong{font-size:20px;line-height:1.35}
+  .ad-box small{opacity:.75}
+  .ad-progress{height:8px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin-top:12px}
+  .ad-progress i{display:block;height:100%;background:#FFD166;width:0%}
+  .countdown{font-weight:900;font-size:14px;margin-top:10px}
+  .sheet .row{display:grid;gap:10px;margin-top:14px}
+  .close-btn{background:none;border:none;color:var(--muted);font-weight:800;width:100%;padding:12px}
+  .pay-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#111827;color:#fff;padding:12px 16px;border-radius:999px;font-size:14px;font-weight:700;display:none;z-index:80;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+  .toast.show{display:block}
+  .hidden{display:none !important}
+  .info{margin-top:26px;text-align:left}
+  .info h3{font-size:17px;margin:0 0 8px}
+  .info p{font-size:14.5px;color:var(--muted);margin:0 0 10px;line-height:1.7}
+  .info p b{color:var(--ink)}
+  .faq{margin-top:8px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:8px}
+  .faq summary{font-weight:800;font-size:14.5px;cursor:pointer}
+  .faq p{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.7}
+  footer.site{margin-top:34px;padding:20px 0 8px;border-top:1px solid var(--line);text-align:center}
+  footer.site .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  footer.site .links a{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-size:13.5px;font-weight:800;text-decoration:none;color:var(--ink)}
+  footer.site p{font-size:12.5px;color:var(--muted);margin:4px 0}
+  .more-tests{margin-top:26px;text-align:left}
+  .more-tests h3{font-size:17px;margin:0 0 10px}
+  .more-card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px;text-decoration:none;box-shadow:var(--shadow)}
+  .more-card .emoji{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px}
+  .more-card h4{margin:0 0 2px;font-size:15px}
+  .more-card p{margin:0;color:var(--muted);font-size:13px}
+  .more-card .go{margin-left:auto;color:var(--accent);font-weight:900;font-size:18px}
+  .more-card.soon{border-style:dashed}
+  .more-card.soon .tag-soon{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--card2);border:1px solid var(--line);padding:5px 9px;border-radius:999px;color:var(--muted)}
+  .more-group{font-size:14px;font-weight:900;color:var(--accent);margin:18px 0 2px}
+  .more-card.current{border-color:var(--accent)}
+  .more-card.current .tag-now{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-dark);padding:5px 9px;border-radius:999px}
+
+
+  /* MASCOT 해몽이 */
+  .mwhattae{text-align:center;margin:8px 0 2px}
+  .mwhattae img{width:120px;height:150px;object-fit:cover;object-position:50% 30%;border-radius:20px;border:3px solid var(--accent)}
+  .hero .mwhattae p{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--muted)}
+  .mwhattae-sm{text-align:center;margin:4px 0 10px}
+  .mwhattae-sm img{width:64px;height:80px;object-fit:cover;object-position:50% 30%;border-radius:14px;border:2px solid var(--accent)}
+
+  /* SHARE MODAL (saju-kid style) */
+  .share-mascot{text-align:center;margin-bottom:4px}
+  .share-mascot img{width:120px;height:150px;object-fit:cover;object-position:50% 28%;border-radius:20px;border:3px solid var(--accent)}
+  .share-preview{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+  .share-preview img{width:96px;height:64px;object-fit:cover;object-position:50% 30%;border-radius:10px;flex:none}
+  .share-preview-meta{display:grid;gap:4px;min-width:0}
+  .share-preview-meta b{font-size:14px}
+  .share-preview-meta span{font-size:12px;color:var(--muted);word-break:break-all}
+  .btn-share-modal{width:100%;margin-top:10px;padding:13px;border-radius:14px;border:1.5px solid var(--accent);background:var(--card);color:var(--accent-dark);font-weight:800;font-size:15px;cursor:pointer}
+  .thumb-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .thumb-picker.hidden{display:none}
+  .thumb-opt{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px;cursor:pointer;display:grid;gap:6px;font:inherit}
+  .thumb-opt img{width:100%;height:64px;object-fit:cover;object-position:50% 25%;border-radius:8px}
+  .thumb-opt span{font-size:13px;font-weight:800}
+  .thumb-opt.sel{border-color:var(--accent)}
+  .thumb-note{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+  .share-danger{color:#C0392B !important}
+  .share-note{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .share-note.hidden{display:none}
+  @media print{
+    body{background:#fff !important}
+    footer.site,.toast,#modal-share,#modal-ad,#modal-pay,.view:not(#view-result){display:none !important}
+    #view-result{display:block !important}
+    #view-result .report,#view-result .more-tests,#view-result .share-row,#view-result .btn-share-modal,#view-result .btn-ghost{display:none !important}
+    .result-card{box-shadow:none !important;border:1px solid #e5e5e5 !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hearts" aria-hidden="true">💗 💌 💗</div>
+      <div class="mwhattae"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"><p>안녕, 나는 해몽이야! 행운을 가져다줄게 🍀</p></div>
+      <h1>내 연애 스타일은<br><em>어떤 타입</em>일까?</h1>
+      <p>썸부터 연애까지, 실제 연애 상황으로 알아보는<br>나의 MBTI 연애 유형 테스트</p>
+      <div class="meta-row"><span>총 12문항</span><span>결과 16가지</span><span>궁합까지 확인</span></div>
+      <button class="btn-primary" id="btn-start">테스트 시작하기 →</button>
+      <p class="note">무료로 결과를 확인할 수 있어요.<br>상세 리포트는 광고를 보거나 990원으로 열 수 있어요.</p>
+    </div>
+
+    <div class="how">
+      <h3>이렇게 진행돼요</h3>
+      <ol>
+        <li><b>연애 상황 12개</b>에 솔직하게 답하기</li>
+        <li>내 <b>MBTI 연애 유형 + 별명</b> 바로 확인</li>
+        <li>결과를 <b>친구·썸남썸녀에게 공유</b>하고 궁합 비교하기</li>
+        <li>심층 리포트는 <b>광고 보고 무료</b> 또는 <b>990원</b>으로 열기</li>
+      </ol>
+    </div>
+
+    <div class="types-preview">
+      <h3>어떤 결과가 나올까?</h3>
+      <div class="chips">
+        <span>ENFP 불꽃 직진러</span><span>INFP 몽글 감성러</span><span>ENTP 밀당 천재</span>
+        <span>ISFJ 조용한 헌신러</span><span>INTJ 계획형 순정파</span><span>ESFP 분위기 메이커</span>
+        <span>ISTP 무심한 듯 챙기는 타입</span><span>ENFJ 다정 리더</span><span>+ 8가지 더</span>
+      </div>
+    </div>
+    <div class="info">
+      <h3>이 테스트는 어떤 테스트인가요?</h3>
+      <p>이 테스트는 <b>실제 연애 상황 12가지</b>에 답하면서 나의 연애 스타일을 알아보는 MBTI 기반 심리 테스트예요. 썸을 시작할 때 나는 어떻게 행동하는지, 연락이 뜸해지면 어떤 생각을 하는지, 싸웠을 때 어떻게 푸는지를 묻고, 그 답을 모아 <b>16가지 연애 유형</b> 중 하나를 알려줘요.</p>
+      <p>결과에서는 내 연애 유형의 별명과 특징, 연애할 때의 장점과 주의할 점, 그리고 <b>찰떡 궁합 유형</b>까지 확인할 수 있어요. 내 유형을 알면 썸 타는 상대나 연인의 행동을 이해하는 데도 도움이 돼요. 테스트는 <b>회원가입 없이 무료</b>로 할 수 있고, 기본 결과도 바로 무료로 볼 수 있어요.</p>
+      <p>단, 이 테스트는 재미로 보는 콘텐츠예요. MBTI는 성격의 한 단면일 뿐 절대적인 판정이 아니고, 의학이나 심리 진단이 아니에요. 결과를 가볍게 즐기고, 친구들과 이야기 나누는 용도로 활용해주세요.</p>
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>테스트는 정말 무료인가요?</summary>
+          <p>네, 테스트 응시와 기본 결과 확인은 전부 무료예요. 5가지 항목의 심층 리포트만 짧은 광고를 보거나 990원으로 열 수 있어요.</p>
+        </details>
+        <details>
+          <summary>회원가입이나 로그인이 필요한가요?</summary>
+          <p>아니요, 회원가입이나 로그인 없이 바로 테스트할 수 있어요. 답변이나 결과는 기기에만 저장돼요.</p>
+        </details>
+        <details>
+          <summary>결과는 정확한가요?</summary>
+          <p>이 테스트는 재미로 보는 심리 테스트예요. MBTI 유형을 바탕으로 연애 스타일을 풀어낸 것이고, 전문 심리 검사나 진단이 아니에요.</p>
+        </details>
+        <details>
+          <summary>결과를 친구에게 공유할 수 있나요?</summary>
+          <p>네, 결과 화면에서 복사 버튼으로 결과를 복사해 친구나 썸 타는 사람에게 공유할 수 있어요.</p>
+        </details>
+      </div>
+    </div>
+            <p style="text-align:center;margin:16px 0 0"><a href="https://whatami.kr/types.html" style="color:var(--accent);font-weight:800">💡 MBTI 연애 유형 16가지, 자세히 보기 →</a></p>
+    <div class="more-tests">
+      <h3>다른 테스트도 해보기</h3>
+      <a class="more-card" href="https://whatami.kr/today.html">
+        <span class="emoji" aria-hidden="true">🍀</span>
+        <span>
+          <h4>오늘의 운세</h4>
+          <p>매일 무료! 해몽이가 알려주는 오늘의 행운</p>
+        </span>
+        <span class="tag-now">FREE</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reply.html">
+        <span class="emoji" aria-hidden="true">💬</span>
+        <span>
+          <h4>곤란한 카톡 답장 써주기</h4>
+          <p>이 답장, 뭐라고 보낼까? 해몽이가 3가지 톤으로 써줘요</p>
+        </span>
+        <span class="tag-now">무료 체험</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/letter.html">
+        <span class="emoji" aria-hidden="true">💌</span>
+        <span>
+          <h4>연인에게 편지 써주기</h4>
+          <p>고백·사과·기념일·감사, 해몽이가 편지로 대신 전해줘요</p>
+        </span>
+        <span class="tag-now">무료 체험</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/selfintro.html">
+        <span class="emoji" aria-hidden="true">💼</span>
+        <span>
+          <h4>자기소개서 기깔나게 작성하기</h4>
+          <p>네 얘기를 다듬어주는 도구야. 대필이 아니라 다듬기야</p>
+        </span>
+        <span class="tag-now">무료 체험</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/profile.html">
+        <span class="emoji" aria-hidden="true">✍️</span>
+        <span>
+          <h4>소개글 써주기</h4>
+          <p>결정사·소개팅·어플 소개글, 해몽이가 3가지 분위기로 써줘요</p>
+        </span>
+        <span class="tag-now">무료 체험</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reunion-letter.html">
+        <span class="emoji" aria-hidden="true">💔</span>
+        <span>
+          <h4>재회 편지 써주기</h4>
+          <p>헤어진 그 사람에게 다시, 해몽이가 진솔하게·담백하게·간절하게 써줘요</p>
+        </span>
+        <span class="tag-now">무료 체험</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/about.html">
+        <span class="emoji" aria-hidden="true">🔮</span>
+        <span>
+          <h4>테스트 모음 보기</h4>
+          <p>연령대별로 나눈 테스트 전체 목록</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">10대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/crush.html">
+        <span class="emoji" aria-hidden="true">🥰</span>
+        <span>
+          <h4>짝사랑 테스트</h4>
+          <p>내 짝꿍은 나를 좋아할까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/university.html">
+        <span class="emoji" aria-hidden="true">🎓</span>
+        <span>
+          <h4>내가 갈 수 있는 대학 테스트</h4>
+          <p>공부 스타일로 알아보는 대학</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/dream.html">
+        <span class="emoji" aria-hidden="true">✨</span>
+        <span>
+          <h4>꿈을 이룰 수 있을까 테스트</h4>
+          <p>내 꿈, 이룰 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/salary.html">
+        <span class="emoji" aria-hidden="true">💰</span>
+        <span>
+          <h4>성인되면 얼마 벌까 테스트</h4>
+          <p>내 성향으로 보는 미래 연봉</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/blood-type.html">
+        <span class="emoji" aria-hidden="true">🩸</span>
+        <span>
+          <h4>혈액형 성격 테스트</h4>
+          <p>혈액형으로 알아보는 나의 성격</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/tarot.html">
+        <span class="emoji" aria-hidden="true">🃏</span>
+        <span>
+          <h4>타로 오늘의 운세</h4>
+          <p>오늘 하루를 점쳐보는 타로</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">20대들이 가장 많이 하는 테스트</div>
+      <div class="more-card current">
+        <span class="emoji" aria-hidden="true">🩷</span>
+        <span>
+          <h4>MBTI 연애 테스트</h4>
+          <p>16가지 연애 유형과 찰떡 궁합</p>
+        </span>
+        <span class="tag-now">지금 보고 있는 테스트</span>
+      </div>
+      <a class="more-card" href="https://whatami.kr/dating.html">
+        <span class="emoji" aria-hidden="true">💌</span>
+        <span>
+          <h4>이 남자, 연애할 생각 있을까 테스트</h4>
+          <p>그의 호감 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reunion.html">
+        <span class="emoji" aria-hidden="true">💞</span>
+        <span>
+          <h4>재회 가능성 테스트</h4>
+          <p>우리 다시 만날 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">30대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/gaslighting.html">
+        <span class="emoji" aria-hidden="true">🪞</span>
+        <span>
+          <h4>가스라이팅 구별 테스트</h4>
+          <p>나를 조종하는 사람 구별하기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/marriage.html">
+        <span class="emoji" aria-hidden="true">💍</span>
+        <span>
+          <h4>이 남자, 결혼 생각 있을까 테스트</h4>
+          <p>그의 결혼 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/saju.html">
+        <span class="emoji" aria-hidden="true">📜</span>
+        <span>
+          <h4>사주 한 줄 풀이</h4>
+          <p>생년월일로 보는 오늘의 한 줄</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <p class="note">재미로 보는 테스트예요. MBTI는 절대적인 성격 판정이 아니며,<br>연애 스타일을 가볍게 돌아보는 용도로 즐겨주세요.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="view">
+    <div class="progress-wrap">
+      <div class="progress-top"><span id="q-count">1 / 12</span><span id="q-percent">8%</span></div>
+      <div class="bar"><i id="progress-bar"></i></div>
+    </div>
+    <div class="q-card">
+      <div class="q-num" id="q-kicker">Question</div>
+      <div class="q-text" id="q-text"></div>
+      <p class="q-sub" id="q-sub"></p>
+      <div id="choices"></div>
+    </div>
+    <button class="back-link" id="btn-back">← 이전 질문으로</button>
+  </section>
+
+  <!-- LOADING -->
+  <section id="view-loading" class="view">
+    <div class="loading">
+      <div class="heart-pulse" aria-hidden="true">💗</div>
+      <h2>연애 스타일 분석 중…</h2>
+      <p>답변을 모아 당신만의 연애 유형을 찾고 있어요</p>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="view-result" class="view">
+    <div class="mwhattae-sm"><img src="images/mascot-haetae-heart.webp" alt="해몽이 마스코트"></div>
+    <div class="result-card" id="result-card">
+      <div class="result-head">
+        <div class="label">MY LOVE MBTI</div>
+        <div class="mbti-big" id="r-type">ENFP</div>
+        <div class="nickname" id="r-nick">불꽃 직진러</div>
+        <div class="one-line" id="r-one"></div>
+      </div>
+      <div class="result-body">
+        <p class="desc" id="r-desc"></p>
+        <div class="tags" id="r-tags"></div>
+
+        <div class="stat"><div class="stat-top"><span>💗 애정 표현력</span><span id="s1-v"></span></div><div class="stat-bar"><i id="s1" style="background:var(--accent)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🔥 연애 텐션</span><span id="s2-v"></span></div><div class="stat-bar"><i id="s2" style="background:var(--peach)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🫧 감정 몰입도</span><span id="s3-v"></span></div><div class="stat-bar"><i id="s3" style="background:var(--lav)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span id="s4-v"></span></div><div class="stat-bar"><i id="s4" style="background:var(--mint)"></i></div></div>
+
+        <div class="match-grid">
+          <div class="match-box good"><small>찰떡 궁합 💚</small><strong id="r-best"></strong><p id="r-best-desc"></p></div>
+          <div class="match-box bad"><small>노력 필요 궁합 💔</small><strong id="r-worst"></strong><p id="r-worst-desc"></p></div>
+        </div>
+
+        <div class="share-row">
+          <button class="btn-share" id="btn-share">결과 공유하기</button>
+          <button class="btn-copy" id="btn-copy">텍스트 복사</button>
+        </div>
+        <button class="btn-share-modal" id="btn-share-modal">🔗 공유 링크 만들기</button>
+      </div>
+    </div>
+
+    <!-- DETAILED REPORT (LOCKED) -->
+    <div class="report" id="report">
+      <div class="report-head"><h3>🔒 심층 연애 리포트</h3><span class="price-badge">990원</span></div>
+
+      <div class="locked-section"><h4>1. 당신이 연애에서 반복하는 패턴</h4><p class="blur-text" data-key="pattern"></p></div>
+      <div class="locked-section"><h4>2. 상대가 당신에게 반하는 진짜 이유</h4><p class="blur-text" data-key="charm"></p></div>
+      <div class="locked-section"><h4>3. 연애할 때 꼭 조심할 점</h4><p class="blur-text" data-key="caution"></p></div>
+      <div class="locked-section"><h4>4. 찰떡 궁합, 이렇게 공략하세요</h4><p class="blur-text" data-key="strategy"></p></div>
+      <div class="locked-section"><h4>5. 당신을 위한 연애 한마디</h4><p class="blur-text" data-key="advice"></p></div>
+
+      <div class="premium-block hidden" id="premium-block">
+        <div class="premium-head"><h3>💎 프리미엄 리포트 — 990원 결제 전용</h3></div>
+        <div class="locked-section"><h4 data-premium="p1t">6. 첫 데이트, 이렇게 준비하세요</h4><p data-premium="p1b">첫 데이트는 "이 사람과 또 만나고 싶은가"를 확인하는 자리예요. 장소는 대화하기 좋은 조용한 카페나 산책 코스가 좋고, 첫 만남은 2시간 이내로 짧게 잡는 게 좋아요. 상대방 이야기를 듣는 비율을 6:4 정도로 유지하고, 옷은 평소보다 한 단계만 단정하게 입으세요. 완벽한 모습을 보이려 애쓰기보다, 편안하게 웃는 모습이 훨씬 오래 기억에 남아요.</p></div>
+        <div class="locked-section"><h4 data-premium="p2t">7. 썸에서 연애로 넘어가는 타이밍</h4><p data-premium="p2b">썸이 3~4주 이상 이어지면 한쪽은 지치기 시작해요. 신호를 확인하세요. 먼저 연락이 오는지, 주말 일정을 비워두는지, 친구들에게 나를 소개하는지. 신호가 2개 이상이면 "우리, 이제 사귀는 거 어때?"라고 먼저 물어보는 게 좋아요. 고백은 거창한 이벤트보다 솔직한 한 마디가 더 잘 통해요. 거절당해도 괜찮아요. 확실해지는 게 질질 끄는 것보다 백 배 낫거든요.</p></div>
+        <div class="locked-section"><h4 data-premium="p3t">8. 연애에서 가장 많이 하는 실수 3가지</h4><p data-premium="p3b">첫째, 상대방 마음을 테스트하려고 일부러 밀어내기. 둘째, 싸울 때 과거 일까지 꺼내기. 셋째, "알아서 해주겠지"라며 서운한 걸 말하지 않기. 이 세 가지만 피해도 연애 만족도가 크게 달라져요. 서운한 건 그날 안에, 부드럽게, "나"를 주어로 말하세요. "너는 왜 그래?"가 아니라 "나는 이렇게 느꼈어"가 싸움을 대화로 바꿔요.</p></div>
+      </div>
+
+      <div class="lock-overlay" id="lock-overlay">
+        <p>여기까지가 무료 결과예요.<br>심층 리포트는 아래 방법 중 하나로 열 수 있어요.</p>
+        <div class="unlock-options">
+          <button class="btn-ad" id="btn-ad-unlock">▶ 광고 보고 무료로 열기 (기본 리포트) <span class="free-tag">FREE · 15초</span></button>
+          <button class="btn-pay" id="btn-pay-unlock">990원으로 프리미엄 리포트 열기</button>
+        </div>
+        <p style="margin-top:8px;font-size:13px;font-weight:800;color:var(--accent-dark)">💎 990원 결제 시 나만을 위한 프리미엄 3개 섹션이 추가로 열려요</p>
+        <p style="margin-top:12px;font-size:12px">광고는 짧은 영상 광고 시청 후 자동으로 열립니다.</p>
+      </div>
+      <div class="lock-overlay hidden" id="unlocked-banner" style="background:#EAFBF4">
+        <p style="color:#166B4A;font-weight:800;margin:0">🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:10px;margin-top:16px">
+      <button class="btn-ghost" id="btn-retry">다시 테스트하기</button>
+    </div>
+
+        <div class="more-tests">
+      <h3>다른 테스트도 해보기</h3>
+      <a class="more-card" href="https://whatami.kr/today.html">
+        <span class="emoji" aria-hidden="true">🍀</span>
+        <span>
+          <h4>오늘의 운세</h4>
+          <p>매일 무료! 해몽이가 알려주는 오늘의 행운</p>
+        </span>
+        <span class="tag-now">FREE</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reply.html">
+        <span class="emoji" aria-hidden="true">💬</span>
+        <span>
+          <h4>곤란한 카톡 답장 써주기</h4>
+          <p>이 답장, 뭐라고 보낼까? 해몽이가 3가지 톤으로 써줘요</p>
+        </span>
+        <span class="tag-now">무료 체험</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/letter.html">
+        <span class="emoji" aria-hidden="true">💌</span>
+        <span>
+          <h4>연인에게 편지 써주기</h4>
+          <p>고백·사과·기념일·감사, 해몽이가 편지로 대신 전해줘요</p>
+        </span>
+        <span class="tag-now">무료 체험</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/selfintro.html">
+        <span class="emoji" aria-hidden="true">💼</span>
+        <span>
+          <h4>자기소개서 기깔나게 작성하기</h4>
+          <p>네 얘기를 다듬어주는 도구야. 대필이 아니라 다듬기야</p>
+        </span>
+        <span class="tag-now">무료 체험</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/profile.html">
+        <span class="emoji" aria-hidden="true">✍️</span>
+        <span>
+          <h4>소개글 써주기</h4>
+          <p>결정사·소개팅·어플 소개글, 해몽이가 3가지 분위기로 써줘요</p>
+        </span>
+        <span class="tag-now">무료 체험</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reunion-letter.html">
+        <span class="emoji" aria-hidden="true">💔</span>
+        <span>
+          <h4>재회 편지 써주기</h4>
+          <p>헤어진 그 사람에게 다시, 해몽이가 진솔하게·담백하게·간절하게 써줘요</p>
+        </span>
+        <span class="tag-now">무료 체험</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/about.html">
+        <span class="emoji" aria-hidden="true">🔮</span>
+        <span>
+          <h4>테스트 모음 보기</h4>
+          <p>연령대별로 나눈 테스트 전체 목록</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">10대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/crush.html">
+        <span class="emoji" aria-hidden="true">🥰</span>
+        <span>
+          <h4>짝사랑 테스트</h4>
+          <p>내 짝꿍은 나를 좋아할까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/university.html">
+        <span class="emoji" aria-hidden="true">🎓</span>
+        <span>
+          <h4>내가 갈 수 있는 대학 테스트</h4>
+          <p>공부 스타일로 알아보는 대학</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/dream.html">
+        <span class="emoji" aria-hidden="true">✨</span>
+        <span>
+          <h4>꿈을 이룰 수 있을까 테스트</h4>
+          <p>내 꿈, 이룰 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/salary.html">
+        <span class="emoji" aria-hidden="true">💰</span>
+        <span>
+          <h4>성인되면 얼마 벌까 테스트</h4>
+          <p>내 성향으로 보는 미래 연봉</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/blood-type.html">
+        <span class="emoji" aria-hidden="true">🩸</span>
+        <span>
+          <h4>혈액형 성격 테스트</h4>
+          <p>혈액형으로 알아보는 나의 성격</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/tarot.html">
+        <span class="emoji" aria-hidden="true">🃏</span>
+        <span>
+          <h4>타로 오늘의 운세</h4>
+          <p>오늘 하루를 점쳐보는 타로</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">20대들이 가장 많이 하는 테스트</div>
+      <div class="more-card current">
+        <span class="emoji" aria-hidden="true">🩷</span>
+        <span>
+          <h4>MBTI 연애 테스트</h4>
+          <p>16가지 연애 유형과 찰떡 궁합</p>
+        </span>
+        <span class="tag-now">지금 보고 있는 테스트</span>
+      </div>
+      <a class="more-card" href="https://whatami.kr/dating.html">
+        <span class="emoji" aria-hidden="true">💌</span>
+        <span>
+          <h4>이 남자, 연애할 생각 있을까 테스트</h4>
+          <p>그의 호감 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reunion.html">
+        <span class="emoji" aria-hidden="true">💞</span>
+        <span>
+          <h4>재회 가능성 테스트</h4>
+          <p>우리 다시 만날 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">30대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/gaslighting.html">
+        <span class="emoji" aria-hidden="true">🪞</span>
+        <span>
+          <h4>가스라이팅 구별 테스트</h4>
+          <p>나를 조종하는 사람 구별하기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/marriage.html">
+        <span class="emoji" aria-hidden="true">💍</span>
+        <span>
+          <h4>이 남자, 결혼 생각 있을까 테스트</h4>
+          <p>그의 결혼 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/saju.html">
+        <span class="emoji" aria-hidden="true">📜</span>
+        <span>
+          <h4>사주 한 줄 풀이</h4>
+          <p>생년월일로 보는 오늘의 한 줄</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <p class="note">친구에게 공유하면 궁합 비교가 더 재밌어요.<br>상대방도 테스트하면 서로의 유형으로 이야기 나눠보세요.</p>
+  </section>
+</div>
+
+<!-- AD MODAL -->
+<div class="modal-back" id="modal-ad" role="dialog" aria-modal="true" aria-label="광고 시청">
+  <div class="sheet">
+    <h3>광고 보고 무료로 열기</h3>
+    <p>광고가 끝날 때까지 기다려주세요. 끝나면 심층 리포트가 자동으로 열립니다.</p>
+    <div class="ad-box">
+      <div class="ad-label">AD · 광고</div>
+      <strong>오늘의 운세도<br>함께 확인해보세요 ✨</strong>
+      <small>사주 · 타로 · 연애운 — 12월~1월 신년운세 시즌 오픈</small>
+      <div class="ad-progress"><i id="ad-bar"></i></div>
+      <div class="countdown" id="ad-count">15초 후 리포트가 열립니다</div>
+    </div>
+    <button class="close-btn" id="ad-close" disabled style="opacity:.45">광고 시청 중에는 닫을 수 없어요</button>
+  </div>
+</div>
+
+<!-- PAY MODAL -->
+<div class="modal-back" id="modal-pay" role="dialog" aria-modal="true" aria-label="결제">
+  <div class="sheet">
+    <h3>심층 리포트 열기</h3>
+    <p>결제하면 기본 5가지 + 프리미엄 3가지, 총 8가지 심층 분석을 바로 확인할 수 있어요.</p>
+    <p style="color:var(--accent-dark);font-weight:800">프리미엄 리포트: 기본 5개 섹션 + 프리미엄 3개 섹션</p>
+    <div class="pay-row"><span>MBTI 연애 심층 리포트</span><b>990원</b></div>
+    <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">패턴·매력·주의점·공략법·조언</span></div>
+    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">990원</b></div>
+    <div class="row">
+      <button class="btn-primary" id="btn-pay-confirm">990원 결제하고 열기</button>
+      <button class="btn-ghost" id="btn-pay-ad-alt">돈 내기 싫어요 — 광고 보고 무료로 열기</button>
+      <button class="close-btn" id="pay-close">닫기</button>
+    </div>
+    <p style="font-size:12px;text-align:center;margin-top:6px">이 페이지는 테스트용 데모 결제입니다. 실제 금액은 청구되지 않습니다.</p>
+  </div>
+</div>
+
+<div class="modal-back" id="modal-share" role="dialog" aria-modal="true" aria-label="공유하기">
+  <div class="sheet">
+    <div class="share-mascot"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"></div>
+    <h3 style="text-align:center">공유하기</h3>
+    <p style="text-align:center">이 결과를 친구에게 공유해봐요</p>
+    <div class="share-preview">
+      <img id="share-thumb-img" src="images/mascot-og.jpg" alt="공유 썸네일 미리보기">
+      <div class="share-preview-meta">
+        <b id="share-thumb-label">썸네일: 해몽이 마스코트</b>
+        <span id="share-link-text">https://whatami.kr/share/&hellip;</span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-primary" id="btn-share-copy">🔗 링크 복사</button>
+      <button class="btn-primary" id="btn-share-app">📤 다른 앱으로 공유</button>
+      <button class="btn-ghost" id="btn-share-pdf">🖨 PDF로 저장하기</button>
+      <button class="btn-ghost" id="btn-share-thumb">🖼 공유 썸네일 변경하기</button>
+      <div class="thumb-picker hidden" id="thumb-picker">
+        <button class="thumb-opt" data-thumb="mascot"><img src="images/mascot-og.jpg" alt="마스코트 썸네일"><span>해몽이 마스코트</span></button>
+        <button class="thumb-opt" data-thumb="default"><img src="images/og-default.jpg" alt="기본 카드 썸네일"><span>기본 카드</span></button>
+        <p class="thumb-note">카카오톡 미리보기는 링크마다 고정된 이미지로 보여요. 여기서 고른 썸네일로 새 링크가 복사돼요. 결과마다 다른 썸네일은 아직 없어요 — 결과별 이미지 57장을 더 만들면 가능해요.</p>
+      </div>
+      <button class="btn-ghost share-danger" id="btn-share-delete">🗑 공유 링크 삭제하기</button>
+      <p class="share-note hidden" id="share-delete-note">이 기기에 저장된 이 결과의 공유 기록을 삭제했어요. 이미 친구에게 보낸 링크는 그대로 열려요 — 공유 기록만 지운 거예요.</p>
+      <button class="close-btn" id="share-close">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+  <footer class="site">
+    <div class="links">
+      <a href="https://whatami.kr/">테스트 홈</a>
+      <a href="https://whatami.kr/about.html">사이트 소개</a>
+      <a href="https://whatami.kr/privacy.html">개인정보처리방침</a>
+      <a href="https://whatami.kr/terms.html">이용약관</a>
+      <a href="https://whatami.kr/contact.html">문의하기</a>
+    </div>
+    <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
+    <p>© 2026 whatami.kr</p>
+  </footer>
+
+<script>
+var QUESTIONS = [
+  {k:"E / I · 에너지", q:"썸 타는 사람이 생겼다! 주말에 뭐 하고 싶어?", sub:"가장 끌리는 쪽을 골라주세요", a:{t:"사람 많은 핫플 데이트! 같이 돌아다니며 에너지 충전", v:"E"}, b:{t:"조용한 카페나 집에서 둘만 오붓하게 보내기", v:"I"}},
+  {k:"E / I · 연락", q:"좋아하는 사람과 연락할 때 나는?", sub:"평소 스타일에 가까운 쪽은?", a:{t:"생각나면 바로 연락하고, 답장도 빠르게 하는 편", v:"E"}, b:{t:"혼자 생각 정리한 뒤에 연락하고, 텀을 두는 편", v:"I"}},
+  {k:"E / I · 모임", q:"연인의 친구 모임에 초대받았다면?", sub:"솔직한 반응을 골라주세요", a:{t:"오히려 좋아! 새로운 사람들과 금방 친해진다", v:"E"}, b:{t:"조금 부담… 연인과 둘이 있는 게 훨씬 편하다", v:"I"}},
+  {k:"S / N · 대화", q:"데이트 중 대화 주제는 주로?", sub:"더 자주 하는 쪽은?", a:{t:"오늘 뭐 먹었는지, 실제 있었던 일 같은 현실 이야기", v:"S"}, b:{t:"“우리 나중에…” 같은 상상과 미래 이야기", v:"N"}},
+  {k:"S / N · 끌림", q:"어떤 사람에게 더 끌려?", sub:"첫인상 기준!", a:{t:"말이 잘 통하고 안정감 주는, 현실적인 사람", v:"S"}, b:{t:"생각이 독특하고 대화하면 상상이 넓어지는 사람", v:"N"}},
+  {k:"S / N · 기념일", q:"기념일 선물을 고른다면?", sub:"당신의 방식은?", a:{t:"상대가 실제로 필요했던 실용적인 선물", v:"S"}, b:{t:"의미와 스토리가 담긴, 센스 있는 선물", v:"N"}},
+  {k:"T / F · 위로", q:"연인이 힘든 일을 털어놓을 때 나는?", sub:"먼저 나오는 반응은?", a:{t:"“그럼 이렇게 해보는 건 어때?” 해결책부터 제시", v:"T"}, b:{t:"“진짜 힘들었겠다…” 공감과 위로가 먼저", v:"F"}},
+  {k:"T / F · 다툼", q:"연인과 다퉜을 때 더 중요한 건?", sub:"하나만 고른다면?", a:{t:"누가 맞고 틀린지, 원인을 명확히 하는 것", v:"T"}, b:{t:"서로 마음이 상하지 않게 푸는 것", v:"F"}},
+  {k:"T / F · 표현", q:"“사랑해”라는 말을 들을 때?", sub:"더 설레는 순간은?", a:{t:"진심이 느껴지는 구체적인 이유와 함께 들을 때", v:"T"}, b:{t:"눈빛과 분위기에서 감정이 확 전해질 때", v:"F"}},
+  {k:"J / P · 데이트", q:"데이트 계획, 당신의 스타일은?", sub:"여행 데이트라고 생각해보세요", a:{t:"맛집·동선 미리 정해두는 게 마음 편하다", v:"J"}, b:{t:"그날 기분 따라 즉흥으로 움직이는 게 재밌다", v:"P"}},
+  {k:"J / P · 관계", q:"연애를 시작할 때 나는?", sub:"관계를 대하는 태도는?", a:{t:"확실하게 정하고 안정적으로 이어가고 싶다", v:"J"}, b:{t:"서로 알아가며 자연스럽게 흘러가는 게 좋다", v:"P"}},
+  {k:"J / P · 약속", q:"연인이 갑자기 “지금 나와!”라고 하면?", sub:"당신의 반응은?", a:{t:"오늘 계획이 있어서… 다음에 보자고 한다", v:"J"}, b:{t:"이런 즉흥 너무 좋아! 바로 나간다", v:"P"}}
+];
+
+var RESULTS = {
+  ENFP:{nick:"불꽃 직진러",one:"좋아하면 티가 다 나는, 사랑에 온몸으로 뛰어드는 타입",desc:"썸부터 연애까지 텐션이 폭발하는 타입이에요. 좋아하는 사람이 생기면 세상이 온통 그 사람 중심으로 돌아가고, 표현도 거침없어요. 다만 뜨겁게 타오른 만큼 흥미가 식는 속도도 빨라서, 오래 가는 연애를 하려면 ‘설렘’ 너머의 안정감을 배우는 게 중요해요.",tags:["#직진","#표현왕","#금사빠주의"],stats:[92,95,88,42],best:"INFJ",bestDesc:"당신의 불꽃을 조용히 받아주고 깊이를 더해주는 사람",worst:"ISTJ",worstDesc:"속도 차이 때문에 답답함을 느낄 수 있어요",report:{pattern:"새로운 사람에게 빠르게 빠져들고, 상대의 반응 하나에 하루 기분이 오르락내리락하는 패턴이 반복돼요. 시작은 누구보다 빠르지만, 상대가 익숙해지는 시점에 권태를 느끼기 쉬워요.",charm:"당신과 있으면 지루할 틈이 없다는 것. 밝은 에너지와 솔직한 리액션이 상대에게 ‘나와 있으면 즐겁다’는 확신을 줘요. 그게 가장 큰 매력이에요.",caution:"감정이 앞설 때 상대의 속도를 확인하지 않고 밀어붙이는 것. 그리고 서운함을 쌓지 말고 그때그때 가볍게 말하는 연습이 필요해요.",strategy:"INFJ 같은 상대는 천천히 마음을 여는 타입이에요. 직진하되, 상대가 다가올 시간을 주는 여유를 보여주면 오히려 더 깊이 빠져들어요.",advice:"설렘은 당신의 무기지만, 오래 가는 사랑은 ‘지속’에서 완성돼요. 오늘의 직진보다 내일의 꾸준함을 보여주세요."},premium:{"p1t":"6. 첫 데이트, 당신의 불꽃을 보여주는 법","p1b":"당신의 첫 데이트는 당신의 불꽃을 보여주는 자리예요. 밝은 에너지와 솔직한 리액션이 당신의 가장 큰 무기거든요. 카페에서 수다를 떨든, 전시를 보든, 저녁 산책을 하든, 장소보다 중요한 건 당신의 텐션이에요. 좋아하는 얘기를 할 때 눈이 반짝이는 당신을 보면, 상대는 “이 사람과 있으면 즐겁다”는 확신을 얻어요. 다만 첫 데이트에서 모든 걸 쏟아내지 않는 게 좋아요. 당신의 매력은 한 번에 다 보여주기보다, 조금씩 나눠주는 게 오래가요. 상대의 얘기에도 귀 기울여보세요. 당신이 묻는 질문 하나가 상대에게는 “나에게 관심이 있구나”라는 신호가 되거든요. 데이트 코스는 너무 빽빽하게 짜지 않는 게 좋아요. 한두 곳만 정하고, 나머지는 그날의 분위기에 맡기는 여유가 당신의 매력을 더 크게 만들어요. 그리고 첫 데이트가 끝난 뒤, “오늘 정말 즐거웠어. 다음엔 여기 같이 가보자”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 불꽃은 보여주는 것이지, 태우는 것이 아니에요. 오늘은 당신의 즐거움을 나누는 데이트를 해보세요.","p2t":"7. 직진러의 썸 탈출 타이밍","p2b":"당신은 마음이 생기면 바로 표현하고 싶은 직진러예요. 문제는 상대의 속도를 확인하지 않고 밀어붙이다가, 상대가 부담을 느껴 물러서는 거예요. 고백의 타이밍은 당신이 하고 싶을 때가 아니라, 상대가 당신의 마음을 받을 준비가 됐을 때예요. 신호는 분명해요. 상대가 당신의 연락에 빠르게 답하고, 당신의 얘기에 진심으로 반응하고, 먼저 만나자고 제안하기 시작한다면 그게 고백하라는 신호예요. INFJ 같은 상대는 천천히 마음을 여는 타입이라, 당신이 직진하되 상대가 다가올 시간을 주는 여유를 보여주면 오히려 더 깊이 빠져들어요. 고백은 거창한 이벤트가 아니어도 돼요. “너랑 있을 때 가장 나답다”, “너랑 있으면 시간이 너무 빨리 가” 같은 당신의 솔직한 한마디가 가장 큰 고백이에요. 거절이 두렵다면, 고백을 “질문”이 아니라 “나의 마음”으로 건네보세요. “나 너 좋아해”라는 말은 답을 요구하는 게 아니라, 당신의 마음을 전하는 거예요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 이번 주말, 당신의 마음을 솔직하게 전해보세요.","p3t":"8. 불꽃 직진러의 실수 3가지","p3b":"첫째, 상대의 반응 하나에 하루 기분이 오르락내리락하는 것. 답장이 늦었다고 해서 마음이 식은 건 아니에요. 상대에게도 당신의 메시지 말고 다른 하루가 있거든요. 반응에 휘둘리면 당신의 밝음이 흔들려요. 답장이 늦을 때는 당신의 하루를 채우는 게 더 좋아요. 둘째, 상대가 익숙해지는 시점에 권태를 느끼는 것. 설렘이 줄었다고 해서 사랑이 줄은 건 아니에요. 설렘은 시작의 감정이고, 안정감은 사랑의 다른 얼굴이거든요. 익숙해진 상대와 새로운 것을 함께 해보세요. 처음 가보는 장소, 처음 해보는 취미처럼요. 셋째, 감정이 앞설 때 상대의 속도를 확인하지 않고 밀어붙이는 것. 당신의 빠름이 상대에게는 부담이 될 수 있어요. 직진하되, 한 발 뒤에서 상대가 따라오는지 확인하는 여유를 가져보세요. 서운함은 쌓지 말고 그때그때 가볍게 말하는 연습도 필요해요. “오늘은 조금 서운했어”라는 한마디가 쌓인 서운함보다 훨씬 가벼워요. 당신의 불꽃은 소중한 무기예요. 그 불꽃이 오래 타오르게 하려면, 가끔은 불을 조금 낮추는 지혜도 필요해요."}},
+  ENFJ:{nick:"다정 리더",one:"연애에서도 상대를 이끌고 챙기는 따뜻한 리더",desc:"상대의 기분을 누구보다 빨리 읽고, 관계를 좋은 방향으로 이끄는 타입이에요. 헌신적이고 표현도 잘해서 연인에게 ‘최고의 연인’으로 꼽히지만, 정작 본인 마음은 뒤로 미루는 경우가 많아요.",tags:["#헌신","#공감능력","#연애리더"],stats:[88,78,85,50],best:"INFP",bestDesc:"당신의 다정함을 가장 깊이 알아주는 감성 타입",worst:"ISTP",worstDesc:"표현 방식 차이로 서운함이 쌓일 수 있어요",report:{pattern:"상대에게 맞추고 챙기는 연애를 반복해요. 관계가 흔들리면 내 탓부터 하며 더 잘하려고 애쓰는 편이에요.",charm:"상대를 ‘특별한 사람’으로 느끼게 만드는 능력. 기념일, 말 한마디, 작은 배려까지 기억하는 섬세함이 매력이에요.",caution:"혼자 참다가 한 번에 터지는 것. 서운함은 작을 때 말해야 관계가 건강하게 유지돼요.",strategy:"INFP 상대는 당신의 배려를 깊이 느끼지만 표현이 느려요. 재촉하지 말고 기다려주면 진심을 보여줄 거예요.",advice:"챙기는 것도 좋지만, 가끔은 챙김 받는 연애도 허락해주세요. 당신은 그럴 자격이 충분해요."},premium:{"p1t":"6. 첫 데이트, 챙김과 여유의 균형","p1b":"당신의 첫 데이트는 챙김과 여유의 균형이 중요해요. 상대의 취향을 미리 알아두고, 기념일처럼 세심하게 준비하는 당신의 모습은 첫 데이트에서 큰 감동을 줘요. 다만 챙기는 데만 집중하면 상대는 “이 사람이 나를 챙겨주는 건지, 평가하는 건지” 헷갈릴 수 있어요. 첫 데이트에서는 챙김보다 편안함을 먼저 보여주는 게 좋아요. 상대가 좋아할 만한 장소를 하나 골라 제안하고, 나머지는 그날의 분위기에 맡기는 여유를 가져보세요. 당신의 섬세함은 질문에서 드러나요. “오늘 뭐 먹고 싶어?”보다 “지난번에 말한 그 가게, 같이 가볼까?” 같은 말이 상대에게는 “나를 기억해주는 사람”이라는 확신을 줘요. 다만 첫 만남부터 너무 많은 것을 해주려 하지 마세요. 챙김은 나누는 것이지, 보여주는 것이 아니에요. 데이트가 끝난 뒤 “오늘 고마웠어”라는 상대의 한마디가 당신의 챙김에 대한 답이에요. 그리고 당신의 마음도 솔직하게 보여주세요. 당신이 즐거웠다는 말 한마디가 상대에게는 가장 큰 확신이 되거든요. 오늘은 챙기는 당신과 즐기는 당신, 두 가지를 함께 보여주는 데이트를 해보세요.","p2t":"7. 다정 리더의 고백 타이밍","p2b":"당신은 상대의 기분을 누구보다 빨리 읽는 다정 리더예요. 문제는 상대의 마음만 살피느라 정작 당신의 마음을 뒤로 미루는 거예요. 고백의 타이밍은 상대가 완벽히 준비됐을 때가 아니라, 당신의 마음이 더는 미룰 수 없을 때예요. 신호는 분명해요. 상대가 당신의 배려에 고마워하고, 당신의 일상을 궁금해하고, 먼저 당신의 시간을 묻기 시작한다면 그게 고백하라는 신호예요. INFP 같은 상대는 당신의 배려를 깊이 느끼지만 표현이 느려요. 재촉하지 말고 기다려주면 진심을 보여줄 거예요. 고백은 “나 너 좋아해”라는 한 문장이면 충분해요. 거창한 준비보다, 당신의 진심이 담긴 한마디가 더 오래 남아요. 거절이 두렵다면, 고백을 “부탁”이 아니라 “고백”으로 건네보세요. “받아줘”가 아니라 “전하고 싶었어”라는 마음으로요. 답이 바로 오지 않아도 괜찮아요. 당신의 다정함은 이미 상대의 마음에 자리 잡고 있거든요. 그리고 고백한 뒤에는 상대의 답을 기다리는 여유를 가져보세요. 당신의 진심을 들은 상대는, 반드시 그에 맞는 답을 돌려줄 거예요. 이번 주말, 미뤄둔 당신의 마음을 전해보세요.","p3t":"8. 다정 리더의 실수 3가지","p3b":"첫째, 상대에게 맞추고 챙기다가 정작 본인 마음을 뒤로 미루는 것. 챙기는 것도 좋지만, 가끔은 챙김 받는 연애도 허락해주세요. 당신은 그럴 자격이 충분해요. 상대가 당신을 챙길 기회를 주지 않으면, 상대는 당신의 마음을 알 수 없어요. 둘째, 혼자 참다가 한 번에 터지는 것. 서운함은 작을 때 말해야 관계가 건강하게 유지돼요. “오늘은 조금 서운했어”라는 작은 말이 쌓인 서운함보다 훨씬 가벼워요. 참는 다정함은 오래가지 못해요. 셋째, 관계가 흔들리면 내 탓부터 하며 더 잘하려고 애쓰는 것. 흔들림은 당신의 잘못이 아니에요. 더 잘하려고 애쓰기보다, 무엇이 흔들리는지 함께 이야기하는 게 먼저예요. 당신의 다정함은 선물이에요. 다만 그 선물을 주는 만큼, 받는 연습도 함께하세요. 그리고 당신의 다정함이 상대에게 닿았는지 확인하는 방법은 간단해요. 상대가 당신의 챙김에 “고마워”라고 말하는지, 당신의 일상을 묻는지 보세요. 그 반응이 당신의 다정함에 대한 답이에요. 당신의 마음도 소중히 여기는 연애가, 오래 가는 연애예요."}},
+  ENTP:{nick:"밀당 천재",one:"지루한 연애는 못 참는, 두뇌형 플러팅 장인",desc:"말재주와 센스로 상대를 웃기고 설레게 만드는 타입이에요. 썸 단계에서 가장 빛나고, 밀당도 본능적으로 잘해요. 단, 관계가 안정기에 접어들면 자극이 줄었다고 느끼고 흔들릴 수 있어요.",tags:["#플러팅","#센스","#썸장인"],stats:[76,90,55,82],best:"INFJ",bestDesc:"당신의 장난을 깊이로 바꿔주는 미스터리한 상대",worst:"ISFJ",worstDesc:"안정을 원하는 상대와 템포가 안 맞을 수 있어요",report:{pattern:"썸과 초반 연애에서 가장 활발하고, 관계가 루틴해지면 흥미가 떨어지는 패턴이 있어요. 새로운 자극을 연애 안에서 만드는 게 과제예요.",charm:"함께 있으면 대화가 끊이지 않는다는 것. 재치 있는 말과 예상 밖의 행동이 상대를 계속 궁금하게 만들어요.",caution:"장난과 진심이 헷갈리게 하는 말버릇. 상대가 불안해할 때는 확실한 진심을 표현해주세요.",strategy:"INFJ 상대는 말보다 진심을 봐요. 가벼운 밀당보다 가끔 보여주는 진지한 모습이 결정타가 돼요.",advice:"밀당은 시작을 만들지만, 연애를 지키는 건 솔직함이에요. 진심 카드는 아끼지 마세요."},premium:{"p1t":"6. 첫 데이트, 당신의 센스를 보여주는 법","p1b":"당신의 첫 데이트는 당신의 센스를 보여주는 자리예요. 말재주와 재치가 당신의 가장 큰 무기거든요. 함께 있으면 대화가 끊이지 않는 당신을 보면, 상대는 “이 사람과 있으면 지루할 틈이 없다”는 확신을 얻어요. 장소는 대화가 잘 되는 곳이 좋아요. 조용한 카페, 재밌는 전시, 함께 웃을 수 있는 곳처럼요. 다만 첫 데이트에서 장난만 치면 상대는 당신의 진심을 알 수 없어요. 재치 있는 말 사이에, 당신의 진지한 한마디를 섞어보세요. “사실은 너랑 얘기하는 게 제일 재밌어” 같은 말이 상대에게는 장난이 아니라 신호로 들려요. 상대의 얘기에도 진심으로 귀 기울여보세요. 당신이 던지는 재치 있는 질문 하나가 상대에게는 “나를 궁금해하는 사람”이라는 확신을 줘요. 데이트 코스는 너무 빽빽하게 짜지 않는 게 좋아요. 예상 밖의 행동 하나가 당신의 매력을 더 크게 만들어요. 그리고 첫 데이트가 끝난 뒤, “오늘 너랑 얘기하니까 시간이 너무 빨리 갔어”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 센스는 장난이 아니라, 상대를 궁금하게 만드는 힘이에요. 오늘은 당신의 재치와 진심을 함께 보여주는 데이트를 해보세요.","p2t":"7. 밀당 천재의 고백 타이밍","p2b":"당신은 밀당의 천재예요. 썸 단계에서 가장 빛나고, 상대의 마음을 들었다 놨다 하는 데 능숙해요. 문제는 밀당에 익숙해지다 보면, 정작 고백해야 할 타이밍을 놓치는 거예요. 고백의 타이밍은 상대가 당신의 장난을 넘어 진심을 기다릴 때예요. 신호는 분명해요. 상대가 당신의 장난에 웃으면서도 “그래서, 너는 진짜 어떻게 생각해?”라고 묻기 시작한다면 그게 고백하라는 신호예요. INFJ 같은 상대는 말보다 진심을 봐요. 가벼운 밀당보다 가끔 보여주는 진지한 모습이 결정타가 돼요. 고백은 거창한 이벤트가 아니어도 돼요. “사실은 너랑 있을 때가 제일 편해”, “너랑 얘기하는 게 제일 재밌어” 같은 당신의 솔직한 한마디가 가장 큰 고백이에요. 밀당은 시작을 만들지만, 연애를 지키는 건 솔직함이에요. 진심 카드는 아끼지 마세요. 거절이 두렵다면, 고백을 “질문”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 이번 주말, 밀당을 멈추고 진심을 전해보세요.","p3t":"8. 밀당 천재의 실수 3가지","p3b":"첫째, 장난과 진심이 헷갈리게 하는 말버릇. 상대가 불안해할 때는 확실한 진심을 표현해주세요. “농담이야”라는 말 뒤에 숨은 진심은, 상대에게 닿지 않아요. 진심일 때는 진심이라고 분명히 말하는 게 필요해요. 둘째, 관계가 루틴해지면 흥미가 떨어지는 것. 새로운 자극을 연애 안에서 만드는 게 과제예요. 자극은 새로운 사람이 아니라, 새로운 경험에서 오는 거예요. 함께 처음 해보는 일, 처음 가보는 장소처럼요. 셋째, 상대의 감정을 가볍게 넘기는 것. 당신의 재치가 상대에게는 무심함으로 들릴 수 있어요. 상대가 진지한 얘기를 할 때는, 장난을 멈추고 귀 기울이는 게 필요해요. 당신의 센스는 소중한 무기예요. 다만 그 센스가 진심을 가리지 않게, 가끔은 진지한 당신의 모습을 보여주세요. 그리고 상대가 당신의 장난에 웃으면서도 진심을 물을 때, 그 질문을 가볍게 넘기지 마세요. 그 질문은 상대가 당신에게 건네는 가장 솔직한 신호예요. 그 신호에 진심으로 답하는 것이 밀당의 다음 단계예요. 밀당은 시작을 만들지만, 연애를 지키는 건 솔직함이에요."}},
+  ENTP2:{},
+  ENTJ:{nick:"연애도 프로젝트",one:"목표처럼 연애도 확실하게, 듬직한 직진 리더",desc:"좋아하면 망설이지 않고, 관계의 방향도 분명히 정하는 타입이에요. 능력 있고 듬직해서 상대에게 안정감을 주지만, 연애에서도 효율과 결론을 찾다 보면 상대의 감정을 놓칠 때가 있어요.",tags:["#직진","#듬직","#확실한관계"],stats:[72,74,48,38],best:"INFP",bestDesc:"당신의 강한 모습 뒤 여린 부분을 알아주는 사람",worst:"ENFP",worstDesc:"둘 다 주도권을 잡으려 하면 부딪힐 수 있어요",report:{pattern:"관계의 문제를 ‘해결 과제’처럼 다루는 패턴이 있어요. 감정 싸움에서도 결론부터 내려고 해서 상대가 위축될 수 있어요.",charm:"결단력과 책임감. ‘이 사람과 있으면 미래가 그려진다’는 믿음을 주는 게 가장 큰 매력이에요.",caution:"조언이 상대에겐 지적처럼 들릴 수 있어요. 해결 전에 공감 한마디를 먼저 건네보세요.",strategy:"INFP 상대는 감정의 온도가 중요해요. 계획보다 ‘오늘 기분 어때?’라는 질문이 관계를 더 가깝게 만들어요.",advice:"연애는 프로젝트가 아니라 여행이에요. 가끔은 목적지 없이 함께 걷는 시간도 즐겨보세요."},premium:{"p1t":"6. 첫 데이트, 계획과 여유 사이","p1b":"당신의 첫 데이트는 계획과 여유 사이의 균형이 중요해요. 좋아하면 망설이지 않고, 관계의 방향도 분명히 정하는 당신의 모습은 첫 데이트에서 큰 안정감을 줘요. 다만 계획대로만 흘러가면 상대는 데이트가 아니라 면접을 보는 기분이 들 수 있어요. 첫 데이트에서는 큰 틀만 정하고, 디테일은 그날의 분위기에 맡기는 여유를 가져보세요. 당신의 결단력은 장소를 정할 때 빛나요. “여기 가보자”라는 당신의 한마디가 상대에게는 “이 사람은 나를 이끌어주는 사람”이라는 확신을 줘요. 다만 상대의 의견도 물어보는 게 중요해요. “너는 뭐 하고 싶어?”라는 질문 하나가 당신의 리더십에 부드러움을 더해줘요. 대화에서는 해결보다 공감이 먼저예요. 상대가 고민을 얘기할 때, 조언보다 “그랬구나”라는 한마디가 더 크게 와닿아요. 그리고 데이트가 끝난 뒤, “오늘 즐거웠어. 다음엔 여기 같이 가보자”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 듬직함은 보여주는 것이지, 증명하는 것이 아니에요. 오늘은 계획 속 여유를 보여주는 데이트를 해보세요.","p2t":"7. 직진 리더의 고백 타이밍","p2b":"당신은 좋아하면 망설이지 않고 바로 표현하는 직진 리더예요. 문제는 고백을 “결론”으로 생각하다가, 상대의 감정을 놓치는 거예요. 고백의 타이밍은 당신이 결심했을 때가 아니라, 상대가 당신의 마음을 받을 준비가 됐을 때예요. 신호는 분명해요. 상대가 당신의 계획을 궁금해하고, 당신의 일상에 스며들고, 먼저 당신의 시간을 묻기 시작한다면 그게 고백하라는 신호예요. INFP 같은 상대는 감정의 온도가 중요해요. 계획보다 “오늘 기분 어때?”라는 질문이 관계를 더 가깝게 만들어요. 고백은 거창한 이벤트가 아니어도 돼요. “나 너 좋아해”라는 당신의 분명한 한마디가 가장 큰 고백이에요. 연애는 프로젝트가 아니라 여행이에요. 가끔은 목적지 없이 함께 걷는 시간도 즐겨보세요. 거절이 두렵다면, 고백을 “제안”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 이번 주말, 계획보다 마음을 먼저 전해보세요.","p3t":"8. 직진 리더의 실수 3가지","p3b":"첫째, 관계의 문제를 “해결 과제”처럼 다루는 것. 감정 싸움에서도 결론부터 내려고 하면 상대가 위축될 수 있어요. 해결 전에 공감 한마디를 먼저 건네보세요. “힘들었겠다”라는 말이 “이렇게 하면 돼”보다 훨씬 크게 와닿아요. 둘째, 조언이 상대에겐 지적처럼 들리는 것. “다 너 잘되라고 하는 말”도 상대에게는 잔소리로 들릴 수 있어요. 표현을 조금만 부드럽게 바꿔보세요. “이렇게 해보면 어때?”라는 제안이 “이렇게 해야 해”보다 훨씬 잘 통해요. 셋째, 연애에서도 효율과 결론만 찾는 것. 상대의 감정을 놓치고, 데이트가 일정처럼 느껴질 수 있어요. 가끔은 목적지 없이 함께 걷는 시간도 즐겨보세요. 당신의 결단력과 책임감은 소중한 무기예요. 그리고 데이트가 일정처럼 느껴질 때는 계획을 접고 상대의 오늘 기분부터 물어보세요. “오늘 어땠어?”라는 질문 하나가 당신의 계획보다 훨씬 따뜻하게 와닿아요. 그 질문이 당신의 리더십에 부드러움을 더해줘요. 다만 그 무기에 공감 한 스푼을 더하면, 당신은 상대에게 “평생 가고 싶은 사람”이 돼요."}},
+  ESFP:{nick:"분위기 메이커",one:"함께 있으면 무조건 즐거운, 연애의 비타민",desc:"지금 이 순간을 즐기는 데 진심인 타입이에요. 데이트는 늘 이벤트 같고, 애정 표현도 풍부해서 상대가 사랑받는 느낌을 확실히 받아요. 다만 감정 기복과 즉흥성이 관계의 안정감을 흔들 때도 있어요.",tags:["#애정표현","#이벤트","#즐거움"],stats:[95,96,80,68],best:"ISFJ",bestDesc:"당신의 밝음을 따뜻하게 지켜주는 안정형 상대",worst:"INTJ",worstDesc:"즉흥 vs 계획, 생활 리듬이 다를 수 있어요",report:{pattern:"설레는 이벤트와 표현으로 관계를 이끌지만, 갈등 상황에서는 대화를 피하고 분위기로 넘기려는 패턴이 있어요.",charm:"상대의 하루를 특별하게 만드는 능력. 당신과 데이트한 날은 상대 기억에 오래 남아요.",caution:"순간의 감정으로 한 말을 상대는 오래 기억해요. 욱할 때 한 박자 쉬는 연습이 필요해요.",strategy:"ISFJ 상대는 조용한 배려로 사랑을 표현해요. 화려한 이벤트보다 ‘고마워’라는 한마디에 크게 감동해요.",advice:"즐거움은 당신의 언어예요. 거기에 ‘꾸준함’ 하나만 더하면 누구보다 좋은 연인이 돼요."},premium:{"p1t":"6. 첫 데이트, 당신의 에너지가 빛나는 법","p1b":"당신의 첫 데이트는 당신의 에너지가 빛나는 자리예요. 지금 이 순간을 즐기는 데 진심인 당신을 보면, 상대는 “이 사람과 있으면 무조건 즐겁다”는 확신을 얻어요. 데이트는 늘 이벤트 같고, 애정 표현도 풍부해서 상대가 사랑받는 느낌을 확실히 받아요. 장소는 함께 즐길 수 있는 곳이 좋아요. 맛집, 전시, 드라이브처럼 두 사람이 함께 웃을 수 있는 곳처럼요. 다만 첫 데이트에서 너무 많은 이벤트를 쏟아내면 상대는 지칠 수 있어요. 당신의 에너지는 한 번에 다 보여주기보다, 조금씩 나눠주는 게 오래가요. 상대의 얘기에도 귀 기울여보세요. 당신이 묻는 질문 하나가 상대에게는 “나에게 관심이 있구나”라는 신호가 되거든요. 데이트 코스는 너무 빽빽하게 짜지 않는 게 좋아요. 한두 곳만 정하고, 나머지는 그날의 분위기에 맡기는 여유가 당신의 매력을 더 크게 만들어요. 그리고 첫 데이트가 끝난 뒤, “오늘 정말 즐거웠어”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 즐거움은 당신의 언어예요. 오늘은 그 언어를 나누는 데이트를 해보세요.","p2t":"7. 분위기 메이커의 고백 타이밍","p2b":"당신은 함께 있으면 무조건 즐거운 분위기 메이커예요. 문제는 갈등 상황에서 대화를 피하고 분위기로 넘기려다 보니, 정작 고백해야 할 타이밍을 놓치는 거예요. 고백의 타이밍은 상대가 당신의 즐거움을 넘어 진심을 기다릴 때예요. 신호는 분명해요. 상대가 당신의 이벤트에 고마워하고, 당신의 일상을 궁금해하고, 먼저 당신의 시간을 묻기 시작한다면 그게 고백하라는 신호예요. ISFJ 같은 상대는 조용한 배려로 사랑을 표현해요. 화려한 이벤트보다 “고마워”라는 한마디에 크게 감동해요. 고백은 거창한 이벤트가 아니어도 돼요. “너랑 있을 때가 제일 즐거워”, “너랑 있으면 시간이 너무 빨리 가” 같은 당신의 솔직한 한마디가 가장 큰 고백이에요. 즐거움은 당신의 언어예요. 거기에 “꾸준함” 하나만 더하면 누구보다 좋은 연인이 돼요. 거절이 두렵다면, 고백을 “질문”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 이번 주말, 분위기가 아니라 진심을 전해보세요.","p3t":"8. 분위기 메이커의 실수 3가지","p3b":"첫째, 갈등 상황에서 대화를 피하고 분위기로 넘기는 것. 웃으며 넘긴 문제는 나중에 더 크게 돌아와요. “지금은 얘기하기 싫어”라고 솔직하게 말하는 것도 대화의 시작이에요. 둘째, 순간의 감정으로 한 말을 상대는 오래 기억하는 것. 욱할 때 한 박자 쉬는 연습이 필요해요. 답장을 보내기 전에 한 번 더 읽고, 말을 하기 전에 한 번 더 생각하는 거예요. 그 한 박자가 오늘의 관계를 지켜줘요. 셋째, 감정 기복과 즉흥성이 관계의 안정감을 흔드는 것. 즐거움은 당신의 언어지만, 상대에게는 “언제 기분이 바뀔지 모른다”는 불안으로 들릴 수 있어요. 약속을 지키는 꾸준함 하나가 당신의 즐거움을 더 크게 만들어요. 당신의 에너지는 소중한 무기예요. 그리고 약속을 지키는 꾸준함은 거창할 필요가 없어요. “내일 연락할게”라는 작은 약속을 지키는 것만으로도 상대는 당신의 진심을 믿게 돼요. 그 작은 약속들이 쌓이면, 당신의 즐거움은 더 단단해져요. 거기에 “꾸준함” 하나만 더하면, 당신은 누구보다 좋은 연인이 돼요."}},
+  ESFJ:{nick:"헌신 케어러",one:"연인의 일상을 세심하게 챙기는 다정한 사람",desc:"상대의 취향, 일정, 기분까지 기억하고 챙기는 타입이에요. 안정적인 연애를 선호하고 주변 사람들에게도 인정받는 연애를 중요하게 생각해요. 다만 상대의 반응에 따라 자존감이 흔들릴 수 있어요.",tags:["#세심함","#안정추구","#다정함"],stats:[90,72,82,44],best:"ISFP",bestDesc:"당신의 다정함을 편안하게 받아주는 온화한 상대",worst:"INTP",worstDesc:"표현이 적은 상대에게 서운함을 느낄 수 있어요",report:{pattern:"상대 중심으로 생활 리듬이 바뀌는 패턴이 있어요. ‘내가 이만큼 했는데’라는 마음이 쌓이면 서운함이 커져요.",charm:"기억력과 배려. 상대가 무심코 말한 것까지 기억해주는 모습에 누구나 감동해요.",caution:"인정받고 싶은 마음을 상대가 다 채워줄 순 없어요. 내 기준을 세우는 연습도 필요해요.",strategy:"ISFP 상대는 말보다 행동으로 마음을 표현해요. 작은 행동의 의미를 알아봐 주면 관계가 깊어져요.",advice:"당신의 다정함은 선물이에요. 다만 주는 만큼, 받는 연습도 꼭 함께하세요."},premium:{"p1t":"6. 첫 데이트, 당신의 세심함이 빛나는 법","p1b":"당신의 첫 데이트는 당신의 세심함이 빛나는 자리예요. 상대의 취향, 일정, 기분까지 기억하고 챙기는 당신의 모습은 첫 데이트에서 큰 감동을 줘요. 다만 첫 만남부터 너무 많은 것을 챙기려 하면 상대는 부담을 느낄 수 있어요. 첫 데이트에서는 챙김보다 편안함을 먼저 보여주는 게 좋아요. 상대가 무심코 말한 것을 기억해주는 모습이 당신의 가장 큰 매력이에요. “지난번에 말한 그 카페, 같이 가볼까?” 같은 한마디가 상대에게는 “나를 기억해주는 사람”이라는 확신을 줘요. 장소는 함께 편안하게 얘기할 수 있는 곳이 좋아요. 조용한 카페, 저녁 산책처럼 두 사람이 서로를 알아갈 수 있는 곳처럼요. 다만 상대의 반응에 따라 당신의 자존감이 흔들리지 않는 게 중요해요. 상대가 당신의 챙김에 바로 반응하지 않아도, 그건 당신의 잘못이 아니에요. 데이트가 끝난 뒤 “오늘 고마웠어”라는 상대의 한마디가 당신의 챙김에 대한 답이에요. 그리고 당신의 마음도 솔직하게 보여주세요. 당신이 즐거웠다는 말 한마디가 상대에게는 가장 큰 확신이 되거든요. 오늘은 세심함과 편안함을 함께 보여주는 데이트를 해보세요.","p2t":"7. 헌신 케어러의 고백 타이밍","p2b":"당신은 연인의 일상을 세심하게 챙기는 헌신 케어러예요. 문제는 상대 중심으로 생활 리듬이 바뀌다 보니, 정작 고백해야 할 타이밍을 놓치는 거예요. 고백의 타이밍은 상대가 당신의 챙김을 고마워하는 것을 넘어, 당신의 마음을 궁금해할 때예요. 신호는 분명해요. 상대가 당신의 배려에 “고마워”라고 말하고, 당신의 일상을 묻고, 먼저 만나자고 제안하기 시작한다면 그게 고백하라는 신호예요. ISFP 같은 상대는 말보다 행동으로 마음을 표현해요. 작은 행동의 의미를 알아봐 주면 관계가 깊어져요. 고백은 거창한 이벤트가 아니어도 돼요. “나 너 좋아해”라는 당신의 분명한 한마디가 가장 큰 고백이에요. 당신의 다정함은 선물이에요. 다만 주는 만큼, 받는 연습도 꼭 함께하세요. 거절이 두렵다면, 고백을 “부탁”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 이번 주말, 챙김 뒤에 숨은 당신의 마음을 전해보세요.","p3t":"8. 헌신 케어러의 실수 3가지","p3b":"첫째, 상대 중심으로 생활 리듬이 바뀌는 것. “내가 이만큼 했는데”라는 마음이 쌓이면 서운함이 커져요. 챙기는 것도 좋지만, 당신의 리듬을 지키는 것도 중요해요. 당신의 하루가 상대에게만 맞춰지면, 당신은 지치고 상대는 부담을 느껴요. 둘째, 인정받고 싶은 마음을 상대가 다 채워줄 거라고 기대하는 것. 상대가 당신의 마음을 다 채워줄 수는 없어요. 내 기준을 세우는 연습도 필요해요. “나는 오늘 잘했어”라는 당신의 한마디가 상대의 칭찬보다 더 단단해요. 셋째, 서운함을 말하지 않고 쌓아두는 것. 상대는 당신의 서운함을 모른 채 지나가고, 당신은 혼자 서운해져요. “오늘은 조금 서운했어”라는 작은 말이 쌓인 서운함보다 훨씬 가벼워요. 당신의 다정함은 선물이에요. 다만 그 선물을 주는 만큼, 받는 연습도 함께하세요. 그리고 당신의 다정함이 상대에게 닿았는지 확인하는 방법은 간단해요. 상대가 당신의 챙김에 “고마워”라고 말하고, 당신의 하루를 묻는지 보세요. 그 반응이 당신의 헌신에 대한 답이에요. 당신의 마음도 소중히 여기는 연애가, 오래 가는 연애예요."}},
+  ESTP:{nick:"짜릿한 썸머신",one:"스릴과 설렘을 몰고 다니는 매력적인 승부사",desc:"행동이 빠르고 매력이 넘쳐서 썸에서 연애로 넘어가는 속도가 빠른 타입이에요. 함께 있으면 짜릿하고 즐겁지만, 구속받는 느낌이 들면 본능적으로 거리를 두려고 해요.",tags:["#매력","#행동파","#자유연애"],stats:[80,98,52,90],best:"ISFJ",bestDesc:"당신의 자유로움을 따뜻하게 안아주는 상대",worst:"INFJ",worstDesc:"관계의 깊이와 속도에 대한 기대가 다를 수 있어요",report:{pattern:"강렬하게 시작하고 빠르게 가까워지는 패턴. 하지만 상대가 진지한 약속을 원할 때 부담을 느끼기 쉬워요.",charm:"자신감과 추진력. ‘이 사람과 있으면 심심할 틈이 없다’는 인상이 강렬한 매력이에요.",caution:"순간의 스릴 때문에 소중한 관계를 흔드는 선택. 한 번 더 생각하는 습관이 필요해요.",strategy:"ISFJ 상대는 천천히 신뢰를 쌓아요. 급하게 다가가기보다 꾸준한 모습이 가장 빠른 길이에요.",advice:"자유는 도망칠 때가 아니라, 함께 있어도 숨 쉴 수 있을 때 진짜 자유예요."},premium:{"p1t":"6. 첫 데이트, 당신의 매력이 폭발하는 법","p1b":"당신의 첫 데이트는 당신의 매력이 폭발하는 자리예요. 행동이 빠르고 매력이 넘쳐서, 함께 있으면 짜릿하고 즐겁다는 인상이 강렬해요. 장소는 함께 즐길 수 있는 곳이 좋아요. 맛집, 드라이브, 액티비티처럼 두 사람이 함께 심장이 뛰는 곳처럼요. 다만 첫 데이트에서 너무 빠르게 다가가면 상대는 부담을 느낄 수 있어요. 당신의 매력은 보여주는 것이지, 몰아붙이는 것이 아니에요. 상대의 얘기에도 귀 기울여보세요. 당신이 묻는 질문 하나가 상대에게는 “나에게 관심이 있구나”라는 신호가 되거든요. 데이트 코스는 너무 빽빽하게 짜지 않는 게 좋아요. 한두 곳만 정하고, 나머지는 그날의 분위기에 맡기는 여유가 당신의 매력을 더 크게 만들어요. 그리고 첫 데이트가 끝난 뒤, “오늘 정말 재밌었어. 다음엔 여기 같이 가보자”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 자신감과 추진력은 소중한 무기예요. 그리고 데이트 도중 상대가 즐거워하는 순간을 놓치지 마세요. 상대가 웃는 순간, 그 웃음에 “너 웃는 게 예뻐”라고 말해보는 거예요. 그 한마디가 당신의 매력을 설렘으로 바꿔줘요. 오늘은 그 무기를 상대를 설레게 하는 데 써보세요.","p2t":"7. 썸머신의 연애 진입 타이밍","p2b":"당신은 강렬하게 시작하고 빠르게 가까워지는 썸머신이에요. 문제는 상대가 진지한 약속을 원할 때 부담을 느끼고 거리를 두는 거예요. 연애로 들어가는 타이밍은 당신이 설렐 때가 아니라, 상대가 당신의 진심을 믿을 때예요. 신호는 분명해요. 상대가 당신의 추진력에 고마워하고, 당신의 일상을 궁금해하고, 먼저 당신의 시간을 묻기 시작한다면 그게 고백하라는 신호예요. ISFJ 같은 상대는 천천히 신뢰를 쌓아요. 급하게 다가가기보다 꾸준한 모습이 가장 빠른 길이에요. 고백은 거창한 이벤트가 아니어도 돼요. “나 너 좋아해”라는 당신의 분명한 한마디가 가장 큰 고백이에요. 자유는 도망칠 때가 아니라, 함께 있어도 숨 쉴 수 있을 때 진짜 자유예요. 거절이 두렵다면, 고백을 “약속”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 그리고 고백한 뒤에는 상대의 답을 기다리는 여유를 가져보세요. 당신의 진심을 들은 상대는, 반드시 그에 맞는 답을 돌려줄 거예요. 조급하게 답을 재촉하면 당신의 진심이 가벼워져요. 이번 주말, 스릴이 아니라 진심을 전해보세요.","p3t":"8. 썸머신의 실수 3가지","p3b":"첫째, 순간의 스릴 때문에 소중한 관계를 흔드는 선택. 한 번 더 생각하는 습관이 필요해요. 짜릿한 순간의 선택이 나중에 후회가 되면, 그 후회는 스릴보다 오래 남아요. 둘째, 구속받는 느낌이 들면 본능적으로 거리를 두는 것. 상대는 그 거리를 “마음이 식은 것”으로 오해해요. 거리가 필요할 때는 “잠깐 혼자 있고 싶어”라는 한마디면 충분해요. 셋째, 상대가 진지한 약속을 원할 때 부담을 느끼는 것. 약속은 구속이 아니라, 서로를 믿는다는 표시예요. 작은 약속부터 지켜보세요. “내일 연락할게”라는 작은 약속이 쌓이면, 상대는 당신의 진심을 믿게 돼요. 당신의 자신감과 추진력은 소중한 무기예요. 그리고 약속을 지키는 것은 자유를 잃는 게 아니에요. 작은 약속을 지키는 사람에게 상대는 더 큰 자유를 줘요. “내일 연락할게”라는 약속 하나가 당신의 자유를 더 단단하게 만들어요. 스릴은 순간의 것이지만, 신뢰는 오래 남는 거예요. 다만 그 무기가 관계를 흔들지 않게, 한 번 더 생각하는 습관을 가져보세요."}},
+  ESTJ:{nick:"든든한 현실주의자",one:"말보다 행동, 약속을 지키는 믿음직한 연인",desc:"책임감 강하고 현실적인 타입이에요. 연애에서도 미래를 생각하며 안정적으로 관계를 쌓아가요. 표현이 투박할 수 있지만, 한 번 마음 준 상대에게는 끝까지 헌신해요.",tags:["#책임감","#현실연애","#한결같음"],stats:[62,60,50,36],best:"ISFP",bestDesc:"당신의 투박함 속 진심을 알아주는 부드러운 상대",worst:"INFP",worstDesc:"감정 표현 방식 차이로 오해가 생길 수 있어요",report:{pattern:"관계를 안정시키는 데 집중하다가, 설렘과 이벤트를 놓치는 패턴이 있어요. 상대는 ‘마음이 식었나?’ 오해할 수 있어요.",charm:"말한 건 반드시 지키는 신뢰감. 어려운 순간에 가장 먼저 떠오르는 사람이 바로 당신이에요.",caution:"‘다 너 잘되라고 하는 말’이 상대에겐 잔소리로 들릴 수 있어요. 표현을 조금만 부드럽게 바꿔보세요.",strategy:"ISFP 상대는 강요받는 걸 싫어해요. 정답을 제시하기보다 선택지를 주는 방식이 잘 통해요.",advice:"듬직함에 다정함 한 스푼. 그 조합이 당신을 ‘평생 가고 싶은 사람’으로 만들어요."},premium:{"p1t":"6. 첫 데이트, 당신의 믿음직함이 보이는 법","p1b":"당신의 첫 데이트는 당신의 믿음직함이 보이는 자리예요. 책임감 강하고 현실적인 당신의 모습은 첫 데이트에서 큰 안정감을 줘요. 다만 첫 만남부터 너무 진지하고 계획적으로만 흘러가면 상대는 데이트가 아니라 면접을 보는 기분이 들 수 있어요. 첫 데이트에서는 약속을 지키는 당신의 모습을 보여주되, 웃음과 여유도 함께 보여주는 게 좋아요. 장소는 함께 편안하게 얘기할 수 있는 곳이 좋아요. 조용한 식당, 저녁 산책처럼 두 사람이 서로를 알아갈 수 있는 곳처럼요. 당신의 매력은 말한 건 반드시 지키는 신뢰감이에요. “내일 연락할게”라는 작은 약속을 지키는 것만으로도 상대는 당신을 믿게 돼요. 다만 표현이 투박할 수 있으니, 따뜻한 말 한마디를 준비해보세요. “오늘 너랑 얘기하니까 좋았어” 같은 말이 상대에게는 큰 확신이 되거든요. 데이트가 끝난 뒤 “오늘 고마웠어”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 듬직함은 보여주는 것이지, 증명하는 것이 아니에요. 오늘은 믿음직함과 다정함을 함께 보여주는 데이트를 해보세요.","p2t":"7. 현실주의자의 고백 타이밍","p2b":"당신은 말보다 행동, 약속을 지키는 믿음직한 연인이에요. 문제는 관계를 안정시키는 데 집중하다가, 정작 고백해야 할 타이밍을 놓치는 거예요. 고백의 타이밍은 상대가 당신의 안정감을 고마워하는 것을 넘어, 당신의 마음을 궁금해할 때예요. 신호는 분명해요. 상대가 당신의 약속을 믿고, 당신의 일상을 궁금해하고, 먼저 만나자고 제안하기 시작한다면 그게 고백하라는 신호예요. ISFP 같은 상대는 강요받는 걸 싫어해요. 정답을 제시하기보다 선택지를 주는 방식이 잘 통해요. 고백은 거창한 이벤트가 아니어도 돼요. “나 너 좋아해”라는 당신의 분명한 한마디가 가장 큰 고백이에요. 듬직함에 다정함 한 스푼. 그 조합이 당신을 “평생 가고 싶은 사람”으로 만들어요. 거절이 두렵다면, 고백을 “결론”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 그리고 고백한 뒤에는 상대의 답을 기다리는 여유를 가져보세요. 당신의 진심을 들은 상대는, 반드시 그에 맞는 답을 돌려줄 거예요. 이번 주말, 안정감 뒤에 숨은 당신의 마음을 전해보세요.","p3t":"8. 현실주의자의 실수 3가지","p3b":"첫째, 관계를 안정시키는 데 집중하다가 설렘과 이벤트를 놓치는 것. 상대는 “마음이 식었나?” 오해할 수 있어요. 안정감도 중요하지만, 가끔은 작은 이벤트 하나가 관계를 따뜻하게 만들어요. “오늘은 평소 안 가던 곳에 가보자”라는 제안 하나로 충분해요. 둘째, “다 너 잘되라고 하는 말”이 상대에겐 잔소리로 들리는 것. 표현을 조금만 부드럽게 바꿔보세요. “이렇게 해보면 어때?”라는 제안이 “이렇게 해야 해”보다 훨씬 잘 통해요. 셋째, 감정 표현의 빈도가 너무 적은 것. 상대는 행동만으로는 다 알 수 없어요. “오늘 고마웠어”, “너랑 있으면 좋아” 같은 작은 말 하나가 당신의 행동을 완성해요. 당신의 듬직함은 소중한 무기예요. 그리고 가끔은 계획 없는 데이트를 선물해보세요. ESFP 같은 상대는 순간의 즐거움을 사랑해요. 계획 없이 걷다가 들어간 카페에서의 한 시간이, 당신의 계획보다 더 큰 추억이 될 수 있어요. 거기에 다정함 한 스푼을 더하면, 당신은 상대에게 “평생 가고 싶은 사람”이 돼요."}},
+  INFP:{nick:"몽글 감성러",one:"마음속에 로맨스 소설 한 편을 품고 사는 타입",desc:"감정이 깊고 상상력이 풍부해서, 연애를 온 마음으로 하는 타입이에요. 상대의 작은 말과 행동에도 의미를 찾고 오래 간직해요. 이상적인 사랑을 꿈꾸는 만큼 현실의 상대에게 실망도 크게 느낄 수 있어요.",tags:["#감성","#순정","#깊은사랑"],stats:[68,66,98,58],best:"ENFJ",bestDesc:"당신의 섬세한 마음을 따뜻하게 이끌어주는 사람",worst:"ESTJ",worstDesc:"현실적인 상대와 감정 온도 차가 있을 수 있어요",report:{pattern:"혼자 상상 속에서 관계를 키우고, 기대와 다르면 혼자 상처받는 패턴이 반복돼요. 마음을 말로 확인하는 과정이 중요해요.",charm:"진심 어린 공감과 순수함. 상대는 당신 앞에서만큼은 솔직해질 수 있다고 느껴요.",caution:"서운함을 혼자 삭이다가 갑자기 멀어지는 것. 상대는 이유를 모른 채 당황할 수 있어요.",strategy:"ENFJ 상대는 당신의 신호를 잘 읽어요. 그래도 원하는 건 직접 말할 때 관계가 훨씬 단단해져요.",advice:"상상 속 사랑도 아름답지만, 진짜 사랑은 서툴게라도 표현할 때 시작돼요."},premium:{"p1t":"6. 첫 데이트, 당신의 감성이 통하는 법","p1b":"당신의 첫 데이트는 당신의 감성이 통하는 자리예요. 감정이 깊고 상상력이 풍부한 당신을 보면, 상대는 “이 사람은 나를 진짜로 이해해준다”는 느낌을 받아요. 장소는 마음을 나눌 수 있는 곳이 좋아요. 조용한 카페, 전시, 저녁 산책처럼 두 사람이 서로의 얘기에 귀 기울일 수 있는 곳처럼요. 다만 첫 만남부터 너무 깊은 얘기를 하거나, 상상 속의 상대를 기대하면 실망할 수 있어요. 첫 데이트는 “이 사람이 어떤 사람인지 알아가는 시간”이라고 생각하세요. 상대의 작은 말에도 귀 기울이면, 당신의 감성이 빛나요. 당신의 공감은 질문에서 드러나요. “그때 기분이 어땠어?”라는 당신의 한마디가 상대에게는 “나를 진짜로 궁금해하는 사람”이라는 확신을 줘요. 데이트 코스는 너무 빽빽하게 짜지 않는 게 좋아요. 한두 곳만 정하고, 나머지는 그날의 분위기에 맡기는 여유가 당신의 감성을 더 크게 만들어요. 그리고 첫 데이트가 끝난 뒤, “오늘 너랑 얘기하니까 마음이 편안했어”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 감성은 소중한 무기예요. 오늘은 그 감성을 나누는 데이트를 해보세요.","p2t":"7. 감성러의 고백 타이밍","p2b":"당신은 마음속으로 이미 수십 번 연애를 시작한 타입이에요. 문제는 현실의 고백을 자꾸 미루는 거예요. 상대가 당신의 감성을 알아주고, 당신의 이야기에 진심으로 귀 기울이기 시작했다면 그게 고백하라는 신호예요. 고백은 거창한 이벤트가 아니어도 돼요. “너랑 있을 때 가장 나답다”라는 당신의 솔직한 한마디가 가장 큰 고백이에요. ENFJ 같은 상대는 당신의 솔직한 고백을 가장 따뜻하게 받아줘요. 거절이 두렵다면, 고백을 “질문”이 아니라 “나의 마음”으로 건네보세요. “나 너 좋아해”라는 말은 답을 요구하는 게 아니라, 당신의 마음을 전하는 거예요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 상상 속 사랑도 아름답지만, 진짜 사랑은 서툴게라도 표현할 때 시작돼요. 고백을 미루면 상상은 커지고, 현실의 상대는 멀어져요. 이번 주말, 마음속의 고백을 현실로 꺼내보세요. 그리고 고백을 미루는 동안, 상대의 마음도 당신을 기다리고 있다는 걸 잊지 마세요. 당신의 고백은 상대에게도 기다리던 답일 수 있어요. 당신의 솔직함이 상대에게는 가장 큰 용기가 될 거예요.","p3t":"8. 감성러의 실수 3가지","p3b":"첫째, 혼자 상상 속에서 관계를 키우고 기대와 다르면 혼자 상처받는 것. 상상은 당신의 세계지만, 상대는 그 세계를 모른 채 살아가요. 기대가 있다면 말로 확인하는 습관을 들이세요. “나는 이렇게 생각했어”라는 한마디가 상상과 현실의 간격을 좁혀줘요. 둘째, 서운함을 말하지 않고 혼자 삭이다가 갑자기 멀어지는 것. 상대는 이유를 모른 채 당황할 수 있어요. 서운함은 작을 때 말하는 게 좋아요. “오늘은 조금 서운했어”라는 작은 말이 쌓인 서운함보다 훨씬 가벼워요. 셋째, 이상적인 사랑을 꿈꾸느라 현실의 상대를 자꾸 평가하는 것. 이상은 기준이 아니라 꿈이에요. 현실의 상대와 꿈을 비교하면, 상대는 늘 부족해 보일 수밖에 없어요. 상대의 작은 다정함을 알아보는 연습을 해보세요. 상상 속 사랑도 아름답지만, 진짜 사랑은 서툴게라도 표현할 때 시작돼요. 당신의 감성은 소중한 무기예요. 그리고 상대의 작은 다정함을 알아보는 연습을 해보세요. “오늘 고마웠어”라는 당신의 말 하나가, 상대의 다정함을 더 크게 만들어요. 당신의 감성은 상상 속에서가 아니라, 현실의 대화에서 빛나요. 그 감성을 상상 속이 아니라, 현실의 상대에게 나눠주세요."}},
+  INFJ:{nick:"속 깊은 로맨티스트",one:"쉽게 마음을 열지 않지만, 열면 끝까지 가는 타입",desc:"사람을 깊이 관찰하고 신중하게 마음을 여는 타입이에요. 연애에서도 가벼운 만남보다 의미 있는 관계를 원해요. 상대의 본모습을 꿰뚫어 보는 통찰력이 있지만, 혼자 너무 많이 생각하다 지칠 때가 있어요.",tags:["#신중함","#통찰력","#진지한연애"],stats:[58,62,94,62],best:"ENFP",bestDesc:"당신의 깊은 세계를 밝게 열어주는 에너지",worst:"ESTP",worstDesc:"속도와 깊이에 대한 기대 차이가 있을 수 있어요",report:{pattern:"마음을 열기까지 오래 걸리지만, 한 번 열면 상대의 모든 것을 이해하려 애쓰는 패턴이에요. 혼자 감당하다 번아웃이 오기도 해요.",charm:"‘이 사람은 나를 진짜로 이해해준다’는 느낌. 그 깊은 이해가 상대에게는 대체 불가능한 매력이에요.",caution:"상대의 마음을 혼자 단정 짓는 것. 궁금한 건 묻고, 힘든 건 나누는 연습이 필요해요.",strategy:"ENFP 상대는 표현이 솔직해요. 그 밝음에 기대어 당신의 진지함을 조금씩 보여주면 완벽한 균형이 돼요.",advice:"깊은 사랑일수록 가벼운 표현도 필요해요. 오늘은 생각 대신 말로 전해보세요."},premium:{"p1t":"6. 첫 데이트, 천천히 마음을 여는 법","p1b":"당신의 첫 데이트는 천천히 마음을 여는 자리예요. 사람을 깊이 관찰하고 신중하게 마음을 여는 당신은, 가벼운 만남보다 의미 있는 관계를 원해요. 장소는 서로를 깊이 알아갈 수 있는 곳이 좋아요. 조용한 카페, 전시, 저녁 산책처럼 두 사람이 진지한 얘기를 나눌 수 있는 곳처럼요. 다만 첫 만남부터 너무 많은 것을 보여주려 하지 마세요. 당신의 깊이는 한 번에 다 보여주기보다, 조금씩 나눠주는 게 오래가요. 상대의 얘기에도 귀 기울여보세요. 당신이 던지는 진지한 질문 하나가 상대에게는 “나를 진짜로 이해해주는 사람”이라는 확신을 줘요. 데이트 코스는 너무 빽빽하게 짜지 않는 게 좋아요. 한두 곳만 정하고, 나머지는 그날의 분위기에 맡기는 여유가 당신의 깊이를 더 크게 만들어요. 그리고 첫 데이트가 끝난 뒤, “오늘 너랑 얘기하니까 마음이 편안했어”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 통찰력은 소중한 무기예요. 오늘은 그 깊이를 나누는 데이트를 해보세요. 깊은 사랑일수록 가벼운 표현도 필요해요. 오늘은 생각 대신 말로 전해보세요.","p2t":"7. 로맨티스트의 고백 타이밍","p2b":"당신은 쉽게 마음을 열지 않지만, 열면 끝까지 가는 로맨티스트예요. 문제는 혼자 너무 많이 생각하다가, 정작 고백해야 할 타이밍을 놓치는 거예요. 고백의 타이밍은 당신의 마음이 완전히 정리됐을 때가 아니라, 상대가 당신의 진심을 기다릴 때예요. 신호는 분명해요. 상대가 당신의 깊은 얘기에 귀 기울이고, 당신의 일상을 궁금해하고, 먼저 당신의 시간을 묻기 시작한다면 그게 고백하라는 신호예요. ENFP 같은 상대는 표현이 솔직해요. 그 밝음에 기대어 당신의 진지함을 조금씩 보여주면 완벽한 균형이 돼요. 고백은 거창한 이벤트가 아니어도 돼요. “너랑 있을 때 가장 나답다”라는 당신의 솔직한 한마디가 가장 큰 고백이에요. 거절이 두렵다면, 고백을 “질문”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 깊은 사랑일수록 가벼운 표현도 필요해요. 오늘은 생각 대신 말로 전해보세요. 이번 주말, 당신의 마음을 솔직하게 전해보세요.","p3t":"8. 로맨티스트의 실수 3가지","p3b":"첫째, 상대의 마음을 혼자 단정 짓는 것. “저 사람은 이렇게 생각하겠지”라는 추측은, 물어보지 않으면 진실이 될 수 없어요. 궁금한 건 묻고, 힘든 건 나누는 연습이 필요해요. “너는 어떻게 생각해?”라는 질문 하나가 당신의 추측보다 훨씬 정확해요. 둘째, 혼자 감당하다 번아웃이 오는 것. 마음을 열기까지 오래 걸리는 당신은, 연애에서도 혼자 모든 것을 이해하려 애써요. 하지만 사랑은 혼자 감당하는 게 아니라 나누는 거예요. 힘들 때는 “오늘은 좀 지쳤어”라고 말하는 것도 용기예요. 셋째, 가벼운 표현을 아끼는 것. 깊은 사랑일수록 가벼운 표현도 필요해요. “오늘 고마웠어”, “너랑 있으면 좋아” 같은 작은 말이 당신의 깊이를 완성해요. 당신의 통찰력은 소중한 무기예요. 다만 그 무기가 추측이 되지 않게, 궁금한 건 직접 물어보세요. 그리고 상대의 마음을 추측하는 대신, 직접 물어보는 습관을 들여보세요. “너는 어떻게 생각해?”라는 질문 하나가 당신의 통찰력보다 훨씬 정확해요. 그 질문이 당신의 깊이를 더 단단하게 만들어요. 깊은 사랑은 말로 전할 때 더 깊어져요."}},
+  INTP:{nick:"츤데레 분석가",one:"머리로는 분석, 마음은 은근히 다정한 타입",desc:"연애 감정도 논리적으로 이해하려 하는 타입이에요. 표현은 서툴지만 관심 있는 상대에 대해서는 누구보다 깊이 파고들어요. 상대가 좋아하는 걸 기억했다가 무심하게 챙기는 게 특유의 매력이에요.",tags:["#츤데레","#지적매력","#은근다정"],stats:[44,58,60,88],best:"ENTJ",bestDesc:"당신의 생각을 존중하고 관계를 이끌어주는 상대",worst:"ESFJ",worstDesc:"표현과 관심을 원하는 상대와 온도 차가 있어요",report:{pattern:"감정을 느끼는 속도와 표현하는 속도 사이에 간격이 있는 패턴. 상대는 ‘좋아하는 거 맞아?’라고 불안해할 수 있어요.",charm:"아는 척하지 않는 솔직함과 독특한 관심사. 대화하다 보면 시간 가는 줄 모르는 매력이 있어요.",caution:"연락 텀이 길어지는 것. 당신에겐 자연스러워도 상대에겐 거리감으로 느껴져요.",strategy:"ENTJ 상대는 명확한 걸 좋아해요. 가끔은 분석 대신 ‘좋아해’라고 직접 말하는 게 가장 효과적이에요.",advice:"사랑은 논리로 증명하는 게 아니라, 자주 보여주는 거예요. 작은 표현을 루틴으로 만들어보세요."},premium:{"p1t":"6. 첫 데이트, 당신의 매력이 통하는 법","p1b":"당신의 첫 데이트는 당신의 매력이 통하는 자리예요. 연애 감정도 논리적으로 이해하려 하는 당신은, 표현은 서툴지만 관심 있는 상대에 대해서는 누구보다 깊이 파고들어요. 장소는 대화가 잘 되는 곳이 좋아요. 조용한 카페, 전시, 함께 관심사를 나눌 수 있는 곳처럼요. 다만 첫 데이트에서 너무 분석적으로만 접근하면 상대는 데이트가 아니라 인터뷰를 보는 기분이 들 수 있어요. 당신의 매력은 아는 척하지 않는 솔직함과 독특한 관심사예요. 대화하다 보면 시간 가는 줄 모르는 당신의 모습을 보면, 상대는 “이 사람과 있으면 재밌다”는 확신을 얻어요. 상대가 좋아하는 걸 기억했다가 무심하게 챙기는 게 당신의 특유의 매력이에요. “지난번에 말한 그 책, 읽어봤어?” 같은 한마디가 상대에게는 “나를 기억해주는 사람”이라는 확신을 줘요. 데이트 코스는 너무 빽빽하게 짜지 않는 게 좋아요. 한두 곳만 정하고, 나머지는 그날의 분위기에 맡기는 여유가 당신의 매력을 더 크게 만들어요. 그리고 첫 데이트가 끝난 뒤, “오늘 너랑 얘기하니까 시간이 너무 빨리 갔어”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 솔직함은 소중한 무기예요. 오늘은 그 솔직함을 나누는 데이트를 해보세요.","p2t":"7. 츤데레 분석가의 고백 타이밍","p2b":"당신은 감정을 느끼는 속도와 표현하는 속도 사이에 간격이 있는 츤데레 분석가예요. 문제는 상대가 “좋아하는 거 맞아?”라고 불안해할 때, 정작 고백해야 할 타이밍을 놓치는 거예요. 고백의 타이밍은 당신의 분석이 끝났을 때가 아니라, 상대가 당신의 마음을 궁금해할 때예요. 신호는 분명해요. 상대가 당신의 무심한 챙김에 고마워하고, 당신의 일상을 궁금해하고, 먼저 당신의 시간을 묻기 시작한다면 그게 고백하라는 신호예요. ENTJ 같은 상대는 명확한 걸 좋아해요. 가끔은 분석 대신 “좋아해”라고 직접 말하는 게 가장 효과적이에요. 고백은 거창한 이벤트가 아니어도 돼요. “나 너 좋아해”라는 당신의 분명한 한마디가 가장 큰 고백이에요. 사랑은 논리로 증명하는 게 아니라, 자주 보여주는 거예요. 작은 표현을 루틴으로 만들어보세요. 거절이 두렵다면, 고백을 “결론”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 이번 주말, 분석보다 마음을 먼저 전해보세요.","p3t":"8. 츤데레 분석가의 실수 3가지","p3b":"첫째, 연락 텀이 길어지는 것. 당신에겐 자연스러워도 상대에겐 거리감으로 느껴져요. 연락은 길이가 아니라 빈도예요. “오늘은 뭐 했어?”라는 짧은 메시지 하나가 상대의 불안을 지워줘요. 둘째, 감정을 느끼는 속도와 표현하는 속도 사이의 간격. 상대는 당신의 마음을 추측하다 지칠 수 있어요. 좋아하는 마음이 생겼다면, 분석이 끝나기 전에 먼저 말해보세요. “너랑 있으면 좋아”라는 한마디면 충분해요. 셋째, 상대가 좋아하는 걸 기억하면서도 표현하지 않는 것. 무심하게 챙기는 것도 좋지만, 가끔은 “너 좋아할 것 같아서 챙겼어”라고 말해주는 게 필요해요. 그 한마디가 당신의 다정함을 완성해요. 당신의 솔직함은 소중한 무기예요. 사랑은 논리로 증명하는 게 아니라, 자주 보여주는 거예요. 작은 표현을 루틴으로 만들어보세요. 그리고 작은 표현을 루틴으로 만드는 방법은 간단해요. 매일 같은 시간에 “오늘 어땠어?”라는 메시지를 보내는 거예요. 그 작은 루틴이 상대에게는 “나를 생각하는 사람”이라는 확신이 돼요. 오늘부터 “오늘 어땠어?”라는 메시지 하나로 시작해보세요."}},
+  INTJ:{nick:"계획형 순정파",one:"연애도 전략적으로, 하지만 마음은 누구보다 진심",desc:"쉽게 흔들리지 않고, 상대와 미래까지 그려보는 타입이에요. 감정 표현은 적지만 한 번 정한 사람에게는 놀라울 만큼 헌신적이에요. 혼자만의 시간과 상대와의 시간 사이 균형이 중요해요.",tags:["#순정","#미래지향","#헌신"],stats:[46,54,72,84],best:"ENFP",bestDesc:"당신의 단단한 세계에 설렘을 불어넣는 상대",worst:"ESFP",worstDesc:"즉흥적인 상대와 생활 방식이 부딪힐 수 있어요",report:{pattern:"관계를 시작하기 전 오래 관찰하고, 시작하면 장기적으로 설계하는 패턴. 다만 계획대로 안 흘러가면 크게 스트레스를 받아요.",charm:"흔들리지 않는 믿음직함과 미래를 함께 그리는 진지함. 상대에게 ‘이 사람은 진심이다’라는 확신을 줘요.",caution:"혼자 결정하고 통보하는 방식. 연애는 혼자 세우는 계획이 아니라 함께 그리는 그림이에요.",strategy:"ENFP 상대는 즉흥적인 설렘을 좋아해요. 계획에 작은 ‘여백’을 남겨두면 상대가 그 안에서 빛나요.",advice:"완벽한 계획보다 중요한 건 상대의 오늘 기분이에요. 가끔은 계획을 접고 마음부터 물어보세요."},premium:{"p1t":"6. 첫 데이트, 계획 속 여유를 보여주는 법","p1b":"당신의 첫 데이트는 계획 속 여유를 보여주는 자리예요. 쉽게 흔들리지 않고, 상대와 미래까지 그려보는 당신은, 첫 데이트에서도 진지한 모습을 보여줘요. 다만 계획대로만 흘러가면 상대는 데이트가 아니라 면접을 보는 기분이 들 수 있어요. 첫 데이트에서는 큰 틀만 정하고, 디테일은 그날의 분위기에 맡기는 여유를 가져보세요. 당신의 매력은 흔들리지 않는 믿음직함과 미래를 함께 그리는 진지함이에요. 상대에게 “이 사람은 진심이다”라는 확신을 주는 게 가장 큰 매력이거든요. 장소는 함께 편안하게 얘기할 수 있는 곳이 좋아요. 조용한 식당, 저녁 산책처럼 두 사람이 서로를 알아갈 수 있는 곳처럼요. 대화에서는 계획보다 상대의 오늘 기분이 먼저예요. “오늘 어땠어?”라는 질문 하나가 당신의 계획보다 훨씬 따뜻하게 와닿아요. 그리고 데이트가 끝난 뒤, “오늘 즐거웠어. 다음엔 여기 같이 가보자”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 진지함은 소중한 무기예요. 오늘은 계획 속 여유를 보여주는 데이트를 해보세요. 완벽한 계획보다 중요한 건 상대의 오늘 기분이에요.","p2t":"7. 계획형 순정파의 고백 타이밍","p2b":"당신은 관계를 시작하기 전 오래 관찰하고, 시작하면 장기적으로 설계하는 계획형 순정파예요. 문제는 계획대로 안 흘러가면 크게 스트레스를 받아서, 정작 고백해야 할 타이밍을 놓치는 거예요. 고백의 타이밍은 당신의 계획이 완벽해졌을 때가 아니라, 상대가 당신의 진심을 기다릴 때예요. 신호는 분명해요. 상대가 당신의 계획을 궁금해하고, 당신의 일상에 스며들고, 먼저 당신의 시간을 묻기 시작한다면 그게 고백하라는 신호예요. ENFP 같은 상대는 즉흥적인 설렘을 좋아해요. 계획에 작은 “여백”을 남겨두면 상대가 그 안에서 빛나요. 고백은 거창한 이벤트가 아니어도 돼요. “나 너 좋아해”라는 당신의 분명한 한마디가 가장 큰 고백이에요. 완벽한 계획보다 중요한 건 상대의 오늘 기분이에요. 가끔은 계획을 접고 마음부터 물어보세요. 거절이 두렵다면, 고백을 “설계”가 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 이번 주말, 계획보다 마음을 먼저 전해보세요.","p3t":"8. 계획형 순정파의 실수 3가지","p3b":"첫째, 혼자 결정하고 통보하는 방식. 연애는 혼자 세우는 계획이 아니라 함께 그리는 그림이에요. “이렇게 하자”보다 “이렇게 해보면 어때?”라는 제안이 훨씬 잘 통해요. 상대의 의견을 묻는 것만으로도 당신의 계획은 더 단단해져요. 둘째, 계획대로 안 흘러가면 크게 스트레스를 받는 것. 사랑은 계획대로 흘러가지 않아요. 계획이 틀어졌을 때, 그 틀어짐을 즐기는 여유를 가져보세요. 예상 밖의 하루가 가장 큰 추억이 될 수 있거든요. 셋째, 혼자만의 시간과 상대와의 시간 사이 균형을 놓치는 것. 당신의 혼자만의 시간은 소중하지만, 상대에게는 거리감으로 들릴 수 있어요. “오늘은 혼자 있고 싶어”라는 한마디면 충분해요. 그 한마디가 당신의 시간을 지켜주고, 상대의 불안을 지워줘요. 당신의 진지함은 소중한 무기예요. 그리고 계획이 틀어졌을 때, 그 틀어짐을 즐기는 여유를 가져보세요. 예상 밖의 하루가 가장 큰 추억이 될 수 있어요. 당신의 계획에 작은 “여백”을 남겨두면, 상대가 그 안에서 빛나요. 다만 그 무기에 여유 한 스푼을 더하면, 당신은 상대에게 “평생 가고 싶은 사람”이 돼요."}},
+  ISFP:{nick:"말없는 다정함",one:"말은 적지만 행동으로 사랑을 보여주는 타입",desc:"부드럽고 감성적이며, 상대와 편안한 시간을 보내는 걸 가장 좋아하는 타입이에요. 표현은 크지 않지만 곁에 있어 주는 방식으로 사랑을 전해요. 갈등을 피하려다 마음을 쌓아두는 경향이 있어요.",tags:["#행동파사랑","#편안함","#감성"],stats:[60,64,86,76],best:"ENFJ",bestDesc:"당신의 조용한 다정함을 알아보고 표현을 이끌어주는 상대",worst:"ENTJ",worstDesc:"주도적인 상대에게 눌리는 느낌을 받을 수 있어요",report:{pattern:"좋은 게 좋은 거라며 맞춰주다가, 한계가 오면 조용히 멀어지는 패턴이 있어요. 작은 불편함도 말하는 연습이 필요해요.",charm:"함께 있으면 마음이 편안해지는 분위기. 꾸미지 않은 자연스러움이 상대에겐 큰 위로예요.",caution:"싫은 걸 싫다고 말하지 못하는 것. 참는 다정함은 오래가지 못해요.",strategy:"ENFJ 상대는 당신의 마음을 잘 헤아려요. 그래도 원하는 걸 말하면 상대는 더 기쁘게 챙겨줄 거예요.",advice:"다정함은 참는 게 아니라 나누는 거예요. 당신의 마음도 소중히 표현해주세요."},premium:{"p1t":"6. 첫 데이트, 당신의 편안함이 빛나는 법","p1b":"당신의 첫 데이트는 당신의 편안함이 빛나는 자리예요. 부드럽고 감성적인 당신은, 상대와 편안한 시간을 보내는 걸 가장 좋아해요. 장소는 꾸미지 않고 함께 시간을 보낼 수 있는 곳이 좋아요. 카페, 산책, 전시처럼 두 사람이 자연스럽게 서로를 알아갈 수 있는 곳처럼요. 다만 너무 조용하고 수동적이면 상대가 “이 사람은 나에게 관심이 있나” 궁금해할 수 있어요. 준비할 건 하나예요. 상대가 좋아할 만한 장소를 하나 골라서 제안해보세요. “여기 같이 가보고 싶었어”라는 당신의 한마디가 데이트의 온도를 바꿔요. 당신의 매력은 함께 있으면 마음이 편안해지는 분위기예요. 꾸미지 않은 자연스러움이 상대에겐 큰 위로가 되거든요. 상대의 얘기에도 귀 기울여보세요. 당신이 던지는 따뜻한 질문 하나가 상대에게는 “나를 편안하게 해주는 사람”이라는 확신을 줘요. 데이트 코스는 너무 빽빽하게 짜지 않는 게 좋아요. 한두 곳만 정하고, 나머지는 그날의 분위기에 맡기는 여유가 당신의 편안함을 더 크게 만들어요. 그리고 첫 데이트가 끝난 뒤, “오늘 너랑 있으니까 마음이 편안했어”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 편안함은 소중한 무기예요. 오늘은 그 편안함을 나누는 데이트를 해보세요.","p2t":"7. 말없는 다정함의 고백 타이밍","p2b":"당신은 상대와 편안한 시간을 보내며 천천히 가까워지는 타입이라 썸이 길어지기 쉬워요. 문제는 상대가 “우리 관계, 어디로 가는 거지” 불안해한다는 거예요. 상대가 당신의 일상에 스며들고, 당신의 작은 행동에 웃어주기 시작했다면 그게 고백하라는 신호예요. 고백은 거창할 필요 없어요. “너랑 있으면 편해”라는 당신의 말이 가장 따뜻한 고백이에요. ENFJ 같은 상대는 그 한마디를 기다리고 있어요. 다정함은 참는 게 아니라 나누는 거예요. 당신의 마음도 소중히 표현해주세요. 거절이 두렵다면, 고백을 “질문”이 아니라 “나의 마음”으로 건네보세요. “나 너 좋아해”라는 말은 답을 요구하는 게 아니라, 당신의 마음을 전하는 거예요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 이번 주말, 편안함 뒤에 숨은 당신의 마음을 전해보세요. 그리고 고백한 뒤에는 상대의 답을 기다리는 여유를 가져보세요. 당신의 진심을 들은 상대는, 반드시 그에 맞는 답을 돌려줄 거예요. 당신의 “편해”라는 한마디가 상대에게는 가장 큰 고백이 될 거예요.","p3t":"8. 말없는 다정함의 실수 3가지","p3b":"첫째, 싫은 걸 싫다고 말하지 못하고 참는 것. 참는 다정함은 오래가지 못해요. 작은 불편함도 “나는 이렇게 느꼈어”라고 말하는 연습을 해보세요. 상대는 당신의 솔직함을 기다리고 있어요. 둘째, 좋은 게 좋은 거라며 맞춰주다가 한계가 오면 조용히 멀어지는 것. 맞춰주는 것도 좋지만, 당신의 마음도 소중해요. 한계가 오기 전에 “오늘은 조금 힘들었어”라고 말하는 게 필요해요. 셋째, 갈등을 피하려다 마음을 쌓아두는 것. 피한 갈등은 사라지지 않고 쌓여요. 작은 갈등도 “우리 이렇게 해볼까?”라고 함께 얘기하는 게 좋아요. 당신의 다정함은 소중한 무기예요. 다만 그 다정함이 참는 것이 되지 않게, 당신의 마음도 나눠주세요. 다정함은 참는 게 아니라 나누는 거예요. 그리고 갈등을 피하지 말고, 작은 것부터 함께 얘기하는 연습을 해보세요. “우리 이렇게 해볼까?”라는 제안 하나가 쌓인 마음을 풀어줘요. 당신의 다정함은 참는 게 아니라 나누는 거예요. 오늘부터 작은 불편함 하나를 말로 전해보세요."}},
+  ISFJ:{nick:"조용한 헌신러",one:"티 안 나게 다 챙기는, 연애계의 숨은 보물",desc:"상대의 필요를 먼저 알아차리고 조용히 챙기는 타입이에요. 안정적이고 한결같아서 오래 만날수록 진가가 드러나요. 다만 거절을 못 해서 혼자 무리하거나 서운함을 쌓는 경우가 많아요.",tags:["#헌신","#한결같음","#배려"],stats:[74,58,84,48],best:"ESTP",bestDesc:"당신의 일상에 짜릿한 활력을 더해주는 상대",worst:"ENTP",worstDesc:"변덕스러운 상대에게 불안함을 느낄 수 있어요",report:{pattern:"상대에게 맞추는 게 익숙해서, 정작 내 취향과 감정은 뒤로 밀리는 패턴이 반복돼요.",charm:"말없이 챙기는 세심함. 아플 때, 힘들 때 가장 먼저 곁에 있는 사람이 당신이에요.",caution:"서운함을 ‘괜찮아’로 덮는 습관. 상대는 정말 괜찮은 줄 알고 넘어가요.",strategy:"ESTP 상대는 표현이 직접적이에요. 그 솔직함을 믿고, 당신도 원하는 걸 솔직하게 말해보세요.",advice:"헌신은 아름답지만, 당신도 돌봄 받아야 할 사람이에요. 기대는 것도 용기예요."},premium:{"p1t":"6. 첫 데이트, 당신의 세심함이 보이는 법","p1b":"당신의 첫 데이트는 당신의 세심함이 보이는 자리예요. 상대의 필요를 먼저 알아차리고 조용히 챙기는 당신은, 안정적이고 한결같아서 오래 만날수록 진가가 드러나요. 다만 첫 만남부터 너무 많은 것을 챙기려 하면 상대는 부담을 느낄 수 있어요. 첫 데이트에서는 챙김보다 편안함을 먼저 보여주는 게 좋아요. 상대가 무심코 말한 것을 기억해주는 모습이 당신의 가장 큰 매력이에요. “지난번에 말한 그 가게, 같이 가볼까?” 같은 한마디가 상대에게는 “나를 기억해주는 사람”이라는 확신을 줘요. 장소는 함께 편안하게 얘기할 수 있는 곳이 좋아요. 조용한 카페, 저녁 산책처럼 두 사람이 서로를 알아갈 수 있는 곳처럼요. 다만 거절을 못 해서 혼자 무리하지 않는 게 중요해요. 상대의 제안이 부담스럽다면, “오늘은 이게 좋을 것 같아”라고 솔직하게 말하는 것도 당신의 세심함이에요. 데이트가 끝난 뒤 “오늘 고마웠어”라는 상대의 한마디가 당신의 챙김에 대한 답이에요. 그리고 당신의 마음도 솔직하게 보여주세요. 당신이 즐거웠다는 말 한마디가 상대에게는 가장 큰 확신이 되거든요. 오늘은 세심함과 편안함을 함께 보여주는 데이트를 해보세요.","p2t":"7. 조용한 헌신러의 고백 타이밍","p2b":"당신은 티 안 나게 다 챙기는 조용한 헌신러예요. 문제는 상대에게 맞추는 게 익숙해서, 정작 고백해야 할 타이밍을 놓치는 거예요. 고백의 타이밍은 상대가 당신의 조용한 챙김을 알아보고, 당신의 마음을 궁금해할 때예요. 신호는 분명해요. 상대가 당신의 배려에 “고마워”라고 말하고, 당신의 일상을 묻고, 먼저 만나자고 제안하기 시작한다면 그게 고백하라는 신호예요. ESTP 같은 상대는 표현이 직접적이에요. 그 솔직함을 믿고, 당신도 원하는 걸 솔직하게 말해보세요. 고백은 거창한 이벤트가 아니어도 돼요. “나 너 좋아해”라는 당신의 분명한 한마디가 가장 큰 고백이에요. 헌신은 아름답지만, 당신도 돌봄 받아야 할 사람이에요. 기대는 것도 용기예요. 거절이 두렵다면, 고백을 “부탁”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 그리고 고백한 뒤에는 상대의 답을 기다리는 여유를 가져보세요. 당신의 진심을 들은 상대는, 반드시 그에 맞는 답을 돌려줄 거예요. 이번 주말, 조용한 헌신 뒤에 숨은 당신의 마음을 전해보세요.","p3t":"8. 조용한 헌신러의 실수 3가지","p3b":"첫째, 서운함을 “괜찮아”로 덮는 습관. 상대는 정말 괜찮은 줄 알고 넘어가요. 서운함은 작을 때 말하는 게 좋아요. “오늘은 조금 서운했어”라는 작은 말이 쌓인 서운함보다 훨씬 가벼워요. 둘째, 상대에게 맞추는 게 익숙해서 정작 내 취향과 감정은 뒤로 밀리는 것. 당신의 취향도 소중해요. “오늘은 내가 좋아하는 곳에 가보자”라고 말하는 것도 사랑의 한 방식이에요. 셋째, 거절을 못 해서 혼자 무리하는 것. 거절은 상대를 밀어내는 게 아니라, 당신을 지키는 일이에요. “오늘은 조금 힘들 것 같아”라는 한마디면 충분해요. 당신의 헌신은 소중한 무기예요. 다만 그 헌신이 당신을 지치게 하지 않게, 기대는 것도 용기라는 걸 잊지 마세요. 당신도 돌봄 받아야 할 사람이에요. 그리고 당신의 취향을 말하는 것도 사랑의 한 방식이에요. “오늘은 내가 좋아하는 곳에 가보자”라는 제안 하나가, 당신의 헌신에 균형을 더해줘요. 당신도 돌봄 받아야 할 사람이라는 걸 잊지 마세요. 오늘부터 작은 서운함 하나를 말로 전해보세요."}},
+  ISTP:{nick:"무심한 듯 챙기는 타입",one:"쿨해 보이지만 결정적일 때 곁에 있는 사람",desc:"개인 시간과 자유를 중요하게 여기고, 연애에서도 담백한 관계를 선호하는 타입이에요. 말수는 적지만 상대가 힘들 때 실제로 도와주는 행동파예요. 감정 표현이 적어 상대가 마음을 궁금해해요.",tags:["#쿨함","#행동파","#자유"],stats:[42,62,46,94],best:"ESFJ",bestDesc:"당신의 부족한 표현을 다정함으로 채워주는 상대",worst:"ENFJ",worstDesc:"깊은 감정 교류를 원하는 상대와 간격이 있을 수 있어요",report:{pattern:"가까워질수록 혼자만의 시간이 더 필요해지는 패턴. 상대는 이를 ‘마음이 식은 것’으로 오해하기 쉬워요.",charm:"군더더기 없는 솔직함과 문제 해결 능력. 위기 상황에서 가장 믿고 의지할 수 있는 사람이 당신이에요.",caution:"혼자 있고 싶을 때 설명 없이 사라지는 것. ‘잠깐 충전 중’이라는 한마디면 충분해요.",strategy:"ESFJ 상대는 확인받고 싶어 해요. 짧더라도 자주 하는 연락이 관계를 안정시켜요.",advice:"무심함 속에 다정함이 있다는 걸, 상대가 매번 추측하게 하지 마세요. 가끔은 말로도 보여주세요."},premium:{"p1t":"6. 첫 데이트, 당신의 쿨함이 매력인 법","p1b":"당신의 첫 데이트는 당신의 쿨함이 매력인 자리예요. 개인 시간과 자유를 중요하게 여기는 당신은, 연애에서도 담백한 관계를 선호해요. 장소는 가볍게 즐길 수 있는 곳이 좋아요. 맛집, 드라이브, 전시처럼 두 사람이 부담 없이 함께할 수 있는 곳처럼요. 다만 너무 무심하고 말이 적으면 상대가 “이 사람은 나에게 관심이 없나” 오해할 수 있어요. 준비할 건 하나예요. 상대가 좋아할 만한 장소를 하나 정해서 “여기 가보자”고 먼저 제안해보세요. 그 한 번의 리드가 당신의 쿨함을 설렘으로 바꿔줘요. 당신의 매력은 군더더기 없는 솔직함과 문제 해결 능력이에요. 위기 상황에서 가장 믿고 의지할 수 있는 사람이 당신이라는 걸, 상대는 첫 데이트에서 느끼기 시작해요. 상대의 얘기에도 귀 기울여보세요. 당신이 던지는 짧은 질문 하나가 상대에게는 “나에게 관심이 있구나”라는 신호가 되거든요. 데이트 코스는 너무 빽빽하게 짜지 않는 게 좋아요. 한두 곳만 정하고, 나머지는 그날의 분위기에 맡기는 여유가 당신의 쿨함을 더 크게 만들어요. 그리고 첫 데이트가 끝난 뒤, “오늘 재밌었어”라는 짧은 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 쿨함은 소중한 무기예요. 오늘은 그 쿨함을 나누는 데이트를 해보세요.","p2t":"7. 무심한 듯 챙기는 타입의 고백 타이밍","p2b":"당신은 가까워질수록 혼자만의 시간이 더 필요해지는 타입이라 썸이 길어지기 쉬워요. 문제는 상대가 그 거리를 “마음이 식은 것”으로 오해한다는 거예요. 상대가 당신의 무심한 챙김에 고마워하고, 당신의 일상을 궁금해하기 시작했다면 그게 고백하라는 신호예요. 고백은 길게 말할 필요 없어요. “너랑 있으면 좋아”라는 짧은 한마디면 충분해요. ESFJ 같은 상대는 그 한마디를 오래 간직해요. 무심함 속에 다정함이 있다는 걸, 상대가 매번 추측하게 하지 마세요. 가끔은 말로도 보여주세요. 거절이 두렵다면, 고백을 “결론”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 이번 주말, 무심함 뒤에 숨은 당신의 마음을 전해보세요. 당신의 짧은 한마디가 상대에게는 가장 큰 고백이 될 거예요. 그리고 고백한 뒤에는 상대의 답을 기다리는 여유를 가져보세요. 당신의 진심을 들은 상대는, 반드시 그에 맞는 답을 돌려줄 거예요.","p3t":"8. 무심한 듯 챙기는 타입의 실수 3가지","p3b":"첫째, 혼자 있고 싶을 때 설명 없이 사라지는 것. “잠깐 충전 중”이라는 한마디면 상대는 안심해요. 설명 없이 사라지면 상대는 “마음이 식은 것”으로 오해해요. 둘째, 감정 표현이 적어 상대가 마음을 계속 추측하게 하는 것. 무심함 속에 다정함이 있다는 걸, 상대가 매번 추측하게 하지 마세요. 가끔은 말로도 보여주세요. “너랑 있으면 좋아”라는 한마디면 충분해요. 셋째, 가까워질수록 거리를 두는 것. 가까워질수록 혼자만의 시간이 더 필요해지는 건 당신의 자연스러운 리듬이지만, 상대에게는 불안으로 들릴 수 있어요. 거리가 필요할 때는 “오늘은 혼자 있고 싶어”라는 한마디로 알리는 게 좋아요. 당신의 쿨함은 소중한 무기예요. 다만 그 쿨함이 거리감이 되지 않게, 짧은 말 한마디로 당신의 마음을 보여주세요. 그리고 거리가 필요할 때는 그 이유를 짧게 알리는 게 좋아요. “오늘은 혼자 있고 싶어”라는 한마디가 상대의 불안을 지워줘요. 당신의 쿨함은 설명이 아니라, 짧은 말 한마디로 완성돼요. 오늘부터 “잠깐 충전 중”이라는 메시지 하나로 시작해보세요."}},
+  ISTJ:{nick:"믿음직한 한결러",one:"한 번 마음 주면 변하지 않는, 진득한 사랑",desc:"신중하고 책임감 강한 타입으로, 연애에서도 약속과 신뢰를 가장 중요하게 여겨요. 화려한 이벤트는 적어도, 매일 같은 자리에서 상대를 지켜주는 게 이 타입의 사랑법이에요.",tags:["#신뢰","#한결같음","#진지함"],stats:[52,48,56,52],best:"ESFP",bestDesc:"당신의 진득한 일상에 설렘과 웃음을 더하는 상대",worst:"ENFP",worstDesc:"자유분방한 상대의 속도에 지칠 수 있어요",report:{pattern:"관계를 천천히, 그러나 확실하게 쌓아가는 패턴. 다만 변화와 즉흥 상황을 불편해해서 상대가 답답해할 수 있어요.",charm:"변하지 않는다는 믿음. 시간이 지날수록 상대는 당신의 진가를 더 크게 느껴요.",caution:"감정을 말로 표현하는 빈도가 너무 적은 것. 상대는 행동만으로는 다 알 수 없어요.",strategy:"ESFP 상대는 순간의 즐거움을 사랑해요. 가끔은 계획 없는 데이트를 선물해보세요. 의외로 좋아할 거예요.",advice:"한결같음은 당신의 가장 큰 매력이에요. 거기에 작은 표현 하나를 더하면 완벽해요."},premium:{"p1t":"6. 첫 데이트, 당신의 진득함이 보이는 법","p1b":"당신의 첫 데이트는 당신의 진득함이 보이는 자리예요. 신중하고 책임감 강한 당신은, 연애에서도 약속과 신뢰를 가장 중요하게 여겨요. 장소는 함께 편안하게 얘기할 수 있는 곳이 좋아요. 조용한 식당, 저녁 산책처럼 두 사람이 서로를 알아갈 수 있는 곳처럼요. 다만 첫 만남부터 너무 진지하고 조용하기만 하면 상대는 “이 사람은 나에게 관심이 있나” 궁금해할 수 있어요. 당신의 매력은 변하지 않는다는 믿음이에요. 시간이 지날수록 상대는 당신의 진가를 더 크게 느끼거든요. 첫 데이트에서는 그 진득함을 보여주되, 작은 표현 하나를 더해보세요. “오늘 너랑 얘기하니까 좋았어” 같은 말이 상대에게는 큰 확신이 되거든요. 상대의 얘기에도 귀 기울여보세요. 당신이 던지는 진지한 질문 하나가 상대에게는 “나를 진짜로 궁금해하는 사람”이라는 확신을 줘요. 데이트 코스는 너무 빽빽하게 짜지 않는 게 좋아요. 한두 곳만 정하고, 나머지는 그날의 분위기에 맡기는 여유가 당신의 진득함을 더 크게 만들어요. 그리고 첫 데이트가 끝난 뒤, “오늘 고마웠어”라는 메시지 하나를 보내보세요. 그 한 줄이 두 번째 데이트의 문을 열어요. 당신의 한결같음은 소중한 무기예요. 오늘은 그 한결같음에 작은 표현 하나를 더한 데이트를 해보세요.","p2t":"7. 한결러의 고백 타이밍","p2b":"당신은 한 번 마음 주면 변하지 않는 믿음직한 한결러예요. 문제는 관계를 천천히, 그러나 확실하게 쌓아가다 보니, 정작 고백해야 할 타이밍을 놓치는 거예요. 고백의 타이밍은 당신의 마음이 완전히 정리됐을 때가 아니라, 상대가 당신의 진심을 기다릴 때예요. 신호는 분명해요. 상대가 당신의 한결같음을 고마워하고, 당신의 일상을 궁금해하고, 먼저 만나자고 제안하기 시작한다면 그게 고백하라는 신호예요. ESFP 같은 상대는 순간의 즐거움을 사랑해요. 가끔은 계획 없는 데이트를 선물해보세요. 의외로 좋아할 거예요. 고백은 거창한 이벤트가 아니어도 돼요. “나 너 좋아해”라는 당신의 분명한 한마디가 가장 큰 고백이에요. 한결같음은 당신의 가장 큰 매력이에요. 거기에 작은 표현 하나를 더하면 완벽해요. 거절이 두렵다면, 고백을 “결론”이 아니라 “나의 마음”으로 건네보세요. 답이 바로 오지 않아도 괜찮아요. 당신의 진심은 상대의 마음에 남아서, 시간이 지나면 답으로 돌아오거든요. 이번 주말, 진득함 뒤에 숨은 당신의 마음을 전해보세요.","p3t":"8. 한결러의 실수 3가지","p3b":"첫째, 감정을 말로 표현하는 빈도가 너무 적은 것. 상대는 행동만으로는 다 알 수 없어요. “오늘 고마웠어”, “너랑 있으면 좋아” 같은 작은 말 하나가 당신의 행동을 완성해요. 둘째, 변화와 즉흥 상황을 불편해하는 것. 상대가 답답해할 수 있어요. 가끔은 계획 없는 데이트를 선물해보세요. ESFP 같은 상대는 순간의 즐거움을 사랑해요. 계획 없이 걷다가 들어간 카페에서의 한 시간이, 당신의 계획보다 더 큰 추억이 될 수 있거든요. 셋째, 신중함이 지나쳐 고백을 미루는 것. 완벽한 타이밍을 기다리다 보면, 상대는 당신의 마음을 알지 못한 채 멀어질 수 있어요. 완벽한 타이밍은 없어요. 당신의 마음이 준비됐을 때, 그게 가장 좋은 타이밍이에요. 당신의 한결같음은 소중한 무기예요. 거기에 작은 표현 하나를 더하면 완벽해요. 그리고 감정 표현의 빈도를 늘리는 방법은 간단해요. 매일 저녁 “오늘 고마웠어”라는 메시지 하나를 보내는 거예요. 그 작은 말이 당신의 행동을 완성하고, 상대의 마음을 따뜻하게 만들어요. 오늘부터 “오늘 어땠어?”라는 메시지 하나로 시작해보세요."}}
+};
+delete RESULTS.ENTP2;
+
+var current = 0;
+var answers = [];
+var myType = "";
+var adTimer = null;
+
+function showView(id){
+  var views = document.querySelectorAll('.view');
+  for(var i=0;i<views.length;i++) views[i].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  document.getElementById('q-count').textContent = (current+1) + " / " + QUESTIONS.length;
+  var pct = Math.round(((current+1)/QUESTIONS.length)*100);
+  document.getElementById('q-percent').textContent = pct + "%";
+  document.getElementById('progress-bar').style.width = pct + "%";
+  document.getElementById('q-kicker').textContent = q.k;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-sub').textContent = q.sub;
+  var box = document.getElementById('choices');
+  box.innerHTML = "";
+  var opts = [{label:"A", data:q.a},{label:"B", data:q.b}];
+  opts.forEach(function(opt){
+    var btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = '<span class="badge">'+opt.label+'</span><span></span>';
+    btn.querySelectorAll('span')[1].textContent = opt.data.t;
+    btn.addEventListener('click', function(){
+      answers[current] = opt.data.v;
+      if(current < QUESTIONS.length-1){ current++; renderQuestion(); }
+      else { finishQuiz(); }
+    });
+    box.appendChild(btn);
+  });
+  document.getElementById('btn-back').style.visibility = current===0 ? 'hidden' : 'visible';
+}
+
+function finishQuiz(){
+  showView('view-loading');
+  setTimeout(function(){
+    var score = {E:0,I:0,S:0,N:0,T:0,F:0,J:0,P:0};
+    answers.forEach(function(v){ score[v]++; });
+    myType = (score.E>=score.I?'E':'I') + (score.S>=score.N?'S':'N') + (score.T>=score.F?'T':'F') + (score.J>=score.P?'J':'P');
+    renderResult();
+    showView('view-result');
+  }, 1400);
+}
+
+function renderResult(){
+  var r = RESULTS[myType];
+  document.getElementById('r-type').textContent = myType;
+  document.getElementById('r-nick').textContent = r.nick;
+  document.getElementById('r-one').textContent = r.one;
+  document.getElementById('r-desc').textContent = r.desc;
+  var tags = document.getElementById('r-tags'); tags.innerHTML = "";
+  r.tags.forEach(function(t){ var s=document.createElement('span'); s.textContent=t; tags.appendChild(s); });
+  var ids = ['s1','s2','s3','s4'];
+  for(var i=0;i<4;i++){
+    document.getElementById(ids[i]).style.width = r.stats[i] + "%";
+    document.getElementById(ids[i]+'-v').textContent = r.stats[i] + "점";
+  }
+  document.getElementById('r-best').textContent = r.best + " · " + RESULTS[r.best].nick;
+  document.getElementById('r-best-desc').textContent = r.bestDesc;
+  document.getElementById('r-worst').textContent = r.worst + " · " + RESULTS[r.worst].nick;
+  document.getElementById('r-worst-desc').textContent = r.worstDesc;
+  // locked report content (blurred until unlock)
+  document.querySelectorAll('.blur-text').forEach(function(el){
+    el.textContent = r.report[el.getAttribute('data-key')];
+  });
+  // premium report content (per-type, filled before unlock)
+  document.querySelectorAll('[data-premium]').forEach(function(el){
+    el.textContent = r.premium[el.getAttribute('data-premium')];
+  });
+  // reset lock state
+  document.getElementById('report').classList.remove('unlocked');
+  document.getElementById('lock-overlay').classList.remove('hidden');
+  document.getElementById('unlocked-banner').classList.add('hidden');
+  document.getElementById('premium-block').classList.add('hidden');
+}
+
+function unlockReport(paid){
+  document.getElementById('report').classList.add('unlocked');
+  document.getElementById('lock-overlay').classList.add('hidden');
+  document.getElementById('unlocked-banner').classList.remove('hidden');
+  if(paid){
+    document.getElementById('premium-block').classList.remove('hidden');
+    document.querySelector('#unlocked-banner p').textContent = '💎 프리미엄 리포트가 열렸어요! 기본 5개 + 프리미엄 3개 섹션을 확인해보세요.';
+    toast('프리미엄 리포트가 열렸어요 💎');
+  } else {
+    document.getElementById('premium-block').classList.add('hidden');
+    document.querySelector('#unlocked-banner p').textContent = '🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.';
+    toast('심층 리포트가 열렸어요 💗');
+  }
+  closeModal('modal-ad'); closeModal('modal-pay');
+  document.getElementById('report').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+function startAd(){
+  closeModal('modal-pay');
+  openModal('modal-ad');
+  var sec = 15;
+  var bar = document.getElementById('ad-bar');
+  var count = document.getElementById('ad-count');
+  var closeBtn = document.getElementById('ad-close');
+  bar.style.transition = 'none'; bar.style.width = '0%';
+  closeBtn.disabled = true; closeBtn.style.opacity = '.45'; closeBtn.textContent = '광고 시청 중에는 닫을 수 없어요';
+  setTimeout(function(){ bar.style.transition = 'width 15s linear'; bar.style.width = '100%'; }, 50);
+  count.textContent = sec + '초 후 리포트가 열립니다';
+  if(adTimer) clearInterval(adTimer);
+  adTimer = setInterval(function(){
+    sec--;
+    if(sec > 0){ count.textContent = sec + '초 후 리포트가 열립니다'; }
+    else {
+      clearInterval(adTimer);
+      count.textContent = '광고 시청 완료!';
+      closeBtn.disabled = false; closeBtn.style.opacity = '1'; closeBtn.textContent = '닫고 리포트 보기';
+      unlockReport(false);
+    }
+  }, 1000);
+}
+
+document.getElementById('btn-start').addEventListener('click', function(){
+  current = 0; answers = [];
+  renderQuestion(); showView('view-quiz');
+});
+document.getElementById('btn-back').addEventListener('click', function(){
+  if(current>0){ current--; renderQuestion(); }
+});
+document.getElementById('btn-retry').addEventListener('click', function(){
+  current = 0; answers = []; showView('view-home');
+});
+document.getElementById('btn-share').addEventListener('click', function(){
+  var r = RESULTS[myType];
+  var text = '내 연애 MBTI는 ' + myType + ' "' + r.nick + '" 💗\n' + r.one + '\n너도 테스트해봐!';
+  if(navigator.share){
+    navigator.share({title:'MBTI 연애 테스트', text:text, url:location.href}).catch(function(){});
+  } else {
+    copyText(text);
+  }
+});
+document.getElementById('btn-copy').addEventListener('click', function(){
+  var r = RESULTS[myType];
+  copyText('내 연애 MBTI는 ' + myType + ' "' + r.nick + '" 💗 ' + r.one + ' | 찰떡 궁합: ' + r.best);
+});
+function copyText(text){
+  text = text + '\n👉 ' + location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('결과가 복사됐어요! 친구에게 붙여넣어 공유해보세요'); }).catch(function(){ toast('복사에 실패했어요'); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('결과가 복사됐어요!'); }catch(e){ toast('복사에 실패했어요'); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById('btn-ad-unlock').addEventListener('click', startAd);
+document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
+document.getElementById('btn-pay-ad-alt').addEventListener('click', startAd);
+document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
+document.getElementById('ad-close').addEventListener('click', function(){ closeModal('modal-ad'); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.querySelectorAll('.modal-back').forEach(function(m){
+  m.addEventListener('click', function(e){ if(e.target===m && m.id==='modal-pay') closeModal(m.id); });
+});
+var SHARE_SLUG = 'mbti';
+var SHARE_TEST_NAME = 'MBTI 연애 테스트';
+function shareCurrentKey(){ return myType; }
+function sharePageUrl(){
+  var suf = shareThumbPref() === 'default' ? '-d' : '';
+  return 'https://whatami.kr/share/' + SHARE_SLUG + '-' + shareCurrentKey().toLowerCase() + suf + '.html';
+}
+function shareAppText(){
+  var r = RESULTS[shareCurrentKey()];
+  return '내 ' + SHARE_TEST_NAME + ' 결과는 "' + r.nick + '"! ' + r.one;
+}
+/* ===== 공유하기 모달 (saju-kid style) ===== */
+function shareThumbPref(){ try{ return localStorage.getItem('whatami_thumb') || 'mascot'; }catch(e){ return 'mascot'; } }
+function setShareThumbPref(v){ try{ localStorage.setItem('whatami_thumb', v); }catch(e){} }
+function shareThumbImg(v){ return v === 'default' ? 'images/og-default.jpg' : 'images/mascot-og.jpg'; }
+function shareRecord(action){
+  try{
+    var log = JSON.parse(localStorage.getItem('whatami_share_log') || '[]');
+    log.push({test: SHARE_SLUG, key: shareCurrentKey(), url: sharePageUrl(), action: action, ts: Date.now()});
+    localStorage.setItem('whatami_share_log', JSON.stringify(log.slice(-50)));
+  }catch(e){}
+}
+function updateSharePreview(){
+  var pref = shareThumbPref();
+  document.getElementById('share-thumb-img').src = shareThumbImg(pref);
+  document.getElementById('share-thumb-label').textContent = pref === 'default' ? '썸네일: 기본 카드' : '썸네일: 해몽이 마스코트';
+  document.querySelectorAll('#thumb-picker .thumb-opt').forEach(function(b){
+    b.classList.toggle('sel', b.getAttribute('data-thumb') === pref);
+  });
+}
+function openShareModal(){
+  updateSharePreview();
+  document.getElementById('share-link-text').textContent = sharePageUrl();
+  document.getElementById('thumb-picker').classList.add('hidden');
+  document.getElementById('share-delete-note').classList.add('hidden');
+  openModal('modal-share');
+}
+function copyShareLink(){
+  var url = sharePageUrl();
+  var done = function(){ shareRecord('copy'); toast('공유 링크를 복사했어요 🔗'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(function(){ toast('복사에 실패했어요'); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('복사에 실패했어요'); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById('btn-share-modal').addEventListener('click', openShareModal);
+document.getElementById('share-close').addEventListener('click', function(){ closeModal('modal-share'); });
+document.getElementById('modal-share').addEventListener('click', function(e){ if(e.target === this) closeModal('modal-share'); });
+document.getElementById('btn-share-copy').addEventListener('click', copyShareLink);
+document.getElementById('btn-share-app').addEventListener('click', function(){
+  var url = sharePageUrl();
+  if(navigator.share){
+    navigator.share({title: SHARE_TEST_NAME, text: shareAppText(), url: url}).then(function(){ shareRecord('app'); }).catch(function(){});
+  } else { copyShareLink(); }
+});
+document.getElementById('btn-share-pdf').addEventListener('click', function(){ window.print(); });
+document.getElementById('btn-share-thumb').addEventListener('click', function(){
+  document.getElementById('thumb-picker').classList.toggle('hidden');
+});
+document.querySelectorAll('#thumb-picker .thumb-opt').forEach(function(b){
+  b.addEventListener('click', function(){
+    setShareThumbPref(b.getAttribute('data-thumb'));
+    updateSharePreview();
+    document.getElementById('share-link-text').textContent = sharePageUrl();
+    toast(b.getAttribute('data-thumb') === 'default' ? '기본 카드 썸네일로 바꿨어요' : '마스코트 썸네일로 바꿨어요');
+  });
+});
+document.getElementById('btn-share-delete').addEventListener('click', function(){
+  try{
+    var log = JSON.parse(localStorage.getItem('whatami_share_log') || '[]');
+    var key = shareCurrentKey();
+    var kept = log.filter(function(x){ return !(x.test === SHARE_SLUG && x.key === key); });
+    localStorage.setItem('whatami_share_log', JSON.stringify(kept));
+  }catch(e){}
+  toast('이 결과의 공유 기록을 삭제했어요');
+  document.getElementById('share-delete-note').classList.remove('hidden');
+});
+/* 딥링크: 공유 링크(?r=)로 들어오면 해당 결과를 바로 보여주기 */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var rk = q.get('r');
+    if(rk && RESULTS[rk]){ myType = rk; renderResult(); showView('view-result'); }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
