@@ -1,0 +1,953 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277321459300881" crossorigin="anonymous"></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JYW2H5B3SR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-JYW2H5B3SR');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>내가 갈 수 있는 대학 테스트</title>
+<meta name="description" content="공부 습관과 성향 12문항으로 알아보는 나의 대학 스타일 테스트. 최상위권 도전형부터 자유 창의형까지, 나에게 어울리는 대학 스타일을 무료로 확인하세요." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="whatami.kr" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content="https://whatami.kr/university.html" />
+<meta property="og:title" content="내가 갈 수 있는 대학 테스트" />
+<meta property="og:description" content="공부 습관과 성향 12문항으로 알아보는 나의 대학 스타일 테스트. 최상위권 도전형부터 자유 창의형까지, 나에게 어울리는 대학 스타일을 무료로 확인하세요." />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<style>
+  :root{
+    --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
+    --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
+    --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
+    --peach:#FFB199; --lav:#C9B8FF; --mint:#8ED8C3; --yellow:#FFD166;
+    --shadow:0 12px 32px rgba(232,67,95,.12);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#1E191C; --bg2:#251F23; --card:#2B2429; --card2:#33292F;
+      --ink:#FFF3F1; --muted:#C9B8BC; --line:#45373D;
+      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#4A2E38;
+      --shadow:0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  button{font-family:inherit;cursor:pointer;min-height:48px}
+  .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
+  .view{display:none}
+  .view.active{display:block;animation:fade .35s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){.view.active{animation:none}}
+  .hero{text-align:center;padding:18px 6px 8px}
+  .hearts{font-size:28px;letter-spacing:6px;margin-bottom:10px}
+  .hero h1{font-size:36px;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
+  .hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
+  .hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:420px}
+  .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 22px}
+  .meta-row span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+  .btn-primary{width:100%;border:none;background:var(--accent);color:#fff;font-size:18px;font-weight:800;border-radius:16px;padding:16px;box-shadow:0 10px 24px rgba(255,92,122,.35)}
+  .btn-primary:active{transform:scale(.99);background:var(--accent-dark)}
+  .btn-ghost{width:100%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;font-weight:800;border-radius:16px;padding:14px}
+  .how{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-top:18px}
+  .how h3{margin:0 0 12px;font-size:15px}
+  .how ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px}
+  .how li{margin:6px 0}
+  .how b{color:var(--ink)}
+  .types-preview{margin-top:18px}
+  .types-preview h3{font-size:15px;margin:0 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px}
+  .chips span{font-size:12.5px;font-weight:800;background:var(--card2);border:1px solid var(--line);padding:7px 10px;border-radius:999px}
+  .note{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.6}
+  .progress-wrap{margin:8px 0 18px}
+  .progress-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+  .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .3s ease;width:0%}
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px 20px;box-shadow:var(--shadow)}
+  .q-num{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--accent);text-transform:uppercase}
+  .q-text{font-size:21px;font-weight:800;line-height:1.4;letter-spacing:-.02em;margin:8px 0 6px}
+  .q-sub{font-size:14px;color:var(--muted);margin:0 0 18px}
+  .choice{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:var(--bg2);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-top:10px;font-size:15.5px;font-weight:700;line-height:1.45;color:var(--ink)}
+  .choice:active,.choice:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .choice .badge{flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:900}
+  .back-link{background:none;border:none;color:var(--muted);font-weight:700;font-size:14px;padding:12px 6px;min-height:44px}
+  .loading{text-align:center;padding:70px 20px}
+  .heart-pulse{font-size:52px;animation:pulse 1s ease infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+  @media (prefers-reduced-motion: reduce){.heart-pulse{animation:none}}
+  .loading h2{font-size:22px;margin:16px 0 6px}
+  .loading p{color:var(--muted);margin:0}
+  .result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
+  .result-head{background:linear-gradient(135deg,#FFD9DE,#FFEEDB);padding:26px 22px 20px;text-align:center;color:#2B2326}
+  @media (prefers-color-scheme: dark){.result-head{background:linear-gradient(135deg,#5A3340,#4A3A2E);color:#FFF3F1}}
+  .result-head .label{font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.7}
+  .mbti-big{font-size:44px;font-weight:900;letter-spacing:.02em;line-height:1.15;margin:8px 0 4px}
+  .nickname{font-size:22px;font-weight:900}
+  .one-line{font-size:14.5px;opacity:.85;margin-top:6px}
+  .result-body{padding:20px 22px 22px}
+  .result-body p.desc{font-size:15.5px;margin:0 0 16px}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+  .tags span{font-size:12.5px;font-weight:800;background:var(--card2);padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+  .stat{margin:12px 0}
+  .stat-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
+  .stat-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+  .stat-bar i{display:block;height:100%;border-radius:999px}
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .match-box{border-radius:16px;padding:14px;border:1px solid var(--line)}
+  .match-box.good{background:#EAFBF4}
+  .match-box.bad{background:#FFF1F1}
+  @media (prefers-color-scheme: dark){.match-box.good{background:#1F3D33}.match-box.bad{background:#422A2A}}
+  .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
+  .match-box strong{display:block;font-size:18px;margin:2px 0}
+  .match-box p{font-size:12.5px;margin:0;color:var(--muted);line-height:1.5}
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .share-row button{border-radius:14px;font-weight:800;font-size:15px;padding:13px}
+  .btn-share{background:var(--ink);color:var(--bg);border:none}
+  .btn-copy{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+  .report{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .report-head{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:center}
+  .report-head h3{margin:0;font-size:17px}
+  .price-badge{background:var(--accent);color:#fff;font-size:12px;font-weight:900;padding:5px 9px;border-radius:999px}
+  .locked-section{padding:14px 20px;border-top:1px dashed var(--line);position:relative}
+  .locked-section h4{margin:0 0 6px;font-size:15px}
+  .blur-text{color:transparent;text-shadow:0 0 9px rgba(120,110,115,.55);user-select:none;font-size:14px;line-height:1.7;margin:0}
+  .report.unlocked .blur-text{color:var(--ink);text-shadow:none;user-select:auto}
+  .report.unlocked #lock-overlay{display:none}
+  
+  .premium-head{padding:16px 20px 2px;font-weight:900;font-size:16px}
+  .premium-section{padding:14px 20px;border-top:1px dashed var(--line)}
+  .premium-section h4{margin:0 0 6px;font-size:15px}
+  .premium-section p{font-size:14px;line-height:1.7;margin:0}
+  .lock-overlay{padding:18px 20px 20px;text-align:center;background:var(--card2);border-top:1px solid var(--line)}
+  .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
+  .unlock-options{display:grid;gap:10px}
+  .btn-ad{background:#111827;color:#fff;border:none;border-radius:14px;font-weight:800;font-size:15px;padding:14px;display:flex;justify-content:center;gap:8px;align-items:center}
+  @media (prefers-color-scheme: dark){.btn-ad{background:#F3F4F6;color:#111827}}
+  .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
+  .free-tag{font-size:11px;background:var(--yellow);color:#5C4300;padding:2px 7px;border-radius:999px;font-weight:900}
+  .modal-back{position:fixed;inset:0;background:rgba(20,12,15,.55);display:none;place-items:end center;z-index:50;padding:0}
+  .modal-back.open{display:grid}
+  .sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:22px 20px 28px;max-height:88vh;overflow:auto}
+  @media(min-width:640px){.modal-back{place-items:center;padding:20px}.sheet{border-radius:24px}}
+  .sheet h3{margin:0 0 8px;font-size:19px}
+  .sheet p{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .ad-box{background:#111827;color:#fff;border-radius:16px;padding:22px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .ad-box .ad-label{font-size:11px;letter-spacing:.12em;opacity:.6;font-weight:800}
+  .ad-box strong{font-size:20px;line-height:1.35}
+  .ad-box small{opacity:.75}
+  .ad-progress{height:8px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin-top:12px}
+  .ad-progress i{display:block;height:100%;background:#FFD166;width:0%}
+  .countdown{font-weight:900;font-size:14px;margin-top:10px}
+  .sheet .row{display:grid;gap:10px;margin-top:14px}
+  .close-btn{background:none;border:none;color:var(--muted);font-weight:800;width:100%;padding:12px}
+  .pay-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
+  .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#111827;color:#fff;padding:12px 16px;border-radius:999px;font-size:14px;font-weight:700;display:none;z-index:80;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}
+  .toast.show{display:block}
+  .hidden{display:none !important}
+  .info{margin-top:26px;text-align:left}
+  .info h3{font-size:17px;margin:0 0 8px}
+  .info p{font-size:14.5px;color:var(--muted);margin:0 0 10px;line-height:1.7}
+  .info p b{color:var(--ink)}
+  .faq{margin-top:8px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin-top:8px}
+  .faq summary{font-weight:800;font-size:14.5px;cursor:pointer}
+  .faq p{font-size:14px;color:var(--muted);margin:8px 0 0;line-height:1.7}
+  footer.site{margin-top:34px;padding:20px 0 8px;border-top:1px solid var(--line);text-align:center}
+  footer.site .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+  footer.site .links a{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-size:13.5px;font-weight:800;text-decoration:none;color:var(--ink)}
+  footer.site p{font-size:12.5px;color:var(--muted);margin:4px 0}
+  .more-tests{margin-top:26px;text-align:left}
+  .more-tests h3{font-size:17px;margin:0 0 10px}
+  .more-group{font-size:14px;font-weight:900;color:var(--accent);margin:20px 0 2px}
+  .more-card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px;text-decoration:none;box-shadow:var(--shadow)}
+  .more-card .emoji{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px}
+  .more-card h4{margin:0 0 2px;font-size:15px}
+  .more-card p{margin:0;color:var(--muted);font-size:13px}
+  .more-card .go{margin-left:auto;color:var(--accent);font-weight:900;font-size:18px}
+  .more-card.soon{border-style:dashed}
+  .more-card.soon .tag-soon{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--card2);border:1px solid var(--line);padding:5px 9px;border-radius:999px;color:var(--muted)}
+  .more-card.now{border-color:var(--accent);background:var(--accent-soft)}
+  .more-card.now .tag-now{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--accent);color:#fff;padding:5px 9px;border-radius:999px}
+
+  /* MASCOT 해몽이 */
+  .mwhattae{text-align:center;margin:8px 0 2px}
+  .mwhattae img{width:120px;height:150px;object-fit:cover;object-position:50% 30%;border-radius:20px;border:3px solid var(--accent)}
+  .hero .mwhattae p{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--muted)}
+  .mwhattae-sm{text-align:center;margin:4px 0 10px}
+  .mwhattae-sm img{width:64px;height:80px;object-fit:cover;object-position:50% 30%;border-radius:14px;border:2px solid var(--accent)}
+
+  /* SHARE MODAL (saju-kid style) */
+  .share-mascot{text-align:center;margin-bottom:4px}
+  .share-mascot img{width:120px;height:150px;object-fit:cover;object-position:50% 28%;border-radius:20px;border:3px solid var(--accent)}
+  .share-preview{display:flex;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:14px}
+  .share-preview img{width:96px;height:64px;object-fit:cover;object-position:50% 30%;border-radius:10px;flex:none}
+  .share-preview-meta{display:grid;gap:4px;min-width:0}
+  .share-preview-meta b{font-size:14px}
+  .share-preview-meta span{font-size:12px;color:var(--muted);word-break:break-all}
+  .btn-share-modal{width:100%;margin-top:10px;padding:13px;border-radius:14px;border:1.5px solid var(--accent);background:var(--card);color:var(--accent-dark);font-weight:800;font-size:15px;cursor:pointer}
+  .thumb-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .thumb-picker.hidden{display:none}
+  .thumb-opt{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px;cursor:pointer;display:grid;gap:6px;font:inherit}
+  .thumb-opt img{width:100%;height:64px;object-fit:cover;object-position:50% 25%;border-radius:8px}
+  .thumb-opt span{font-size:13px;font-weight:800}
+  .thumb-opt.sel{border-color:var(--accent)}
+  .thumb-note{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+  .share-danger{color:#C0392B !important}
+  .share-note{font-size:12.5px;color:var(--muted);line-height:1.6}
+  .share-note.hidden{display:none}
+  @media print{
+    body{background:#fff !important}
+    footer.site,.toast,#modal-share,#modal-ad,#modal-pay,.view:not(#view-result){display:none !important}
+    #view-result{display:block !important}
+    #view-result .report,#view-result .more-tests,#view-result .share-row,#view-result .btn-share-modal,#view-result .btn-ghost{display:none !important}
+    .result-card{box-shadow:none !important;border:1px solid #e5e5e5 !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hearts" aria-hidden="true">🎓 📚 ✨</div>
+      <div class="mwhattae"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"><p>안녕, 나는 해몽이야! 행운을 가져다줄게 🍀</p></div>
+      <h1>내가 갈 수 있는 대학은<br><em>어디일까?</em></h1>
+      <p>공부 습관과 성향으로 알아보는<br>나에게 어울리는 대학 스타일 테스트</p>
+      <div class="meta-row"><span>총 12문항</span><span>결과 4가지</span><span>공부 스타일 분석</span></div>
+      <button class="btn-primary" id="btn-start">테스트 시작하기 →</button>
+      <p class="note">무료로 결과를 확인할 수 있어요.<br>상세 리포트는 광고를 보거나 990원으로 열 수 있어요.</p>
+    </div>
+
+    <div class="how">
+      <h3>이렇게 진행돼요</h3>
+      <ol>
+        <li><b>공부 습관과 성향 12개</b>에 솔직하게 답하기</li>
+        <li>내 <b>대학 스타일 유형 + 별명</b> 바로 확인</li>
+        <li>결과를 <b>친구들에게 공유</b>하고 비교하기</li>
+        <li>심층 리포트는 <b>광고 보고 무료</b> 또는 <b>990원</b>으로 열기</li>
+      </ol>
+    </div>
+
+    <div class="types-preview">
+      <h3>어떤 결과가 나올까?</h3>
+      <div class="chips">
+        <span>최상위권 도전형</span><span>인서울 안정권형</span><span>실용 특성화형</span><span>자유 창의형</span>
+      </div>
+    </div>
+    <div class="info">
+      <h3>이 테스트는 어떤 테스트인가요?</h3>
+      <p>이 테스트는 <b>공부 습관과 성향 12가지</b>에 답하면서 나에게 어울리는 대학 스타일을 알아보는 심리 테스트예요. 하루에 얼마나 공부하는지, 어떤 과목을 좋아하는지, 계획을 세우는 스타일은 어떤지, 시험 전날에는 어떻게 행동하는지를 묻고, 그 답을 모아 <b>4가지 대학 스타일 유형</b> 중 하나를 알려줘요.</p>
+      <p>결과에서는 내 대학 스타일의 별명과 특징, 공부할 때의 강점과 약점, 그리고 <b>어울리는 대학 스타일</b>까지 확인할 수 있어요. 대학을 정할 때 막막하다면, 내 성향과 공부 스타일을 먼저 아는 것이 좋은 시작이 될 수 있어요. 테스트는 <b>회원가입 없이 무료</b>로 할 수 있고, 기본 결과도 바로 무료로 볼 수 있어요.</p>
+      <p>단, 이 테스트는 재미로 보는 콘텐츠예요. 실제 입시 결과를 예측하거나 보장하지 않으며, 특정 대학의 합격을 단정하지도 않아요. 결과를 가볍게 즐기고, 진로와 공부에 대해 생각해보는 계기로 활용해주세요.</p>
+      <div class="faq">
+        <h3>자주 묻는 질문</h3>
+        <details>
+          <summary>정말 내가 갈 대학이 나오나요?</summary>
+          <p>아니요, 이 테스트는 실제 입시 결과를 예측하거나 보장하지 않아요. 공부 습관과 성향으로 나에게 어울리는 대학 스타일을 재미로 알아보는 테스트예요.</p>
+        </details>
+        <details>
+          <summary>회원가입이나 로그인이 필요한가요?</summary>
+          <p>아니요, 회원가입이나 로그인 없이 바로 테스트할 수 있어요. 답변이나 결과는 기기에만 저장돼요.</p>
+        </details>
+        <details>
+          <summary>결과는 정확한가요?</summary>
+          <p>이 테스트는 재미로 보는 심리 테스트예요. 공부 습관과 성향을 바탕으로 대학 스타일을 풀어낸 것이고, 전문 진학 상담이나 입시 컨설팅이 아니에요.</p>
+        </details>
+        <details>
+          <summary>결과를 친구에게 공유할 수 있나요?</summary>
+          <p>네, 결과 화면에서 복사 버튼으로 결과를 복사해 친구들에게 공유할 수 있어요.</p>
+        </details>
+      </div>
+    </div>
+        <div class="more-tests">
+      <h3>다른 테스트도 해보기</h3>
+      <a class="more-card" href="https://whatami.kr/about.html">
+        <span class="emoji" aria-hidden="true">🔮</span>
+        <span>
+          <h4>테스트 모음 보기</h4>
+          <p>연령대별로 나눈 테스트 전체 목록</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">10대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/crush.html">
+        <span class="emoji" aria-hidden="true">🥰</span>
+        <span>
+          <h4>짝사랑 테스트</h4>
+          <p>내 짝꿍은 나를 좋아할까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-card current">
+        <span class="emoji" aria-hidden="true">🎓</span>
+        <span>
+          <h4>내가 갈 수 있는 대학 테스트</h4>
+          <p>공부 스타일로 알아보는 대학</p>
+        </span>
+        <span class="tag-now">지금 보고 있는 테스트</span>
+      </div>
+      <a class="more-card" href="https://whatami.kr/dream.html">
+        <span class="emoji" aria-hidden="true">✨</span>
+        <span>
+          <h4>꿈을 이룰 수 있을까 테스트</h4>
+          <p>내 꿈, 이룰 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/salary.html">
+        <span class="emoji" aria-hidden="true">💰</span>
+        <span>
+          <h4>성인되면 얼마 벌까 테스트</h4>
+          <p>내 성향으로 보는 미래 연봉</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/blood-type.html">
+        <span class="emoji" aria-hidden="true">🩸</span>
+        <span>
+          <h4>혈액형 성격 테스트</h4>
+          <p>혈액형으로 알아보는 나의 성격</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/tarot.html">
+        <span class="emoji" aria-hidden="true">🃏</span>
+        <span>
+          <h4>타로 오늘의 운세</h4>
+          <p>오늘 하루를 점쳐보는 타로</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">20대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/">
+        <span class="emoji" aria-hidden="true">🩷</span>
+        <span>
+          <h4>MBTI 연애 테스트</h4>
+          <p>16가지 연애 유형과 찰떡 궁합</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/dating.html">
+        <span class="emoji" aria-hidden="true">💌</span>
+        <span>
+          <h4>이 남자, 연애할 생각 있을까 테스트</h4>
+          <p>그의 호감 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reunion.html">
+        <span class="emoji" aria-hidden="true">💞</span>
+        <span>
+          <h4>재회 가능성 테스트</h4>
+          <p>우리 다시 만날 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">30대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/gaslighting.html">
+        <span class="emoji" aria-hidden="true">🪞</span>
+        <span>
+          <h4>가스라이팅 구별 테스트</h4>
+          <p>나를 조종하는 사람 구별하기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/marriage.html">
+        <span class="emoji" aria-hidden="true">💍</span>
+        <span>
+          <h4>이 남자, 결혼 생각 있을까 테스트</h4>
+          <p>그의 결혼 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/saju.html">
+        <span class="emoji" aria-hidden="true">📜</span>
+        <span>
+          <h4>사주 한 줄 풀이</h4>
+          <p>생년월일로 보는 오늘의 한 줄</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <p class="note">재미로 보는 테스트예요. 이 테스트는 실제 입시 결과를 예측하거나 보장하지 않으며,<br>특정 대학의 합격을 단정하지 않아요.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="view-quiz" class="view">
+    <div class="progress-wrap">
+      <div class="progress-top"><span id="q-count">1 / 12</span><span id="q-percent">8%</span></div>
+      <div class="bar"><i id="progress-bar"></i></div>
+    </div>
+    <div class="q-card">
+      <div class="q-num" id="q-kicker">Question</div>
+      <div class="q-text" id="q-text"></div>
+      <p class="q-sub" id="q-sub"></p>
+      <div id="choices"></div>
+    </div>
+    <button class="back-link" id="btn-back">← 이전 질문으로</button>
+  </section>
+
+  <!-- LOADING -->
+  <section id="view-loading" class="view">
+    <div class="loading">
+      <div class="heart-pulse" aria-hidden="true">🎓</div>
+      <h2>대학 스타일 분석 중…</h2>
+      <p>답변을 모아 당신에게 어울리는 대학 스타일을 찾고 있어요</p>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="view-result" class="view">
+    <div class="mwhattae-sm"><img src="images/mascot-haetae-heart.webp" alt="해몽이 마스코트"></div>
+    <div class="result-card" id="result-card">
+      <div class="result-head">
+        <div class="label">MY UNIVERSITY TYPE</div>
+        <div class="mbti-big" id="r-type">도전형</div>
+        <div class="nickname" id="r-nick">끝까지 가는 승부사</div>
+        <div class="one-line" id="r-one"></div>
+      </div>
+      <div class="result-body">
+        <p class="desc" id="r-desc"></p>
+        <div class="tags" id="r-tags"></div>
+
+        <div class="stat"><div class="stat-top"><span>📚 공부 지구력</span><span id="s1-v"></span></div><div class="stat-bar"><i id="s1" style="background:var(--accent)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🎯 목표 집중력</span><span id="s2-v"></span></div><div class="stat-bar"><i id="s2" style="background:var(--peach)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🧠 이해·응용력</span><span id="s3-v"></span></div><div class="stat-bar"><i id="s3" style="background:var(--lav)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🎨 창의·표현력</span><span id="s4-v"></span></div><div class="stat-bar"><i id="s4" style="background:var(--mint)"></i></div></div>
+
+        <div class="match-grid">
+          <div class="match-box good"><small>어울리는 대학 스타일 🎓</small><strong id="r-best"></strong><p id="r-best-desc"></p></div>
+          <div class="match-box bad"><small>조금 안 맞는 환경 😅</small><strong id="r-worst"></strong><p id="r-worst-desc"></p></div>
+        </div>
+
+        <div class="share-row">
+          <button class="btn-share" id="btn-share">결과 공유하기</button>
+          <button class="btn-copy" id="btn-copy">텍스트 복사</button>
+        </div>
+        <button class="btn-share-modal" id="btn-share-modal">🔗 공유 링크 만들기</button>
+      </div>
+    </div>
+
+    <!-- DETAILED REPORT (LOCKED) -->
+    <div class="report" id="report">
+      <div class="report-head"><h3>🔒 심층 대학 스타일 리포트</h3><span class="price-badge">990원</span></div>
+
+      <div class="locked-section"><h4>1. 나의 공부 스타일</h4><p class="blur-text" data-key="style"></p></div>
+      <div class="locked-section"><h4>2. 강점 과목 활용법</h4><p class="blur-text" data-key="strength"></p></div>
+      <div class="locked-section"><h4>3. 약점 보완법</h4><p class="blur-text" data-key="weakness"></p></div>
+      <div class="locked-section"><h4>4. 목표 대학 스타일</h4><p class="blur-text" data-key="target"></p></div>
+      <div class="locked-section"><h4>5. 나를 위한 한마디</h4><p class="blur-text" data-key="advice"></p></div>
+
+      <div class="premium-block hidden" id="premium-block">
+        <div class="premium-head">💎 프리미엄 리포트 — 990원 결제 전용</div>
+        <div class="premium-section"><h4 data-premium="p1t">📅 나만의 공부 루틴 만들기</h4><p data-premium="p1b">네게 맞는 공부 루틴은 “매일 조금씩, 빠짐없이”야. 하루 목표를 작게 잡아서 매일 성공하는 기분을 느껴봐. 25분 집중하고 5분 쉬는 식으로 짧게 끊어서 공부하면 지치지 않고 오래 갈 수 있어. 공부 시작 시간을 고정하면 몸이 알아서 집중 모드로 들어가. 하기 싫은 과목은 컨디션이 좋을 때 먼저 처리하고, 좋아하는 과목은 지칠 때 보상으로 둬봐. 하루가 끝날 때는 “오늘 한 것”을 세 줄만 적어봐. 한 줄씩 쌓이는 기록이 네 실력을 증명해줘. 빠진 날이 있어도 다음 날 다시 돌아오면 돼. 루틴의 핵심은 “완벽하게”가 아니라 “매일 조금씩”이야. 네 페이스 그대로, 조급해하지 말고 가. 차곡차곡 쌓은 실력은 절대 배신하지 않으니까.</p></div>
+        <div class="premium-section"><h4 data-premium="p2t">⏰ 시간을 내 편으로 만드는 법</h4><p data-premium="p2b">시간 관리는 “경쟁”이 아니라 “설계”야. 시험까지 남은 날을 거꾸로 세어서, 주마다 “이번 주 목표”를 정해봐. 하루 공부량은 “오늘 할 일 3가지”로 정하는 게 좋아. 너무 많이 잡으면 다 못해서 좌절하고, 너무 적으면 아쉬워. 3가지면 딱 좋아. 스마트폰은 공부할 때 손이 닿지 않는 곳에 두는 것만으로도 집중력이 달라져. 공부 시간은 50분 집중, 10분 휴식처럼 끊어서 쓰는 게 오래 가. 그리고 남과 경쟁하는 것도 좋지만, 어제의 나와 경쟁하면 더 오래 달릴 수 있어. 어제보다 한 문제라도 더 풀었다면 그건 분명한 성장이야. 시험 전날은 새로운 걸 파지 말고 지금까지 정리한 노트만 훑어봐. 그게 가장 확실한 마무리야.</p></div>
+        <div class="premium-section"><h4 data-premium="p3t">💪 합격하는 사람의 마인드</h4><p data-premium="p3b">공부에서 가장 조심해야 할 건 스스로를 너무 몰아붙이거나 남과 비교하는 거야. 하루 계획이 삐끗해도 전체 흐름은 그대로라는 걸 기억해. 잠과 휴식도 실력의 일부야. 일주일에 한 번은 “쉬는 날”을 정해둬. 그날은 좋아하는 걸 하면서 머리를 식히는 거야. 친구가 나보다 성적이 올랐다고 해서 네 실력이 떨어진 건 아니야. 각자 달리는 속도가 다를 뿐이야. 슬럼프가 와도 괜찮아. 속도를 줄여서라도 계속 이어가면, 목표는 매일의 작은 실천이 쌓여서 만드는 결과야. 힘들면 어른한테 말해도 돼. 선생님이나 부모님께 “요즘 지쳐요”라고 말하는 건 약한 게 아니라 똑똑한 거야. 네 꾸준함은 이미 충분히 빛나고 있어.</p></div>
+      </div>
+
+      <div class="lock-overlay" id="lock-overlay">
+        <p>여기까지가 무료 결과예요.<br>심층 리포트는 아래 방법 중 하나로 열 수 있어요.</p>
+        <div class="unlock-options">
+          <button class="btn-ad" id="btn-ad-unlock">▶ 광고 보고 무료로 열기 (기본 리포트) <span class="free-tag">FREE · 15초</span></button>
+          <button class="btn-pay" id="btn-pay-unlock">990원으로 프리미엄 리포트 열기</button>
+        </div>
+        <p style="margin-top:12px;font-size:13px;font-weight:800;color:var(--accent-dark)">💎 990원 결제 시 나만을 위한 프리미엄 3개 섹션이 추가로 열려요</p>
+        <p style="margin-top:12px;font-size:12px">광고는 짧은 영상 광고 시청 후 자동으로 열립니다.</p>
+      </div>
+      <div class="lock-overlay hidden" id="unlocked-banner" style="background:#EAFBF4">
+        <p style="color:#166B4A;font-weight:800;margin:0">🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.</p>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:10px;margin-top:16px">
+      <button class="btn-ghost" id="btn-retry">다시 테스트하기</button>
+    </div>
+
+        <div class="more-tests">
+      <h3>다른 테스트도 해보기</h3>
+      <a class="more-card" href="https://whatami.kr/about.html">
+        <span class="emoji" aria-hidden="true">🔮</span>
+        <span>
+          <h4>테스트 모음 보기</h4>
+          <p>연령대별로 나눈 테스트 전체 목록</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">10대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/crush.html">
+        <span class="emoji" aria-hidden="true">🥰</span>
+        <span>
+          <h4>짝사랑 테스트</h4>
+          <p>내 짝꿍은 나를 좋아할까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-card current">
+        <span class="emoji" aria-hidden="true">🎓</span>
+        <span>
+          <h4>내가 갈 수 있는 대학 테스트</h4>
+          <p>공부 스타일로 알아보는 대학</p>
+        </span>
+        <span class="tag-now">지금 보고 있는 테스트</span>
+      </div>
+      <a class="more-card" href="https://whatami.kr/dream.html">
+        <span class="emoji" aria-hidden="true">✨</span>
+        <span>
+          <h4>꿈을 이룰 수 있을까 테스트</h4>
+          <p>내 꿈, 이룰 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/salary.html">
+        <span class="emoji" aria-hidden="true">💰</span>
+        <span>
+          <h4>성인되면 얼마 벌까 테스트</h4>
+          <p>내 성향으로 보는 미래 연봉</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/blood-type.html">
+        <span class="emoji" aria-hidden="true">🩸</span>
+        <span>
+          <h4>혈액형 성격 테스트</h4>
+          <p>혈액형으로 알아보는 나의 성격</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/tarot.html">
+        <span class="emoji" aria-hidden="true">🃏</span>
+        <span>
+          <h4>타로 오늘의 운세</h4>
+          <p>오늘 하루를 점쳐보는 타로</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">20대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/">
+        <span class="emoji" aria-hidden="true">🩷</span>
+        <span>
+          <h4>MBTI 연애 테스트</h4>
+          <p>16가지 연애 유형과 찰떡 궁합</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/dating.html">
+        <span class="emoji" aria-hidden="true">💌</span>
+        <span>
+          <h4>이 남자, 연애할 생각 있을까 테스트</h4>
+          <p>그의 호감 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/reunion.html">
+        <span class="emoji" aria-hidden="true">💞</span>
+        <span>
+          <h4>재회 가능성 테스트</h4>
+          <p>우리 다시 만날 수 있을까?</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <div class="more-group">30대들이 가장 많이 하는 테스트</div>
+      <a class="more-card" href="https://whatami.kr/gaslighting.html">
+        <span class="emoji" aria-hidden="true">🪞</span>
+        <span>
+          <h4>가스라이팅 구별 테스트</h4>
+          <p>나를 조종하는 사람 구별하기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/marriage.html">
+        <span class="emoji" aria-hidden="true">💍</span>
+        <span>
+          <h4>이 남자, 결혼 생각 있을까 테스트</h4>
+          <p>그의 결혼 신호 읽기</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="https://whatami.kr/saju.html">
+        <span class="emoji" aria-hidden="true">📜</span>
+        <span>
+          <h4>사주 한 줄 풀이</h4>
+          <p>생년월일로 보는 오늘의 한 줄</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <p class="note">재미로 보는 테스트예요. 이 테스트는 실제 입시 결과를 예측하거나 보장하지 않으며,<br>특정 대학의 합격을 단정하지 않아요.</p>
+  </section>
+</div>
+
+<!-- AD MODAL -->
+<div class="modal-back" id="modal-ad" role="dialog" aria-modal="true" aria-label="광고 시청">
+  <div class="sheet">
+    <h3>광고 보고 무료로 열기</h3>
+    <p>광고가 끝날 때까지 기다려주세요. 끝나면 심층 리포트가 자동으로 열립니다.</p>
+    <div class="ad-box">
+      <div class="ad-label">AD · 광고</div>
+      <strong>다른 테스트도<br>함께 확인해보세요 🎓</strong>
+      <small>짝사랑 · 꿈 · 연봉 테스트 — 10대들이 가장 많이 하는 테스트</small>
+      <div class="ad-progress"><i id="ad-bar"></i></div>
+      <div class="countdown" id="ad-count">15초 후 리포트가 열립니다</div>
+    </div>
+    <button class="close-btn" id="ad-close" disabled style="opacity:.45">광고 시청 중에는 닫을 수 없어요</button>
+  </div>
+</div>
+
+<!-- PAY MODAL -->
+<div class="modal-back" id="modal-pay" role="dialog" aria-modal="true" aria-label="결제">
+  <div class="sheet">
+    <h3>심층 리포트 열기</h3>
+    <p>결제하면 기본 5가지 + 프리미엄 3가지, 총 8가지 심층 분석을 바로 확인할 수 있어요.</p>
+    <p style="font-weight:800;color:var(--ink)">💎 프리미엄 리포트: 기본 5개 섹션 + 프리미엄 3개 섹션</p>
+    <div class="pay-row"><span>대학 스타일 심층 리포트</span><b>990원</b></div>
+    <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">공부 스타일·강점·약점·목표 대학·조언</span></div>
+    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">990원</b></div>
+    <div class="row">
+      <button class="btn-primary" id="btn-pay-confirm">990원 결제하고 열기</button>
+      <button class="btn-ghost" id="btn-pay-ad-alt">돈 내기 싫어요 — 광고 보고 무료로 열기</button>
+      <button class="close-btn" id="pay-close">닫기</button>
+    </div>
+    <p style="font-size:12px;text-align:center;margin-top:6px">이 페이지는 테스트용 데모 결제입니다. 실제 금액은 청구되지 않습니다.</p>
+  </div>
+</div>
+
+<div class="modal-back" id="modal-share" role="dialog" aria-modal="true" aria-label="공유하기">
+  <div class="sheet">
+    <div class="share-mascot"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"></div>
+    <h3 style="text-align:center">공유하기</h3>
+    <p style="text-align:center">이 결과를 친구에게 공유해봐요</p>
+    <div class="share-preview">
+      <img id="share-thumb-img" src="images/mascot-og.jpg" alt="공유 썸네일 미리보기">
+      <div class="share-preview-meta">
+        <b id="share-thumb-label">썸네일: 해몽이 마스코트</b>
+        <span id="share-link-text">https://whatami.kr/share/&hellip;</span>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn-primary" id="btn-share-copy">🔗 링크 복사</button>
+      <button class="btn-primary" id="btn-share-app">📤 다른 앱으로 공유</button>
+      <button class="btn-ghost" id="btn-share-pdf">🖨 PDF로 저장하기</button>
+      <button class="btn-ghost" id="btn-share-thumb">🖼 공유 썸네일 변경하기</button>
+      <div class="thumb-picker hidden" id="thumb-picker">
+        <button class="thumb-opt" data-thumb="mascot"><img src="images/mascot-og.jpg" alt="마스코트 썸네일"><span>해몽이 마스코트</span></button>
+        <button class="thumb-opt" data-thumb="default"><img src="images/og-default.jpg" alt="기본 카드 썸네일"><span>기본 카드</span></button>
+        <p class="thumb-note">카카오톡 미리보기는 링크마다 고정된 이미지로 보여요. 여기서 고른 썸네일로 새 링크가 복사돼요. 결과마다 다른 썸네일은 아직 없어요 — 결과별 이미지 57장을 더 만들면 가능해요.</p>
+      </div>
+      <button class="btn-ghost share-danger" id="btn-share-delete">🗑 공유 링크 삭제하기</button>
+      <p class="share-note hidden" id="share-delete-note">이 기기에 저장된 이 결과의 공유 기록을 삭제했어요. 이미 친구에게 보낸 링크는 그대로 열려요 — 공유 기록만 지운 거예요.</p>
+      <button class="close-btn" id="share-close">닫기</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<footer class="site" style="max-width:560px;margin:0 auto;padding:20px 18px 48px">
+  <div class="links">
+    <a href="https://whatami.kr/">테스트 홈</a>
+    <a href="https://whatami.kr/about.html">사이트 소개</a>
+    <a href="https://whatami.kr/privacy.html">개인정보처리방침</a>
+      <a href="https://whatami.kr/terms.html">이용약관</a>
+      <a href="https://whatami.kr/contact.html">문의하기</a>
+  </div>
+  <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
+  <p>© 2026 whatami.kr</p>
+</footer>
+
+<script>
+var QUESTIONS = [
+  {k:"공부 시간", q:"평일 하루, 공부에 쓰는 시간은?", sub:"솔직하게 골라주세요", a:{t:"3시간 이상! 주말에도 꾸준히 해요", v:"top"}, b:{t:"짧아도 매일, 틈틈이 집중해서 해요", v:"seoul"}},
+  {k:"좋아하는 과목", q:"가장 좋아하는 과목은?", sub:"재밌다고 느끼는 쪽은?", a:{t:"수학·과학처럼 답이 딱 나오는 과목", v:"seoul"}, b:{t:"미술·음악처럼 만들고 표현하는 과목", v:"free"}},
+  {k:"계획 스타일", q:"공부 계획을 세울 때 나는?", sub:"평소 스타일에 가까운 쪽은?", a:{t:"플래너에 빼곡히 세우고 하나씩 체크해요", v:"top"}, b:{t:"그날 기분 따라 유연하게 움직여요", v:"free"}},
+  {k:"시험 전날", q:"시험 전날 밤, 나는?", sub:"솔직한 모습을 골라주세요", a:{t:"일주일 전부터 나눠서 복습해놔서 여유 있어요", v:"seoul"}, b:{t:"시험 직전에 몰입 폭발! 벼락치기 달인이에요", v:"top"}},
+  {k:"꿈꾸는 전공", q:"가장 끌리는 전공·직업은?", sub:"상상했을 때 설레는 쪽은?", a:{t:"의사·변호사·엔지니어 같은 전문직", v:"top"}, b:{t:"자격증 따고 바로 일할 수 있는 실용적인 분야", v:"prac"}},
+  {k:"학교 규모", q:"어떤 대학이 더 끌려?", sub:"캠퍼스를 상상해보세요", a:{t:"큰 종합대학! 사람도 많고 선택지도 많아야 해요", v:"seoul"}, b:{t:"작아도 강한 특성화 대학, 내 분야 1등이면 돼요", v:"prac"}},
+  {k:"서울 vs 지방", q:"서울에 있는 대학 vs 지방에 있는 좋은 대학", sub:"하나만 고른다면?", a:{t:"서울에 있는 대학! 기회는 서울에 모여 있으니까", v:"top"}, b:{t:"지방이어도 좋은 대학이면 충분해요", v:"prac"}},
+  {k:"공부 방법", q:"새로운 걸 배울 때 더 잘 맞는 방법은?", sub:"당신의 방식은?", a:{t:"인강 듣고 문제집 풀기, 정석대로 차근차근", v:"seoul"}, b:{t:"유튜브 보고 직접 만들어보며 배우기", v:"free"}},
+  {k:"방학 계획", q:"방학이 되면 나는?", sub:"방학 = 나에게?", a:{t:"방학에도 학원 다니고 자습! 목표가 있으니까", v:"top"}, b:{t:"알바·동아리·취미, 이것저것 경험 쌓기", v:"prac"}},
+  {k:"수행평가", q:"발표·토론 vs 시험·퀴즈, 뭐가 더 좋아?", sub:"자신 있는 쪽은?", a:{t:"발표하고 토론하는 게 재밌어요", v:"free"}, b:{t:"시험 보고 점수로 승부하는 게 편해요", v:"seoul"}},
+  {k:"진로 꿈", q:"내 꿈, 지금 상태는?", sub:"솔직하게!", a:{t:"아직 모르겠어요. 이것저것 해보고 싶어요", v:"free"}, b:{t:"이미 정한 꿈이 있어요. 그 길로 갈 거예요", v:"prac"}},
+  {k:"공부가 안 될 때", q:"공부가 안 될 때 나는 어떻게 해?", sub:"슬럼프 대처법은?", a:{t:"공부법을 바꿔서 실용적으로 다시 시작해요", v:"prac"}, b:{t:"기분 전환하고 산책·음악으로 리프레시해요", v:"free"}}
+];
+
+var RESULTS = {
+  top:{label:"도전형", nick:"끝까지 가는 승부사", one:"목표가 정해지면 끝까지 밀어붙이는 타입", desc:"목표 의식이 뚜렷하고 승부욕이 강한 타입이에요. 한 번 정한 목표는 끝까지 물고 늘어지는 지구력이 가장 큰 무기예요. 공부 시간이 길어도 지치지 않고, 어려운 문제일수록 오히려 불타오르는 편이에요. 다만 스스로에게 너무 엄격해져서 지칠 수 있으니, 가끔은 숨 고르는 시간도 필요해요.", tags:["#승부욕","#지구력","#목표지향"], stats:[95,92,80,58], best:"큰 종합대학 · 다양한 전공 탐색", bestDesc:"선택지가 많은 환경에서 당신의 승부욕이 가장 빛나요", worst:"너무 자유로운 분위기", worstDesc:"스스로 페이스를 잡기 어려울 수 있어요", report:{style:"계획을 세우고 그대로 밀어붙이는 스타일이에요. 하루 공부량을 정해두면 웬만해선 지키고, 시험이 다가올수록 집중력이 더 올라가는 타입이에요. 목표가 분명할 때 가장 강해져요.", strength:"수학·과학처럼 답이 있는 과목에서 강해요. 어려운 문제를 끝까지 풀어내는 지구력이 있으니, 모의고사 오답을 끝까지 분석하는 습관이 점수를 더 올려줄 거예요.", weakness:"스스로를 너무 몰아붙이는 게 약점이에요. 하루 계획이 어긋나면 자책부터 하기 쉬운데, 하루쯤 삐끗해도 전체 흐름은 그대로예요. 잠과 휴식도 실력의 일부라는 걸 기억하세요.", target:"목표가 뚜렷한 만큼, 경쟁이 치열한 큰 종합대학이나 전문직으로 이어지는 학과 스타일이 잘 맞아요. 선택지가 많은 곳에서 당신의 승부욕이 제대로 발휘돼요.", advice:"당신의 꾸준함은 이미 상위권 재능이에요. 오늘의 1시간이 모여 내일의 결과를 만드니까, 조급해하지 말고 지금 페이스 그대로 가세요."},premium:{p1t:"6. 승부사를 위한 공부 루틴",p1b:"네 강점은 목표가 정해지면 끝까지 밀어붙이는 지구력인데, 그 지구력을 루틴으로 바꾸는 가장 좋은 방법은 “하루 공부량”을 숫자로 정하는 거야. 예를 들어 오늘은 수학 30문제, 영어 단어 50개처럼 끝이 보이는 목표를 세우고, 다 풀면 스스로에게 작은 보상을 주는 거야. 계획이 어긋난 날은 자책하지 말고 다음 날 목표를 조금만 줄여서 다시 시작하면 돼. 하루쯤 삐끗해도 전체 흐름은 그대로니까. 루틴의 핵심은 “매일 같은 시간에 시작하기”야. 공부 시작 시간을 고정하면 몸이 알아서 집중 모드로 들어가거든. 어려운 문제는 컨디션이 가장 좋을 때 제일 먼저 해치우는 게 네 스타일이라, 아침에 머리 쓰는 과목을 배치하고 지치는 오후에는 암기나 복습을 넣는 게 좋아. 오답 노트도 꼭 만들어봐. 틀린 문제를 그냥 넘기지 말고 왜 틀렸는지 한 줄로 적어두면, 다음에 같은 실수를 안 하게 돼. 하루가 끝날 때는 “오늘 한 것”을 세 줄만 적어봐. 한 줄씩 쌓이는 기록이 네 지구력을 증명해주고, 지칠 때 다시 읽으면 힘이 돼. 슬럼프가 와도 괜찮아. 그리고 공부할 때 타이머를 쓰는 것도 좋아. 50분만 집중하겠다고 정하면, 그 50분은 놀랍게도 금방 가. 집중이 흐트러질 때는 자리에서 일어나 물 한 잔 마시고 돌아와. 작은 리셋이 집중력을 되살려줘. 속도를 줄여서라도 계속 이어가면, 목표 대학은 매일의 작은 실천이 쌓여서 만드는 결과야.",p2t:"7. 승부욕을 시간 관리에 쓰는 법",p2b:"승부욕이 강한 너에게 시간 관리는 “경쟁”이 아니라 “설계”야. 시험까지 남은 날을 거꾸로 세어서, 주마다 “이번 주 목표”를 정해봐. 예를 들어 이번 주는 수학 오답 50개 정리, 다음 주는 영어 지문 20개 분석처럼. 스마트폰은 공부할 때 손이 닿지 않는 곳에 두는 것만으로도 집중력이 달라져. 공부 시간은 50분 집중, 10분 휴식처럼 끊어서 쓰는 게 오래 가. 그리고 남과 경쟁하는 것도 좋지만, 어제의 나와 경쟁하면 더 오래 달릴 수 있어. 어제보다 한 문제라도 더 풀었다면 그건 분명한 성장이야. 모의고사 성적이 흔들려도 전체 흐름을 봐. 한 번의 성적이 아니라 석 달 평균이 네 실력이야. 성적이 떨어진 과목이 있다면 오답을 유형별로 나눠봐. 개념 부족인지, 시간 부족인지, 실수인지. 유형이 보이면 대책이 보여. 시험 전날은 새로운 걸 파지 말고 지금까지 정리한 오답 노트만 훑어봐. 일요일 밤에는 이번 주를 되돌아보는 시간을 가져봐. 목표를 얼마나 지켰는지, 뭐가 잘 안 됐는지. 되돌아보면 다음 주 목표가 보여. 그리고 잘한 건 스스로 칭찬해줘. “이번 주 수학 오답 다 정리했네” 같은 칭찬이 다음 주 동기야. 목표를 못 지켰다면 벌이 아니라 조절이야. 다음 주 목표를 조금만 줄이면 돼. 그게 승부사의 마무리야.",p3t:"8. 승부사의 마인드, 지치지 않는 법",p3b:"네가 조심해야 할 건 스스로를 너무 몰아붙이는 거야. 하루 계획이 삐끗해도 전체 흐름은 그대로라는 걸 기억해. 잠과 휴식도 실력의 일부야. 잠을 줄여서 공부하면 다음 날 집중력이 떨어져서 결국 손해야. 일주일에 한 번은 “쉬는 날”을 정해둬. 그날은 좋아하는 걸 하면서 머리를 식히는 거야. 친구들과의 비교도 조심해. 남이 나보다 많이 풀었다는 얘기에 흔들리면 네 페이스가 무너져. 네가 달리는 거리는 네가 정하는 거야. 슬럼프가 와도 괜찮아. 속도를 줄여서라도 계속 이어가면, 목표 대학은 매일의 작은 실천이 쌓여서 만드는 결과야. 그리고 힘들면 어른한테 말해도 돼. 선생님이나 부모님께 “요즘 지쳐요”라고 말하는 건 약한 게 아니라 똑똑한 거야. 네 꾸준함은 이미 상위권 재능이야. 잘한 날은 스스로를 칭찬하는 것도 실력이야. “오늘 목표 다 지켰네” 하고 스스로를 알아봐주면, 내일도 하고 싶어져. 그리고 친구와 “오늘 뭐 했어?”라고 얘기하는 것만으로도 동기부여가 돼. 혼자 끙끙대지 말고, 가끔은 친구와 서로의 진도를 공유해봐. 경쟁이 아니라 응원이 되면, 둘 다 오래 갈 수 있어. 조급해하지 말고 지금 페이스 그대로 가."}},
+  seoul:{label:"안정형", nick:"차곡차곡 실력파", one:"기본기를 차곡차곡 쌓는 안정적인 실력파", desc:"화려하진 않지만 기본기가 탄탄한 타입이에요. 벼락치기보다 매일 조금씩 쌓는 공부법을 잘 지키고, 시험에서도 실수 없이 실력을 발휘하는 편이에요. 큰 기복 없이 안정적으로 성적을 유지하는 게 가장 큰 장점이에요.", tags:["#기본기","#꾸준함","#안정적"], stats:[88,80,86,60], best:"서울권 안정적인 종합대학", bestDesc:"다양한 전공과 안정적인 환경에서 실력을 펼칠 수 있어요", worst:"너무 빡센 경쟁 환경", worstDesc:"남과 비교하는 분위기에서는 지치기 쉬워요", report:{style:"매일 조금씩, 빠짐없이 쌓아가는 스타일이에요. 플래너에 체크하는 걸 좋아하고, 복습을 미루지 않는 편이에요. 큰 이벤트 없이도 꾸준히 나아가는 게 당신의 방식이에요.", strength:"국어·영어처럼 꾸준히 쌓이는 과목에서 강해요. 암기보다 이해를 중시하니, 개념 노트를 정리하는 습관이 고득점으로 이어질 거예요.", weakness:"새로운 공부법에 도전하는 걸 망설이는 편이에요. 익숙한 방식만 고집하면 성적이 정체될 수 있으니, 가끔은 문제 풀이 속도를 높이는 연습이나 스터디를 시도해보세요.", target:"전공 선택지가 넓고 안정적인 환경의 종합대학 스타일이 잘 맞아요. 무리하게 높은 곳만 노리기보다, 내 실력을 100% 발휘할 수 있는 곳이 정답이에요.", advice:"당신의 꾸준함은 가장 확실한 무기예요. 남들보다 빠르지 않아도 돼요. 차곡차곡 쌓은 실력은 절대 배신하지 않으니까요."},premium:{p1t:"6. 실력파를 위한 공부 루틴",p1b:"네 강점은 매일 조금씩 빠짐없이 쌓아가는 꾸준함인데, 그 꾸준함을 루틴으로 만드는 방법은 플래너에 할 일을 적고 하나씩 체크하는 거야. 25분 집중하고 5분 쉬는 식으로 짧게 끊어서 공부하면 지치지 않고 오래 갈 수 있어. 하루 목표는 작게 잡아서 매일 성공하는 기분을 느껴봐. 빠진 날이 있어도 다음 날 다시 돌아오면 돼. 루틴의 비밀은 “같은 시간, 같은 자리”야. 매일 같은 시간에 같은 자리에 앉으면 몸이 알아서 공부 모드로 들어가. 하기 싫은 과목은 컨디션이 좋을 때 먼저 처리하고, 좋아하는 과목은 지칠 때 보상으로 둬봐. 복습은 배운 당일 밤에 10분만 훑어보는 것만으로도 효과가 커. 그리고 일주일에 한 번은 이번 주에 푼 문제를 다시 훑어봐. 반복이 네 실력을 단단하게 만들어. 남들보다 빠르지 않아도 돼. 틀린 문제는 그냥 넘기지 말고, 왜 틀렸는지 한 줄로 적어둬. 개념을 몰라서 틀렸는지, 계산 실수인지, 문제를 잘못 읽었는지. 이유가 보이면 다음에 같은 실수를 안 하게 돼. 그리고 일주일에 한 번은 오답만 모아서 다시 풀어봐. 두 번 틀린 문제는 표시해두면, 시험 전에 꼭 봐야 할 것만 남아. 차곡차곡 쌓은 실력은 절대 배신하지 않으니까.",p2t:"7. 안정형이 시간을 늘리는 법",p2b:"네게 잘 맞는 건 “매일 같은 시간”이야. 공부 시작 시간을 고정하면 몸이 알아서 집중 모드로 들어가. 시험까지 남은 날을 주 단위로 나누면 막막함이 훨씬 줄어들 거야. 예를 들어 남은 8주를 “개념 정리 2주, 문제 풀이 4주, 실전 연습 2주”처럼 나눠봐. 하루 공부량은 “오늘 할 일 3가지”로 정하는 게 좋아. 너무 많이 잡으면 다 못해서 좌절하고, 너무 적으면 아쉬워. 3가지면 딱 좋아. 그리고 스마트폰은 공부할 때 손이 닿지 않는 곳에 두는 것만으로도 집중력이 달라져. 하기 싫은 과목은 컨디션이 좋을 때 먼저 처리하고, 좋아하는 과목은 지칠 때 보상으로 둬봐. 시험 전날은 새로운 걸 파지 말고 지금까지 정리한 개념 노트만 훑어봐. 그게 안정형의 마무리야. 아침 시간을 쓰는 것도 좋아. 학교 가기 전 30분만 일찍 일어나서 어제 배운 걸 훑어보면, 하루가 다르게 시작돼. 아침은 머리가 가장 맑은 시간이거든. 그리고 잠들기 전 10분은 복습 시간으로 정해봐. 자기 전에 본 건 아침에 더 잘 기억나. 작은 습관 두 개만 더하면, 네 안정형 루틴은 더 단단해져. 네 꾸준함이 가장 확실한 무기라는 걸 잊지 마.",p3t:"8. 실력파의 마인드, 비교하지 않는 법",p3b:"네가 조심해야 할 건 남과 비교하는 거야. 어제보다 한 문제라도 더 풀었다면 그건 분명한 성장이야. 모르는 건 부끄러운 게 아니라 이제 알게 될 거라는 신호야. 친구가 나보다 성적이 올랐다고 해서 네 실력이 떨어진 건 아니야. 각자 달리는 속도가 다를 뿐이야. 새로운 공부법을 시도하는 게 낯설어도, 가끔은 문제 풀이 속도를 높이는 연습이나 스터디를 시도해봐. 익숙한 방식만 고집하면 성적이 정체될 수 있어. 스터디는 서로 가르쳐주는 게 가장 좋아. 남한테 설명하면서 네 이해도 단단해지거든. 그리고 하루 계획이 어긋나도 자책하지 마. 다음 날 다시 돌아오면 돼. 차곡차곡 쌓은 실력은 절대 배신하지 않아. 네 페이스 그대로, 조급해하지 말고 가. 모르는 걸 물어보는 건 부끄러운 게 아니야. 선생님께 “이 부분 다시 설명해주세요”라고 말하면, 선생님은 네가 성실하다고 느껴. 질문하는 학생이 가장 빨리 늘어. 그리고 스터디에서 남을 가르쳐보는 것도 좋아. 설명하면서 네 이해가 단단해지거든. 네 페이스 그대로 가면 돼. 네 꾸준함은 이미 충분히 빛나고 있어."}},
+  prac:{label:"실용형", nick:"내 길이 확실한 실용파", one:"하고 싶은 게 분명한, 실전형 인재", desc:"이론보다 실전이 잘 맞는 타입이에요. 하고 싶은 분야가 분명하고, 그 길로 가기 위해 필요한 걸 직접 찾아서 하는 실행력이 있어요. 대학 이름보다 '거기서 뭘 배우고 뭘 할 수 있는지'를 먼저 보는 현실적인 감각이 강점이에요.", tags:["#실전파","#실행력","#명확한목표"], stats:[72,88,78,70], best:"특성화·실무 중심 대학", bestDesc:"배운 걸 바로 써먹는 환경에서 가장 빛나요", worst:"이론만 파는 환경", worstDesc:"실습 없이 암기만 하는 곳에서는 흥미를 잃기 쉬워요", report:{style:"목표가 정해지면 필요한 것만 골라서 파고드는 스타일이에요. 인강보다 실습, 암기보다 직접 해보기를 좋아하고, 배운 걸 바로 써먹을 때 이해가 빨라요.", strength:"관심 있는 분야에서는 누구보다 깊이 파고들어요. 자격증 공부나 실습 과목에서 강하고, 포트폴리오나 실기처럼 결과물로 보여주는 평가에서 실력을 발휘해요.", weakness:"관심 없는 과목은 아예 손을 놓기 쉬운 게 약점이에요. 입시는 결국 전 과목 싸움이니까, 싫은 과목도 최소한의 루틴만은 유지하는 게 중요해요.", target:"취업·실무와 바로 연결되는 특성화 대학이나 실무 중심 학과 스타일이 잘 맞아요. '이름값'보다 '내가 뭘 배우는지'가 중요한 당신에겐 딱 맞는 선택이에요.", advice:"하고 싶은 게 분명하다는 건 이미 큰 행운이에요. 그 꿈을 향해 필요한 걸 하나씩 준비하면, 대학은 당신의 꿈을 위한 발판이 되어줄 거예요."},premium:{p1t:"6. 실용파를 위한 공부 루틴",p1b:"네 강점은 필요한 것만 골라서 파고드는 실행력인데, 그 실행력을 루틴으로 만드는 방법은 “오늘 배운 걸 써먹는 시간”을 넣는 거야. 인강을 듣고 나서 문제를 직접 풀어보거나, 배운 내용을 친구한테 설명해보는 식으로. 설명하면서 네 이해도 단단해지거든. 관심 없는 과목은 하루 20분만이라도 루틴으로 유지해. 입시는 결국 전 과목 싸움이니까, 최소한의 루틴이 점수를 지켜줘. 루틴은 “왜 하는지”를 먼저 정하는 게 좋아. 하고 싶은 분야와 연결되는 과목부터 시작하면 동기가 살아나. 예를 들어 간호사가 꿈이라면 생물부터, 개발자가 꿈이라면 수학부터. 목표가 보이면 지루한 과목도 견딜 만해져. 그리고 실습이나 자격증처럼 결과물로 보여주는 공부는 네 강점이 가장 빛나는 자리야. 포트폴리오나 실기 연습을 루틴에 넣어봐. 배운 걸 실전에 연결하는 습관을 들여봐. 예를 들어 배운 개념으로 친구한테 퀴즈를 내거나, 실생활에서 찾아보는 거야. “이게 어디에 쓰이지?” 하고 찾아보면 기억이 오래 가. 그리고 자격증이나 실기처럼 결과물이 남는 공부는 네 강점이 가장 빛나는 자리야. 포트폴리오에 하나씩 쌓아두면, 나중에 네 실력을 증명해줘. 오늘 배운 걸 오늘 써먹는 네 방식이 가장 빠른 길이야.",p2t:"7. 실용파의 시간 관리, 목표부터 정하기",p2b:"네게 잘 맞는 건 “왜 하는지”를 먼저 정하는 거야. 하고 싶은 분야와 연결되는 과목부터 시작하면 동기가 살아나. 시험까지 남은 시간을 “분야별 목표”로 나눠봐. 예를 들어 이번 달은 전공 관련 과목 집중, 다음 달은 부족한 과목 보완처럼. 관심 없는 과목은 하루 20분만이라도 루틴으로 유지해. 입시는 결국 전 과목 싸움이니까. 하기 싫은 과목은 컨디션이 좋을 때 먼저 처리하고, 좋아하는 과목은 지칠 때 보상으로 둬봐. 그리고 스마트폰은 공부할 때 손이 닿지 않는 곳에 두는 것만으로도 집중력이 달라져. 하루가 끝날 때는 “오늘 배운 걸 어디에 써먹을 수 있는지” 한 줄만 적어봐. 그 한 줄이 내일 공부의 이유가 돼. 네 실행력은 이미 큰 재능이야. 주마다 “이번 주 목표”를 하나만 정해봐. “이번 주는 이 단원 끝내기”처럼. 목표를 이루면 스스로에게 작은 보상을 줘. 좋아하는 간식 하나, 좋아하는 영상 하나. 보상이 있으면 다음 주도 하고 싶어져. 그리고 목표를 못 지켰다면 벌이 아니라 조절이야. 다음 주 목표를 조금만 줄이면 돼. 목표가 분명한 너는 흔들리지 않고 갈 수 있어.",p3t:"8. 실용파의 마인드, 하고 싶은 게 있다는 것",p3b:"하고 싶은 게 분명하다는 건 이미 큰 행운이야. 그 꿈을 향해 필요한 걸 하나씩 준비하면, 대학은 네 꿈을 위한 발판이 되어줄 거야. 다만 관심 없는 과목을 아예 놓지 않도록 조심해. 입시는 결국 전 과목 싸움이니까, 싫은 과목도 최소한의 루틴만은 유지하는 게 중요해. 하루 20분이면 충분해. 그리고 “대학 이름”보다 “거기서 뭘 배우고 뭘 할 수 있는지”를 먼저 보는 네 감각을 믿어. 남들이 부러워하는 대학보다 네 꿈에 맞는 곳이 정답이야. 가끔은 부모님이나 선생님과 꿈에 대해 얘기해봐. “나는 이걸 하고 싶어요”라고 말하면 도와줄 어른이 나타날 수 있어. 슬럼프가 와도 괜찮아. 하고 싶은 게 분명한 사람은 다시 일어나는 힘이 세. 꿈을 말로 꺼내는 건 부끄러운 게 아니야. “나는 이걸 하고 싶어요”라고 말하면 도와줄 어른이 나타날 수 있어. 선생님이나 부모님께 네 꿈을 얘기해봐. 어른들은 네가 뭘 원하는지 알아야 도와줄 수 있거든. 그리고 꿈이 바뀌어도 괜찮아. 하고 싶은 게 바뀌는 건 실패가 아니라 성장의 증거야. 네 실행력과 목표가 만나면, 대학은 네 꿈을 위한 발판이 되어줄 거야."}},
+  free:{label:"창의형", nick:"상상력 폭발 크리에이터", one:"틀에 갇히지 않는 자유로운 상상력의 소유자", desc:"정해진 틀보다 나만의 방식을 찾는 타입이에요. 상상력과 표현력이 뛰어나고, 남들이 안 해본 방식으로 문제를 풀 때 가장 빛나요. 암기식 공부와는 잘 안 맞지만, 창의성이 필요한 분야에서는 누구도 따라올 수 없어요.", tags:["#상상력","#창의력","#자유로움"], stats:[64,72,66,96], best:"예술·디자인·창의 계열", bestDesc:"내 아이디어를 마음껏 펼칠 수 있는 곳이 제 무대예요", worst:"획일적인 암기 위주 환경", worstDesc:"정답만 외우는 분위기에서는 에너지가 빠져요", report:{style:"기분과 영감이 오를 때 몰입해서 폭발적으로 공부하는 스타일이에요. 틀에 박힌 시간표보다 자유롭게 움직일 때 아이디어가 샘솟고, 좋아하는 주제는 밤새워 파고들어요.", strength:"미술·음악·글쓰기처럼 표현하는 과목에서 압도적으로 강해요. 남들과 다른 관점으로 문제를 보는 능력이 있으니, 창의성이 평가되는 수행평가나 포트폴리오에서 빛날 거예요.", weakness:"루틴을 유지하는 게 약점이에요. 기분 따라 공부하다 보면 진도가 들쭉날쭉해지기 쉬우니, 최소한의 하루 루틴만이라도 정해두면 실력이 훨씬 안정돼요.", target:"예술·디자인·미디어처럼 창의성을 마음껏 펼칠 수 있는 계열이 잘 맞아요. 정답이 하나가 아닌 곳, 내 색깔을 보여줄 수 있는 곳이 당신의 무대예요.", advice:"당신의 상상력은 누구도 흉내 낼 수 없는 재능이에요. 공부에도 그 색깔을 입혀보세요. 남과 똑같이 할 필요는 없어요."},premium:{p1t:"6. 창의형이 루틴을 만드는 법",p1b:"네 강점은 남과 다른 시선과 자유로운 발상인데, 그걸 루틴으로 만드는 방법은 “자유 속에 작은 질서”를 넣는 거야. 하루를 통째로 계획하기보다 “오늘 할 일 3가지”만 정해봐. 3가지만 정하면 나머지는 네 마음대로 해도 돼. 창의적인 일은 컨디션이 좋을 때 몰아서 하고, 지루한 암기는 짧게 끊어서 해. 예를 들어 그림 그리듯 마인드맵을 그리거나, 좋아하는 노래를 들으면서 단어를 외우는 식으로 네 방식을 만들어봐. 루틴이 답답하게 느껴지면 형식을 바꿔봐. 플래너가 싫으면 메모 앱에, 메모 앱이 싫으면 벽에 붙이는 포스트잇에. 중요한 건 “매일 조금씩”이지 “완벽하게”가 아니야. 하루 30분이라도 네 꿈과 연결된 걸 하면, 그게 쌓여서 네 색깔이 돼. 떠오르는 아이디어는 바로 메모하는 습관을 들여봐. 샤워할 때, 걸을 때 떠오른 생각은 금방 사라지거든. 메모 앱에 한 줄만 적어두면, 나중에 그 한 줄이 큰 프로젝트가 될 수 있어. 그리고 네 아이디어를 친구한테 얘기해봐. 말하면서 생각이 정리되고, 친구의 반응이 새로운 힌트가 돼. 네 자유로움은 단점이 아니라 무기야.",p2t:"7. 창의형의 시간 관리, 자유 속에서 질서 찾기",p2b:"네게 잘 맞는 건 “자유 속에서 질서 찾기”야. 하루를 통째로 계획하면 답답해서 금방 포기하게 돼. 대신 “오늘 할 일 3가지”만 정해봐. 3가지만 정하면 나머지는 네 마음대로 해도 돼. 창의적인 일은 컨디션이 좋을 때 몰아서 하고, 지루한 암기는 25분씩 짧게 끊어서 해. 시험까지 남은 시간을 주 단위로 나누되, 각 주마다 “이번 주의 재미”를 하나씩 넣어봐. 예를 들어 이번 주는 좋아하는 과목 프로젝트, 다음 주는 친구와 스터디처럼. 스마트폰은 공부할 때 손이 닿지 않는 곳에 두는 것만으로도 집중력이 달라져. 그리고 네 아이디어를 메모하는 습관을 들여봐. 떠오르는 생각을 바로 적어두면 나중에 큰 힘이 돼. 자유로운 네 방식이 정답이야. 자유로운 네게는 “마감”이 필요해. “이번 주 금요일까지 이거 끝내기”처럼 스스로 마감을 정해봐. 마감이 있으면 집중력이 달라져. 그리고 마감을 지켰다면 스스로를 칭찬해줘. “내가 정한 걸 지켰네” 하는 기분이 다음 마감을 만들거든. 자유와 마감은 반대가 아니야. 마감이 있어야 자유가 빛나. 남의 루틴을 그대로 따라 할 필요는 없어.",p3t:"8. 창의형의 마인드, 내 색깔이 무기야",p3b:"네 색깔이 무기야. 남과 똑같이 공부하려고 애쓰지 마. 창의적인 네 시선은 시험에서도 빛나. 서술형이나 수행평가처럼 생각을 표현하는 자리에서 네가 가장 강해. 다만 “자유롭다”는 게 “아무것도 안 한다”는 뜻은 아니야. 하루에 딱 30분만이라도 네 꿈과 연결된 걸 하자. 그림, 글, 영상, 뭐든 좋아. 그 30분이 쌓이면 어느새 네 포트폴리오가 돼 있어. 그리고 남의 평가에 흔들리지 마. “네 방식은 이상해”라는 말을 들어도, 그 이상함이 네 무기야. 선생님이나 부모님께 네 꿈을 얘기해봐. “나는 이런 걸 하고 싶어요”라고 말하면 도와줄 어른이 나타날 수 있어. 조급해하지 마. 네 색깔은 서두른다고 만들어지지 않아. 네 색깔은 “작품”으로 남길 때 힘이 생겨. 그림, 글, 영상, 뭐든 좋아. 만든 걸 어딘가에 모아두면, 어느새 네 포트폴리오가 돼 있어. 남들이 “네 방식은 이상해”라고 해도, 작품이 있으면 말이 필요 없어. 작품이 네 색깔을 증명해주거든. 오늘, 30분만 네 작품을 만들어봐. 매일 조금씩, 네 방식으로 가면 돼."}}
+};
+
+var TYPE_ORDER = ["top","seoul","prac","free"];
+var current = 0;
+var answers = [];
+var myType = "";
+var adTimer = null;
+
+function showView(id){
+  var views = document.querySelectorAll('.view');
+  for(var i=0;i<views.length;i++) views[i].classList.remove('active');
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2400);
+}
+
+function renderQuestion(){
+  var q = QUESTIONS[current];
+  document.getElementById('q-count').textContent = (current+1) + " / " + QUESTIONS.length;
+  var pct = Math.round(((current+1)/QUESTIONS.length)*100);
+  document.getElementById('q-percent').textContent = pct + "%";
+  document.getElementById('progress-bar').style.width = pct + "%";
+  document.getElementById('q-kicker').textContent = q.k;
+  document.getElementById('q-text').textContent = q.q;
+  document.getElementById('q-sub').textContent = q.sub;
+  var box = document.getElementById('choices');
+  box.innerHTML = "";
+  var opts = [{label:"A", data:q.a},{label:"B", data:q.b}];
+  opts.forEach(function(opt){
+    var btn = document.createElement('button');
+    btn.className = 'choice';
+    btn.innerHTML = '<span class="badge">'+opt.label+'</span><span></span>';
+    btn.querySelectorAll('span')[1].textContent = opt.data.t;
+    btn.addEventListener('click', function(){
+      answers[current] = opt.data.v;
+      if(current < QUESTIONS.length-1){ current++; renderQuestion(); }
+      else { finishQuiz(); }
+    });
+    box.appendChild(btn);
+  });
+  document.getElementById('btn-back').style.visibility = current===0 ? 'hidden' : 'visible';
+}
+
+function finishQuiz(){
+  showView('view-loading');
+  setTimeout(function(){
+    var score = {top:0, seoul:0, prac:0, free:0};
+    answers.forEach(function(v){ score[v]++; });
+    myType = TYPE_ORDER[0];
+    TYPE_ORDER.forEach(function(k){ if(score[k] > score[myType]) myType = k; });
+    renderResult();
+    showView('view-result');
+  }, 1400);
+}
+
+function renderResult(){
+  var r = RESULTS[myType];
+  document.getElementById('r-type').textContent = r.label;
+  document.getElementById('r-nick').textContent = r.nick;
+  document.getElementById('r-one').textContent = r.one;
+  document.getElementById('r-desc').textContent = r.desc;
+  var tags = document.getElementById('r-tags'); tags.innerHTML = "";
+  r.tags.forEach(function(t){ var s=document.createElement('span'); s.textContent=t; tags.appendChild(s); });
+  var ids = ['s1','s2','s3','s4'];
+  for(var i=0;i<4;i++){
+    document.getElementById(ids[i]).style.width = r.stats[i] + "%";
+    document.getElementById(ids[i]+'-v').textContent = r.stats[i] + "점";
+  }
+  document.getElementById('r-best').textContent = r.best;
+  document.getElementById('r-best-desc').textContent = r.bestDesc;
+  document.getElementById('r-worst').textContent = r.worst;
+  document.getElementById('r-worst-desc').textContent = r.worstDesc;
+  document.querySelectorAll('.blur-text').forEach(function(el){
+    el.textContent = r.report[el.getAttribute('data-key')];
+  });
+  document.querySelectorAll('[data-premium]').forEach(function(el){
+    el.textContent = r.premium[el.getAttribute('data-premium')];
+  });
+  document.getElementById('report').classList.remove('unlocked');
+  document.getElementById('lock-overlay').classList.remove('hidden');
+  document.getElementById('unlocked-banner').classList.add('hidden');
+  document.getElementById('premium-block').classList.add('hidden');
+  document.querySelector('#unlocked-banner p').textContent = '🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.';
+}
+
+function unlockReport(paid){
+  document.getElementById('report').classList.add('unlocked');
+  document.getElementById('lock-overlay').classList.add('hidden');
+  document.getElementById('unlocked-banner').classList.remove('hidden');
+  var bannerText = document.querySelector('#unlocked-banner p');
+  if(paid){
+    document.getElementById('premium-block').classList.remove('hidden');
+    bannerText.textContent = '💎 프리미엄 리포트가 열렸어요! 기본 5개 + 프리미엄 3개 섹션을 확인해보세요.';
+  } else {
+    document.getElementById('premium-block').classList.add('hidden');
+    bannerText.textContent = '🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.';
+  }
+  closeModal('modal-ad'); closeModal('modal-pay');
+  toast(paid ? '프리미엄 리포트가 열렸어요 💎' : '심층 리포트가 열렸어요 🎓');
+  document.getElementById('report').scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+
+function startAd(){
+  closeModal('modal-pay');
+  openModal('modal-ad');
+  var sec = 15;
+  var bar = document.getElementById('ad-bar');
+  var count = document.getElementById('ad-count');
+  var closeBtn = document.getElementById('ad-close');
+  bar.style.transition = 'none'; bar.style.width = '0%';
+  closeBtn.disabled = true; closeBtn.style.opacity = '.45'; closeBtn.textContent = '광고 시청 중에는 닫을 수 없어요';
+  setTimeout(function(){ bar.style.transition = 'width 15s linear'; bar.style.width = '100%'; }, 50);
+  count.textContent = sec + '초 후 리포트가 열립니다';
+  if(adTimer) clearInterval(adTimer);
+  adTimer = setInterval(function(){
+    sec--;
+    if(sec > 0){ count.textContent = sec + '초 후 리포트가 열립니다'; }
+    else {
+      clearInterval(adTimer);
+      count.textContent = '광고 시청 완료!';
+      closeBtn.disabled = false; closeBtn.style.opacity = '1'; closeBtn.textContent = '닫고 리포트 보기';
+      unlockReport(false);
+    }
+  }, 1000);
+}
+
+document.getElementById('btn-start').addEventListener('click', function(){
+  current = 0; answers = [];
+  renderQuestion(); showView('view-quiz');
+});
+document.getElementById('btn-back').addEventListener('click', function(){
+  if(current>0){ current--; renderQuestion(); }
+});
+document.getElementById('btn-retry').addEventListener('click', function(){
+  current = 0; answers = []; showView('view-home');
+});
+document.getElementById('btn-share').addEventListener('click', function(){
+  var r = RESULTS[myType];
+  var text = '내 대학 스타일은 "' + r.nick + '" 🎓\n' + r.one + '\n너도 테스트해봐!';
+  if(navigator.share){
+    navigator.share({title:'내가 갈 수 있는 대학 테스트', text:text, url:location.href}).catch(function(){});
+  } else {
+    copyText(text);
+  }
+});
+document.getElementById('btn-copy').addEventListener('click', function(){
+  var r = RESULTS[myType];
+  copyText('내 대학 스타일은 "' + r.nick + '" 🎓 ' + r.one + ' | 어울리는 대학 스타일: ' + r.best);
+});
+function copyText(text){
+  text = text + '\n👉 ' + location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast('결과가 복사됐어요! 친구에게 붙여넣어 공유해보세요'); }).catch(function(){ toast('복사에 실패했어요'); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); toast('결과가 복사됐어요!'); }catch(e){ toast('복사에 실패했어요'); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById('btn-ad-unlock').addEventListener('click', startAd);
+document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
+document.getElementById('btn-pay-ad-alt').addEventListener('click', startAd);
+document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
+document.getElementById('ad-close').addEventListener('click', function(){ closeModal('modal-ad'); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.querySelectorAll('.modal-back').forEach(function(m){
+  m.addEventListener('click', function(e){ if(e.target===m && m.id==='modal-pay') closeModal(m.id); });
+});
+var SHARE_SLUG = 'university';
+var SHARE_TEST_NAME = '내가 갈 수 있는 대학 테스트';
+function shareCurrentKey(){ return myType; }
+function sharePageUrl(){
+  var suf = shareThumbPref() === 'default' ? '-d' : '';
+  return 'https://whatami.kr/share/' + SHARE_SLUG + '-' + shareCurrentKey().toLowerCase() + suf + '.html';
+}
+function shareAppText(){
+  var r = RESULTS[shareCurrentKey()];
+  return '내 ' + SHARE_TEST_NAME + ' 결과는 "' + r.nick + '"! ' + r.one;
+}
+/* ===== 공유하기 모달 (saju-kid style) ===== */
+function shareThumbPref(){ try{ return localStorage.getItem('whatami_thumb') || 'mascot'; }catch(e){ return 'mascot'; } }
+function setShareThumbPref(v){ try{ localStorage.setItem('whatami_thumb', v); }catch(e){} }
+function shareThumbImg(v){ return v === 'default' ? 'images/og-default.jpg' : 'images/mascot-og.jpg'; }
+function shareRecord(action){
+  try{
+    var log = JSON.parse(localStorage.getItem('whatami_share_log') || '[]');
+    log.push({test: SHARE_SLUG, key: shareCurrentKey(), url: sharePageUrl(), action: action, ts: Date.now()});
+    localStorage.setItem('whatami_share_log', JSON.stringify(log.slice(-50)));
+  }catch(e){}
+}
+function updateSharePreview(){
+  var pref = shareThumbPref();
+  document.getElementById('share-thumb-img').src = shareThumbImg(pref);
+  document.getElementById('share-thumb-label').textContent = pref === 'default' ? '썸네일: 기본 카드' : '썸네일: 해몽이 마스코트';
+  document.querySelectorAll('#thumb-picker .thumb-opt').forEach(function(b){
+    b.classList.toggle('sel', b.getAttribute('data-thumb') === pref);
+  });
+}
+function openShareModal(){
+  updateSharePreview();
+  document.getElementById('share-link-text').textContent = sharePageUrl();
+  document.getElementById('thumb-picker').classList.add('hidden');
+  document.getElementById('share-delete-note').classList.add('hidden');
+  openModal('modal-share');
+}
+function copyShareLink(){
+  var url = sharePageUrl();
+  var done = function(){ shareRecord('copy'); toast('공유 링크를 복사했어요 🔗'); };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(function(){ toast('복사에 실패했어요'); });
+  } else {
+    var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){ toast('복사에 실패했어요'); }
+    document.body.removeChild(ta);
+  }
+}
+document.getElementById('btn-share-modal').addEventListener('click', openShareModal);
+document.getElementById('share-close').addEventListener('click', function(){ closeModal('modal-share'); });
+document.getElementById('modal-share').addEventListener('click', function(e){ if(e.target === this) closeModal('modal-share'); });
+document.getElementById('btn-share-copy').addEventListener('click', copyShareLink);
+document.getElementById('btn-share-app').addEventListener('click', function(){
+  var url = sharePageUrl();
+  if(navigator.share){
+    navigator.share({title: SHARE_TEST_NAME, text: shareAppText(), url: url}).then(function(){ shareRecord('app'); }).catch(function(){});
+  } else { copyShareLink(); }
+});
+document.getElementById('btn-share-pdf').addEventListener('click', function(){ window.print(); });
+document.getElementById('btn-share-thumb').addEventListener('click', function(){
+  document.getElementById('thumb-picker').classList.toggle('hidden');
+});
+document.querySelectorAll('#thumb-picker .thumb-opt').forEach(function(b){
+  b.addEventListener('click', function(){
+    setShareThumbPref(b.getAttribute('data-thumb'));
+    updateSharePreview();
+    document.getElementById('share-link-text').textContent = sharePageUrl();
+    toast(b.getAttribute('data-thumb') === 'default' ? '기본 카드 썸네일로 바꿨어요' : '마스코트 썸네일로 바꿨어요');
+  });
+});
+document.getElementById('btn-share-delete').addEventListener('click', function(){
+  try{
+    var log = JSON.parse(localStorage.getItem('whatami_share_log') || '[]');
+    var key = shareCurrentKey();
+    var kept = log.filter(function(x){ return !(x.test === SHARE_SLUG && x.key === key); });
+    localStorage.setItem('whatami_share_log', JSON.stringify(kept));
+  }catch(e){}
+  toast('이 결과의 공유 기록을 삭제했어요');
+  document.getElementById('share-delete-note').classList.remove('hidden');
+});
+/* 딥링크: 공유 링크(?r=)로 들어오면 해당 결과를 바로 보여주기 */
+(function(){
+  try{
+    var q = new URLSearchParams(location.search);
+    var rk = q.get('r');
+    if(rk && RESULTS[rk]){ myType = rk; renderResult(); showView('view-result'); }
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
