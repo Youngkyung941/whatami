@@ -26,9 +26,9 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{color-scheme:light;
-    --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
-    --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
-    --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
+    --bg:#FFFDF9; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
+    --ink:#1F2937; --muted:#6B7280; --line:#F3DDD9;
+    --accent:#FF6B8B; --accent-dark:#E85D75; --accent-soft:#FFE3E8;
     --peach:#FFB199; --lav:#C9B8FF; --mint:#8ED8C3; --yellow:#FFD166;
     --shadow:0 12px 32px rgba(232,67,95,.12);
     --radius:20px;
@@ -42,7 +42,7 @@
   .chat-who span{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--muted);font-weight:700}
   .chat-who .dot{width:8px;height:8px;border-radius:50%;background:#22C55E;display:inline-block}
   .chat-tag{font-size:11.5px;font-weight:800;color:var(--accent-dark);background:var(--accent-soft);border:1px solid var(--accent);padding:5px 9px;border-radius:999px}
-  .chat-body{padding:16px}
+  .chat-body{word-break:keep-all;overflow-wrap:break-word;padding:16px}
   .chat-day{text-align:center;margin:2px 0 12px;font-size:11.5px;font-weight:800;color:var(--muted);background:var(--bg2);border:1px solid var(--line);padding:4px 12px;border-radius:999px;width:fit-content;margin-left:auto;margin-right:auto}
   .bubble{background:var(--card2);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:11px 14px;margin:0 0 8px;max-width:88%;font-size:14.5px;line-height:1.55;color:var(--ink)}
   .quick-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 14px}
@@ -205,7 +205,7 @@
   .test-tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:800;min-height:44px}
   .test-tabs button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
   /* 심야 연애 약국 */
-  .ph-hero{background:linear-gradient(180deg,#FFF3EE,#FFE3EC);border:1px solid var(--line);border-radius:24px;padding:22px 18px 18px;text-align:center;box-shadow:var(--shadow);margin-bottom:16px;position:relative;overflow:hidden}
+  .ph-hero{background:linear-gradient(180deg,#FFFFFF,#FFF0F3);border:1px solid var(--line);border-radius:24px;padding:22px 18px 18px;text-align:center;box-shadow:var(--shadow);margin-bottom:16px;position:relative;overflow:hidden}
   .ph-hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,107,139,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,107,139,.07) 1px,transparent 1px);background-size:22px 22px;pointer-events:none}
   .ph-hero>*{position:relative}
   .ph-mascot{width:132px;height:auto;margin:0 auto 2px;display:block;animation:bob 2.6s ease-in-out infinite}
@@ -233,7 +233,40 @@
   .ph-card h4{margin:4px 0 2px;font-size:16px;font-weight:900;line-height:1.3}
   .ph-card p{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
   .ph-card .badge{position:absolute;right:10px;bottom:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 9px;font-size:12px;font-weight:900;color:var(--accent-dark);white-space:nowrap}
-  .ph-card .hot{position:absolute;top:10px;right:10px;background:#FF5C7A;color:#fff;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:900}
+  .ph-card .hot{position:absolute;top:10px;right:10px;background:#FF6B8B;color:#fff;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:900}
+  .ph-card .free{position:absolute;top:10px;right:10px;background:#22C55E;color:#fff;border-radius:999px;padding:3px 8px;font-size:11px;font-weight:900}
+  /* 실시간 알림 티커 (실제 정보만 — 가짜 수치 없음) */
+  .tk-bar{margin:0 0 12px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;box-shadow:var(--shadow)}
+  .tk-bar .tk-dot{color:#22C55E;font-size:9px;flex:none}
+  .tk-bar #tk-text{transition:opacity .4s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 소멸 배지 (무료 처방권 = 오늘 1조각) */
+  .ph-ticket .loss-cd{font-weight:900;color:#C2410C}
+  /* 10초 퀵 처방 (바넘) */
+  .qk-box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+  .qk-box h3{margin:0 0 4px;font-size:17px;font-weight:900;word-break:keep-all}
+  .qk-sub{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .qk-box input[type=text]{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:15px;font-family:inherit;background:var(--bg2);color:var(--ink);margin-bottom:10px}
+  .qk-box input[type=text]:focus{outline:none;border-color:var(--accent)}
+  .qk-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .qk-chip{border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:10px 14px;font-size:13.5px;font-weight:800;min-height:44px}
+  .qk-chip.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+  .qk-go{width:100%}
+  .qk-result{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+  .qk-result h3{margin:0 0 8px;font-size:17px;font-weight:900;word-break:keep-all}
+  .qk-teaser{margin:0 0 14px;font-size:15px;line-height:1.8;color:var(--ink);background:var(--bg2);border-radius:14px;padding:14px}
+  .qk-lock{position:relative;border-radius:16px;overflow:hidden;border:1.5px dashed var(--accent)}
+  .qk-blur{padding:16px;filter:blur(6px);pointer-events:none;user-select:none}
+  .qk-lock.open .qk-blur{filter:none;pointer-events:auto;user-select:auto}
+  .qk-ment{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;font-size:14.5px;line-height:1.7}
+  .qk-ment b{flex:none}
+  .qk-forbid{background:#FFF1F2;border:1px solid #FECDD3;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:800;color:#BE123C;line-height:1.6}
+  .qk-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;background:rgba(255,255,255,.55);backdrop-filter:blur(2px);padding:16px}
+  .qk-lock.open .qk-overlay{display:none}
+  .qk-lock-ico{font-size:30px}
+  .qk-overlay b{font-size:16px}
+  .qk-overlay p{margin:0 0 8px;color:var(--muted);font-size:13.5px}
+  .qk-overlay .btn-primary{width:100%}
+  .qk-note{margin:10px 0 0;font-size:12px;color:var(--muted);text-align:center}
   .ph-banner{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:10px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}
   .ph-banner .emoji{font-size:28px;flex:none}
   .ph-banner-face{width:52px;height:52px;object-fit:contain;flex:none}
@@ -307,31 +340,65 @@
         </div>
         <a class="fc-btn" href="today.html">🎰 오늘의 운세 뽑기</a>
       </div>
-      <div class="ph-ticket">🎟️ 오늘의 무료 처방권 1장 도착! <span>(매일 밤 12시 자동 리필)</span><span class="orb-left" id="orb-left"></span></div>
+      <div class="ph-ticket">🎁 오늘 무료 1조각 지급 · 자정까지 <span class="loss-cd" id="loss-countdown">--:--:--</span> 남았어요 (안 쓰면 소멸!)<span class="orb-left" id="orb-left"></span></div>
+    </div>
+    <!-- 실시간 알림 (실제 정보만 — 이용자 수는 가짜로 만들지 않아요) -->
+    <div class="tk-bar" aria-live="polite"><span class="tk-dot">●</span><span id="tk-text">💊 '읽씹·단답 치료제' — 카톡 답장 10초 만에 처방</span></div>
+    <!-- 10초 퀵 처방: 이름 + 상황만으로 바로 체험 -->
+    <div class="qk-box" id="qk-box">
+      <h3>💊 10초 처방 — 그 사람 이름만 알려줘</h3>
+      <p class="qk-sub">로그인 없이 바로! 이름 + 상황만 고르면 속마음 요약을 무료로 보여줄게</p>
+      <input type="text" id="qk-name" maxlength="12" placeholder="상대방 이름 또는 이니셜 (예: 민준)" autocomplete="off">
+      <div class="qk-chips" id="qk-chips">
+        <button type="button" class="qk-chip sel" data-qk="ghost">📵 읽씹 중</button>
+        <button type="button" class="qk-chip" data-qk="pushpull">🌀 애매한 밀당</button>
+        <button type="button" class="qk-chip" data-qk="boredom">😶 권태기</button>
+        <button type="button" class="qk-chip" data-qk="cutoff">✂️ 연락 끊김</button>
+      </div>
+      <button class="btn-primary qk-go" type="button" id="qk-go">🔮 속마음 처방받기</button>
+    </div>
+    <div class="qk-result hidden" id="qk-result">
+      <h3 id="qk-title">💭 그 사람의 지금 속마음</h3>
+      <p class="qk-teaser" id="qk-teaser"></p>
+      <div class="qk-lock" id="qk-lock">
+        <div class="qk-blur" id="qk-blur">
+          <div class="qk-ment"><b>💗 따뜻하게</b><span id="qk-m1"></span></div>
+          <div class="qk-ment"><b>🤍 담백하게</b><span id="qk-m2"></span></div>
+          <div class="qk-ment"><b>😄 위트있게</b><span id="qk-m3"></span></div>
+          <div class="qk-forbid" id="qk-forbid"></div>
+        </div>
+        <div class="qk-overlay">
+          <div class="qk-lock-ico">🔒</div>
+          <b>핵심 처방은 잠겨 있어요</b>
+          <p>복붙 카톡 멘트 3종 + 절대 금지어</p>
+          <button class="btn-primary" type="button" id="qk-unlock">로그인하고 1조각으로 지금 바로 열기</button>
+        </div>
+      </div>
+      <p class="qk-note">* 해몽이의 풀이는 재미로 보는 엔터테인먼트예요 🍀</p>
     </div>
     <div class="ph-grid">
-      <a class="ph-card" href="reply.html" style="background:#FFD9E6">
-        <span class="no">처방 No.01</span>
+      <a class="ph-card" href="reply.html" style="background:#FFF4E6">
+        <span class="no">처방 No.01</span><span class="free">FREE</span>
         <img src="images/char-haemongi-basic.png" alt="해몽이">
         <h4>💊 읽씹·단답 치료제</h4>
         <p>상대 사주 맞춤, 답장 부르는 복붙 카톡 3종</p>
         <span class="badge">💠 1조각</span>
       </a>
-      <a class="ph-card" href="saju.html" style="background:#FFEFB0">
+      <a class="ph-card" href="saju.html" style="background:#FDF2F8">
         <span class="no">처방 No.02</span><span class="hot">HOT 🔥</span>
         <img src="images/char-haemongi-magnifier.png" alt="해몽이 돋보기">
         <h4>🔮 그 사람 속마음 X-RAY</h4>
         <p>오늘 밤 머릿속 1인칭 대사 + 절대 금지어 처방</p>
         <span class="badge">☁️ 1복구름</span>
       </a>
-      <button class="ph-card" type="button" id="ph-mbti" style="background:#E9D9FF">
+      <button class="ph-card" type="button" id="ph-mbti" style="background:#F3E8FF">
         <span class="no">처방 No.03</span>
         <img src="images/char-pudingi.png" alt="푸딩이">
         <h4>💘 내 연애 본캐 진단서</h4>
         <p>해태가 짚어주는 16가지 실전 연애 사용설명서</p>
         <span class="badge">FREE</span>
       </button>
-      <button class="ph-card" type="button" id="ph-match" style="background:#C9F2DF">
+      <button class="ph-card" type="button" id="ph-match" style="background:#ECFDF5">
         <span class="no">처방 No.04</span>
         <img src="images/char-yeoubi.png" alt="여우비">
         <h4>⚡ 우리 둘 케미·지뢰 탐지기</h4>
@@ -1280,12 +1347,113 @@ var _pd=document.getElementById('print-date'); if(_pd) _pd.textContent=new Date(
   var mb = document.getElementById('ph-mbti'); if(mb) mb.addEventListener('click', startQuiz);
   var mc = document.getElementById('ph-match'); if(mc) mc.addEventListener('click', startQuiz);
   var soon = document.getElementById('ph-soon'); if(soon) soon.addEventListener('click', function(){ toast('해몽이가 다음 신약 조제 중이야... 조금만 기다려줘 🤫'); });
-  var sh = document.getElementById('btn-share-pharmacy');
-  if(sh) sh.addEventListener('click', function(){
-    var url = 'https://whatami.kr/';
-    function done(){ toast('링크 복사했어! 친구한테 약국 공유해 봐 🐾'); }
-    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(url).then(done, function(){ toast(url); }); }
-    else { toast(url); }
+  // 실시간 알림 티커 — 실제 정보만 돌린다 (가짜 이용자 수는 쓰지 않음)
+  var TK_ITEMS = [
+    "💊 '읽씹·단답 치료제' — 카톡 답장 10초 만에 처방",
+    "🔮 사주 명식 타일 — 진짜 간지로 보는 내 사주",
+    "📚 12가지 테스트 · 57가지 결과 준비 완료",
+    "🎟️ 오늘의 무료 처방권 1장 — 매일 밤 12시 자동 리필",
+    "☁️ 심층 리포트 1개 = 복구름 1개 (990원)"
+  ];
+  var tkEl = document.getElementById('tk-text'), tkIdx = 0;
+  if (tkEl) setInterval(function () {
+    tkEl.style.opacity = 0;
+    setTimeout(function () {
+      tkIdx = (tkIdx + 1) % TK_ITEMS.length;
+      tkEl.textContent = TK_ITEMS[tkIdx];
+      tkEl.style.opacity = 1;
+    }, 400);
+  }, 4000);
+  // 자정 카운트다운 (무료 1조각 소멸 타이머)
+  var cdEl = document.getElementById('loss-countdown');
+  function tickCountdown() {
+    if (!cdEl) return;
+    var now = new Date(), mid = new Date(now); mid.setHours(24, 0, 0, 0);
+    var s = Math.max(0, Math.floor((mid - now) / 1000));
+    var h = String(Math.floor(s / 3600)).padStart(2, '0'),
+        m = String(Math.floor((s % 3600) / 60)).padStart(2, '0'),
+        ss = String(s % 60).padStart(2, '0');
+    cdEl.textContent = h + ':' + m + ':' + ss;
+  }
+  tickCountdown(); setInterval(tickCountdown, 1000);
+
+  // ---------- 10초 퀵 처방 ----------
+  var QK = {
+    ghost: {
+      teaser: ['{n}은(는) 지금 답장을 미루는 게 아니라, 무슨 말을 해야 할지 고르고 있는 중이에요.', '관심 없는 게 아니라 신중한 타입이라, 먼저 말 꺼내면 생각보다 빨리 돌아와요.'],
+      ments: ['오늘 하루 어땠어? 답장 없어도 괜찮아, 그냥 네 생각나서 연락했어 🙂', '바쁜 거 알아. 답장 천천히 해도 돼, 나중에 시간 되면 얘기하자', '읽씹 장인 인정? 😂 나도 가끔 그래. 근데 오늘은 나한테 한 번만 답장해줘'],
+      forbid: '🚨 절대 금지: "왜 답장 안 해?" "읽씹 하지 마" — 추궁은 답장을 더 늦춰요'
+    },
+    pushpull: {
+      teaser: ['{n}은(는) 지금 네 반응을 보고 있어요. 밀고 당기는 게 아니라, 네가 얼마나 진심인지 확인하는 중이에요.', '먼저 선을 넘지 않는 게 좋아요 — 가벼운 안부 한 마디가 제일 안전해요.'],
+      ments: ['요즘 너랑 얘기하면 기분이 좋아. 우리 더 자주 연락하면 안 될까?', '애매하게 지내기보다, 솔직하게 얘기해보면 어때? 난 네가 좋아', '밀당 고수시네요? 😌 나도 질 수 없지. 오늘은 내가 먼저 연락했어'],
+      forbid: '🚨 절대 금지: "너 나 좋아하긴 해?" — 확인 질문은 밀당을 더 꼬이게 해요'
+    },
+    boredom: {
+      teaser: ['{n}은(는) 지금 권태기가 아니라 "익숙함" 단계예요. 마음이 식은 게 아니라, 표현이 줄어든 거예요.', '새로운 자극보다, 예전처럼 가벼운 장난 한 번이 더 잘 통해요.'],
+      ments: ['요즘 우리 예전 같지 않은 것 같아서, 오늘은 그냥 네가 보고 싶어 연락했어', '권태기라기보단 익숙해진 거 아닐까? 우리 처음 만났을 때 얘기나 해볼까', '우리 요즘 너무 평화롭다? 😂 심심하면 나랑 데이트나 가자'],
+      forbid: '🚨 절대 금지: "너 변했어" — 비난은 대화를 닫아요'
+    },
+    cutoff: {
+      teaser: ['{n}은(는) 지금 연락을 끊은 게 아니라, 연락할 타이밍을 재고 있어요.', '먼저 연락해도 돼요 — 단, 사과나 해명 말고 가벼운 안부로 시작하는 게 좋아요.'],
+      ments: ['갑자기 연락 끊겨서 걱정됐어. 무슨 일 있는 거 아니지? 괜찮으면 답장해줘', '오랜만이야. 잘 지내지? 시간 되면 밥 한 번 먹자', '내 카톡 차단했어? 😂 농담이야. 보고 싶어서 연락했어'],
+      forbid: '🚨 절대 금지: "왜 연락 안 해?" "나 무시하는 거야?" — 추궁은 문을 더 닫아요'
+    }
+  };
+  var QK_TO_REPLY = { ghost: 'no_reply', pushpull: 'awkward', boredom: 'awkward', cutoff: 'no_reply' };
+  var qkSit = 'ghost';
+  document.querySelectorAll('#qk-chips .qk-chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#qk-chips .qk-chip').forEach(function (x) { x.classList.remove('sel'); });
+      b.classList.add('sel');
+      qkSit = b.getAttribute('data-qk');
+    });
+  });
+  var qkResult = document.getElementById('qk-result'), qkLock = document.getElementById('qk-lock');
+  var qkUnlockBtn = document.getElementById('qk-unlock');
+  function qkLoggedIn() { return !!(window.Whatami && window.Whatami.getUser && window.Whatami.getUser()); }
+  function qkOrbLeft() { return (window.WhatamiOrb && window.WhatamiOrb.left() > 0); }
+  function refreshUnlockBtn() {
+    if (!qkUnlockBtn || !qkResult || qkResult.classList.contains('hidden')) return;
+    if (qkLock.classList.contains('open')) return;
+    if (!qkLoggedIn()) qkUnlockBtn.textContent = '🔑 로그인하고 무료 처방권으로 열기';
+    else if (qkOrbLeft()) qkUnlockBtn.textContent = '🎟️ 오늘 무료 처방권으로 지금 바로 열기';
+    else qkUnlockBtn.textContent = '💠 1조각으로 열기 →';
+  }
+  document.addEventListener('whatami:auth', refreshUnlockBtn);
+  var qkGo = document.getElementById('qk-go');
+  if (qkGo) qkGo.addEventListener('click', function () {
+    var name = (document.getElementById('qk-name').value || '').trim() || '그 사람';
+    var d = QK[qkSit] || QK.ghost;
+    document.getElementById('qk-title').textContent = '💭 ' + name + '의 지금 속마음';
+    document.getElementById('qk-teaser').textContent = d.teaser.map(function (t) { return t.split('{n}').join(name); }).join(' ');
+    document.getElementById('qk-m1').textContent = d.ments[0];
+    document.getElementById('qk-m2').textContent = d.ments[1];
+    document.getElementById('qk-m3').textContent = d.ments[2];
+    document.getElementById('qk-forbid').textContent = d.forbid;
+    qkLock.classList.remove('open');
+    qkResult.classList.remove('hidden');
+    try { localStorage.setItem('whatami_quick', JSON.stringify({ name: name, sit: QK_TO_REPLY[qkSit] || 'no_reply' })); } catch (e) {}
+    refreshUnlockBtn();
+    qkResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  if (qkUnlockBtn) qkUnlockBtn.addEventListener('click', function () {
+    if (!qkLoggedIn()) {
+      if (window.Whatami && window.Whatami.openLogin) window.Whatami.openLogin();
+      toast('로그인하면 무료 처방권으로 열 수 있어요 🔑');
+      return;
+    }
+    if (qkOrbLeft()) {
+      window.WhatamiOrb.use();
+      qkLock.classList.add('open');
+      toast('🎟️ 오늘 무료 처방권으로 열었어요!');
+      if (window.Whatami && window.Whatami.recordTest) window.Whatami.recordTest('quick_prescription', qkSit);
+      var orbEl2 = document.getElementById('orb-left');
+      if (orbEl2) orbEl2.textContent = '오늘 처방권 다 썼어. 내일 밤 12시에 다시 충전돼!';
+      return;
+    }
+    toast('오늘 무료 처방권은 다 썼어요 — 상담실에서 1조각으로 열 수 있어요');
+    location.href = 'reply.html';
   });
 })();
 </script>

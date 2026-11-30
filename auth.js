@@ -501,10 +501,10 @@
     var items = [
       { href: 'index.html', ico: '🏠', label: '홈', match: ['index.html', '', '/'] },
       { href: 'reply.html', ico: '💬', label: '상담', match: ['reply.html'] },
-      { href: 'today.html', ico: '🍀', label: '오늘의 운세', match: ['today.html'] },
-      { href: 'my-history.html', ico: '👤', label: '내 기록', match: ['my-history.html', 'charge.html'] }
+      { href: 'my-history.html#library-card', ico: '🗂️', label: '보관함', match: ['my-history.html', 'my-history.html#library-card'] },
+      { href: 'my-history.html#my', ico: '👤', label: '마이', match: ['my-history.html#my', 'charge.html'] }
     ];
-    var here = (location.pathname.split('/').pop() || 'index.html');
+    var here = (location.pathname.split('/').pop() || 'index.html') + (location.hash || '');
     var nav = document.createElement('nav');
     nav.className = 'wa-nav';
     nav.setAttribute('aria-label', '바로가기');
@@ -536,7 +536,7 @@
       showError('로그인 기능을 불러오지 못했어요. 네트워크를 확인하고 새로고침 해주세요.');
       window.Whatami = {
         supabase: null, getUser: getUser, getBalance: getBalance, getFragments: getFragments,
-        recordTest: recordTest, signIn: signIn, signOut: signOut,
+        recordTest: recordTest, signIn: signIn, signOut: signOut, openLogin: openLoginModal,
         referralCode: referralCode, ready: readyPromise,
         SIGNUP_BONUS_CLOUDS: SIGNUP_BONUS_CLOUDS,
         REFERRER_BONUS_CLOUDS: REFERRER_BONUS_CLOUDS
@@ -559,7 +559,7 @@
 
     window.Whatami = {
       supabase: client, getUser: getUser, getBalance: getBalance, getFragments: getFragments,
-      recordTest: recordTest, signIn: signIn, signOut: signOut,
+      recordTest: recordTest, signIn: signIn, signOut: signOut, openLogin: openLoginModal,
       referralCode: referralCode, ready: readyPromise,
       SIGNUP_BONUS_CLOUDS: SIGNUP_BONUS_CLOUDS,
       REFERRER_BONUS_CLOUDS: REFERRER_BONUS_CLOUDS
