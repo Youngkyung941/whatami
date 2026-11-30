@@ -105,6 +105,14 @@
   .result-body p.desc{font-size:15.5px;margin:0 0 16px}
   .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
   .tags span{font-size:12.5px;font-weight:800;background:var(--card2);padding:6px 10px;border-radius:999px;border:1px solid var(--line)}
+  .ms-wrap{margin:18px 0 6px}
+  .ms-title{font-size:14px;font-weight:900;text-align:center;margin-bottom:10px}
+  .ms-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .ms-col{text-align:center}
+  .ms-lab{font-size:12px;font-weight:900;color:var(--muted);margin-bottom:6px}
+  .ms-tile{border-radius:12px;padding:9px 0;font-size:22px;font-weight:900;color:#2B2326;margin-bottom:6px}
+  .ms-tile.q{background:#F0EDEA;color:#9A8F93}
+  .ms-note{font-size:12px;color:var(--muted);text-align:center;margin:8px 0 0;line-height:1.7}
   .stat{margin:12px 0}
   .stat-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
   .stat-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
@@ -260,7 +268,7 @@
         <li><b>생년월일(양력)</b>과 태어난 시간대를 입력하기</li>
         <li>오늘 날짜 기준으로 <b>나의 오행 기운</b> 확인하기</li>
         <li>오늘의 한 줄 풀이 + <b>행운 키워드</b> 무료로 보기</li>
-        <li>심층 리포트는 <b>광고 보고 무료</b> 또는 <b>990원</b>으로 열기</li>
+        <li>심층 리포트는 <b>광고 보고 무료</b> 또는 <b>☁️ 1복구름</b>으로 열기</li>
       </ol>
     </div>
 
@@ -427,6 +435,10 @@
           <button type="button" class="time-chip" data-t="5">저녁·밤 18–24시</button>
         </div>
       </div>
+      <div class="field">
+        <label>태어난 시간 <span class="hint">선택 · 시주 표시용</span></label>
+        <select id="in-hour" aria-label="태어난 시간" style="width:100%;padding:12px;border-radius:12px;border:1.5px solid var(--line);font:inherit;background:var(--bg2);color:var(--ink)"></select>
+      </div>
       <button class="btn-primary" id="btn-see">오늘의 풀이 보기 →</button>
       <button class="back-link" id="btn-input-back" style="width:100%;text-align:center">← 처음으로 돌아가기</button>
     </div>
@@ -457,6 +469,12 @@
         <p class="desc" id="r-desc"></p>
         <div class="tags" id="r-tags"></div>
 
+        <div class="ms-wrap" id="ms-wrap">
+          <div class="ms-title">🔮 나의 사주 명식</div>
+          <div class="ms-grid" id="ms-grid"></div>
+          <p class="ms-note" id="ms-note"></p>
+        </div>
+
         <div class="stat"><div class="stat-top"><span>🌿 오늘의 에너지</span><span id="s1-v"></span></div><div class="stat-bar"><i id="s1" style="background:var(--accent)"></i></div></div>
         <div class="stat"><div class="stat-top"><span>💗 연애운</span><span id="s2-v"></span></div><div class="stat-bar"><i id="s2" style="background:var(--peach)"></i></div></div>
         <div class="stat"><div class="stat-top"><span>💰 금전운</span><span id="s3-v"></span></div><div class="stat-bar"><i id="s3" style="background:var(--lav)"></i></div></div>
@@ -478,7 +496,7 @@
 
     <!-- DETAILED REPORT (LOCKED) -->
     <div class="report" id="report">
-      <div class="report-head"><h3>🔒 사주 심층 리포트</h3><span class="price-badge">990원</span></div>
+      <div class="report-head"><h3>🔒 사주 심층 리포트</h3><span class="price-badge">☁️ 1복구름</span></div>
 
       <div class="locked-section"><h4>1. 나의 기운 상세</h4><p class="blur-text" data-key="energy"></p></div>
       <div class="locked-section"><h4>2. 연애운</h4><p class="blur-text" data-key="love"></p></div>
@@ -487,7 +505,7 @@
       <div class="locked-section"><h4>5. 오늘의 행운 아이템 · 색상</h4><p class="blur-text" data-key="lucky"></p></div>
 
       <div class="premium-block hidden" id="premium-block">
-        <div class="premium-head">💎 프리미엄 리포트 — 990원 결제 전용</div>
+        <div class="premium-head">💎 프리미엄 리포트 — ☁️ 1복구름 결제 전용</div>
         <div class="locked-section"><h4 data-premium="p1t">6. 나의 오행, 더 깊이 읽기</h4><p data-premium="p1b">오늘의 오행 기운은 생년월일의 기운과 만나 하루의 흐름을 만들어요. 오행에는 서로 돕는 상생 관계와 견제하는 상극 관계가 있어요. 오늘 내 기운을 키워주는 오행 쪽으로 몸과 마음을 기울이면 하루가 한결 수월해져요. 반대로 내 기운을 소진시키는 오행 쪽 일은 조금 뒤로 미뤄두는 것도 방법이에요. 재미로 보는 풀이지만, 오늘의 방향을 정하는 작은 나침반으로 삼아보세요.</p></div>
         <div class="locked-section"><h4 data-premium="p2t">7. 오늘의 운, 이렇게 써먹기</h4><p data-premium="p2b">행운의 색상과 아이템은 그냥 두는 게 아니라 하루 일정에 녹여 써먹을 때 빛나요. 아침에는 행운의 색상 소품을 가까이 두고 하루를 시작하고, 점심에는 행운의 숫자가 들어간 시간대에 중요한 연락이나 결정을 해보세요. 저녁에는 행운의 아이템과 함께 오늘 있었던 좋은 일을 하나 떠올려보세요. 작은 의식 하나가 하루의 기분을 바꾸는 힘이 있어요.</p></div>
         <div class="locked-section"><h4 data-premium="p3t">8. 이번 주 운의 흐름</h4><p data-premium="p3b">오행 기운은 매일 조금씩 바뀌어요. 오늘이 좋았다면 내일도 같은 흐름이 이어질 수 있고, 오늘이 답답했다면 내일은 기운이 바뀌는 날일 수 있어요. 이번 주에는 새로운 시작에 좋은 날과 정리·휴식에 좋은 날이 번갈아 와요. 내일 다시 이 테스트를 하면 내일의 풀이와 함께 이번 주의 흐름을 이어서 확인할 수 있어요.</p></div>
@@ -520,9 +538,9 @@
         <p>여기까지가 무료 결과예요.<br>심층 리포트는 아래 방법 중 하나로 열 수 있어요.</p>
         <div class="unlock-options">
           <button class="btn-ad" id="btn-ad-unlock">▶ 광고 보고 무료로 열기 (기본 리포트) <span class="free-tag">FREE · 15초</span></button>
-          <button class="btn-pay" id="btn-pay-unlock">990원으로 프리미엄 리포트 열기</button>
+          <button class="btn-pay" id="btn-pay-unlock">☁️ 1복구름으로 프리미엄 리포트 열기</button>
         </div>
-        <p class="premium-note">💎 990원 결제 시 나만을 위한 프리미엄 7개 섹션이 추가로 열려요</p>
+        <p class="premium-note">💎 ☁️ 1복구름 결제 시 나만을 위한 프리미엄 7개 섹션이 추가로 열려요</p>
         <p style="margin-top:12px;font-size:12px">광고는 짧은 영상 광고 시청 후 자동으로 열립니다.</p>
       </div>
       <div class="lock-overlay hidden" id="unlocked-banner" style="background:#EAFBF4">
@@ -671,11 +689,11 @@
     <h3>심층 리포트 열기</h3>
     <p>결제하면 기본 5가지 + 프리미엄 7가지, 총 12가지 심층 분석을 바로 확인할 수 있어요.</p>
     <p>프리미엄 리포트: 기본 5개 섹션 + 프리미엄 7개 섹션</p>
-    <div class="pay-row"><span>사주 한 줄 심층 리포트</span><b>990원</b></div>
+    <div class="pay-row"><span>사주 한 줄 심층 리포트</span><b>☁️ 1복구름</b></div>
     <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">기운·연애운·금전운·건강·행운</span></div>
-    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">990원</b></div>
+    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">☁️ 1복구름</b></div>
     <div class="row">
-      <button class="btn-primary" id="btn-pay-confirm">990원 결제하고 열기</button>
+      <button class="btn-primary" id="btn-pay-confirm">☁️ 1복구름으로 열기</button>
       <button class="btn-ghost" id="btn-pay-ad-alt">돈 내기 싫어요 — 광고 보고 무료로 열기</button>
       <button class="close-btn" id="pay-close">닫기</button>
     </div>
@@ -779,6 +797,13 @@ function fillYearMonth(){
     var o2 = document.createElement('option'); o2.value = m; o2.textContent = m + '월'; ms.appendChild(o2);
   }
   fillDays();
+  var hs = document.getElementById('in-hour');
+  if (hs && !hs.options.length) {
+    hs.innerHTML = '<option value="" selected>시간 모름</option>';
+    for (var h = 0; h <= 23; h++) {
+      var o3 = document.createElement('option'); o3.value = h; o3.textContent = h + '시'; hs.appendChild(o3);
+    }
+  }
 }
 function fillDays(){
   var ds = document.getElementById('in-day');
@@ -792,6 +817,88 @@ function fillDays(){
     var o = document.createElement('option'); o.value = d; o.textContent = d + '일'; ds.appendChild(o);
   }
   if(prev && parseInt(prev, 10) <= max){ ds.value = prev; }
+}
+
+/* ---------- 사주 명식 (만세력 간지 계산) ----------
+ * 양력 생년월일(+선택 시간)로 년·월·일·시주를 계산한다.
+ * 절기는 근사 날짜(입춘 2/4, 경칩 3/6, 청명 4/5, 입하 5/6, 망종 6/6, 소서 7/7,
+ * 입추 8/8, 백로 9/8, 한로 10/8, 입동 11/7, 대설 12/7, 소한 1/6) 기준이라
+ * 경계일 근처 생일은 하루 정도 오차가 있을 수 있다. 검증: 1994.11.09 10:30 →
+ * 시 己巳 일 己亥 월 乙亥 년 甲戌. */
+var MS_STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+var MS_BRANCHES = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
+var MS_STEM_EL = ['목','목','화','화','토','토','금','금','수','수'];
+var MS_BRANCH_EL = ['수','토','목','목','토','화','화','토','금','금','토','수'];
+var MS_EL_BG = {목:'#CDEFC3', 화:'#FBD5DC', 토:'#FBEFC0', 금:'#E9E9E9', 수:'#CFE6F7'};
+function msJdn(y, m, d) {
+  var a = Math.floor((14 - m) / 12);
+  var yy = y + 4800 - a;
+  var mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+}
+function msYearPillar(y, m, d) {
+  var yy = (m === 1 || (m === 2 && d < 4)) ? y - 1 : y; // 입춘(2/4) 기준
+  return { stem: ((yy - 4) % 10 + 10) % 10, branch: ((yy - 4) % 12 + 12) % 12 };
+}
+var MS_MONTH_BOUND = [[6,1],[4,2],[6,3],[5,4],[6,5],[6,6],[7,7],[8,8],[8,9],[8,10],[7,11],[7,0]];
+function msMonthBranch(m, d) {
+  var b = MS_MONTH_BOUND[m - 1];
+  return d >= b[0] ? b[1] : (b[1] + 11) % 12;
+}
+function msMonthStem(yStem, mBranch) {
+  var base = [2,4,6,8,0][yStem % 5]; // 갑기→丙寅, 을경→戊寅, 병신→庚寅, 정임→壬寅, 무계→甲寅
+  return (base + ((mBranch - 2 + 12) % 12)) % 10;
+}
+function msDayPillar(y, m, d) {
+  var j = msJdn(y, m, d);
+  return { stem: ((j + 9) % 10 + 10) % 10, branch: ((j + 1) % 12 + 12) % 12 };
+}
+function msHourPillar(dayStem, h) {
+  var br = Math.floor((h + 1) / 2) % 12;
+  var base = [0,2,4,6,8][dayStem % 5];
+  return { stem: (base + br) % 10, branch: br };
+}
+function renderMyeongsik() {
+  var grid = document.getElementById('ms-grid');
+  if (!grid) return;
+  var y = birth.y, m = birth.m, d = birth.d;
+  var yp = msYearPillar(y, m, d);
+  var mb = msMonthBranch(m, d);
+  var mst = msMonthStem(yp.stem, mb);
+  var dp = msDayPillar(y, m, d);
+  var h = (typeof birth.h === 'number' && !isNaN(birth.h)) ? birth.h : null;
+  var hp = h === null ? null : msHourPillar(dp.stem, h);
+  var cols = [
+    { lab: '시', stem: hp ? hp.stem : null, branch: hp ? hp.branch : null },
+    { lab: '일', stem: dp.stem, branch: dp.branch },
+    { lab: '월', stem: mst, branch: mb },
+    { lab: '년', stem: yp.stem, branch: yp.branch }
+  ];
+  grid.innerHTML = '';
+  cols.forEach(function (c) {
+    var col = document.createElement('div');
+    col.className = 'ms-col';
+    var lab = document.createElement('div');
+    lab.className = 'ms-lab';
+    lab.textContent = c.lab;
+    col.appendChild(lab);
+    [c.stem, c.branch].forEach(function (idx, k) {
+      var t = document.createElement('div');
+      if (idx === null) {
+        t.className = 'ms-tile q';
+        t.textContent = '?';
+      } else {
+        t.className = 'ms-tile';
+        t.textContent = k === 0 ? MS_STEMS[idx] : MS_BRANCHES[idx];
+        t.style.background = MS_EL_BG[k === 0 ? MS_STEM_EL[idx] : MS_BRANCH_EL[idx]];
+      }
+      col.appendChild(t);
+    });
+    grid.appendChild(col);
+  });
+  document.getElementById('ms-note').textContent =
+    '만세력 기준 양력 풀이예요. 절기 경계일 근처 생일은 하루 정도 오차가 있을 수 있어요.' +
+    (h === null ? ' 시간을 입력하면 시주까지 보여드려요.' : '');
 }
 
 function computeReading(){
@@ -814,6 +921,7 @@ function renderResult(){
   var r = computeReading();
   var el = ELEMENTS[myElement];
   var now = r.now;
+  renderMyeongsik();
   document.getElementById('r-type').textContent = myElement;
   document.getElementById('r-nick').textContent = el.nick;
   document.getElementById('r-one').textContent = myLine;
@@ -928,7 +1036,8 @@ document.getElementById('btn-see').addEventListener('click', function(){
     toast('날짜를 다시 확인해주세요');
     return;
   }
-  birth = {y: y, m: m, d: d};
+  var hv = document.getElementById('in-hour').value;
+  birth = {y: y, m: m, d: d, h: hv === '' ? null : parseInt(hv, 10)};
   showView('view-loading');
   setTimeout(function(){
     renderResult();
