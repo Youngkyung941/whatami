@@ -110,6 +110,10 @@
     var css = [
       '#auth-area{margin:0 0 12px}',
       '.wa-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card,#fff);border:1px solid var(--line,#F3DDD9);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow,0 12px 32px rgba(232,67,95,.12))}',
+      '.wa-bar.wa-logged-out{flex-direction:column;align-items:stretch;gap:10px}',
+      '.wa-bar.wa-logged-out .wa-label{margin:0}',
+      '.wa-btns{display:flex;gap:8px}',
+      '.wa-btns .wa-btn{flex:1;padding:9px 6px;font-size:13px;white-space:nowrap}',
       '.wa-bar .wa-label{font-size:13px;font-weight:800;color:var(--muted,#7A6E72);margin-right:2px}',
       '.wa-btn{border:1.5px solid var(--line,#F3DDD9);background:var(--card,#fff);color:var(--ink,#2B2326);font-size:13.5px;font-weight:800;border-radius:999px;padding:9px 13px;min-height:40px}',
       '.wa-btn:active{transform:scale(.98)}',
@@ -147,11 +151,13 @@
     if (!mount) return;
     mount.innerHTML = '';
     var bar = document.createElement('div');
-    bar.className = 'wa-bar';
+    bar.className = 'wa-bar wa-logged-out';
     var label = document.createElement('span');
     label.className = 'wa-label';
     label.textContent = '로그인하고 기록 저장하기';
     bar.appendChild(label);
+    var btns = document.createElement('div');
+    btns.className = 'wa-btns';
     [
       { provider: 'google', text: 'Google로 로그인', cls: 'google' },
       { provider: 'custom:naver', text: '네이버로 로그인', cls: 'naver' },
@@ -162,8 +168,9 @@
       btn.className = 'wa-btn ' + b.cls;
       btn.textContent = b.text;
       btn.addEventListener('click', function () { signIn(b.provider); });
-      bar.appendChild(btn);
+      btns.appendChild(btn);
     });
+    bar.appendChild(btns);
     mount.appendChild(bar);
   }
 
