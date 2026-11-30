@@ -128,7 +128,7 @@
       '.wa-user img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--accent,#FF5C7A);flex:0 0 auto}',
       '.wa-user .wa-nick{font-weight:900;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}',
       '.wa-chip{font-size:12.5px;font-weight:900;color:var(--accent-dark,#E8435F);background:var(--accent-soft,#FFE3E8);border:1px solid var(--accent,#FF5C7A);padding:5px 9px;border-radius:999px;white-space:nowrap}',
-      '.wa-link{font-size:13.5px;font-weight:800;color:var(--accent-dark,#E8435F);text-decoration:none;white-space:nowrap}',
+      '.wa-link{font-size:13.5px;font-weight:800;color:var(--accent-dark,#E8435F);text-decoration:none;white-space:nowrap;background:#FFE9EE;border-radius:999px;padding:5px 10px}',
       '.wa-error{font-size:13px;color:#B3261E;background:#FFF1F1;border:1px solid #F3DDD9;border-radius:12px;padding:9px 12px;margin:0 0 12px}',
       '.wa-note{font-size:12px;color:var(--muted,#7A6E72);margin:6px 2px 0}'
     ].join('\n');
