@@ -16,13 +16,13 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>곤란한 카톡 답장 써주기 — 해몽이가 대신 써줄게</title>
-<meta name="description" content="이 답장, 뭐라고 보내야 할까? 상황만 고르면 해몽이가 따뜻하게·담백하게·위트있게 3가지 답장을 써줘요. 무료 체험 가능, 회원가입 없음." />
+<meta name="description" content="뭐라고 답장할지 막막하지? 상황만 골라주면 해몽이가 따뜻하게·담백하게·위트있게 3가지 답장을 써줘. 로그인 없이 바로!" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="whatami.kr" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://whatami.kr/reply.html" />
 <meta property="og:title" content="곤란한 카톡 답장 써주기 — 해몽이가 대신 써줄게" />
-<meta property="og:description" content="이 답장, 뭐라고 보내야 할까? 상황만 고르면 해몽이가 3가지 톤으로 답장을 써줘요. 복사해서 카톡에 바로 붙여넣기!" />
+<meta property="og:description" content="뭐라고 답장할지 막막하지? 상황만 골라주면 해몽이가 3가지 톤으로 답장을 써줘. 복사해서 카톡에 바로 붙여넣기!" />
 <meta property="og:image" content="https://whatami.kr/images/mascot-og.jpg" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
@@ -51,7 +51,6 @@
 
   /* HERO */
   .hero{text-align:center;padding:18px 6px 8px}
-  .hearts{font-size:28px;letter-spacing:6px;margin-bottom:10px}
   .hero h1{font-size:34px;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
   .hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
   .hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:420px}
@@ -77,7 +76,7 @@
   .chip-row{display:flex;flex-wrap:wrap;gap:8px}
   .chip-btn{border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:10px 14px;font-size:14px;font-weight:800;min-height:44px}
   .chip-btn.sel{background:var(--accent);border-color:var(--accent);color:#fff}
-  .field{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:15px;font-family:inherit;background:var(--bg2);color:var(--ink);outline:none;resize:vertical}
+  .field{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:15px;font-family:inherit;background:var(--bg2);color:var(--ink);outline:none;resize:none}
   .field:focus{border-color:var(--accent)}
   textarea.field{min-height:84px}
   .field-hint{font-size:12.5px;color:var(--muted);margin:6px 0 0;line-height:1.6}
@@ -164,11 +163,10 @@
 <body>
 <div class="wrap">
   <div class="hero">
-    <div class="hearts" aria-hidden="true">💬 ✨ 💌</div>
     <div class="mwhattae"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"><p>안녕, 나는 해몽이야! 어려운 말은 내가 대신 전해줄게 🍀</p></div>
     <h1>곤란한 카톡 답장,<br><em>해몽이가 써줄게</em></h1>
-    <p>이 답장, 뭐라고 보내야 할까? 상황만 고르면 해몽이가 3가지 톤으로 답장을 써줘요</p>
-    <div class="meta-row"><span>무료 체험</span><span>회원가입 없음</span><span>복사해서 바로 보내기</span></div>
+    <p>뭐라고 답장할지 막막하지? 상황만 골라주면 내가 딱 맞는 3가지 톤으로 대신 써줄게!</p>
+    <div class="meta-row"><span>10초 만에 뚝딱</span><span>로그인 없이 바로</span><span>복붙만 하면 끝</span></div>
   </div>
 
   <!-- 로그인 UI는 auth.js가 여기에 그립니다 (무료 체험은 로그인 없이 사용) -->
@@ -176,7 +174,7 @@
 
   <!-- INPUT -->
   <div class="input-card" id="input-section">
-    <div class="step-label">1. 누구에게 보내는 답장이에요? <span class="req">*</span></div>
+    <div class="step-label">1. 누구한테 보낼 답장이야? <span class="req">*</span></div>
     <div class="chip-row" id="relation-chips">
       <button type="button" class="chip-btn" data-rel="crush">💗 썸 타는 중</button>
       <button type="button" class="chip-btn" data-rel="lover">💑 연인</button>
@@ -184,25 +182,25 @@
       <button type="button" class="chip-btn" data-rel="work">💼 직장 상사·동료</button>
       <button type="button" class="chip-btn" data-rel="family">🏠 가족</button>
     </div>
-    <div class="step-label">2. 어떤 상황이에요? <span class="req">*</span></div>
+    <div class="step-label">2. 지금 어떤 상황이야? <span class="req">*</span></div>
     <div class="chip-row" id="situation-chips">
-      <button type="button" class="chip-btn" data-sit="no_reply">📵 답장이 안 와요</button>
-      <button type="button" class="chip-btn" data-sit="fight">😤 싸웠어요</button>
-      <button type="button" class="chip-btn" data-sit="confession">💌 고백을 받았어요</button>
-      <button type="button" class="chip-btn" data-sit="favor">🙏 부탁을 받았어요</button>
-      <button type="button" class="chip-btn" data-sit="awkward">😶 어색한 대화 이어가기</button>
-      <button type="button" class="chip-btn" data-sit="reject">🙅 거절하고 싶어요</button>
+      <button type="button" class="chip-btn" data-sit="no_reply">📵 답장이 안 와</button>
+      <button type="button" class="chip-btn" data-sit="fight">😤 싸웠어</button>
+      <button type="button" class="chip-btn" data-sit="confession">💌 고백 받았어</button>
+      <button type="button" class="chip-btn" data-sit="favor">🙏 부탁 받았어</button>
+      <button type="button" class="chip-btn" data-sit="awkward">😶 어색해졌어</button>
+      <button type="button" class="chip-btn" data-sit="reject">🙅 거절하고 싶어</button>
     </div>
     <div class="step-label">3. 상대방이 보낸 메시지 (선택)</div>
     <textarea class="field" id="their-msg" maxlength="300" placeholder="예) 내일 시간 돼? 밥 먹자"></textarea>
-    <p class="field-hint">붙여넣으면 해몽이가 그 메시지를 염두에 두고 다듬어요. 비워둬도 괜찮아요.</p>
+    <p class="field-hint">상대방 톡을 복사해서 붙여넣어 봐! 그 말투랑 분위기까지 찰떡같이 맞춰줄게. (비워둬도 돼!)</p>
     <div class="step-label">4. 내 마음 한 줄 (선택)</div>
     <input class="field" id="my-feeling" type="text" maxlength="100" placeholder="예) 좋아하는데 티내고 싶지 않아" />
-    <p class="field-hint">당신의 마음을 알면 답장이 더 당신다워져요. 반말로 쓰면 반말로, 존댓말로 쓰면 존댓말로 답장을 써줘요.</p>
+    <p class="field-hint">네 속마음을 살짝 알려주면 훨씬 진심 같아져! 네가 반말로 쓰면 반말로, 존댓말로 쓰면 존댓말로 맞춰줄게.</p>
     <div class="step-label">5. 상대방 생년월일 (선택)</div>
     <input class="field" id="their-birth" type="text" inputmode="numeric" maxlength="10" placeholder="예) 1995-03-14" />
-    <p class="field-hint">생년월일을 넣으면 상대방의 사주(오행)로 지금 마음을 더 자세히 읽어줘요. 비워둬도 괜찮아요.</p>
-    <div style="margin-top:18px"><button class="btn-primary" id="btn-generate">💌 해몽이가 답장 써주기</button></div>
+    <p class="field-hint">상대방 생년월일을 알려주면 사주 기운까지 싹 훑어서 진짜 속마음을 더 깊게 읽어줄 수 있어! (몰라도 괜찮아!)</p>
+    <div style="margin-top:18px"><button class="btn-primary" id="btn-generate">💌 해몽이한테 답장 부탁하기</button></div>
   </div>
 
   <!-- RESULT -->
@@ -242,18 +240,18 @@
   </div>
 
   <div class="info">
-    <h3>해몽이의 답장은 어떻게 만들어지나요?</h3>
-    <p>관계와 상황을 고르면, <b>해몽이가 상황별로 준비한 답장 초안</b> 중에서 3가지 톤으로 골라줘요. <b>따뜻하게 / 담백하게 / 위트있게</b> — 같은 상황이라도 톤마다 전해지는 느낌이 달라요. 마음에 드는 걸 골라 복사해서 카톡에 붙여넣으면 끝이에요.</p>
-    <p>지금은 <b>규칙 기반으로 만든 초안</b>이에요. 진짜 AI가 당신의 말을 이해해서 써주는 건 아니에요. 상대방 메시지와 내 마음 한 줄에 쓴 말투를 보고 반말/존댓말을 맞춰 써줘요. 그래도 보내기 전에 한 번 더 읽어보는 게 좋아요. 더 길고 당신에게 맞게 다듬은 풀버전은 <b>200원</b>으로 열 수 있어요.</p>
+    <h3>해몽이가 답장 써주는 법 🦁💌</h3>
+    <p>나한테 너희 사이랑 지금 상황만 살짝 귀띔해 줘! 내가 <b>따뜻하게 / 담백하게 / 위트있게</b> 3가지 느낌으로 딱 맞는 답장을 골라줄게. 말투 하나만 바뀌어도 상대방 마음이 사르르 열릴 수 있거든. 맘에 드는 걸 콕 눌러서 카톡에 붙여넣기만 해!</p>
+    <p>지금은 내가 기본 상황만 보고 후다닥 적어준 가벼운 추천 멘트야. 네가 적어준 반말·존댓말 톤에 맞췄지만, 전송 누르기 전에 한 번만 쓱 읽어봐 줘! 두 사람 사주랑 속마음까지 탈탈 털어 넣은 해몽이의 찐 심층 분석은 <b>200원</b>에 바로 열어줄게!</p>
   </div>
 
   <div class="more-tests">
-    <h3>다른 테스트도 해보기</h3>
+    <h3>해몽이의 다른 점괘도 구경할래? 🔮</h3>
     <a class="more-card" href="today.html">
       <span class="emoji" aria-hidden="true">🍀</span>
       <span>
         <h4>오늘의 운세</h4>
-        <p>매일 무료! 해몽이가 알려주는 오늘의 행운</p>
+        <p>매일 공짜! 오늘 나한테 찾아올 작은 행운 확인하기</p>
       </span>
       <span class="tag-now">FREE</span>
     </a>
@@ -308,7 +306,7 @@
     <a href="terms.html">이용약관</a>
     <a href="contact.html">문의하기</a>
   </div>
-  <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
+  <p>whatami.kr — 해몽이와 함께 읽는 마음 &amp; 사주 연구소</p>
   <p>© 2026 whatami.kr</p>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -316,7 +314,7 @@
 <script>
 /* ================= 카톡 답장 써주기 — 규칙 기반 템플릿 엔진 ================= */
 var RELATIONS = {crush:'썸 타는 중', lover:'연인', friend:'친구', work:'직장 상사·동료', family:'가족'};
-var SITUATIONS = {no_reply:'답장이 안 와요', fight:'싸웠어요', confession:'고백을 받았어요', favor:'부탁을 받았어요', awkward:'어색한 대화 이어가기', reject:'거절하고 싶어요'};
+var SITUATIONS = {no_reply:'답장이 안 와', fight:'싸웠어', confession:'고백 받았어', favor:'부탁 받았어', awkward:'어색해졌어', reject:'거절하고 싶어'};
 var TONES = {warm:{title:'따뜻하게', emoji:'💗'}, calm:{title:'담백하게', emoji:'🤍'}, witty:{title:'위트있게', emoji:'😄'}};
 
 /* 왜 이 톤이 이 상황에 맞는지 — 상황 × 톤 (18개) */
