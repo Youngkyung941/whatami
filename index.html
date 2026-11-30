@@ -226,6 +226,17 @@
   .ph-sub{color:var(--muted);font-size:14.5px;line-height:1.55;margin:0 auto;max-width:400px}
   .ph-ticket{margin-top:14px;background:#FFF3CD;border:1px dashed #E8A100;color:#7A5A00;border-radius:14px;padding:11px 14px;font-size:13.5px;font-weight:800;line-height:1.5}
   .ph-ticket .orb-left{display:block;margin-top:2px;font-size:12.5px;color:#9A7B00}
+  .fc-machine{margin:16px auto 0;max-width:340px;background:linear-gradient(180deg,#FF7A92,#E8435F);border-radius:28px;padding:16px 16px 12px;box-shadow:0 16px 32px rgba(232,67,95,.35)}
+  .fc-top{display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:12px;font-weight:900;letter-spacing:.14em}
+  .fc-dot{width:8px;height:8px;border-radius:50%;background:#FFD166;box-shadow:0 0 0 3px rgba(255,209,102,.35)}
+  .fc-screen{margin-top:12px;background:#FFF8E7;border-radius:18px;border:4px solid #fff;min-height:150px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .fc-screen img{width:120px;height:auto;display:block;animation:bob 2.6s ease-in-out infinite}
+  .fc-screen.off{background:#2B2326}
+  .fc-screen.off img{display:none}
+  .fc-off{display:none;color:#fff;font-weight:900;font-size:14px;line-height:1.7;text-align:center}
+  .fc-screen.off .fc-off{display:block}
+  .fc-btn{display:block;margin-top:12px;background:#fff;color:#E8435F;font-weight:900;font-size:15px;border-radius:999px;padding:12px;text-decoration:none;box-shadow:0 6px 16px rgba(0,0,0,.18);text-align:center}
+  .fc-btn:active{transform:scale(.98)}
   .ph-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
   .ph-card{position:relative;border-radius:24px;padding:14px 14px 40px;text-align:left;border:1px solid #FFE4EA;box-shadow:0 8px 24px rgba(255,107,139,.12);text-decoration:none;color:var(--ink);display:block;overflow:hidden;font-family:inherit;cursor:pointer;width:100%}
   .ph-card .no{font-size:11px;font-weight:900;letter-spacing:.08em;opacity:.55}
@@ -296,10 +307,17 @@
   <section id="view-home" class="view active">
     <!-- 심야 연애 약국 -->
     <div class="ph-hero">
-      <img class="ph-mascot" src="images/char-haemongi-basic.png" alt="해몽이">
       <p class="ph-brand">🦁 해몽이네 심야 연애 약국 💊</p>
       <h1>읽씹·밀당·권태기,<br>사주로 처방해 줄게</h1>
       <p class="ph-sub">상대방 사주 속마음 X-RAY부터 당장 답장 오는 복붙 카톡 처방약까지 10초 컷!</p>
+      <div class="fc-machine" id="fc-machine">
+        <div class="fc-top"><span class="fc-dot"></span><span>해몽이 포춘 캐처</span><span class="fc-dot"></span></div>
+        <div class="fc-screen off" id="fc-screen">
+          <img class="fc-haemongi" src="images/char-haemongi-basic.png" alt="해몽이">
+          <div class="fc-off">💤<br>로그인하면<br>해몽이가 깨어나!</div>
+        </div>
+        <a class="fc-btn" href="today.html">🎰 오늘의 운세 뽑기</a>
+      </div>
       <div class="ph-ticket">🎟️ 오늘의 무료 처방권 1장 도착! <span>(매일 밤 12시 자동 리필)</span><span class="orb-left" id="orb-left"></span></div>
     </div>
     <div class="ph-grid">
@@ -308,14 +326,14 @@
         <img src="images/char-haemongi-basic.png" alt="해몽이">
         <h4>💊 읽씹·단답 치료제</h4>
         <p>상대 사주 맞춤, 답장 부르는 복붙 카톡 3종</p>
-        <span class="badge">200원</span>
+        <span class="badge">💠 1조각</span>
       </a>
       <a class="ph-card" href="saju.html" style="background:#FFF6DB">
         <span class="no">처방 No.02</span><span class="hot">HOT 🔥</span>
         <img src="images/char-haemongi-magnifier.png" alt="해몽이 돋보기">
         <h4>🔮 그 사람 속마음 X-RAY</h4>
         <p>오늘 밤 머릿속 1인칭 대사 + 절대 금지어 처방</p>
-        <span class="badge">990원</span>
+        <span class="badge">☁️ 1복구름</span>
       </a>
       <button class="ph-card" type="button" id="ph-mbti" style="background:#F3EBFF">
         <span class="no">처방 No.03</span>
@@ -336,7 +354,7 @@
         <img src="images/char-mongsil.png" alt="몽실이">
         <h4>💌 재회 타이밍 골든타임 약</h4>
         <p>다시 연락 올 각과 선톡 타이밍 정밀 처방</p>
-        <span class="badge">990원</span>
+        <span class="badge">☁️ 1복구름</span>
       </a>
       <button class="ph-card" type="button" id="ph-soon" style="background:#F2EFF0">
         <span class="no">처방 No.06</span>
@@ -354,7 +372,7 @@
     <a class="ph-banner" href="reply.html">
       <img class="ph-banner-face" src="images/char-haemongi-night-face.png" alt="야간 상담소 해몽이">
       <span><b>해몽이 야간 상담소</b><span>고민 털어놓고 답장 처방 받기</span></span>
-      <span class="tag-now">200원</span>
+      <span class="tag-now">💠 1조각</span>
     </a>
     <div class="ph-proof">
       <div class="big">12가지 테스트 · 57가지 결과</div>
@@ -576,7 +594,7 @@
 
     <!-- DETAILED REPORT (LOCKED) -->
     <div class="report" id="report">
-      <div class="report-head"><h3>🔒 심층 연애 리포트</h3><span class="price-badge">990원</span></div>
+      <div class="report-head"><h3>🔒 심층 연애 리포트</h3><span class="price-badge">☁️ 1복구름</span></div>
 
       <div class="locked-section"><h4>1. 당신이 연애에서 반복하는 패턴</h4><p class="blur-text" data-key="pattern"></p></div>
       <div class="locked-section"><h4>2. 상대가 당신에게 반하는 진짜 이유</h4><p class="blur-text" data-key="charm"></p></div>
@@ -585,7 +603,7 @@
       <div class="locked-section"><h4>5. 당신을 위한 연애 한마디</h4><p class="blur-text" data-key="advice"></p></div>
 
       <div class="premium-block hidden" id="premium-block">
-        <div class="premium-head"><h3>💎 프리미엄 리포트 — 990원 결제 전용</h3></div>
+        <div class="premium-head"><h3>💎 프리미엄 리포트 — ☁️ 1복구름 결제 전용</h3></div>
         <div class="locked-section"><h4 data-premium="p1t">6. 첫 데이트, 이렇게 준비하세요</h4><p data-premium="p1b">첫 데이트는 "이 사람과 또 만나고 싶은가"를 확인하는 자리예요. 장소는 대화하기 좋은 조용한 카페나 산책 코스가 좋고, 첫 만남은 2시간 이내로 짧게 잡는 게 좋아요. 상대방 이야기를 듣는 비율을 6:4 정도로 유지하고, 옷은 평소보다 한 단계만 단정하게 입으세요. 완벽한 모습을 보이려 애쓰기보다, 편안하게 웃는 모습이 훨씬 오래 기억에 남아요.</p></div>
         <div class="locked-section"><h4 data-premium="p2t">7. 썸에서 연애로 넘어가는 타이밍</h4><p data-premium="p2b">썸이 3~4주 이상 이어지면 한쪽은 지치기 시작해요. 신호를 확인하세요. 먼저 연락이 오는지, 주말 일정을 비워두는지, 친구들에게 나를 소개하는지. 신호가 2개 이상이면 "우리, 이제 사귀는 거 어때?"라고 먼저 물어보는 게 좋아요. 고백은 거창한 이벤트보다 솔직한 한 마디가 더 잘 통해요. 거절당해도 괜찮아요. 확실해지는 게 질질 끄는 것보다 백 배 낫거든요.</p></div>
         <div class="locked-section"><h4 data-premium="p3t">8. 연애에서 가장 많이 하는 실수 3가지</h4><p data-premium="p3b">첫째, 상대방 마음을 테스트하려고 일부러 밀어내기. 둘째, 싸울 때 과거 일까지 꺼내기. 셋째, "알아서 해주겠지"라며 서운한 걸 말하지 않기. 이 세 가지만 피해도 연애 만족도가 크게 달라져요. 서운한 건 그날 안에, 부드럽게, "나"를 주어로 말하세요. "너는 왜 그래?"가 아니라 "나는 이렇게 느꼈어"가 싸움을 대화로 바꿔요.</p></div>
@@ -609,9 +627,9 @@
         <p>여기까지가 무료 결과예요.<br>심층 리포트는 아래 방법 중 하나로 열 수 있어요.</p>
         <div class="unlock-options">
           <button class="btn-ad" id="btn-ad-unlock">▶ 광고 보고 무료로 열기 (기본 리포트) <span class="free-tag">FREE · 15초</span></button>
-          <button class="btn-pay" id="btn-pay-unlock">990원으로 프리미엄 리포트 열기</button>
+          <button class="btn-pay" id="btn-pay-unlock">☁️ 1복구름으로 프리미엄 리포트 열기</button>
         </div>
-        <p style="margin-top:8px;font-size:13px;font-weight:800;color:var(--accent-dark)">💎 990원 결제 시 나만을 위한 프리미엄 7개 섹션이 추가로 열려요</p>
+        <p style="margin-top:8px;font-size:13px;font-weight:800;color:var(--accent-dark)">💎 ☁️ 1복구름 결제 시 나만을 위한 프리미엄 7개 섹션이 추가로 열려요</p>
         <p style="margin-top:12px;font-size:12px">광고는 짧은 영상 광고 시청 후 자동으로 열립니다.</p>
       </div>
       <div class="lock-overlay hidden" id="unlocked-banner" style="background:#EAFBF4">
@@ -686,7 +704,7 @@
         <span class="emoji" aria-hidden="true">🌅</span>
         <span>
           <h4>일상 메시지 써주기</h4>
-          <p>아침 인사, 잘 자, 밥 먹었어? 매일 쓰는 메시지 — 200원</p>
+          <p>아침 인사, 잘 자, 밥 먹었어? 매일 쓰는 메시지 — 💠 1조각</p>
         </span>
         <span class="tag-now">공짜 🎁</span>
       </a>
@@ -857,11 +875,11 @@
     <h3>심층 리포트 열기</h3>
     <p>결제하면 기본 5가지 + 프리미엄 7가지, 총 12가지 심층 분석을 바로 확인할 수 있어요.</p>
     <p style="color:var(--accent-dark);font-weight:800">프리미엄 리포트: 기본 5개 섹션 + 프리미엄 7개 섹션</p>
-    <div class="pay-row"><span>MBTI 연애 심층 리포트</span><b>990원</b></div>
+    <div class="pay-row"><span>MBTI 연애 심층 리포트</span><b>☁️ 1복구름</b></div>
     <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">패턴·매력·주의점·공략법·조언</span></div>
-    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">990원</b></div>
+    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">☁️ 1복구름</b></div>
     <div class="row">
-      <button class="btn-primary" id="btn-pay-confirm">990원 결제하고 열기</button>
+      <button class="btn-primary" id="btn-pay-confirm">☁️ 1복구름으로 열기</button>
       <button class="btn-ghost" id="btn-pay-ad-alt">돈 내기 싫어요 — 광고 보고 무료로 열기</button>
       <button class="close-btn" id="pay-close">닫기</button>
     </div>
@@ -1258,6 +1276,16 @@ var _pd=document.getElementById('print-date'); if(_pd) _pd.textContent=new Date(
     var left = window.WhatamiOrb.left();
     orbEl.textContent = left > 0 ? '오늘 처방권 1장 남았어 🔮 (안 쓰면 밤 12시에 사라져!)' : '오늘 처방권 다 썼어. 내일 밤 12시에 다시 충전돼!';
   }
+  // 포춘 캐처 화면: 로그인하면 해몽이가 켜지고, 로그아웃하면 꺼진다
+  function refreshMachine(){
+    var sc = document.getElementById('fc-screen');
+    if(!sc) return;
+    var on = !!(window.Whatami && window.Whatami.getUser && window.Whatami.getUser());
+    sc.classList.toggle('off', !on);
+  }
+  document.addEventListener('whatami:auth', refreshMachine);
+  if(window.Whatami && window.Whatami.ready) window.Whatami.ready.then(refreshMachine);
+  refreshMachine();
   // MBTI 카드 / 궁합 카드 → 퀴즈 시작 (궁합은 MBTI 결과의 환상의 짝꿍에서 확인)
   function startQuiz(){ var b = document.getElementById('btn-start'); if(b) b.click(); }
   var mb = document.getElementById('ph-mbti'); if(mb) mb.addEventListener('click', startQuiz);
