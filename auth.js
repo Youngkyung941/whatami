@@ -152,7 +152,7 @@
       '.wa-modal .wa-btns{display:flex;flex-direction:column;gap:8px;margin-top:14px}',
       '.wa-modal .wa-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px;font-size:14.5px;box-shadow:0 3px 10px rgba(232,67,95,.10)}',
       '.wa-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:70;display:flex;gap:2px;background:var(--card,#fff);border:1px solid var(--line,#F3DDD9);border-radius:999px;padding:6px 8px;box-shadow:0 12px 32px rgba(0,0,0,.20)}',
-      '.wa-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 13px;border-radius:999px;text-decoration:none;color:var(--muted,#7A6E72);font-size:11px;font-weight:800;line-height:1.2}',
+      '.wa-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 13px;border-radius:999px;text-decoration:none;color:var(--muted,#7A6E72);font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap}',
       '.wa-nav a .wa-nav-ico{font-size:19px;line-height:1}',
       '.wa-nav a.on{background:var(--accent-soft,#FFE3E8);color:var(--accent-dark,#E8435F)}',
       '.wa-dark-note{display:flex;align-items:center;gap:8px;background:#FFF3CD;border:1px solid #E8A100;color:#7A5A00;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;line-height:1.5;margin:0 0 12px}',
@@ -501,10 +501,10 @@
     var items = [
       { href: 'index.html', ico: '🏠', label: '홈', match: ['index.html', '', '/'] },
       { href: 'reply.html', ico: '💬', label: '상담', match: ['reply.html'] },
-      { href: 'my-history.html#library-card', ico: '🗂️', label: '보관함', match: ['my-history.html', 'my-history.html#library-card'] },
-      { href: 'my-history.html#my', ico: '👤', label: '마이', match: ['my-history.html#my', 'charge.html'] }
+      { href: 'today.html', ico: '🍀', label: '오늘의 운세', match: ['today.html'] },
+      { href: 'my-history.html', ico: '👤', label: '내 기록', match: ['my-history.html', 'charge.html'] }
     ];
-    var here = (location.pathname.split('/').pop() || 'index.html') + (location.hash || '');
+    var here = (location.pathname.split('/').pop() || 'index.html');
     var nav = document.createElement('nav');
     nav.className = 'wa-nav';
     nav.setAttribute('aria-label', '바로가기');
