@@ -441,6 +441,114 @@ var DRAFTS = {
   }
 };
 
+/* ================= 네 마음에 맞추기 (stance) =================
+   "내 마음 한 줄"은 말투뿐 아니라 태도도 담고 있어요. 고백을 받았는데
+   마음이 없으면 거절 초안을, 싸웠는데 화가 났으면 사과가 아니라
+   사과를 받는 쪽 초안을 써줘야 앞뒤가 맞아요. 기본 초안이 사용자의
+   마음과 반대되는 태도면, 그대로 복사해 보낼 수 없거든요. */
+function detectStance(situation, theirMsg, myFeeling){
+  var t = String((theirMsg || '') + ' ' + (myFeeling || '')).replace(/\s+/g, '');
+  function has(list){ for(var i=0;i<list.length;i++){ if(t.indexOf(list[i]) !== -1) return true; } return false; }
+  if(situation === 'confession'){
+    if(has(['싫어','싫다','짜증','거절','관심없','마음없','부담스러','싫증','안좋아','질려','지겨워','사귀기싫','연애할마음없','이성적인마음없'])) return 'reject';
+    return null;
+  }
+  if(situation === 'fight'){
+    if(has(['미친','너임','변한건','화나','열받','사과해','네잘못','니잘못','어이없','빡쳐','짜증','너때문','네탓'])) return 'angry';
+    return null;
+  }
+  return null;
+}
+var STANCE_LABEL = {reject:'마음이 없어서 거절하고 싶어', angry:'화가 나서 사과받고 싶어'};
+
+/* stance별 무료 초안 — 상황 × stance × 톤 × {c, p} × 2개 변형 */
+var DRAFTS_STANCE = {
+  confession: {
+    reject: {
+      warm: {
+        c:['고백해줘서 고마워. 근데 솔직히 말하면, 나는 너한테 그런 마음이 없어. 미안해.','용기 내서 말해준 건 정말 고마워. 근데 나는 지금 사귀고 싶은 마음이 없어. 미안한데, 이대로 친구로 지내자.'],
+        p:['고백해주셔서 감사해요. 솔직히 말씀드리면, 저는 그런 마음이 없어요. 죄송해요.','용기 내서 말씀해주셔서 감사해요. 다만 저는 지금 사귀고 싶은 마음이 없어요. 미안해요.']
+      },
+      calm: {
+        c:['고백 고마워. 솔직히 나는 너한테 이성적인 마음이 없어. 미안해.','마음은 알겠어. 근데 나는 지금 연애할 마음이 없어. 미안해.'],
+        p:['고백해주셔서 감사해요. 솔직히 말씀드리면, 저는 이성적인 마음이 없어요. 죄송해요.','마음은 충분히 전달받았어요. 다만 지금은 연애할 마음이 없어요. 미안해요.']
+      },
+      witty: {
+        c:['헉, 고백이라니. 솔직히 나는 지금 연애 모드 아니야ㅋㅋ 미안해!','사귀자고? 솔직히 나는 아직 친구로 지내고 싶어ㅋㅋ 미안해!'],
+        p:['갑작스러운 고백에 놀랐어요ㅋㅋ 솔직히 말씀드리면, 저는 지금 연애할 마음이 없어요. 죄송해요.','이렇게 말씀해주실 줄 몰랐어요ㅋㅋ 저는 지금 친구로 지내고 싶어요. 미안해요.']
+      }
+    }
+  },
+  fight: {
+    angry: {
+      warm: {
+        c:['아까 네 말, 아직도 마음에 남아. 나도 속상해. 네가 먼저 생각해봤으면 좋겠어.','싸우고 나서 계속 생각했어. 나도 상처받았어. 네 마음도 듣고 싶어.'],
+        p:['아까 말씀하신 건 아직도 마음에 남아요. 저도 속상해요. 한 번 더 생각해주시면 좋겠어요.','싸우고 나서 계속 생각했어요. 저도 상처를 받았어요. 말씀을 듣고 싶어요.']
+      },
+      calm: {
+        c:['아까 일, 나는 네가 잘못했다고 생각해. 네 말부터 돌아봐줬으면 좋겠어.','아까 네 말이 상처였어. 사과받고 싶어.'],
+        p:['아까 일은 제가 보기에 말씀하신 부분이 잘못됐다고 생각해요. 한 번 돌아봐주셨으면 좋겠어요.','아까 말씀은 저에게 상처였어요. 사과를 받고 싶어요.']
+      },
+      witty: {
+        c:['싸우고 나서 생각해봤는데, 이번엔 내가 먼저 사과할 순 없어ㅋㅋ 네가 먼저야.','아직 화가 안 풀렸어. 치킨으로 달래지 마, 이번엔 네가 먼저 말해봐ㅋㅋ'],
+        p:['아직은 화가 안 풀렸어요ㅋㅋ 이번에는 제가 먼저 사과하기 어려울 것 같아요.','싸우고 나서 생각해봤는데, 이번에는 먼저 손 내밀기가 어렵네요.']
+      }
+    }
+  }
+};
+var WHY_STANCE = {
+  confession: {
+    reject: {
+      warm:'마음이 없을 때는 고맙다고만 하기보다 솔직하게 말하는 게 나아요. 애매하게 두면 상대가 더 기대하게 되거든요.',
+      calm:'거절은 짧고 명확하게. 길게 설명하면 변명처럼 들리고, 상대는 더 붙잡게 돼요.',
+      witty:'부담스러운 고백은 위트로 넘기면 분위기가 안 상해요. 가볍게 선을 그을 수 있어요.'
+    }
+  },
+  fight: {
+    angry: {
+      warm:'상처받은 마음을 솔직하게 말하는 것도 필요해요. 무조건 사과부터 하면 속상함이 쌓이거든요.',
+      calm:'화가 났을 때는 누구의 잘못인지 분명히 말하는 게 좋아요. 돌려 말하면 또 싸우게 돼요.',
+      witty:'화난 마음도 웃음으로 풀면 상대가 방어적으로 듣지 않아요. 가볍게, 하지만 분명하게.'
+    }
+  }
+};
+
+/* stance별 유료 풀버전 — 상황 × stance × 톤 × {c, p} */
+var POLISHED_STANCE = {
+  confession: {
+    reject: {
+      warm: {
+        c:'고백해줘서 정말 고마워. 용기 내서 말해준 마음은 진심으로 고마워. 근데 솔직히 말하면, 나는 너한테 이성적인 마음이 없어. 미안해. 네가 상처받을까 봐 돌려 말하고 싶지는 않아. 솔직하게 말하는 게 너한테도 나한테도 제일 나은 것 같아. 이대로 친구로 지내면 좋겠어.',
+        p:'고백해주셔서 정말 감사해요. 용기 내서 말씀해주신 마음은 진심으로 고마워요. 다만 솔직히 말씀드리면, 저는 이성적인 마음이 없어요. 죄송해요. 상처받으실까 봐 돌려 말씀드리고 싶지는 않아요. 솔직하게 말씀드리는 게 서로에게 제일 나은 것 같아요. 이대로 좋은 친구로 지내면 좋겠어요.'
+      },
+      calm: {
+        c:'고백 고마워. 솔직히 말하면 나는 너한테 이성적인 마음이 없어. 미안해. 네 마음을 가볍게 생각해서가 아니야. 오히려 솔직하게 말하는 게 너를 존중하는 거라고 생각해. 지금은 연애할 마음이 없어. 이해해줘.',
+        p:'고백해주셔서 감사해요. 솔직히 말씀드리면, 저는 이성적인 마음이 없어요. 죄송해요. 마음을 가볍게 생각해서가 아니에요. 오히려 솔직하게 말씀드리는 게 존중이라고 생각해요. 지금은 연애할 마음이 없어요. 이해해주시면 감사하겠습니다.'
+      },
+      witty: {
+        c:'헉, 고백이라니ㅋㅋ 솔직히 나는 지금 연애 모드 아니야. 미안해! 네 용기는 정말 고마워. 근데 내 마음은 아직 친구 모드라서, 이대로 편하게 지내면 좋겠어. 상처받지 않았으면 좋겠네.',
+        p:'갑작스러운 고백에 놀랐어요ㅋㅋ 솔직히 말씀드리면, 저는 지금 연애할 마음이 없어요. 죄송해요. 용기는 정말 감사해요. 다만 제 마음은 아직 친구로 지내고 싶어요. 편하게 지내면 좋겠어요.'
+      }
+    }
+  },
+  fight: {
+    angry: {
+      warm: {
+        c:'아까 네 말, 아직도 마음에 남아. 나도 속상해. 싸우고 나서 계속 생각했는데, 이번 일은 내가 사과할 일이 아니라고 생각해. 네가 먼저 돌아봐줬으면 좋겠어. 네 마음도 듣고 싶어. 우리 얘기 좀 하자.',
+        p:'아까 말씀하신 건 아직도 마음에 남아요. 저도 속상해요. 싸우고 나서 계속 생각했는데, 이번 일은 제가 사과할 일이 아니라고 생각해요. 한 번 더 돌아봐주시면 좋겠어요. 말씀도 듣고 싶어요. 차분히 얘기 나눠요.'
+      },
+      calm: {
+        c:'아까 일, 나는 네가 잘못했다고 생각해. 감정이 격해진 건 사실이지만, 아까 네 말이 나한테 상처였어. 사과받고 싶어. 이 일로 오래 끌고 가고 싶지 않아. 네가 먼저 말해줘.',
+        p:'아까 일은 제가 보기에 말씀하신 부분이 잘못됐다고 생각해요. 감정이 격해진 건 사실이지만, 아까 말씀은 저에게 상처였어요. 사과를 받고 싶어요. 이 일로 오래 끌고 가고 싶지 않아요. 먼저 말씀해주시면 좋겠어요.'
+      },
+      witty: {
+        c:'싸우고 나서 생각해봤는데, 이번엔 내가 먼저 사과할 순 없어ㅋㅋ 네가 먼저야. 치킨으로 달래지 마, 이번엔 말로 풀자. 화 풀리면 내가 치킨 살게.',
+        p:'싸우고 나서 생각해봤는데, 이번에는 제가 먼저 사과하기 어려울 것 같아요ㅋㅋ 먼저 말씀해주시면 좋겠어요. 화가 풀리면 커피는 제가 살게요.'
+      }
+    }
+  }
+};
+
 /* 유료 풀버전 — 상황 × 톤 × {c, p}, 무료 초안보다 길고 깊게 다듬은 버전 (36개) */
 var POLISHED = {
   no_reply: {
@@ -565,14 +673,14 @@ var MIND = {
 var MIND_SIT = {
   no_reply:'답장이 늦는 건 관심이 없어서가 아니라, 무슨 말부터 해야 할지 고민하고 있을 확률이 커요. 가볍게 안부부터 건네면 상대도 답하기 쉬워져요.',
   fight:'싸운 뒤 그 사람도 후회하고 있을 확률이 높아요. 누가 먼저 손을 내미느냐만 기다리고 있는 경우가 많아요.',
-  confession:'고백을 받은 사람은 놀람과 기쁨이 섞여 있을 거예요. 당장 확답을 못 하는 건 거절이 아니라, 마음을 정리할 시간이 필요해서예요.',
+  confession:'고백을 한 그 사람은 지금 답을 기다리며 마음이 조마조마할 거예요. 무슨 답이든 솔직하게 말해주면, 기다림이 끝났다는 것만으로도 마음이 놓일 거예요.',
   favor:'부탁을 받은 사람은 도와주고 싶지만 여건이 안 될 수도 있어요. 거절이 아니라 "지금은 어렵다"는 신호일 수 있으니, 부담을 덜어주는 게 좋아요.',
   awkward:'대화가 끊긴 건 관심이 없어서가 아니라, 무슨 말부터 꺼내야 할지 몰라서일 확률이 커요. 가벼운 질문 하나면 다시 이어져요.',
   reject:'거절을 들은 사람은 아쉬워하겠지만, 따뜻하게 전하면 관계는 그대로 유지돼요. 단호하면서도 고마운 마음을 전하는 게 핵심이에요.'
 };
 
 /* ================= 상태 ================= */
-var state = {relation:null, situation:null, paid:false, variantIdx:{warm:0, calm:0, witty:0}, speech:null, speechDetected:false};
+var state = {relation:null, situation:null, paid:false, variantIdx:{warm:0, calm:0, witty:0}, speech:null, speechDetected:false, stance:null};
 var currentTones = [];
 
 function isPolite(rel){ return rel === 'work' || rel === 'family'; }
@@ -626,12 +734,22 @@ function generateReplies(situation, relation, theirMsg, myFeeling){
   }
   state.speech = polite ? 'jondaet' : 'banmal';
   state.speechDetected = !!detected;
+  /* 네 마음의 태도도 읽어요. 고백을 받았는데 마음이 없으면 거절 초안을,
+     싸웠는데 화가 났으면 사과가 아니라 사과를 받는 쪽 초안을 써줘야
+     앞뒤가 맞아요. 태도가 안 맞으면 기본 초안을 그대로 써요. */
+  var stance = detectStance(situation, theirMsg, myFeeling);
+  state.stance = stance;
   var pool = DRAFTS[situation];
+  var whyPool = WHY[situation];
+  if (stance && DRAFTS_STANCE[situation] && DRAFTS_STANCE[situation][stance]) {
+    pool = DRAFTS_STANCE[situation][stance];
+    whyPool = WHY_STANCE[situation][stance];
+  }
   var tones = [];
   ['warm','calm','witty'].forEach(function(key){
     var arr = polite ? pool[key].p : pool[key].c;
     var idx = state.variantIdx[key] % arr.length;
-    tones.push({key:key, title:TONES[key].title, emoji:TONES[key].emoji, why:WHY[situation][key], text:arr[idx]});
+    tones.push({key:key, title:TONES[key].title, emoji:TONES[key].emoji, why:whyPool[key], text:arr[idx]});
   });
   return tones;
 }
@@ -656,17 +774,30 @@ function renderTones(){
   });
   list.innerHTML = html;
 }
+/* 유료 풀버전 문장 한 개 — 화면 표시와 복사가 같은 문장을 쓰게 해요.
+   태도(stance)와 말투(state.speech)를 지금 입력값에서 다시 읽어서,
+   화면에 보이는 문장과 복사되는 문장이 달라지지 않게 해요. */
+function polishedText(key){
+  var theirMsg = document.getElementById('their-msg').value.trim();
+  var myFeeling = document.getElementById('my-feeling').value.trim();
+  var stance = detectStance(state.situation, theirMsg, myFeeling);
+  var pool = POLISHED[state.situation];
+  if (stance && POLISHED_STANCE[state.situation] && POLISHED_STANCE[state.situation][stance]) {
+    pool = POLISHED_STANCE[state.situation][stance];
+  }
+  var polite = state.speech ? state.speech === 'jondaet' : isPolite(state.relation);
+  var p = pool[key];
+  return polite ? p.p : p.c;
+}
 function renderPolished(){
   var box = document.getElementById('polished-content');
-  var polite = state.speech ? state.speech === 'jondaet' : isPolite(state.relation);
   var theirMsg = document.getElementById('their-msg').value.trim();
   var myFeeling = document.getElementById('my-feeling').value.trim();
   var html = '';
   ['warm','calm','witty'].forEach(function(key){
-    var p = POLISHED[state.situation][key];
     html += '<div class="polish-sec">';
     html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 풀버전</h4>';
-    html += '<div class="draft-box">' + escapeHtml(polite ? p.p : p.c) + '</div>';
+    html += '<div class="draft-box">' + escapeHtml(polishedText(key)) + '</div>';
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 복사하기</button></div>';
     html += '</div>';
   });
@@ -719,6 +850,7 @@ function doGenerate(){
   var note = buildContextNote(theirMsg, myFeeling);
   if(note){ ctx += '<br>' + escapeHtml(note); }
   if(state.speechDetected){ ctx += '<br>🗣️ 네 말투(' + (state.speech === 'banmal' ? '반말' : '존댓말') + ')에 맞춰 썼어요'; }
+  if(state.stance){ ctx += '<br>💡 네 마음(' + STANCE_LABEL[state.stance] + ')에 맞춰 썼어요'; }
   document.getElementById('result-context').innerHTML = ctx;
   renderTones();
   document.getElementById('result-section').classList.remove('hidden');
@@ -856,9 +988,7 @@ document.getElementById('polished-content').addEventListener('click', function(e
   var t = e.target;
   if(t.hasAttribute('data-copy-polished')){
     var key = t.getAttribute('data-copy-polished');
-    var polite = isPolite(state.relation);
-    var p = POLISHED[state.situation][key];
-    copyText(polite ? p.p : p.c, true);
+    copyText(polishedText(key), true);
   }
 });
 document.getElementById('btn-share').addEventListener('click', function(){
