@@ -15,7 +15,9 @@
   var SUPABASE_URL = 'https://nejcuhgtyjttihqdszjv.supabase.co';
   var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5lamN1aGd0eWp0dGlocWRzemp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMTk1MDAsImV4cCI6MjExMTU5NTUwMH0.8B70tSd4dpzIy66JhxMWC0r_UYF1TuOCxECGrsi4oYA';
 
-  /* 가입 보너스 (복구름 단위). 1복구름 = 990원.
+  /* 가입 보너스 (복구름 단위). 1복구름 = 990원, 1조각 = 330원, 1복구름 = 3조각.
+   * 작은 단위 '구름조각'은 충전 패키지 보너스 + 교환용. wallets.fragments 컬럼에
+   * 저장되며, 컬럼이 아직 없으면(마이그레이션 전) 조각 잔액은 0으로 표시된다.
    * SIGNUP_BONUS_CLOUDS: 신규 가입자에게 주는 보너스.
    * REFERRER_BONUS_CLOUDS: 추천인에게 주는 보너스.
    * "신규 1 + 추천인 1" 분배는 사용자에게 제안만 된 상태로, 아직 확정되지 않음
@@ -31,6 +33,7 @@
   var client = null;
   var currentUser = null;
   var currentBalance = null; // null = 아직 모름 / 조회 실패
+  var currentFragments = null; // 구름조각 잔액 (컬럼 없으면 0으로 표시)
   var recordedThisLoad = {}; // recordTest 중복 방지 (페이지 로드당 slug+key 1회)
   var readyResolve = null;
   var readyPromise = new Promise(function (resolve) { readyResolve = resolve; });
@@ -130,6 +133,12 @@
       '.wa-user .wa-nick{font-weight:900;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}',
       '.wa-chip{font-size:12.5px;font-weight:900;color:var(--accent-dark,#E8435F);background:var(--accent-soft,#FFE3E8);border:1px solid var(--accent,#FF5C7A);padding:5px 9px;border-radius:999px;white-space:nowrap}',
       '.wa-link{font-size:13.5px;font-weight:800;color:var(--accent-dark,#E8435F);text-decoration:none;white-space:nowrap;background:#FFE9EE;border-radius:999px;padding:5px 10px}',
+      '.wa-bar.wa-sticky{position:sticky;top:0;z-index:60}',
+      '.wa-chip-frag{color:#6B4FD8;background:#F0EBFF;border-color:#C9B8FF}',
+      '.wa-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:70;display:flex;gap:2px;background:var(--card,#fff);border:1px solid var(--line,#F3DDD9);border-radius:999px;padding:6px 8px;box-shadow:0 12px 32px rgba(0,0,0,.20)}',
+      '.wa-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 13px;border-radius:999px;text-decoration:none;color:var(--muted,#7A6E72);font-size:11px;font-weight:800;line-height:1.2}',
+      '.wa-nav a .wa-nav-ico{font-size:19px;line-height:1}',
+      '.wa-nav a.on{background:var(--accent-soft,#FFE3E8);color:var(--accent-dark,#E8435F)}',
       '.wa-error{font-size:13px;color:#B3261E;background:#FFF1F1;border:1px solid #F3DDD9;border-radius:12px;padding:9px 12px;margin:0 0 12px}',
       '.wa-note{font-size:12px;color:var(--muted,#7A6E72);margin:6px 2px 0}'
     ].join('\n');
@@ -198,7 +207,7 @@
     if (!mount) return;
     mount.innerHTML = '';
     var bar = document.createElement('div');
-    bar.className = 'wa-bar';
+    bar.className = 'wa-bar wa-sticky';
 
     var userBox = document.createElement('div');
     userBox.className = 'wa-user';
@@ -220,7 +229,19 @@
       chip.textContent = '☁️ ' + currentBalance + '복구름';
       userBox.appendChild(chip);
     }
+    if (currentFragments !== null) {
+      var chipF = document.createElement('span');
+      chipF.className = 'wa-chip wa-chip-frag';
+      chipF.textContent = '💠 ' + currentFragments + '조각';
+      userBox.appendChild(chipF);
+    }
     bar.appendChild(userBox);
+
+    var charge = document.createElement('a');
+    charge.className = 'wa-link';
+    charge.href = 'charge.html';
+    charge.textContent = '충전하기';
+    bar.appendChild(charge);
 
     var hist = document.createElement('a');
     hist.className = 'wa-link';
@@ -278,6 +299,22 @@
       .catch(function () { currentBalance = null; return null; });
   }
 
+  function fetchFragments() {
+    if (!client || !currentUser) { currentFragments = null; return Promise.resolve(null); }
+    return client
+      .from('wallets')
+      .select('fragments')
+      .eq('user_id', currentUser.id)
+      .maybeSingle()
+      .then(function (res) {
+        // fragments 컬럼이 아직 없으면(마이그레이션 전) 에러 → 조각은 0으로 표시.
+        if (res.error || !res.data || typeof res.data.fragments !== 'number') { currentFragments = 0; return 0; }
+        currentFragments = res.data.fragments;
+        return currentFragments;
+      })
+      .catch(function () { currentFragments = 0; return 0; });
+  }
+
   function grantSignupBonus() {
     if (!client || !currentUser) return Promise.resolve(null);
     var flagKey = BONUS_FLAG_PREFIX + currentUser.id;
@@ -313,6 +350,7 @@
     // 실패해도 로그인은 유지되고, 게스트 기능은 전혀 막지 않는다.
     grantSignupBonus()
       .then(function () { return fetchBalance(); })
+      .then(function () { return fetchFragments(); })
       .then(function () { render(); })
       .catch(function () { render(); });
     dispatchAuthEvent();
@@ -343,6 +381,39 @@
 
   function getUser() { return currentUser; }
   function getBalance() { return currentBalance; }
+  function getFragments() { return currentFragments; }
+
+  /* ---------- 하단 네비 (사주아이식 플로팅 바) ---------- */
+
+  function injectBottomNav() {
+    if (document.body.hasAttribute('data-no-nav')) return;
+    if (document.querySelector('.wa-nav')) return;
+    var items = [
+      { href: 'index.html', ico: '🏠', label: '홈', match: ['index.html', '', '/'] },
+      { href: 'reply.html', ico: '💬', label: '상담', match: ['reply.html'] },
+      { href: 'today.html', ico: '🍀', label: '오늘의 운세', match: ['today.html'] },
+      { href: 'my-history.html', ico: '👤', label: '내 기록', match: ['my-history.html', 'charge.html'] }
+    ];
+    var here = (location.pathname.split('/').pop() || 'index.html');
+    var nav = document.createElement('nav');
+    nav.className = 'wa-nav';
+    nav.setAttribute('aria-label', '바로가기');
+    items.forEach(function (it) {
+      var a = document.createElement('a');
+      a.href = it.href;
+      if (it.match.indexOf(here) !== -1) a.className = 'on';
+      var ico = document.createElement('span');
+      ico.className = 'wa-nav-ico';
+      ico.textContent = it.ico;
+      var lab = document.createElement('span');
+      lab.textContent = it.label;
+      a.appendChild(ico);
+      a.appendChild(lab);
+      nav.appendChild(a);
+    });
+    document.body.appendChild(nav);
+    document.body.style.paddingBottom = '96px';
+  }
 
   /* ---------- 초기화 ---------- */
 
@@ -354,7 +425,7 @@
       // CDN 로드 실패: 페이지 나머지 기능은 그대로 두고, 헤더에만 짧게 알림.
       showError('로그인 기능을 불러오지 못했어요. 네트워크를 확인하고 새로고침 해주세요.');
       window.Whatami = {
-        supabase: null, getUser: getUser, getBalance: getBalance,
+        supabase: null, getUser: getUser, getBalance: getBalance, getFragments: getFragments,
         recordTest: recordTest, signIn: signIn, signOut: signOut,
         referralCode: referralCode, ready: readyPromise,
         SIGNUP_BONUS_CLOUDS: SIGNUP_BONUS_CLOUDS,
@@ -373,12 +444,14 @@
     }
 
     window.Whatami = {
-      supabase: client, getUser: getUser, getBalance: getBalance,
+      supabase: client, getUser: getUser, getBalance: getBalance, getFragments: getFragments,
       recordTest: recordTest, signIn: signIn, signOut: signOut,
       referralCode: referralCode, ready: readyPromise,
       SIGNUP_BONUS_CLOUDS: SIGNUP_BONUS_CLOUDS,
       REFERRER_BONUS_CLOUDS: REFERRER_BONUS_CLOUDS
     };
+
+    injectBottomNav();
 
     renderLoggedOut(); // 세션 확인 전 기본 화면 (깜빡임 방지용이 아니라 게스트 기본값)
 
@@ -404,6 +477,7 @@
       } else if (event === 'SIGNED_OUT') {
         currentUser = null;
         currentBalance = null;
+        currentFragments = null;
         render();
         dispatchAuthEvent();
       } else if (event === 'TOKEN_REFRESHED' && session && session.user) {
