@@ -48,15 +48,18 @@
   .price-row .won b{color:var(--accent-dark)}
   .exchange{margin-top:16px;background:#FFF0F3;border-radius:14px;padding:12px 14px;text-align:center;color:var(--accent-dark);font-weight:800;font-size:14px;line-height:1.8}
     .pkgs{margin-top:22px;display:flex;flex-direction:column;gap:12px}
-  .pkg{position:relative;display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;box-shadow:var(--shadow)}
+  .pkg{position:relative;display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;cursor:pointer;box-shadow:var(--shadow)}
   .pkg.selected{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft), var(--shadow)}
   .pkg input{position:absolute;opacity:0;pointer-events:none}
-  .pkg .ico{font-size:34px;line-height:1;flex:0 0 auto;text-align:center;min-width:64px}
+  .pkg .ico{font-size:28px;line-height:1;flex:0 0 auto;text-align:center;min-width:56px}
   .pkg .ico small{display:block;font-size:11px;font-weight:900;color:var(--accent-dark);margin-top:4px}
-  .pkg .info{flex:1;min-width:0}
-  .pkg .info b{font-size:17px;display:block}
-  .pkg .info .gets{font-size:14px;font-weight:800;color:var(--accent-dark);margin-top:2px}
-  .pkg .info .bonus{font-size:13.5px;font-weight:800;color:#D97706;margin-top:1px}
+  .pkg .info{flex:1;min-width:0;word-break:keep-all}
+  .pkg .info b{font-size:17px;display:block;word-break:keep-all}
+  .pkg .info .gets{font-size:14px;font-weight:800;color:var(--accent-dark);margin-top:2px;word-break:keep-all}
+  .pkg .info .bonus{font-size:13.5px;font-weight:800;color:#D97706;margin-top:1px;word-break:keep-all}
+  .pkg.vip{background:linear-gradient(135deg,#FFF9DB,#FFE9A8);border-color:#E8B84B}
+  .pkg.vip.selected{border-color:#D4A017;box-shadow:0 0 0 3px #FFF0B3, var(--shadow)}
+  .vip-tag{position:absolute;top:-11px;left:14px;background:linear-gradient(135deg,#FFD84D,#F5B800);color:#5C3D00;font-size:12px;font-weight:900;padding:3px 12px;border-radius:999px;box-shadow:0 4px 10px rgba(245,184,0,.4)}
   .pkg .price{font-size:18px;font-weight:900;white-space:nowrap}
   .pkg .radio{width:22px;height:22px;border-radius:50%;border:2.5px solid var(--line);flex:0 0 auto;position:relative}
   .pkg.selected .radio{border-color:var(--accent)}
@@ -109,7 +112,7 @@
     <label class="pkg" data-id="regular" data-name="단골 처방" data-price="2970">
       <span class="best-tag">BEST!</span>
       <input type="radio" name="pkg" value="regular">
-      <span class="ico">☁️☁️☁️<small>💠 +1</small></span>
+      <span class="ico">☁️×3<small>💠 +1</small></span>
       <span class="info"><b>단골 처방</b><span class="gets">☁️ 3복구름</span><span class="bonus">+ 💠 1조각 보너스</span></span>
       <span class="price">2,970원</span><span class="radio"></span>
     </label>
@@ -119,10 +122,11 @@
       <span class="info"><b>애착 처방</b><span class="gets">☁️ 5복구름</span><span class="bonus">+ 💠 2조각 보너스</span></span>
       <span class="price">4,950원</span><span class="radio"></span>
     </label>
-    <label class="pkg" data-id="best" data-name="최애 처방" data-price="9900">
+    <label class="pkg vip" data-id="best" data-name="최애 처방" data-price="9900">
+      <span class="vip-tag">👑 VIP</span>
       <input type="radio" name="pkg" value="best">
-      <span class="ico">☁️👑<small>💠 +3 · ☁️ +1</small></span>
-      <span class="info"><b>최애 처방</b><span class="gets">☁️ 10복구름</span><span class="bonus">+ 💠 3조각 보너스<br>+ ☁️ 1복구름 보너스</span></span>
+      <span class="ico">☁️👑<small>💠 +5 · ☁️ +1</small></span>
+      <span class="info"><b>최애 처방</b><span class="gets">☁️ 10복구름</span><span class="bonus">+ 💠 5조각 보너스<br>+ ☁️ 1복구름 보너스</span></span>
       <span class="price">9,900원</span><span class="radio"></span>
     </label>
   </div>

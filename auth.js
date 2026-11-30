@@ -155,6 +155,8 @@
       '.wa-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 13px;border-radius:999px;text-decoration:none;color:var(--muted,#7A6E72);font-size:11px;font-weight:800;line-height:1.2}',
       '.wa-nav a .wa-nav-ico{font-size:19px;line-height:1}',
       '.wa-nav a.on{background:var(--accent-soft,#FFE3E8);color:var(--accent-dark,#E8435F)}',
+      '.wa-dark-note{display:flex;align-items:center;gap:8px;background:#FFF3CD;border:1px solid #E8A100;color:#7A5A00;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;line-height:1.5;margin:0 0 12px}',
+      '.wa-dark-note button{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:0;background:#F3DDD9;font-size:13px;line-height:1}',
       '.wa-error{font-size:13px;color:#B3261E;background:#FFF1F1;border:1px solid #F3DDD9;border-radius:12px;padding:9px 12px;margin:0 0 12px}',
       '.wa-note{font-size:12px;color:var(--muted,#7A6E72);margin:6px 2px 0}'
     ].join('\n');
@@ -443,6 +445,54 @@
   function getBalance() { return currentBalance; }
   function getFragments() { return currentFragments; }
 
+  /* ---------- 삼성 인터넷 강제 다크모드 감지 + 안내 ----------
+   * 삼성 인터넷은 폰 다크모드일 때 그리는 단계에서 페이지 색을 강제로
+   * 어둡게 바꾼다. color-scheme: only light도 무시한다 (2026-11 블로그
+   * 실측 결론). 사이트 코드로는 막을 수 없고, 사용자가 브라우저에서
+   * 라이트 모드로 바꿔야 한다. 감지되면 안내 바를 한 번만 보여준다.
+   * 감지법: 흰색 SVG를 캔버스에 그리고 픽셀을 읽는다 (블로그 기법). */
+  function detectForcedDark() {
+    return new Promise(function (resolve) {
+      if (!/SamsungBrowser/i.test(navigator.userAgent)) { resolve(false); return; }
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="#fff"/></svg>';
+      var image = new Image();
+      image.onload = function () {
+        try {
+          var canvas = document.createElement('canvas');
+          canvas.width = canvas.height = 1;
+          var ctx = canvas.getContext('2d');
+          if (!ctx) { resolve(false); return; }
+          ctx.drawImage(image, 0, 0, 1, 1);
+          resolve(ctx.getImageData(0, 0, 1, 1).data[0] < 250);
+        } catch (e) { resolve(false); }
+      };
+      image.onerror = function () { resolve(false); };
+      image.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    });
+  }
+
+  function maybeShowDarkNote() {
+    if (safeGet('whatami_dark_note_off', localStorage)) return;
+    detectForcedDark().then(function (on) {
+      if (!on) return;
+      var bar = document.createElement('div');
+      bar.className = 'wa-dark-note';
+      var txt = document.createElement('span');
+      txt.textContent = '📱 화면이 어둡게 보이나요? 삼성 인터넷 메뉴(≡) → 라이트 모드를 누르면 원래 색으로 보여요.';
+      bar.appendChild(txt);
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.textContent = '✕';
+      x.setAttribute('aria-label', '닫기');
+      x.addEventListener('click', function () {
+        safeSet('whatami_dark_note_off', '1', localStorage);
+        bar.remove();
+      });
+      bar.appendChild(x);
+      if (document.body) document.body.insertBefore(bar, document.body.firstChild);
+    });
+  }
+
   /* ---------- 하단 네비 (사주아이식 플로팅 바) ---------- */
 
   function injectBottomNav() {
@@ -516,6 +566,7 @@
     };
 
     injectBottomNav();
+    maybeShowDarkNote(); // 삼성 인터넷 강제 다크모드면 안내 바 표시
 
     // 햄버거 메뉴: 바깥을 누르면 닫힌다 (한 번만 등록).
     document.addEventListener('click', function (e) {
