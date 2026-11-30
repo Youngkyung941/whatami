@@ -116,6 +116,7 @@
       '.wa-mascot{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #FFD9E2;flex:0 0 auto}',
       '.wa-btns{display:flex;gap:8px}',
       '.wa-btns .wa-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;font-size:13px;white-space:nowrap;box-shadow:0 3px 10px rgba(232,67,95,.10)}',
+      '@media (max-width:420px){.wa-btns{flex-wrap:wrap}.wa-btns .wa-btn{flex:1 1 100%}}',
       '.wa-ico{display:inline-flex;flex:0 0 auto}',
       '.wa-ico svg{display:block}',
       '.wa-bar .wa-label{font-size:13px;font-weight:800;color:var(--muted,#7A6E72);margin-right:2px}',
