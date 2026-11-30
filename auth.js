@@ -4,6 +4,12 @@
  *   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
  *   <script src="auth.js"></script>
  * 헤더에 <div id="auth-area"></div> 를 두면 로그인 UI가 자동으로 그려집니다.
+ * UI는 작게: 비로그인 시 우상단 '🔑 로그인' 알약 버튼만 보이고, 누르면
+ * 하단 시트(모달)에서 구글/네이버/카카오 중 고릅니다. 로그인 시에는
+ * 아바타+닉네임+복구름/조각 칩과 햄버거(☰)만 보이고, 햄버거를 누르면
+ * 내 기록·보관함 / 복구름 충전 / 로그아웃 메뉴가 뜹니다.
+ * 자동 로그인: Supabase 세션을 localStorage에 저장해 두므로, 같은
+ * 브라우저로 다시 열면 로그인 없이 바로 들어갑니다 (persistSession).
  * 게스트에게는 아무것도 강제하지 않습니다. Supabase CDN이 막혀도 페이지는 그대로 동작합니다.
  *
  * 사용하는 키는 Supabase anon(public) 키뿐입니다. service_role 키나
@@ -112,29 +118,39 @@
     if ($('whatami-auth-css')) return;
     var css = [
       '#auth-area{margin:0 0 12px}',
-      '.wa-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card,#fff);border:1px solid var(--line,#F3DDD9);border-radius:16px;padding:10px 12px;box-shadow:var(--shadow,0 12px 32px rgba(232,67,95,.12))}',
-      '.wa-bar.wa-logged-out{flex-direction:column;align-items:stretch;gap:10px;background:linear-gradient(180deg,#FFF7F8,#FFEFF2);border-color:#FFD9E2}',
-      '.wa-bar.wa-logged-out .wa-label{margin:0}',
-      '.wa-label-row{display:flex;align-items:center;gap:8px}',
-      '.wa-mascot{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #FFD9E2;flex:0 0 auto}',
-      '.wa-btns{display:flex;gap:8px}',
-      '.wa-btns .wa-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 6px;font-size:13px;white-space:nowrap;box-shadow:0 3px 10px rgba(232,67,95,.10)}',
-      '@media (max-width:420px){.wa-btns{flex-wrap:wrap}.wa-btns .wa-btn{flex:1 1 100%}}',
+      '.wa-bar{display:flex;align-items:center;gap:8px;background:var(--card,#fff);border:1px solid var(--line,#F3DDD9);border-radius:999px;padding:6px 8px 6px 12px;box-shadow:var(--shadow,0 12px 32px rgba(232,67,95,.12))}',
+      '.wa-bar.wa-logged-out{justify-content:flex-end;background:transparent;border-color:transparent;box-shadow:none;padding:2px}',
+      '.wa-bar.wa-sticky{position:sticky;top:8px;z-index:60}',
+      '.wa-login-pill{display:inline-flex;align-items:center;gap:6px;background:#FFD84D;color:#2B2326;font-size:13.5px;font-weight:900;border:1.5px solid #F5C400;border-radius:999px;padding:8px 14px;min-height:36px;box-shadow:0 3px 10px rgba(0,0,0,.10)}',
+      '.wa-login-pill:active{transform:scale(.97)}',
       '.wa-ico{display:inline-flex;flex:0 0 auto}',
       '.wa-ico svg{display:block}',
-      '.wa-bar .wa-label{font-size:13px;font-weight:800;color:var(--muted,#7A6E72);margin-right:2px}',
       '.wa-btn{border:1.5px solid var(--line,#F3DDD9);background:var(--card,#fff);color:var(--ink,#2B2326);font-size:13.5px;font-weight:800;border-radius:999px;padding:9px 13px;min-height:40px}',
       '.wa-btn:active{transform:scale(.98)}',
       '.wa-btn.naver{background:#03C75A;border-color:#03C75A;color:#fff}',
       '.wa-btn.kakao{background:#FEE500;border-color:#FEE500;color:#3C1E1E}',
       '.wa-btn.google{background:#fff}',
-      '.wa-user{display:flex;align-items:center;gap:9px;min-width:0;flex:1}',
-      '.wa-user img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--accent,#FF5C7A);flex:0 0 auto}',
-      '.wa-user .wa-nick{font-weight:900;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}',
-      '.wa-chip{font-size:12.5px;font-weight:900;color:var(--accent-dark,#E8435F);background:var(--accent-soft,#FFE3E8);border:1px solid var(--accent,#FF5C7A);padding:5px 9px;border-radius:999px;white-space:nowrap}',
-      '.wa-link{font-size:13.5px;font-weight:800;color:var(--accent-dark,#E8435F);text-decoration:none;white-space:nowrap;background:#FFE9EE;border-radius:999px;padding:5px 10px}',
-      '.wa-bar.wa-sticky{position:sticky;top:0;z-index:60}',
+      '.wa-user{display:flex;align-items:center;gap:8px;min-width:0;flex:1}',
+      '.wa-user img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--accent,#FF5C7A);flex:0 0 auto}',
+      '.wa-user .wa-nick{font-weight:900;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}',
+      '.wa-chip{font-size:12px;font-weight:900;color:var(--accent-dark,#E8435F);background:var(--accent-soft,#FFE3E8);border:1px solid var(--accent,#FF5C7A);padding:4px 8px;border-radius:999px;white-space:nowrap}',
       '.wa-chip-frag{color:#6B4FD8;background:#F0EBFF;border-color:#C9B8FF}',
+      '.wa-burger{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line,#F3DDD9);background:var(--card,#fff);color:var(--ink,#2B2326);font-size:17px;font-weight:900;line-height:1}',
+      '.wa-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:185px;background:var(--card,#fff);border:1px solid var(--line,#F3DDD9);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.18);overflow:hidden;z-index:80;display:none}',
+      '.wa-menu.open{display:block}',
+      '.wa-menu a,.wa-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;font-size:14px;font-weight:800;color:var(--ink,#2B2326);text-decoration:none;background:none;border:0;border-bottom:1px solid var(--line,#F3DDD9);text-align:left}',
+      '.wa-menu a:last-child,.wa-menu button:last-child{border-bottom:0}',
+      '.wa-menu a:active,.wa-menu button:active{background:var(--accent-soft,#FFE3E8)}',
+      '.wa-modal-backdrop{position:fixed;inset:0;background:rgba(43,35,38,.45);z-index:100;display:none;align-items:flex-end;justify-content:center}',
+      '.wa-modal-backdrop.open{display:flex}',
+      '.wa-modal{background:#fff;border-radius:22px 22px 0 0;padding:18px 18px 26px;width:100%;max-width:480px;box-shadow:0 -8px 40px rgba(0,0,0,.25)}',
+      '.wa-modal-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}',
+      '.wa-modal-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FFD9E2;flex:0 0 auto}',
+      '.wa-modal-head b{font-size:16px}',
+      '.wa-modal-head p{font-size:12.5px;color:var(--muted,#7A6E72);margin:2px 0 0;font-weight:700}',
+      '.wa-modal .wa-close{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:#F3DDD9;font-size:16px;line-height:1;flex:0 0 auto}',
+      '.wa-modal .wa-btns{display:flex;flex-direction:column;gap:8px;margin-top:14px}',
+      '.wa-modal .wa-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px;font-size:14.5px;box-shadow:0 3px 10px rgba(232,67,95,.10)}',
       '.wa-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:70;display:flex;gap:2px;background:var(--card,#fff);border:1px solid var(--line,#F3DDD9);border-radius:999px;padding:6px 8px;box-shadow:0 12px 32px rgba(0,0,0,.20)}',
       '.wa-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 13px;border-radius:999px;text-decoration:none;color:var(--muted,#7A6E72);font-size:11px;font-weight:800;line-height:1.2}',
       '.wa-nav a .wa-nav-ico{font-size:19px;line-height:1}',
@@ -160,45 +176,80 @@
     mount.appendChild(p);
   }
 
+  /* 로그인 수단 아이콘 (모달에서 사용) */
+  var ICONS = {
+    google: '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.654 32.657 29.223 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>',
+    naver: '<span style="font-weight:900;font-size:16px;line-height:1">N</span>',
+    kakao: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#3C1E1E" d="M12 2C6.48 2 2 5.94 2 10.8c0 2.75 1.57 5.16 3.96 6.6-.15.83-.68 2.2-1.3 3.1 0 0 2.4.3 4.6-1.3.5.08 1.1.13 1.74.13 5.52 0 10-3.94 10-8.8S17.52 2 12 2z"/></svg>'
+  };
+
+  /* 로그인 하단 시트(모달): 필요할 때 한 번만 만들어 body에 둔다. */
+  function ensureLoginModal() {
+    var modal = $('wa-login-modal');
+    if (modal) return modal;
+    var backdrop = document.createElement('div');
+    backdrop.className = 'wa-modal-backdrop';
+    backdrop.id = 'wa-login-modal';
+    var sheet = document.createElement('div');
+    sheet.className = 'wa-modal';
+    var head = document.createElement('div');
+    head.className = 'wa-modal-head';
+    var mascot = document.createElement('img');
+    mascot.src = 'images/mascot-haetae.webp';
+    mascot.alt = '해몽이';
+    mascot.onerror = function () { mascot.style.display = 'none'; };
+    head.appendChild(mascot);
+    var titles = document.createElement('div');
+    var b = document.createElement('b');
+    b.textContent = '로그인하기';
+    var p = document.createElement('p');
+    p.textContent = '로그인하면 기록이 저장돼요. 가입하면 1복구름 ☁️';
+    titles.appendChild(b);
+    titles.appendChild(p);
+    head.appendChild(titles);
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'wa-close';
+    close.textContent = '✕';
+    close.setAttribute('aria-label', '닫기');
+    close.addEventListener('click', closeLoginModal);
+    head.appendChild(close);
+    sheet.appendChild(head);
+    var btns = document.createElement('div');
+    btns.className = 'wa-btns';
+    [
+      { provider: 'google', text: 'Google로 로그인', cls: 'google' },
+      { provider: 'custom:naver', text: '네이버로 로그인', cls: 'naver' },
+      { provider: 'kakao', text: '카카오로 로그인', cls: 'kakao' }
+    ].forEach(function (cfg) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'wa-btn ' + cfg.cls;
+      btn.innerHTML = '<span class="wa-ico">' + ICONS[cfg.cls] + '</span><span>' + cfg.text + '</span>';
+      btn.addEventListener('click', function () { signIn(cfg.provider); });
+      btns.appendChild(btn);
+    });
+    sheet.appendChild(btns);
+    backdrop.appendChild(sheet);
+    backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closeLoginModal(); });
+    document.body.appendChild(backdrop);
+    return backdrop;
+  }
+  function openLoginModal() { var m = ensureLoginModal(); if (m) m.classList.add('open'); }
+  function closeLoginModal() { var m = $('wa-login-modal'); if (m) m.classList.remove('open'); }
+
   function renderLoggedOut() {
     var mount = $(MOUNT_ID);
     if (!mount) return;
     mount.innerHTML = '';
     var bar = document.createElement('div');
-    bar.className = 'wa-bar wa-logged-out';
-    var labelRow = document.createElement('div');
-    labelRow.className = 'wa-label-row';
-    var mascot = document.createElement('img');
-    mascot.className = 'wa-mascot';
-    mascot.src = 'images/mascot-haetae.webp';
-    mascot.alt = '해몽이';
-    mascot.onerror = function () { mascot.style.display = 'none'; };
-    labelRow.appendChild(mascot);
-    var label = document.createElement('span');
-    label.className = 'wa-label';
-    label.textContent = '로그인하고 기록 저장하기';
-    labelRow.appendChild(label);
-    bar.appendChild(labelRow);
-    var btns = document.createElement('div');
-    btns.className = 'wa-btns';
-    var ICONS = {
-      google: '<svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.654 32.657 29.223 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238C29.211 35.091 26.715 36 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.792 2.237-2.231 4.166-4.087 5.571.001-.001.002-.001.003-.002l6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/></svg>',
-      naver: '<span style="font-weight:900;font-size:16px;line-height:1">N</span>',
-      kakao: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#3C1E1E" d="M12 2C6.48 2 2 5.94 2 10.8c0 2.75 1.57 5.16 3.96 6.6-.15.83-.68 2.2-1.3 3.1 0 0 2.4.3 4.6-1.3.5.08 1.1.13 1.74.13 5.52 0 10-3.94 10-8.8S17.52 2 12 2z"/></svg>'
-    };
-    [
-      { provider: 'google', text: 'Google로 로그인', cls: 'google' },
-      { provider: 'custom:naver', text: '네이버로 로그인', cls: 'naver' },
-      { provider: 'kakao', text: '카카오로 로그인', cls: 'kakao' }
-    ].forEach(function (b) {
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'wa-btn ' + b.cls;
-      btn.innerHTML = '<span class="wa-ico">' + ICONS[b.cls] + '</span><span>' + b.text + '</span>';
-      btn.addEventListener('click', function () { signIn(b.provider); });
-      btns.appendChild(btn);
-    });
-    bar.appendChild(btns);
+    bar.className = 'wa-bar wa-logged-out wa-sticky';
+    var pill = document.createElement('button');
+    pill.type = 'button';
+    pill.className = 'wa-login-pill';
+    pill.textContent = '🔑 로그인';
+    pill.addEventListener('click', openLoginModal);
+    bar.appendChild(pill);
     mount.appendChild(bar);
   }
 
@@ -237,24 +288,33 @@
     }
     bar.appendChild(userBox);
 
-    var charge = document.createElement('a');
-    charge.className = 'wa-link';
-    charge.href = 'charge.html';
-    charge.textContent = '충전하기';
-    bar.appendChild(charge);
-
-    var hist = document.createElement('a');
-    hist.className = 'wa-link';
-    hist.href = 'my-history.html';
-    hist.textContent = '내 기록';
-    bar.appendChild(hist);
-
+    var burger = document.createElement('button');
+    burger.type = 'button';
+    burger.className = 'wa-burger';
+    burger.textContent = '☰';
+    burger.setAttribute('aria-label', '메뉴');
+    var menu = document.createElement('div');
+    menu.className = 'wa-menu';
+    [
+      { href: 'my-history.html', ico: '🗂️', text: '내 기록 · 보관함' },
+      { href: 'charge.html', ico: '☁️', text: '복구름 충전하기' }
+    ].forEach(function (it) {
+      var a = document.createElement('a');
+      a.href = it.href;
+      a.innerHTML = '<span>' + it.ico + '</span><span>' + it.text + '</span>';
+      menu.appendChild(a);
+    });
     var out = document.createElement('button');
     out.type = 'button';
-    out.className = 'wa-btn';
-    out.textContent = '로그아웃';
+    out.innerHTML = '<span>🚪</span><span>로그아웃</span>';
     out.addEventListener('click', signOut);
-    bar.appendChild(out);
+    menu.appendChild(out);
+    burger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      menu.classList.toggle('open');
+    });
+    bar.appendChild(burger);
+    bar.appendChild(menu);
 
     mount.appendChild(bar);
   }
@@ -436,7 +496,11 @@
     }
 
     try {
-      client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      // 자동 로그인: 세션을 localStorage에 저장해 두면 같은 브라우저로
+      // 다시 열 때 로그인 없이 바로 들어간다 (기본값과 같지만 명시).
+      client = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
     } catch (e) {
       showError('로그인 기능을 시작하지 못했어요. 잠시 뒤 다시 시도해주세요.');
       readyResolve(null);
@@ -452,6 +516,12 @@
     };
 
     injectBottomNav();
+
+    // 햄버거 메뉴: 바깥을 누르면 닫힌다 (한 번만 등록).
+    document.addEventListener('click', function (e) {
+      var m = document.querySelector('.wa-menu.open');
+      if (m && !m.contains(e.target)) m.classList.remove('open');
+    });
 
     renderLoggedOut(); // 세션 확인 전 기본 화면 (깜빡임 방지용이 아니라 게스트 기본값)
 
