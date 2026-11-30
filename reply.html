@@ -130,6 +130,17 @@
   .paywall-cta p{margin:0 0 12px;font-size:13px;color:var(--muted)}
   .paywall-perks{list-style:none;margin:0 0 14px;padding:12px 14px;background:rgba(255,255,255,.8);border-radius:12px;text-align:left;font-size:13px;line-height:1.9;color:var(--ink)}
   .paywall-cta .btn-pay{width:100%;background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(255,107,139,.35)}
+  /* 복용 금지 박스 (약국) */
+  .forbidden-box{display:flex;gap:12px;align-items:flex-start;background:#FFF0F3;border:1px solid #FFC9D4;border-radius:16px;padding:12px 14px;margin-top:8px}
+  .forbidden-box img{width:56px;height:auto;flex:none}
+  .forbidden-box b{color:#C22E4E}
+  /* 처방 영수증 */
+  .receipt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;font-size:13.5px;box-shadow:var(--shadow)}
+  .receipt-head{text-align:center;font-weight:900;font-size:15px;margin-bottom:10px}
+  .receipt-line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
+  .receipt-line span{color:var(--muted)}
+  .receipt-barcode{height:34px;margin:12px 4px 8px;background:repeating-linear-gradient(90deg,#2B2326 0 2px,transparent 2px 5px,#2B2326 5px 6px,transparent 6px 10px,#2B2326 10px 13px,transparent 13px 15px)}
+  .receipt-stamp{text-align:center;font-weight:900;color:var(--accent-dark);font-size:13px}
   @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   #polished-content.reveal{animation:fadeUp .5s ease}
   /* 바텀시트: 핸들 + 요약 헤더 + 슬라이드업 */
@@ -252,9 +263,9 @@
       <div id="polished-content" class="hidden"></div>
       <div class="lock-overlay" id="polish-lock-overlay">
         <div class="paywall-cta">
-          <img src="images/mascot-haetae.webp" alt="해몽이" onerror="this.style.display='none'">
+          <img src="images/char-haemongi-shh.png" alt="해몽이 쉿" onerror="this.style.display='none'">
           <h4>가려진 진짜 속마음, 마저 다 알려줄까?</h4>
-          <p>커피 한 모금 값으로 답장 치트키랑 금지 멘트까지 확인해 봐!</p>
+          <p>쉿, 여기부턴 우리 둘만의 비밀 처방이야 🤫</p>
           <ul class="paywall-perks">
             <li>✅ 상대방 머릿속 속마음 풀이</li>
             <li>✅ 지금 보내면 통하는 말 2가지</li>
@@ -270,6 +281,18 @@
     </div>
     <div style="display:grid;gap:10px;margin-top:12px" id="pdf-row" class="hidden no-print">
       <button class="btn-ghost" id="btn-pdf">🖨 답장 PDF로 저장하기</button>
+    </div>
+    <div id="receipt-row" class="hidden no-print">
+      <div class="receipt" id="receipt-card">
+        <div class="receipt-head">🧾 해몽이네 심야 연애 약국</div>
+        <div class="receipt-line"><span>처방명</span><b>카톡 답장 처방약</b></div>
+        <div class="receipt-line"><span>주문번호</span><b id="receipt-no">-</b></div>
+        <div class="receipt-line"><span>처방일</span><b id="receipt-date">-</b></div>
+        <div class="receipt-line"><span>오행 케미</span><b id="receipt-element">-</b></div>
+        <div class="receipt-barcode" aria-hidden="true"></div>
+        <div class="receipt-stamp">수석 약사 해몽이 🐾 조제 완료</div>
+      </div>
+      <button class="btn-ghost" id="btn-receipt" style="margin-top:10px;width:100%">📸 처방 영수증 저장/공유</button>
     </div>
   </div>
 
@@ -350,6 +373,7 @@
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
+<script src="orb.js"></script>
 <script>
 /* ================= 카톡 답장 써주기 — 규칙 기반 템플릿 엔진 ================= */
 var RELATIONS = {crush:'썸 타는 중', lover:'연인', friend:'친구', work:'직장 상사·동료', family:'가족'};
@@ -877,7 +901,7 @@ function renderPolished(){
     mindHtml += '<b>' + ELEMENT_EMOJI[el] + ' ' + el + '의 기운</b>';
     mindHtml += '<br><br>💭 <b>속마음 풀이:</b> ' + escapeHtml(m.mind);
     mindHtml += '<br><br>💡 <b>이럴 때 통하는 말:</b> ' + escapeHtml(politeMind ? m.need.p : m.need.c);
-    mindHtml += '<br><br>🚫 <b>절대 피해야 할 말:</b> ' + escapeHtml(politeMind ? m.avoid.p : m.avoid.c);
+    mindHtml += '<br><br><div class="forbidden-box"><img src="images/char-haemongi-sweat.png" alt="해몽이 진땀"><div><b>🚨 복용 금지! 절대 보내면 안 되는 지뢰 멘트</b><br>' + escapeHtml(politeMind ? m.avoid.p : m.avoid.c) + '</div></div>';
     mindHtml += '<br><br>⏰ <b>골든타임:</b> ' + escapeHtml(m.golden);
     mindHtml += '<br><br>' + escapeHtml(MIND_SIT[state.situation]);
   } else {
@@ -914,6 +938,27 @@ function resetPaid(){
   document.getElementById('polish-lock-overlay').classList.remove('hidden');
   document.getElementById('polish-unlocked-banner').classList.add('hidden');
   document.getElementById('pdf-row').classList.add('hidden');
+  document.getElementById('receipt-row').classList.add('hidden');
+}
+/* 처방 영수증 채우기 */
+function fillReceipt(){
+  var now = new Date();
+  var ymd = now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
+  document.getElementById('receipt-no').textContent = 'WM' + ymd + String(Math.floor(1000 + Math.random()*9000));
+  document.getElementById('receipt-date').textContent = now.getFullYear() + '년 ' + (now.getMonth()+1) + '월 ' + now.getDate() + '일';
+  var birth = document.getElementById('their-birth').value.trim();
+  var el = elementFromBirth(birth);
+  document.getElementById('receipt-element').textContent = el ? (ELEMENT_EMOJI[el] + ' ' + el + '의 기운') : '생년월일 미입력';
+}
+/* 무료 처방권(오브) 상태에 따라 잠금 버튼 문구 바꾸기 */
+function refreshOrbButton(){
+  var b = document.getElementById('btn-pay-unlock');
+  if(!b) return;
+  if(window.WhatamiOrb && window.WhatamiOrb.left() > 0){
+    b.textContent = '🎟️ 오늘 무료 처방권으로 열기';
+  } else {
+    b.textContent = '🔓 200원으로 가려진 내용 전부 열기';
+  }
 }
 function doGenerate(){
   if(!state.relation || !state.situation){
@@ -933,6 +978,9 @@ function doGenerate(){
   document.getElementById('result-context').innerHTML = ctx;
   renderTones();
   renderPaywallPreview();
+  fillReceipt();
+  document.getElementById('receipt-row').classList.remove('hidden');
+  refreshOrbButton();
   document.getElementById('result-section').classList.remove('hidden');
   document.getElementById('result-section').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -1086,7 +1134,20 @@ document.getElementById('btn-share').addEventListener('click', function(){
 document.getElementById('btn-copy').addEventListener('click', function(){
   copyText('곤란한 카톡 답장, 해몽이가 대신 써줘요 💌');
 });
-document.getElementById('btn-pay-unlock').addEventListener('click', function(){ if(!waLoggedIn()) waSetPending(); openPayModal(); });
+document.getElementById('btn-pay-unlock').addEventListener('click', function(){
+  // 오늘 무료 처방권이 있으면 로그인 없이 바로 열기
+  if(window.WhatamiOrb && window.WhatamiOrb.left() > 0){
+    window.WhatamiOrb.use();
+    unlockReport(false);
+    refreshOrbButton();
+    return;
+  }
+  if(!waLoggedIn()) waSetPending(); openPayModal();
+});
+document.getElementById('btn-receipt').addEventListener('click', function(){
+  var lines = ['🧾 해몽이네 심야 연애 약국', '처방명: 카톡 답장 처방약', '주문번호: ' + document.getElementById('receipt-no').textContent, '처방일: ' + document.getElementById('receipt-date').textContent, '오행 케미: ' + document.getElementById('receipt-element').textContent, '수석 약사 해몽이 🐾 조제 완료', '👉 https://whatami.kr/reply.html'];
+  copyText(lines.join('\n'), true);
+});
 document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
 document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
 document.getElementById('btn-pdf').addEventListener('click', function(){ window.print(); });
