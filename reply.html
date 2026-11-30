@@ -171,6 +171,9 @@
     <div class="meta-row"><span>무료 체험</span><span>회원가입 없음</span><span>복사해서 바로 보내기</span></div>
   </div>
 
+  <!-- 로그인 UI는 auth.js가 여기에 그립니다 (무료 체험은 로그인 없이 사용) -->
+  <div id="auth-area"></div>
+
   <!-- INPUT -->
   <div class="input-card" id="input-section">
     <div class="step-label">1. 누구에게 보내는 답장이에요? <span class="req">*</span></div>
@@ -223,7 +226,7 @@
       <div class="report-head"><h3>💎 기깔나게 다듬기</h3><span class="price-badge">200원</span></div>
       <div id="polished-content" class="hidden"></div>
       <div class="lock-overlay" id="polish-lock-overlay">
-        <p>여기까지가 무료 초안이에요.<br>3가지 톤을 더 길고, 더 당신답게 다듬은 풀버전 + 보내기 전 체크 + 상대방 마음 읽어주기(사주)는 200원으로 열 수 있어요.</p>
+        <p>여기까지가 무료 초안이에요.<br>3가지 톤을 더 길고, 더 당신답게 다듬은 풀버전 + 보내기 전 체크 + 상대방 마음 읽어주기(사주)는 로그인 후 200원으로 열 수 있어요.</p>
         <div class="unlock-options">
           <button class="btn-pay" id="btn-pay-unlock">200원으로 다듬기 열기</button>
         </div>
@@ -271,14 +274,28 @@
     <h3>기깔나게 다듬기 열기</h3>
     <p>결제하면 3가지 톤의 풀버전 답장 + 보내기 전 체크 + 상대방 마음 읽어주기(사주)를 바로 확인할 수 있어요. PDF로 저장해서 손에 쥐고 보낼 수도 있어요.</p>
     <p style="color:var(--accent-dark);font-weight:800">풀버전 3종 + 보내기 전 체크 + 상대방 마음 읽어주기 + PDF 저장</p>
-    <div class="pay-row"><span>카톡 답장 기깔나게 다듬기</span><b>200원</b></div>
-    <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">풀버전 3종 · 보내기 전 체크 · 마음 읽어주기 · PDF 저장</span></div>
-    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">200원</b></div>
-    <div class="row">
-      <button class="btn-primary" id="btn-pay-confirm">200원 결제하고 열기</button>
+    <!-- 로그인 필요: 무료 체험은 로그인 없이, 다듬기(200원)는 로그인 후 -->
+    <div id="pay-login" class="hidden">
+      <p style="font-weight:800">다듬기를 열려면 먼저 로그인해주세요.</p>
+      <p style="font-size:13px">로그인하면 구매 기록이 내 계정에 저장돼요. 무료 체험은 로그인 없이 그대로 쓸 수 있어요.</p>
+      <div style="display:grid;gap:8px;margin-top:10px">
+        <button class="btn-primary" data-login="google">Google로 로그인</button>
+        <button class="btn-primary" data-login="custom:naver" style="background:#03C75A">네이버로 로그인</button>
+        <button class="btn-primary" data-login="kakao" style="background:#FEE500;color:#3C1E1E">카카오로 로그인</button>
+      </div>
+    </div>
+    <div id="pay-body">
+      <div class="pay-row"><span>카톡 답장 기깔나게 다듬기</span><b>200원</b></div>
+      <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">풀버전 3종 · 보내기 전 체크 · 마음 읽어주기 · PDF 저장</span></div>
+      <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">200원</b></div>
+      <div class="row">
+        <button class="btn-primary" id="btn-pay-confirm">200원 결제하고 열기</button>
+      </div>
+      <p style="font-size:12px;text-align:center;margin-top:6px">이 페이지는 테스트용 데모 결제입니다. 실제 금액은 청구되지 않습니다.</p>
+    </div>
+    <div class="row" style="margin-top:10px">
       <button class="close-btn" id="pay-close">닫기</button>
     </div>
-    <p style="font-size:12px;text-align:center;margin-top:6px">이 페이지는 테스트용 데모 결제입니다. 실제 금액은 청구되지 않습니다.</p>
   </div>
 </div>
 
@@ -294,6 +311,8 @@
   <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
   <p>© 2026 whatami.kr</p>
 </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="auth.js"></script>
 <script>
 /* ================= 카톡 답장 써주기 — 규칙 기반 템플릿 엔진 ================= */
 var RELATIONS = {crush:'썸 타는 중', lover:'연인', friend:'친구', work:'직장 상사·동료', family:'가족'};
@@ -733,8 +752,56 @@ function unlockReport(paid){
   document.getElementById('pdf-row').classList.remove('hidden');
   closeModal('modal-pay');
   toast('기깔나게 다듬기가 열렸어요 💎');
+  // 구매 기록을 계정에 저장 (로그인한 경우만).
+  if (window.Whatami && window.Whatami.recordTest) {
+    window.Whatami.recordTest('reply_polish', 'unlocked');
+  }
   document.getElementById('polish-lock').scrollIntoView({behavior:'smooth', block:'start'});
 }
+
+/* ================= 로그인 + 결제 연결 =================
+ * 무료 체험(초안 3종)은 로그인 없이 사용. 다듬기(200원)는 로그인 필요.
+ * 로그인하면 구매 기록이 계정에 저장돼요 (내 기록에서 확인).
+ * 로그인 후에는 원래 페이지(여기)로 돌아와 결제창이 다시 열려요. */
+var PENDING_POLISH_KEY = 'whatami_pending_polish';
+function waLoggedIn(){
+  return !!(window.Whatami && window.Whatami.getUser && window.Whatami.getUser());
+}
+function waSetPending(){
+  try { sessionStorage.setItem(PENDING_POLISH_KEY, '1'); } catch (e) {}
+}
+function waClearPending(){
+  try { sessionStorage.removeItem(PENDING_POLISH_KEY); } catch (e) {}
+}
+function waHasPending(){
+  try { return sessionStorage.getItem(PENDING_POLISH_KEY) === '1'; } catch (e) { return false; }
+}
+function refreshPayModal(){
+  var loggedIn = waLoggedIn();
+  document.getElementById('pay-login').classList.toggle('hidden', loggedIn);
+  document.getElementById('pay-body').classList.toggle('hidden', !loggedIn);
+}
+function openPayModal(){
+  refreshPayModal();
+  openModal('modal-pay');
+}
+document.querySelectorAll('#pay-login [data-login]').forEach(function(b){
+  b.addEventListener('click', function(){
+    waSetPending();
+    if (window.Whatami && window.Whatami.signIn) {
+      window.Whatami.signIn(b.getAttribute('data-login'));
+    } else {
+      toast('로그인 기능을 불러오지 못했어요. 새로고침 후 다시 시도해주세요');
+    }
+  });
+});
+document.addEventListener('whatami:auth', function(){
+  refreshPayModal();
+  if (waLoggedIn() && waHasPending()) {
+    waClearPending();
+    openModal('modal-pay');
+  }
+});
 function shareText(){
   var lines = ['해몽이가 써준 카톡 답장이에요 💌'];
   currentTones.forEach(function(t){
@@ -805,7 +872,7 @@ document.getElementById('btn-share').addEventListener('click', function(){
 document.getElementById('btn-copy').addEventListener('click', function(){
   copyText('곤란한 카톡 답장, 해몽이가 대신 써줘요 💌');
 });
-document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
+document.getElementById('btn-pay-unlock').addEventListener('click', function(){ if(!waLoggedIn()) waSetPending(); openPayModal(); });
 document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
 document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
 document.getElementById('btn-pdf').addEventListener('click', function(){ window.print(); });
