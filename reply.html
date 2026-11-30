@@ -117,6 +117,31 @@
   .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
   .unlock-options{display:grid;gap:10px}
   .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
+  /* PAYWALL: 티저 + 블러 미리보기 + CTA 카드 */
+  #polished-teaser{padding:16px 20px 0}
+  #polished-teaser h4{margin:0 0 8px;font-size:16px}
+  .blur-wrap{position:relative;max-height:132px;overflow:hidden;margin:0 20px;border-top:1px dashed var(--line)}
+  #polished-blur-content{filter:blur(5px);user-select:none;pointer-events:none;opacity:.75}
+  #polished-blur-content .polish-sec{padding:14px 0}
+  .blur-fade{position:absolute;left:0;right:0;bottom:0;height:64px;background:linear-gradient(to bottom,rgba(255,246,243,0),var(--card));pointer-events:none}
+  .paywall-cta{padding:18px 20px 20px;text-align:center;background:linear-gradient(to bottom,var(--bg2),var(--accent-soft));border-top:1px solid var(--line)}
+  .paywall-cta img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 4px 12px rgba(255,92,122,.25)}
+  .paywall-cta h4{margin:10px 0 4px;font-size:16.5px}
+  .paywall-cta p{margin:0 0 12px;font-size:13px;color:var(--muted)}
+  .paywall-perks{list-style:none;margin:0 0 14px;padding:12px 14px;background:rgba(255,255,255,.8);border-radius:12px;text-align:left;font-size:13px;line-height:1.9;color:var(--ink)}
+  .paywall-cta .btn-pay{width:100%;background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(255,107,139,.35)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  #polished-content.reveal{animation:fadeUp .5s ease}
+  /* 바텀시트: 핸들 + 요약 헤더 + 슬라이드업 */
+  .sheet-handle{width:40px;height:6px;background:var(--line);border-radius:999px;margin:0 auto 14px}
+  .sheet-head{display:flex;align-items:center;gap:12px;background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:14px}
+  .sheet-head img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+  .sheet-head .t{flex:1;min-width:0}
+  .sheet-head .t small{display:block;font-size:11px;font-weight:800;color:var(--accent-dark)}
+  .sheet-head .t b{font-size:14.5px}
+  .sheet-head .price{font-size:16px;font-weight:900;color:var(--accent-dark);white-space:nowrap}
+  .modal-back.open .sheet{animation:slideUp .3s ease}
+  @keyframes slideUp{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
 
   /* MORE TESTS */
   .more-tests{margin-top:26px;text-align:left}
@@ -125,7 +150,7 @@
   .more-card .emoji{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px}
   .more-card h4{margin:0 0 2px;font-size:15px;color:var(--ink)}
   .more-card p{margin:0;color:var(--muted);font-size:13px}
-  .more-card .go{margin-left:auto;color:var(--accent);font-weight:900;font-size:18px}
+  .more-card .go{margin-left:auto;color:#FF6B8B;font-weight:900;font-size:18px}
   .more-card .tag-now{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-dark);padding:5px 9px;border-radius:999px}
 
   /* MODALS */
@@ -154,7 +179,7 @@
     .wrap{padding:0}
     #result-section{display:block !important}
     .tone-card{box-shadow:none !important;border:1px solid #e5e5e5 !important;break-inside:avoid}
-    #polish-lock .lock-overlay{display:none !important}
+    #polish-lock .lock-overlay,#polished-teaser,#polished-blur{display:none !important}
     #polished-content{display:block !important}
     #polished-content.hidden{display:none !important}
   }
@@ -188,7 +213,7 @@
       <button type="button" class="chip-btn" data-sit="fight">😤 싸웠어</button>
       <button type="button" class="chip-btn" data-sit="confession">💌 고백 받았어</button>
       <button type="button" class="chip-btn" data-sit="favor">🙏 부탁 받았어</button>
-      <button type="button" class="chip-btn" data-sit="awkward">😶 어색해졌어</button>
+      <button type="button" class="chip-btn" data-sit="awkward">😶 어색한 대화 이어가기</button>
       <button type="button" class="chip-btn" data-sit="reject">🙅 거절하고 싶어</button>
     </div>
     <div class="step-label">3. 상대방이 보낸 메시지 (선택)</div>
@@ -222,13 +247,22 @@
     <!-- POLISH (LOCKED, 200원) -->
     <div class="report" id="polish-lock">
       <div class="report-head"><h3>💎 기깔나게 다듬기</h3><span class="price-badge">200원</span></div>
+      <div id="polished-teaser" class="hidden"></div>
+      <div id="polished-blur" class="blur-wrap hidden"><div id="polished-blur-content" aria-hidden="true"></div><div class="blur-fade"></div></div>
       <div id="polished-content" class="hidden"></div>
       <div class="lock-overlay" id="polish-lock-overlay">
-        <p>여기까지가 무료 초안이에요.<br>3가지 톤을 더 길고, 더 당신답게 다듬은 풀버전 + 보내기 전 체크 + 상대방 마음 읽어주기(사주)는 로그인 후 200원으로 열 수 있어요.</p>
-        <div class="unlock-options">
-          <button class="btn-pay" id="btn-pay-unlock">200원으로 다듬기 열기</button>
+        <div class="paywall-cta">
+          <img src="images/mascot-haetae.webp" alt="해몽이" onerror="this.style.display='none'">
+          <h4>가려진 진짜 속마음, 마저 다 알려줄까?</h4>
+          <p>커피 한 모금 값으로 답장 치트키랑 금지 멘트까지 확인해 봐!</p>
+          <ul class="paywall-perks">
+            <li>✅ 상대방 머릿속 속마음 풀이</li>
+            <li>✅ 지금 보내면 통하는 말 2가지</li>
+            <li>✅ 절대 피해야 할 말 경고</li>
+          </ul>
+          <button class="btn-pay" id="btn-pay-unlock">🔓 200원으로 가려진 내용 전부 열기</button>
         </div>
-        <p style="margin-top:12px;font-size:12px">풀버전 3종 + 보내기 전 체크 + 상대방 마음 읽어주기 + PDF 저장까지. 모든 메뉴 200원, 숨은 가격 없어요.</p>
+        <p style="margin-top:12px;font-size:12px">다듬은 답장 3종 + 보내기 전 체크 + 상대방 마음 읽어주기 + PDF 저장까지. 모든 메뉴 200원, 숨은 가격 없어요.</p>
       </div>
       <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4">
         <p style="color:#166B4A;font-weight:800;margin:0">💎 기깔나게 다듬기가 열렸어요! 아래 내용을 확인해보세요.</p>
@@ -253,7 +287,7 @@
         <h4>오늘의 운세</h4>
         <p>매일 공짜! 오늘 나한테 찾아올 작은 행운 확인하기</p>
       </span>
-      <span class="tag-now">FREE</span>
+      <span class="tag-now">공짜 🎁</span>
     </a>
     <a class="more-card" href="about.html">
       <span class="emoji" aria-hidden="true">🔮</span>
@@ -269,9 +303,14 @@
 <!-- PAY MODAL -->
 <div class="modal-back" id="modal-pay" role="dialog" aria-modal="true" aria-label="결제">
   <div class="sheet">
-    <h3>기깔나게 다듬기 열기</h3>
-    <p>결제하면 3가지 톤의 풀버전 답장 + 보내기 전 체크 + 상대방 마음 읽어주기(사주)를 바로 확인할 수 있어요. PDF로 저장해서 손에 쥐고 보낼 수도 있어요.</p>
-    <p style="color:var(--accent-dark);font-weight:800">풀버전 3종 + 보내기 전 체크 + 상대방 마음 읽어주기 + PDF 저장</p>
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <img src="images/mascot-haetae.webp" alt="해몽이" onerror="this.style.display='none'">
+      <div class="t"><small>결제 즉시 잠금 해제 · 내 기록 영구 저장</small><b>해몽이의 기깔나게 다듬기</b></div>
+      <span class="price">200원</span>
+    </div>
+    <p>결제하면 3가지 톤으로 다듬은 답장 + 보내기 전 체크 + 상대방 마음 읽어주기(사주)를 바로 확인할 수 있어요. PDF로 저장해서 손에 쥐고 보낼 수도 있어요.</p>
+    <p style="color:var(--accent-dark);font-weight:800">다듬은 답장 3종 + 보내기 전 체크 + 상대방 마음 읽어주기 + PDF 저장</p>
     <!-- 로그인 필요: 무료 체험은 로그인 없이, 다듬기(200원)는 로그인 후 -->
     <div id="pay-login" class="hidden">
       <p style="font-weight:800">다듬기를 열려면 먼저 로그인해주세요.</p>
@@ -284,7 +323,7 @@
     </div>
     <div id="pay-body">
       <div class="pay-row"><span>카톡 답장 기깔나게 다듬기</span><b>200원</b></div>
-      <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">풀버전 3종 · 보내기 전 체크 · 마음 읽어주기 · PDF 저장</span></div>
+      <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">다듬은 답장 3종 · 보내기 전 체크 · 마음 읽어주기 · PDF 저장</span></div>
       <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">200원</b></div>
       <div class="row">
         <button class="btn-primary" id="btn-pay-confirm">200원 결제하고 열기</button>
@@ -314,7 +353,7 @@
 <script>
 /* ================= 카톡 답장 써주기 — 규칙 기반 템플릿 엔진 ================= */
 var RELATIONS = {crush:'썸 타는 중', lover:'연인', friend:'친구', work:'직장 상사·동료', family:'가족'};
-var SITUATIONS = {no_reply:'답장이 안 와', fight:'싸웠어', confession:'고백 받았어', favor:'부탁 받았어', awkward:'어색해졌어', reject:'거절하고 싶어'};
+var SITUATIONS = {no_reply:'답장이 안 와', fight:'싸웠어', confession:'고백 받았어', favor:'부탁 받았어', awkward:'어색한 대화 이어가기', reject:'거절하고 싶어'};
 var TONES = {warm:{title:'따뜻하게', emoji:'💗'}, calm:{title:'담백하게', emoji:'🤍'}, witty:{title:'위트있게', emoji:'😄'}};
 
 /* 왜 이 톤이 이 상황에 맞는지 — 상황 × 톤 (18개) */
@@ -818,7 +857,7 @@ function renderPolished(){
   var html = '';
   ['warm','calm','witty'].forEach(function(key){
     html += '<div class="polish-sec">';
-    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 풀버전</h4>';
+    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 다듬은 답장</h4>';
     html += '<div class="draft-box">' + escapeHtml(polishedText(key)) + '</div>';
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 복사하기</button></div>';
     html += '</div>';
@@ -854,10 +893,24 @@ function renderPolished(){
   html += '</ul></div>';
   box.innerHTML = html;
 }
+/* Paywall 미리보기: 티저 1~2줄 선명 노출 + 나머지 블러 */
+function renderPaywallPreview(){
+  renderPolished();
+  var warm = polishedText('warm');
+  document.getElementById('polished-teaser').innerHTML = '<h4>💗 따뜻하게 — 다듬은 답장</h4><div class="draft-box">' + escapeHtml(truncate(warm, 80)) + '</div>';
+  document.getElementById('polished-blur-content').innerHTML = document.getElementById('polished-content').innerHTML;
+  document.getElementById('polished-teaser').classList.remove('hidden');
+  document.getElementById('polished-blur').classList.remove('hidden');
+}
 function resetPaid(){
   state.paid = false;
   document.getElementById('polished-content').classList.add('hidden');
+  document.getElementById('polished-content').classList.remove('reveal');
   document.getElementById('polished-content').innerHTML = '';
+  document.getElementById('polished-teaser').classList.add('hidden');
+  document.getElementById('polished-teaser').innerHTML = '';
+  document.getElementById('polished-blur').classList.add('hidden');
+  document.getElementById('polished-blur-content').innerHTML = '';
   document.getElementById('polish-lock-overlay').classList.remove('hidden');
   document.getElementById('polish-unlocked-banner').classList.add('hidden');
   document.getElementById('pdf-row').classList.add('hidden');
@@ -879,6 +932,7 @@ function doGenerate(){
   if(state.stance){ ctx += '<br>💡 네 마음(' + STANCE_LABEL[state.stance] + ')에 맞춰 썼어요'; }
   document.getElementById('result-context').innerHTML = ctx;
   renderTones();
+  renderPaywallPreview();
   document.getElementById('result-section').classList.remove('hidden');
   document.getElementById('result-section').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -905,7 +959,11 @@ function unlockReport(paid){
   state.paid = true;
   renderPolished();
   document.getElementById('polish-lock-overlay').classList.add('hidden');
-  document.getElementById('polished-content').classList.remove('hidden');
+  document.getElementById('polished-teaser').classList.add('hidden');
+  document.getElementById('polished-blur').classList.add('hidden');
+  var pc = document.getElementById('polished-content');
+  pc.classList.remove('hidden');
+  pc.classList.add('reveal');
   document.getElementById('polish-unlocked-banner').classList.remove('hidden');
   document.getElementById('pdf-row').classList.remove('hidden');
   closeModal('modal-pay');
