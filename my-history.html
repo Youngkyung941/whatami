@@ -58,6 +58,19 @@
   .hist-list .h-key{color:var(--muted);font-size:13.5px}
   .hist-list .h-date{color:var(--muted);font-size:12.5px;white-space:nowrap}
   .empty{color:var(--muted);font-size:14px;margin:12px 0 0}
+  .lib-cat{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+  .lib-cat.locked{border-style:dashed;background:var(--bg2)}
+  .lib-head{display:flex;align-items:center;gap:8px}
+  .lib-head .lib-ico{font-size:20px}
+  .lib-head b{font-size:15.5px;flex:1}
+  .lib-count{font-size:13px;font-weight:900;color:var(--accent-dark);white-space:nowrap}
+  .lib-go{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;font-size:13px;font-weight:900;padding:7px 14px;border-radius:999px;text-decoration:none}
+  .lib-list{list-style:none;margin:8px 0 0;padding:0}
+  .lib-list li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 2px;border-top:1px dashed var(--line);font-size:14px}
+  .lib-list li:first-child{border-top:none}
+  .lib-list .h-test{font-weight:800}
+  .lib-list .h-key{color:var(--muted);font-size:13.5px}
+  .lib-list .h-date{color:var(--muted);font-size:12.5px;white-space:nowrap}
   .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:22px;background:#111827;color:#fff;padding:12px 16px;border-radius:999px;font-size:14px;font-weight:700;display:none;z-index:80;box-shadow:0 10px 24px rgba(0,0,0,.25);max-width:90vw;text-align:center}
   .toast.show{display:block}
   footer.site{margin-top:34px;padding:20px 0 8px;border-top:1px solid var(--line);text-align:center}
@@ -88,7 +101,9 @@
     <div class="card">
       <h3>☁️ 내 복구름</h3>
       <div class="balance"><span id="balance-value">—</span> <small>복구름 · 1복구름 = 990원</small></div>
+      <div class="balance" style="font-size:22px;margin-top:2px"><span id="fragments-value" style="color:#6B4FD8">—</span> <small>조각 · 1조각 = 330원 · 3조각 = 1복구름</small></div>
       <p style="margin-top:8px">가입하면 1복구름을 드려요.</p>
+      <button class="btn-primary" type="button" onclick="location.href='charge.html'" style="margin-top:6px">복구름 충전하기</button>
     </div>
 
     <div class="card">
@@ -102,10 +117,9 @@
     </div>
 
     <div class="card">
-      <h3>📜 테스트 기록</h3>
-      <p id="history-note">최신 순으로 보여줘요.</p>
-      <ul class="hist-list" id="history-list"></ul>
-      <p class="empty hidden" id="history-empty">아직 기록된 테스트가 없어요. 테스트를 해보면 여기에 쌓여요.</p>
+      <h3>🗂️ 보관함</h3>
+      <p id="history-note">카테고리별로 모았어요. 안 해본 건 회색으로 보여요.</p>
+      <div id="library"></div>
       <p class="empty hidden" id="history-error">기록을 불러오지 못했어요. 잠시 뒤 다시 시도해주세요.</p>
     </div>
   </div>
@@ -145,7 +159,20 @@
     'reunion': '재회 가능성 테스트',
     'gaslighting': '가스라이팅 구별 테스트',
     'marriage': '이 남자, 결혼 생각 있을까 테스트',
-    'saju': '사주 한 줄 풀이'
+    'saju': '사주 한 줄 풀이',
+    'today': '오늘의 운세',
+    'reunion-letter': '재회 편지 다듬기',
+    'reply': '카톡 답장 다듬기',
+    'reply_polish': '카톡 답장 다듬기',
+    'letter': '연인에게 보낼 편지',
+    'selfintro': '자기소개서 다듬기',
+    'profile': '프로필 소개글 다듬기',
+    'everyday': '일상 메시지 다듬기',
+    'noreply': '답장 없을 때 보낼 메시지',
+    'birthday': '생일 축하 메시지',
+    'comfort': '위로 메시지',
+    'decline': '정중하게 거절하는 메시지',
+    'reconnect': '오랜만에 연락하는 메시지'
   };
 
   function $(id) { return document.getElementById(id); }
@@ -165,32 +192,94 @@
     } catch (e) { return iso || ''; }
   }
 
+  /* 보관함 카테고리 (사주아이식 라이브러리). slugs에 없는 테스트는 '기타'로 모은다. */
+  var CATEGORIES = [
+    { name: '사주해설', icon: '🔮', slugs: ['saju'], href: 'saju.html' },
+    { name: '연애운', icon: '💘', slugs: ['mbti', 'dating', 'crush'], href: 'index.html' },
+    { name: '재회운', icon: '💌', slugs: ['reunion', 'reunion-letter'], href: 'reunion.html' },
+    { name: '결혼운', icon: '💍', slugs: ['marriage'], href: 'marriage.html' },
+    { name: '타로', icon: '🃏', slugs: ['tarot'], href: 'tarot.html' },
+    { name: '오늘의 운세', icon: '🍀', slugs: ['today'], href: 'today.html' },
+    { name: '마음 점검', icon: '🛡️', slugs: ['gaslighting'], href: 'gaslighting.html' },
+    { name: '글쓰기 다듬기', icon: '✍️', slugs: ['reply', 'letter', 'selfintro', 'profile', 'everyday', 'noreply', 'birthday', 'comfort', 'decline', 'reconnect'], href: 'reply.html' },
+    { name: '재미 테스트', icon: '🎲', slugs: ['university', 'dream', 'salary', 'blood-type'], href: 'index.html' }
+  ];
+
   function renderHistory(rows) {
-    var list = $('history-list');
-    list.innerHTML = '';
-    if (!rows || rows.length === 0) {
-      $('history-empty').classList.remove('hidden');
-      return;
-    }
-    $('history-empty').classList.add('hidden');
-    rows.forEach(function (row) {
-      var li = document.createElement('li');
-      var left = document.createElement('span');
-      var name = document.createElement('span');
-      name.className = 'h-test';
-      name.textContent = TEST_NAMES[row.test_slug] || row.test_slug;
-      var key = document.createElement('span');
-      key.className = 'h-key';
-      key.textContent = ' · ' + row.result_key;
-      left.appendChild(name);
-      left.appendChild(key);
-      var date = document.createElement('span');
-      date.className = 'h-date';
-      date.textContent = fmtDate(row.created_at);
-      li.appendChild(left);
-      li.appendChild(date);
-      list.appendChild(li);
+    var lib = $('library');
+    lib.innerHTML = '';
+    var bySlug = {};
+    (rows || []).forEach(function (row) {
+      (bySlug[row.test_slug] = bySlug[row.test_slug] || []).push(row);
     });
+    var other = (rows || []).filter(function (row) {
+      return !CATEGORIES.some(function (c) { return c.slugs.indexOf(row.test_slug) !== -1; });
+    });
+    CATEGORIES.forEach(function (cat) {
+      var mine = [];
+      cat.slugs.forEach(function (s) { mine = mine.concat(bySlug[s] || []); });
+      mine.sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+      renderCat(lib, cat, mine);
+    });
+    if (other.length) {
+      other.sort(function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+      renderCat(lib, { name: '기타', icon: '📦', slugs: [], href: 'index.html' }, other);
+    }
+  }
+
+  function renderCat(lib, cat, mine) {
+    var box = document.createElement('div');
+    box.className = 'lib-cat' + (mine.length ? '' : ' locked');
+    var head = document.createElement('div');
+    head.className = 'lib-head';
+    var ico = document.createElement('span');
+    ico.className = 'lib-ico';
+    ico.textContent = cat.icon;
+    var name = document.createElement('b');
+    name.textContent = cat.name;
+    var cnt = document.createElement('span');
+    cnt.className = 'lib-count';
+    cnt.textContent = mine.length ? mine.length + '개' : '🔒';
+    head.appendChild(ico);
+    head.appendChild(name);
+    head.appendChild(cnt);
+    box.appendChild(head);
+    if (mine.length) {
+      var ul = document.createElement('ul');
+      ul.className = 'lib-list';
+      mine.slice(0, 3).forEach(function (row) {
+        var li = document.createElement('li');
+        var left = document.createElement('span');
+        var nm = document.createElement('span');
+        nm.className = 'h-test';
+        nm.textContent = TEST_NAMES[row.test_slug] || row.test_slug;
+        var key = document.createElement('span');
+        key.className = 'h-key';
+        key.textContent = ' · ' + row.result_key;
+        left.appendChild(nm);
+        left.appendChild(key);
+        var date = document.createElement('span');
+        date.className = 'h-date';
+        date.textContent = fmtDate(row.created_at);
+        li.appendChild(left);
+        li.appendChild(date);
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      if (mine.length > 3) {
+        var more = document.createElement('p');
+        more.className = 'empty';
+        more.textContent = '외 ' + (mine.length - 3) + '개 더 있어요.';
+        box.appendChild(more);
+      }
+    } else {
+      var go = document.createElement('a');
+      go.className = 'lib-go';
+      go.href = cat.href;
+      go.textContent = '+ 보러가기';
+      box.appendChild(go);
+    }
+    lib.appendChild(box);
   }
 
   function renderMember(user) {
@@ -205,6 +294,7 @@
     var sb = window.Whatami.supabase;
     if (!sb) {
       $('balance-value').textContent = '—';
+      $('fragments-value').textContent = '—';
       $('history-error').classList.remove('hidden');
       return;
     }
@@ -214,6 +304,13 @@
           ? String(res.data.balance) : '0';
       })
       .catch(function () { $('balance-value').textContent = '—'; });
+    sb.from('wallets').select('fragments').eq('user_id', user.id).maybeSingle()
+      .then(function (res) {
+        // fragments 컬럼이 아직 없으면(마이그레이션 전) 에러 → 0으로 표시.
+        $('fragments-value').textContent = (res.data && typeof res.data.fragments === 'number')
+          ? String(res.data.fragments) : '0';
+      })
+      .catch(function () { $('fragments-value').textContent = '0'; });
 
     sb.from('test_history').select('test_slug, result_key, created_at')
       .eq('user_id', user.id).order('created_at', { ascending: false }).limit(100)
