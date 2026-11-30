@@ -13,7 +13,7 @@
   gtag('config', 'G-JYW2H5B3SR');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>오늘의 운세 — 해몽이가 알려주는 오늘의 행운</title>
 <meta name="description" content="매일 무료! 날짜마다 달라지는 오늘의 운세. 행운 지수, 연애·금전·건강운, 행운의 색과 아이템까지 — 해몽이와 대화도 할 수 있어요." />
@@ -25,7 +25,7 @@
 <meta property="og:description" content="매일 무료! 날짜마다 달라지는 오늘의 운세. 행운 지수, 연애·금전·건강운, 행운의 색과 아이템까지 — 해몽이와 대화도 할 수 있어요." />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  :root{
+  :root{color-scheme:light;
     --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
     --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
     --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
@@ -33,15 +33,7 @@
     --shadow:0 12px 32px rgba(232,67,95,.12);
     --radius:20px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#1E191C; --bg2:#2B2329; --card:#3A2E35; --card2:#443239;
-      --ink:#FFF3F1; --muted:#C9B8BC; --line:#6B5560;
-      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#5E3A49;
-      --shadow:0 12px 32px rgba(0,0,0,.35);
-    }
-  }
-  *{box-sizing:border-box}
+    *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
   button{font-family:inherit;cursor:pointer;min-height:48px}
@@ -72,8 +64,7 @@
   /* FORTUNE CARD */
   .fortune-card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);margin-top:18px}
   .fortune-head{background:linear-gradient(135deg,#FFD9DE,#FFEEDB);padding:26px 22px 20px;text-align:center;color:#2B2326}
-  @media (prefers-color-scheme: dark){.fortune-head{background:linear-gradient(135deg,#5A3340,#4A3A2E);color:#FFF3F1}}
-  .fortune-head .label{font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.7}
+    .fortune-head .label{font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.7}
   .luck-big{font-size:56px;font-weight:900;line-height:1;margin:8px 0 2px}
   .luck-big small{font-size:26px}
   .luck-sub{font-size:14.5px;opacity:.85;margin-top:4px}

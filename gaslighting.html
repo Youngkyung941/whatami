@@ -13,7 +13,7 @@
   gtag('config', 'G-JYW2H5B3SR');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>가스라이팅 구별 테스트</title>
 <meta name="description" content="연인의 말에 자꾸만 내가 잘못한 것 같다면? 실제 연애 상황 12문항으로 알아보는 가스라이팅 구별 테스트. 건강한 관계인지, 주의 신호인지 무료로 확인하세요." />
@@ -25,7 +25,7 @@
 <meta property="og:description" content="연인의 말에 자꾸만 내가 잘못한 것 같다면? 실제 연애 상황 12문항으로 알아보는 가스라이팅 구별 테스트. 건강한 관계인지, 주의 신호인지 무료로 확인하세요." />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  :root{
+  :root{color-scheme:light;
     --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
     --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
     --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
@@ -33,15 +33,7 @@
     --shadow:0 12px 32px rgba(232,67,95,.12);
     --radius:20px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#1E191C; --bg2:#2B2329; --card:#3A2E35; --card2:#443239;
-      --ink:#FFF3F1; --muted:#C9B8BC; --line:#6B5560;
-      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#5E3A49;
-      --shadow:0 12px 32px rgba(0,0,0,.35);
-    }
-  }
-  *{box-sizing:border-box}
+    *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
   button{font-family:inherit;cursor:pointer;min-height:48px}
@@ -99,8 +91,7 @@
   /* RESULT */
   .result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
   .result-head{background:linear-gradient(135deg,#FFD9DE,#FFEEDB);padding:26px 22px 20px;text-align:center;color:#2B2326}
-  @media (prefers-color-scheme: dark){.result-head{background:linear-gradient(135deg,#5A3340,#4A3A2E);color:#FFF3F1}}
-  .result-head .label{font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.7}
+    .result-head .label{font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.7}
   .mbti-big{font-size:46px;font-weight:900;letter-spacing:.02em;line-height:1.1;margin:8px 0 4px}
   .nickname{font-size:22px;font-weight:900}
   .one-line{font-size:14.5px;opacity:.85;margin-top:6px}
@@ -116,8 +107,7 @@
   .match-box{border-radius:16px;padding:14px;border:1px solid var(--line)}
   .match-box.good{background:#EAFBF4}
   .match-box.bad{background:#FFF1F1}
-  @media (prefers-color-scheme: dark){.match-box.good{background:#1F3D33}.match-box.bad{background:#422A2A}}
-  .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
+    .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
   .match-box strong{display:block;font-size:18px;margin:2px 0}
   .match-box p{font-size:12.5px;margin:0;color:var(--muted);line-height:1.5}
   .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
@@ -141,8 +131,7 @@
   .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
   .unlock-options{display:grid;gap:10px}
   .btn-ad{background:#111827;color:#fff;border:none;border-radius:14px;font-weight:800;font-size:15px;padding:14px;display:flex;justify-content:center;gap:8px;align-items:center}
-  @media (prefers-color-scheme: dark){.btn-ad{background:#F3F4F6;color:#111827}}
-  .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
+    .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
   .free-tag{font-size:11px;background:var(--yellow);color:#5C4300;padding:2px 7px;border-radius:999px;font-weight:900}
   .premium-block{border-top:2px solid var(--accent);background:linear-gradient(180deg,var(--accent-soft),transparent)}
   .premium-block .premium-head{padding:16px 20px 4px;font-size:16px;font-weight:900;color:var(--accent-dark)}
