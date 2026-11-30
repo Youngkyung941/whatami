@@ -76,9 +76,10 @@
   }
 
   function redirectUrl() {
-    // 로컬 file:// 미리보기에서는 origin이 "null"이라 무효하므로 라이브 도메인으로.
+    // 로그인한 페이지로 돌아오기: OAuth 후 원래 페이지로 복귀.
+    // (이전에는 /index.html 고정 — 답장 도구에서 로그인하면 홈으로 튕김)
     if (typeof location !== 'undefined' && /^https?:$/.test(location.protocol) && location.origin) {
-      return location.origin + '/index.html';
+      return location.origin + location.pathname + location.search;
     }
     return 'https://whatami.kr/index.html';
   }
