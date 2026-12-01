@@ -13,7 +13,8 @@
   gtag('config', 'G-JYW2H5B3SR');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
 <link rel="icon" href="data:," />
 <title>재회 편지 써주기 — 해몽이가 대신 전해줄게</title>
 <meta name="description" content="헤어진 그 사람에게, 다시 한 번 연락하고 싶다면? 헤어진 이유와 시간만 고르면 해몽이가 진솔하게·담백하게·간절하게 재회 편지를 써줘요. 무료 체험 가능, 회원가입 없음." />
@@ -26,25 +27,18 @@
 <meta property="og:image" content="https://whatami.kr/images/mascot-og.jpg" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  :root{
-    --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
-    --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
-    --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
+  :root{color-scheme:light only;
+    --bg:#FFFFFF; --bg2:#F9FAFB; --card:#FFFFFF; --card2:#FFF0EE;
+    --ink:#1F2937; --muted:#6B7280; --line:#F3DDD9;
+    --accent:#FF6B8B; --accent-dark:#E85D75; --accent-soft:#FFE3E8;
     --peach:#FFB199; --lav:#C9B8FF; --mint:#8ED8C3; --yellow:#FFD166;
     --shadow:0 12px 32px rgba(232,67,95,.12);
     --radius:20px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#1E191C; --bg2:#2B2329; --card:#3A2E35; --card2:#443239;
-      --ink:#FFF3F1; --muted:#C9B8BC; --line:#6B5560;
-      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#5E3A49;
-      --shadow:0 12px 32px rgba(0,0,0,.35);
-    }
-  }
-  *{box-sizing:border-box}
+  html,body{background-color:#FFFFFF;color:#1F2937}
+    *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{word-break:keep-all;overflow-wrap:break-word;margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);background-image:url(images/bg-gingham.svg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
   button{font-family:inherit;cursor:pointer;min-height:48px}
   .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
   .hidden{display:none !important}
@@ -53,7 +47,7 @@
   .hero{text-align:center;padding:18px 6px 8px}
   .hearts{font-size:28px;letter-spacing:6px;margin-bottom:10px}
   .hero h1{font-size:34px;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
-  .hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
+  .hero h1 em{font-style:normal;color:var(--accent)}
   .hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:420px}
   .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 22px}
   .meta-row span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
@@ -64,10 +58,10 @@
 
   /* MASCOT 해몽이 */
   .mwhattae{text-align:center;margin:8px 0 2px}
-  .mwhattae img{width:120px;height:150px;object-fit:cover;object-position:50% 30%;border-radius:20px;border:3px solid var(--accent)}
+  .mwhattae img{width:120px;height:120px;object-fit:cover;object-position:50% 28%;border-radius:50%;border:3px solid var(--accent)}
   .hero .mwhattae p{margin:8px 0 0;font-size:14px;font-weight:700;color:var(--muted)}
   .mwhattae-sm{text-align:center;margin:4px 0 10px}
-  .mwhattae-sm img{width:64px;height:80px;object-fit:cover;object-position:50% 30%;border-radius:14px;border:2px solid var(--accent)}
+  .mwhattae-sm img{width:64px;height:64px;object-fit:cover;object-position:50% 28%;border-radius:50%;border:2px solid var(--accent)}
 
   /* INPUT */
   .input-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;margin-top:18px}
@@ -97,7 +91,7 @@
   .draft-actions button{flex:1;border-radius:12px;font-weight:800;font-size:14px;padding:11px;min-height:44px}
   .btn-copy-sm{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
   .btn-reroll-sm{background:var(--bg2);border:1.5px solid var(--line);color:var(--muted)}
-  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .share-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
   .share-row button{border-radius:14px;font-weight:800;font-size:15px;padding:13px}
   .btn-share{background:var(--ink);color:var(--bg);border:none}
   .btn-copy{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
@@ -165,6 +159,59 @@
     #polished-content{display:block !important}
     #polished-content.hidden{display:none !important}
   }
+</style>
+<style id="light-lock">
+/* ===== light-lock (2026-12): 삼성 인터넷 강제 다크모드 대응 + 모바일 잘림 방지 ===== */
+:root,html{color-scheme:light only}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;background-color:#FFFFFF}
+html{overflow-x:hidden}
+body{overflow-x:clip;color:#1F2937}
+/* 밝은 면(카드·박스·버튼·입력창·바)은 같은 색 background-image 를 함께 준다.
+   삼성 인터넷 강제 다크모드는 background-image 가 있는 요소를 이미지로 보고 어둡게 뒤집지 않는다. */
+body:has(> .wa-nav){padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding-left:18px;padding-right:18px}
+img,svg,canvas,video{max-width:100%}
+input,textarea,select,button{max-width:100%}
+input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
+.step-label,.field-hint,.context-line,.context-line b,.tone-why,.polish-note,.draft-box{overflow-wrap:anywhere}
+.chip-btn{min-width:0;max-width:100%}
+#situation-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#situation-chips .chip-btn{width:100%;min-width:0;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;font-size:13.5px;padding:10px 9px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+/* 하단 고정 내비(.wa-nav, bottom:14px)와 겹치지 않게 */
+.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:95}
+.modal-back{z-index:120}
+/* 상단 히어로: 핑크 체크 위에서도 글자가 묻히지 않게 */
+.hero{background-color:rgba(255,255,255,.74);background-image:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.74));border-radius:24px;padding:16px 12px 12px}
+.hero h1{color:#1F2937}
+.hero p,.hero .mwhattae p{color:#374151}
+
+/* 밝은 단색 배경 → 같은 색 그라데이션 */
+.meta-row span{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.btn-primary{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.btn-ghost{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.input-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.chip-btn{background-color:#f9fafb;background-image:linear-gradient(180deg,#f9fafb,#f9fafb)}
+.chip-btn.sel{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.field{background-color:#f9fafb;background-image:linear-gradient(180deg,#f9fafb,#f9fafb)}
+.tone-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.tone-tag{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+.draft-box{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.btn-copy-sm{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.btn-reroll-sm{background-color:#f9fafb;background-image:linear-gradient(180deg,#f9fafb,#f9fafb)}
+.btn-copy{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.letter-paper{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.report{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.price-badge{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.polish-note{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.check-list li{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.lock-overlay{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.btn-pay{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.more-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.more-card .emoji{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+.more-card .tag-now{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+.sheet{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+footer.site .links a{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
 </style>
 </head>
 <body>
@@ -236,7 +283,7 @@
         </div>
         <p style="margin-top:12px;font-size:12px">풀버전 3종 + 보내기 전 체크 + PDF 저장까지. 모든 메뉴 1복구름, 숨은 가격 없어요.</p>
       </div>
-      <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4">
+      <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">💎 기깔나게 다듬기가 열렸어요! 아래 내용을 확인해보세요.</p>
       </div>
     </div>
@@ -254,7 +301,7 @@
 
   <div class="more-tests">
     <h3>다른 테스트도 해보기</h3>
-    <a class="more-card" href="https://whatami.kr/today.html">
+    <a class="more-card" href="today.html">
       <span class="emoji" aria-hidden="true">🍀</span>
       <span>
         <h4>오늘의 운세</h4>
@@ -262,7 +309,7 @@
       </span>
       <span class="tag-now">FREE</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/reply.html">
+    <a class="more-card" href="reply.html">
       <span class="emoji" aria-hidden="true">💬</span>
       <span>
         <h4>곤란한 카톡 답장 써주기</h4>
@@ -270,7 +317,7 @@
       </span>
       <span class="tag-now">무료 체험</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/about.html">
+    <a class="more-card" href="about.html">
       <span class="emoji" aria-hidden="true">🔮</span>
       <span>
         <h4>테스트 모음 보기</h4>
@@ -287,11 +334,11 @@
     <h3>기깔나게 다듬기 열기</h3>
     <p>결제하면 3가지 분위기의 풀버전 편지 + 보내기 전 체크를 바로 확인할 수 있어요. PDF로 저장해서 손에 쥐고 보낼 수도 있어요.</p>
     <p style="color:var(--accent-dark);font-weight:800">풀버전 3종 + 보내기 전 체크 + PDF 저장</p>
-    <div class="pay-row"><span>재회 편지 기깔나게 다듬기</span><b>990원</b></div>
+    <div class="pay-row"><span>재회 편지 기깔나게 다듬기</span><b>☁️ 1복구름</b></div>
     <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">풀버전 3종 · 보내기 전 체크 · PDF 저장</span></div>
-    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">990원</b></div>
+    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">☁️ 1복구름</b></div>
     <div class="row">
-      <button class="btn-primary" id="btn-pay-confirm">990원 결제하고 열기</button>
+      <button class="btn-primary" id="btn-pay-confirm">☁️ 1복구름으로 열기</button>
       <button class="close-btn" id="pay-close">닫기</button>
     </div>
     <p style="font-size:12px;text-align:center;margin-top:6px">이 페이지는 테스트용 데모 결제입니다. 실제 금액은 청구되지 않습니다.</p>
@@ -301,14 +348,17 @@
 <div class="toast" id="toast"></div>
 <footer class="site">
   <div class="links">
-    <a href="https://whatami.kr/">테스트 홈</a>
-    <a href="https://whatami.kr/about.html">사이트 소개</a>
-    <a href="https://whatami.kr/privacy.html">개인정보처리방침</a>
-    <a href="https://whatami.kr/terms.html">이용약관</a>
-    <a href="https://whatami.kr/contact.html">문의하기</a>
+    <a href="index.html">테스트 홈</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+    <a href="terms.html">이용약관</a>
+    <a href="contact.html">문의하기</a>
+    <a href="terms.html">환불 정책</a>
   </div>
   <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
   <p>© 2026 whatami.kr</p>
+  <p>호스팅서비스 제공자 : Google LLC (Google Cloud)</p>
+  <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: chung.avy@goodpro.co.kr</p>
 </footer>
 <script>
 /* ================= 재회 편지 써주기 — 규칙 기반 템플릿 엔진 ================= */

@@ -1,0 +1,28 @@
+# Firebase App Hosting 설정 (whatami.kr)
+# ── 꼭 읽어줘 ──
+# 이 파일은 Next.js 앱 기준으로 작성된 거야. 지금 whatami.kr은 빌드 없는 정적 HTML 사이트라서
+# App Hosting에 그대로 연결하면 빌드가 안 돼 (package.json / 빌드 명령이 없거든).
+# 정적 사이트는 Firebase Hosting이 맞는 상품이야. App Hosting을 쓰려면 Next.js로 바꾸거나
+# 정적 export 빌드를 붙여야 해. 이 파일은 그때 쓸 준비용으로 두는 거야.
+# TOSS_SECRET_KEY는 평문이 아니라 Secret Manager 시크릿으로 연결하는 게 안전해 (아래 주석 참고).
+# 아직 토스 키는 발급 안 됐어 (가맹점 신청 미완료) — 값은 발급받은 뒤에 채워.
+runConfig:
+  minInstances: 0
+  maxInstances: 3
+  concurrency: 80
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  - variable: NEXT_PUBLIC_TOSS_CLIENT_KEY
+    value: "REPLACE_WITH_TOSS_CLIENT_KEY"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: TOSS_SECRET_KEY
+    # Secret Manager 연동 권장: 평문 value 대신 아래처럼 시크릿을 참조해.
+    #   secret: projects/PROJECT_ID/secrets/TOSS_SECRET_KEY
+    # (value 줄을 지우고 secret 줄로 바꿔. 시크릿은 Google Cloud Console > Secret Manager에서 먼저 만들어.)
+    value: "REPLACE_WITH_TOSS_SECRET_KEY"
+    availability:
+      - RUNTIME

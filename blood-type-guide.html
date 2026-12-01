@@ -13,7 +13,8 @@
   gtag('config', 'G-JYW2H5B3SR');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
 <link rel="icon" href="data:," />
 <title>혈액형 성격 가이드: 혈액형으로 알아보는 나와 연애 — whatami.kr</title>
 <meta name="description" content="A형, B형, O형, AB형 혈액형별 성격과 연애 스타일, 장점과 주의할 점, 혈액형 궁합표까지. 혈액형 성격 테스트는 whatami.kr에서 무료로 할 수 있어요." />
@@ -25,32 +26,25 @@
 <meta property="og:description" content="A형, B형, O형, AB형 혈액형별 성격과 연애 스타일, 장점과 주의할 점, 혈액형 궁합표까지. 혈액형 성격 테스트는 whatami.kr에서 무료로 할 수 있어요." />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  :root{
-    --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
-    --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
-    --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
+  :root{color-scheme:light only;
+    --bg:#FFFFFF; --bg2:#F9FAFB; --card:#FFFFFF; --card2:#FFF0EE;
+    --ink:#1F2937; --muted:#6B7280; --line:#F3DDD9;
+    --accent:#FF6B8B; --accent-dark:#E85D75; --accent-soft:#FFE3E8;
     --peach:#FFB199; --lav:#C9B8FF; --mint:#8ED8C3; --yellow:#FFD166;
     --shadow:0 12px 32px rgba(232,67,95,.12);
     --radius:20px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#1E191C; --bg2:#2B2329; --card:#3A2E35; --card2:#443239;
-      --ink:#FFF3F1; --muted:#C9B8BC; --line:#6B5560;
-      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#5E3A49;
-      --shadow:0 12px 32px rgba(0,0,0,.35);
-    }
-  }
-  *{box-sizing:border-box}
+  html,body{background-color:#FFFFFF;color:#1F2937}
+    *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{word-break:keep-all;overflow-wrap:break-word;margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);background-image:url(images/bg-gingham.svg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
   .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
 
   /* HERO */
   .hero{text-align:center;padding:18px 6px 8px}
   .hearts{font-size:28px;letter-spacing:6px;margin-bottom:10px}
   .hero h1{font-size:34px;line-height:1.18;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
-  .hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
+  .hero h1 em{font-style:normal;color:var(--accent)}
   .hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:420px}
   .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 22px}
   .meta-row span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
@@ -75,12 +69,11 @@
   .stat-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
   .stat-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
   .stat-bar i{display:block;height:100%;border-radius:999px}
-  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
   .match-box{border-radius:16px;padding:14px;border:1px solid var(--line)}
   .match-box.good{background:#EAFBF4}
   .match-box.bad{background:#FFF1F1}
-  @media (prefers-color-scheme: dark){.match-box.good{background:#1F3D33}.match-box.bad{background:#422A2A}}
-  .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
+    .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
   .match-box strong{display:block;font-size:18px;margin:2px 0}
   .match-box p{font-size:12.5px;margin:0;color:var(--muted);line-height:1.5}
 
@@ -94,10 +87,7 @@
   .type-head.b{background:linear-gradient(135deg,#FFF0D6,#FFE3C2)}
   .type-head.o{background:linear-gradient(135deg,#DFF7EC,#EAFBF4)}
   .type-head.ab{background:linear-gradient(135deg,#E9E4FF,#F3EFFF)}
-  @media (prefers-color-scheme: dark){
-    .type-head{background:linear-gradient(135deg,#5A3340,#4A3A2E);color:#FFF3F1}
-  }
-  .type-body{padding:20px 22px 22px}
+    .type-body{padding:20px 22px 22px}
   .type-body h4{font-size:15px;margin:18px 0 6px}
   .type-body p{font-size:14.5px;color:var(--muted);margin:0;line-height:1.75}
   .type-body p b{color:var(--ink)}
@@ -113,8 +103,7 @@
   .compat th{background:var(--card2);font-weight:900}
   .compat td.good{background:#EAFBF4;font-weight:800}
   .compat td.careful{background:#FFF1F1}
-  @media (prefers-color-scheme: dark){.compat td.good{background:#1F3D33}.compat td.careful{background:#422A2A}}
-
+  
   /* FOOTER */
   footer.site{margin-top:34px;padding:20px 0 8px;border-top:1px solid var(--line);text-align:center}
   footer.site .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
@@ -131,6 +120,49 @@
   .more-card .go{margin-left:auto;color:var(--accent);font-weight:900;font-size:18px}
   .more-group{font-size:14px;font-weight:900;color:var(--accent);margin:18px 0 2px}
 </style>
+<style id="light-lock">
+/* ===== light-lock (2026-12): 삼성 인터넷 강제 다크모드 대응 + 모바일 잘림 방지 ===== */
+:root,html{color-scheme:light only}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;background-color:#FFFFFF}
+html{overflow-x:hidden}
+body{overflow-x:clip;color:#1F2937}
+/* 밝은 면(카드·박스·버튼·입력창·바)은 같은 색 background-image 를 함께 준다.
+   삼성 인터넷 강제 다크모드는 background-image 가 있는 요소를 이미지로 보고 어둡게 뒤집지 않는다. */
+body:has(> .wa-nav){padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding-left:18px;padding-right:18px}
+img,svg,canvas,video{max-width:100%}
+input,textarea,select,button{max-width:100%}
+input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
+.step-label,.field-hint,.context-line,.context-line b,.tone-why,.polish-note,.draft-box{overflow-wrap:anywhere}
+.chip-btn{min-width:0;max-width:100%}
+#situation-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#situation-chips .chip-btn{width:100%;min-width:0;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;font-size:13.5px;padding:10px 9px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+/* 하단 고정 내비(.wa-nav, bottom:14px)와 겹치지 않게 */
+.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:95}
+.modal-back{z-index:120}
+/* 상단 히어로: 핑크 체크 위에서도 글자가 묻히지 않게 */
+.hero{background-color:rgba(255,255,255,.74);background-image:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.74));border-radius:24px;padding:16px 12px 12px}
+.hero h1{color:#1F2937}
+.hero p,.hero .mwhattae p{color:#374151}
+
+/* 밝은 단색 배경 → 같은 색 그라데이션 */
+.meta-row span{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.btn-primary{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.faq details{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.tags span{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.stat-bar{background-color:#f3ddd9;background-image:linear-gradient(180deg,#f3ddd9,#f3ddd9)}
+.match-box.good{background-color:#eafbf4;background-image:linear-gradient(180deg,#eafbf4,#eafbf4)}
+.match-box.bad{background-color:#fff1f1;background-image:linear-gradient(180deg,#fff1f1,#fff1f1)}
+.type-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.tip-box{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.compat th{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.compat td.good{background-color:#eafbf4;background-image:linear-gradient(180deg,#eafbf4,#eafbf4)}
+.compat td.careful{background-color:#fff1f1;background-image:linear-gradient(180deg,#fff1f1,#fff1f1)}
+footer.site .links a{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.more-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.more-card .emoji{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -141,7 +173,7 @@
     <h1>혈액형 성격 가이드<br><em>혈액형으로 알아보는</em> 나와 연애</h1>
     <p>A형, B형, O형, AB형 — 혈액형별 성격과 연애 스타일, 장점과 주의할 점, 혈액형 궁합표까지 한 번에 정리했어요.</p>
     <div class="meta-row"><span>혈액형 4가지</span><span>연애 스타일</span><span>궁합표 포함</span></div>
-    <a class="btn-primary" href="https://whatami.kr/blood-type.html">혈액형 성격 테스트 하러 가기 →</a>
+    <a class="btn-primary" href="blood-type.html">혈액형 성격 테스트 하러 가기 →</a>
     <p class="note">12가지 상황에 답하면 내 혈액형 유형을 바로 확인할 수 있어요.<br>회원가입 없이 무료로 할 수 있어요.</p>
   </div>
 
@@ -158,10 +190,10 @@
       <p>계획적이고 꼼꼼한 타입이에요. 약속을 소중히 여기고 맡은 일은 끝까지 책임지는 스타일이죠. 처음엔 낯을 가리지만 한 번 친해지면 누구보다 깊고 오래 가는 인연을 만들어요. 다만 완벽을 추구하다 스스로를 몰아붙일 때가 있어요.</p>
       <h4>연애 스타일</h4>
       <p>연애에서도 신중하고 책임감 있는 스타일이에요. 상대의 마음을 세심하게 챙기지만, 서운한 걸 쌓아두다 한 번에 터뜨릴 수 있어요. O형처럼 밝고 여유 있는 상대와 만나면 당신의 빈틈이 자연스럽게 채워져요. 계획에 작은 여유를 남겨두면 상대가 그 안에서 빛나고, 당신도 한결 편해져요.</p>
-      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>55</span></div><div class="stat-bar"><i style="width:55%;background:var(--accent)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>72</span></div><div class="stat-bar"><i style="width:72%;background:var(--peach)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>84</span></div><div class="stat-bar"><i style="width:84%;background:var(--lav)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>66</span></div><div class="stat-bar"><i style="width:66%;background:var(--mint)"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>55</span></div><div class="stat-bar"><i style="width:55%;background:var(--accent);background-image:linear-gradient(180deg,var(--accent),var(--accent))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>72</span></div><div class="stat-bar"><i style="width:72%;background:var(--peach);background-image:linear-gradient(180deg,var(--peach),var(--peach))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>84</span></div><div class="stat-bar"><i style="width:84%;background:var(--lav);background-image:linear-gradient(180deg,var(--lav),var(--lav))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>66</span></div><div class="stat-bar"><i style="width:66%;background:var(--mint);background-image:linear-gradient(180deg,var(--mint),var(--mint))"></i></div></div>
       <h4>장점</h4>
       <ul class="mini-list">
         <li><b>꼼꼼하고 책임감 강함</b> — 맡은 일은 끝까지 해내는 신뢰감</li>
@@ -194,10 +226,10 @@
       <p>호기심 많고 자유로운 영혼이에요. 끌리는 건 바로 도전하고, 사람들과도 거리낌 없이 어울려요. 자기만의 리듬이 확실해서 남 눈치를 잘 안 봐요. 다만 즉흥적인 면이 가끔 약속이나 계획을 흔들 때도 있어요.</p>
       <h4>연애 스타일</h4>
       <p>연애에서도 자유롭고 솔직한 스타일이에요. 재밌는 건 일단 해보고, 질리면 다음 자극을 찾는 편이라 관계가 루틴해지면 흥미가 떨어질 수 있어요. AB형처럼 서로의 세계를 존중해주는 상대와 만나면 최고의 케미가 돼요. 작은 약속일수록 메모하는 습관이 신뢰를 지켜줘요.</p>
-      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>88</span></div><div class="stat-bar"><i style="width:88%;background:var(--accent)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>90</span></div><div class="stat-bar"><i style="width:90%;background:var(--peach)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>70</span></div><div class="stat-bar"><i style="width:70%;background:var(--lav)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>92</span></div><div class="stat-bar"><i style="width:92%;background:var(--mint)"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>88</span></div><div class="stat-bar"><i style="width:88%;background:var(--accent);background-image:linear-gradient(180deg,var(--accent),var(--accent))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>90</span></div><div class="stat-bar"><i style="width:90%;background:var(--peach);background-image:linear-gradient(180deg,var(--peach),var(--peach))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>70</span></div><div class="stat-bar"><i style="width:70%;background:var(--lav);background-image:linear-gradient(180deg,var(--lav),var(--lav))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>92</span></div><div class="stat-bar"><i style="width:92%;background:var(--mint);background-image:linear-gradient(180deg,var(--mint),var(--mint))"></i></div></div>
       <h4>장점</h4>
       <ul class="mini-list">
         <li><b>솔직하고 꾸밈없는 에너지</b> — '저 사람은 진짜 자기답게 산다'는 인상을 줘요</li>
@@ -230,10 +262,10 @@
       <p>낙천적이고 사교적인 타입이에요. 어디서든 사람들과 금방 친해지고, 분위기를 밝게 만드는 힘이 있어요. 결단력도 있어서 리더 역할을 자주 맡아요. 다만 남 챙기느라 정작 본인 마음은 뒤로 미루는 경우가 많아요.</p>
       <h4>연애 스타일</h4>
       <p>연애에서도 밝고 듬직한 리더예요. 주변 사람을 챙기고 분위기를 띄우는 데 에너지를 쓰다가, 혼자가 되면 갑자기 방전되기도 해요. A형처럼 세심하게 지켜주는 상대와 만나면 오래 가는 관계가 돼요. '나도 힘들다'고 말하는 용기가 필요할 때가 있어요.</p>
-      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>95</span></div><div class="stat-bar"><i style="width:95%;background:var(--accent)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>85</span></div><div class="stat-bar"><i style="width:85%;background:var(--peach)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>74</span></div><div class="stat-bar"><i style="width:74%;background:var(--lav)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>60</span></div><div class="stat-bar"><i style="width:60%;background:var(--mint)"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>95</span></div><div class="stat-bar"><i style="width:95%;background:var(--accent);background-image:linear-gradient(180deg,var(--accent),var(--accent))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>85</span></div><div class="stat-bar"><i style="width:85%;background:var(--peach);background-image:linear-gradient(180deg,var(--peach),var(--peach))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>74</span></div><div class="stat-bar"><i style="width:74%;background:var(--lav);background-image:linear-gradient(180deg,var(--lav),var(--lav))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>60</span></div><div class="stat-bar"><i style="width:60%;background:var(--mint);background-image:linear-gradient(180deg,var(--mint),var(--mint))"></i></div></div>
       <h4>장점</h4>
       <ul class="mini-list">
         <li><b>어디서든 사람을 모으는 밝은 에너지</b> — 당신 곁에서는 걱정이 절반으로 줄어요</li>
@@ -266,10 +298,10 @@
       <p>이성과 감성을 동시에 가진, 가장 독특한 타입이에요. 평소엔 쿨하고 이성적이지만, 친해지면 의외로 감성적이고 깊어요. 자기만의 세계가 뚜렷해서 남에게 쉽게 휘둘리지 않아요. 다만 속마음을 잘 안 보여줘서 '무슨 생각인지 모르겠다'는 말을 듣기도 해요.</p>
       <h4>연애 스타일</h4>
       <p>연애에서도 감정과 이성 사이에서 혼자 오래 고민하는 스타일이에요. 겉으로는 쿨해 보여도 속으로는 이미 수십 번 시뮬레이션을 돌렸죠. B형처럼 당신의 속도를 재촉하지 않는 상대와 만나면 서로의 세계를 침범하지 않고 오래 가는 관계가 돼요. '생각 중이야'라는 신호만 줘도 상대는 훨씬 안심해요.</p>
-      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>62</span></div><div class="stat-bar"><i style="width:62%;background:var(--accent)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>68</span></div><div class="stat-bar"><i style="width:68%;background:var(--peach)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>88</span></div><div class="stat-bar"><i style="width:88%;background:var(--lav)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>90</span></div><div class="stat-bar"><i style="width:90%;background:var(--mint)"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>62</span></div><div class="stat-bar"><i style="width:62%;background:var(--accent);background-image:linear-gradient(180deg,var(--accent),var(--accent))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>68</span></div><div class="stat-bar"><i style="width:68%;background:var(--peach);background-image:linear-gradient(180deg,var(--peach),var(--peach))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>88</span></div><div class="stat-bar"><i style="width:88%;background:var(--lav);background-image:linear-gradient(180deg,var(--lav),var(--lav))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>90</span></div><div class="stat-bar"><i style="width:90%;background:var(--mint);background-image:linear-gradient(180deg,var(--mint),var(--mint))"></i></div></div>
       <h4>장점</h4>
       <ul class="mini-list">
         <li><b>알수록 드러나는 반전 매력</b> — 쿨한 겉모습 뒤에 숨은 깊은 감성이 상대를 계속 궁금하게 만들어요</li>
@@ -320,7 +352,7 @@
       </details>
       <details>
         <summary>내 혈액형 성격 테스트는 어디서 하나요?</summary>
-        <p><a href="https://whatami.kr/blood-type.html">whatami.kr 혈액형 성격 테스트</a>에서 12가지 상황에 답하면 내 혈액형 유형을 바로 확인할 수 있어요. 회원가입 없이 무료예요.</p>
+        <p><a href="blood-type.html">whatami.kr 혈액형 성격 테스트</a>에서 12가지 상황에 답하면 내 혈액형 유형을 바로 확인할 수 있어요. 회원가입 없이 무료예요.</p>
       </details>
       <details>
         <summary>궁합이 안 좋은 혈액형과는 연애가 안 되나요?</summary>
@@ -336,7 +368,7 @@
   <!-- MORE TESTS -->
   <div class="more-tests">
     <h3>다른 테스트도 해보기</h3>
-    <a class="more-card" href="https://whatami.kr/about.html">
+    <a class="more-card" href="about.html">
       <span class="emoji" aria-hidden="true">🔮</span>
       <span>
         <h4>테스트 모음 보기</h4>
@@ -345,7 +377,7 @@
       <span class="go" aria-hidden="true">›</span>
     </a>
     <div class="more-group">10대들이 가장 많이 하는 테스트</div>
-    <a class="more-card" href="https://whatami.kr/crush.html">
+    <a class="more-card" href="crush.html">
       <span class="emoji" aria-hidden="true">🥰</span>
       <span>
         <h4>짝사랑 테스트</h4>
@@ -353,7 +385,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/university.html">
+    <a class="more-card" href="university.html">
       <span class="emoji" aria-hidden="true">🎓</span>
       <span>
         <h4>내가 갈 수 있는 대학 테스트</h4>
@@ -361,7 +393,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/dream.html">
+    <a class="more-card" href="dream.html">
       <span class="emoji" aria-hidden="true">✨</span>
       <span>
         <h4>꿈을 이룰 수 있을까 테스트</h4>
@@ -369,7 +401,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/salary.html">
+    <a class="more-card" href="salary.html">
       <span class="emoji" aria-hidden="true">💰</span>
       <span>
         <h4>성인되면 얼마 벌까 테스트</h4>
@@ -377,7 +409,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/blood-type.html">
+    <a class="more-card" href="blood-type.html">
       <span class="emoji" aria-hidden="true">🩸</span>
       <span>
         <h4>혈액형 성격 테스트</h4>
@@ -385,7 +417,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/tarot.html">
+    <a class="more-card" href="tarot.html">
       <span class="emoji" aria-hidden="true">🃏</span>
       <span>
         <h4>타로 오늘의 운세</h4>
@@ -394,7 +426,7 @@
       <span class="go" aria-hidden="true">›</span>
     </a>
     <div class="more-group">20대들이 가장 많이 하는 테스트</div>
-    <a class="more-card" href="https://whatami.kr/">
+    <a class="more-card" href="index.html">
       <span class="emoji" aria-hidden="true">🩷</span>
       <span>
         <h4>MBTI 연애 테스트</h4>
@@ -402,7 +434,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/dating.html">
+    <a class="more-card" href="dating.html">
       <span class="emoji" aria-hidden="true">💌</span>
       <span>
         <h4>이 남자, 연애할 생각 있을까 테스트</h4>
@@ -410,7 +442,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/reunion.html">
+    <a class="more-card" href="reunion.html">
       <span class="emoji" aria-hidden="true">💞</span>
       <span>
         <h4>재회 가능성 테스트</h4>
@@ -419,7 +451,7 @@
       <span class="go" aria-hidden="true">›</span>
     </a>
     <div class="more-group">30대들이 가장 많이 하는 테스트</div>
-    <a class="more-card" href="https://whatami.kr/gaslighting.html">
+    <a class="more-card" href="gaslighting.html">
       <span class="emoji" aria-hidden="true">🪞</span>
       <span>
         <h4>가스라이팅 구별 테스트</h4>
@@ -427,7 +459,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/marriage.html">
+    <a class="more-card" href="marriage.html">
       <span class="emoji" aria-hidden="true">💍</span>
       <span>
         <h4>이 남자, 결혼 생각 있을까 테스트</h4>
@@ -435,7 +467,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/saju.html">
+    <a class="more-card" href="saju.html">
       <span class="emoji" aria-hidden="true">📜</span>
       <span>
         <h4>사주 한 줄 풀이</h4>
@@ -449,14 +481,17 @@
 
 <footer class="site">
   <div class="links">
-    <a href="https://whatami.kr/">테스트 홈</a>
-    <a href="https://whatami.kr/about.html">사이트 소개</a>
-    <a href="https://whatami.kr/privacy.html">개인정보처리방침</a>
-      <a href="https://whatami.kr/terms.html">이용약관</a>
-      <a href="https://whatami.kr/contact.html">문의하기</a>
+    <a href="index.html">테스트 홈</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="contact.html">문의하기</a>
+      <a href="terms.html">환불 정책</a>
   </div>
   <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
   <p>© 2026 whatami.kr</p>
+  <p>호스팅서비스 제공자 : Google LLC (Google Cloud)</p>
+  <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: chung.avy@goodpro.co.kr</p>
 </footer>
 </body>
 </html>

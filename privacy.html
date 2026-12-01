@@ -13,7 +13,8 @@
       gtag('config', 'G-JYW2H5B3SR');
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light" />
     <meta name="description" content="whatami.kr 개인정보처리방침 — 테스트 이용 시 개인정보를 수집하지 않으며, 답변과 결과는 이용자 기기 안에서만 처리됩니다." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="whatami.kr" />
@@ -25,32 +26,25 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <title>개인정보처리방침 | whatami.kr</title>
     <style>
-      :root{
-        --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
-        --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
-        --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
+      :root{color-scheme:light only;
+        --bg:#FFFFFF; --bg2:#F9FAFB; --card:#FFFFFF; --card2:#FFF0EE;
+        --ink:#1F2937; --muted:#6B7280; --line:#F3DDD9;
+        --accent:#FF6B8B; --accent-dark:#E85D75; --accent-soft:#FFE3E8;
         --shadow:0 12px 32px rgba(232,67,95,.12);
         --radius:20px;
       }
-      @media (prefers-color-scheme: dark){
-        :root{
-          --bg:#1E191C; --bg2:#251F23; --card:#2B2429; --card2:#33292F;
-          --ink:#FFF3F1; --muted:#C9B8BC; --line:#45373D;
-          --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#4A2E38;
-          --shadow:0 12px 32px rgba(0,0,0,.35);
-        }
-      }
-      *{box-sizing:border-box}
+  html,body{background-color:#FFFFFF;color:#1F2937}
+            *{box-sizing:border-box}
       html{scroll-behavior:smooth}
       @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
-      body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+      body{word-break:keep-all;overflow-wrap:break-word;margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);background-image:url(images/bg-gingham.svg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
       a{color:var(--accent-dark)}
       .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
 
       .hero{padding:14px 6px 4px;text-align:center}
       .hero .shield{font-size:34px;line-height:1}
       .hero h1{font-size:30px;line-height:1.2;letter-spacing:-.03em;margin:12px 0 10px;font-weight:900}
-      .hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
+      .hero h1 em{font-style:normal;color:var(--accent)}
       .hero p{color:var(--muted);font-size:15px;margin:0 auto;max-width:440px}
       .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0 4px}
       .meta-row span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
@@ -92,7 +86,43 @@
       footer{margin-top:26px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.7}
       footer .site{font-weight:800;color:var(--ink)}
     </style>
-  </head>
+  <style id="light-lock">
+/* ===== light-lock (2026-12): 삼성 인터넷 강제 다크모드 대응 + 모바일 잘림 방지 ===== */
+:root,html{color-scheme:light only}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;background-color:#FFFFFF}
+html{overflow-x:hidden}
+body{overflow-x:clip;color:#1F2937}
+/* 밝은 면(카드·박스·버튼·입력창·바)은 같은 색 background-image 를 함께 준다.
+   삼성 인터넷 강제 다크모드는 background-image 가 있는 요소를 이미지로 보고 어둡게 뒤집지 않는다. */
+body:has(> .wa-nav){padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding-left:18px;padding-right:18px}
+img,svg,canvas,video{max-width:100%}
+input,textarea,select,button{max-width:100%}
+input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
+.step-label,.field-hint,.context-line,.context-line b,.tone-why,.polish-note,.draft-box{overflow-wrap:anywhere}
+.chip-btn{min-width:0;max-width:100%}
+#situation-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#situation-chips .chip-btn{width:100%;min-width:0;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;font-size:13.5px;padding:10px 9px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+/* 하단 고정 내비(.wa-nav, bottom:14px)와 겹치지 않게 */
+.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:95}
+.modal-back{z-index:120}
+/* 상단 히어로: 핑크 체크 위에서도 글자가 묻히지 않게 */
+.hero{background-color:rgba(255,255,255,.74);background-image:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.74));border-radius:24px;padding:16px 12px 12px}
+.hero h1{color:#1F2937}
+.hero p,.hero .mwhattae p{color:#374151}
+
+/* 밝은 단색 배경 → 같은 색 그라데이션 */
+.meta-row span{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.summary{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.summary .dot{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+.toc{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.toc a::before{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+article.policy{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.btn-primary{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.btn-ghost{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+</style>
+</head>
   <body>
     <main class="wrap">
       <header class="hero">
@@ -182,14 +212,16 @@
       </article>
 
       <div class="nav-btns">
-        <a class="btn-primary" href="https://whatami.kr/">테스트 하러 가기</a>
-        <a class="btn-ghost" href="https://whatami.kr/about.html">사이트 소개 보기</a>
+        <a class="btn-primary" href="index.html">테스트 하러 가기</a>
+        <a class="btn-ghost" href="about.html">사이트 소개 보기</a>
       </div>
 
       <footer>
         <span class="site">whatami.kr</span><br />
-        <a href="https://whatami.kr/">테스트 홈</a> · <a href="https://whatami.kr/about.html">사이트 소개</a> · <a href="https://whatami.kr/terms.html">이용약관</a> · <a href="https://whatami.kr/contact.html">문의하기</a><br />
-        개인정보처리방침 · 시행일 2026년 11월 27일
+        <a href="index.html">테스트 홈</a> · <a href="about.html">사이트 소개</a> · <a href="terms.html">이용약관</a> · <a href="contact.html">문의하기</a> · <a href="terms.html">환불 정책</a><br />
+        개인정보처리방침 · 시행일 2026년 11월 27일<br />
+        호스팅서비스 제공자 : Google LLC (Google Cloud)<br />
+        상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: chung.avy@goodpro.co.kr
       </footer>
     </main>
   </body>

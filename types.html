@@ -13,7 +13,8 @@
   gtag('config', 'G-JYW2H5B3SR');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="light only" />
+<meta name="supported-color-schemes" content="light" />
 <link rel="icon" href="data:," />
 <title>MBTI 연애 유형 16가지 — whatami.kr</title>
 <meta name="description" content="MBTI 연애 유형 16가지를 한눈에 정리했어요. ENFP 불꽃 직진러부터 ISTJ 믿음직한 한결러까지 — 각 유형의 연애 스타일, 장점, 조심할 점, 찰떡 궁합을 무료로 확인하세요." />
@@ -25,25 +26,18 @@
 <meta property="og:description" content="MBTI 연애 유형 16가지를 한눈에 정리했어요. ENFP 불꽃 직진러부터 ISTJ 믿음직한 한결러까지 — 각 유형의 연애 스타일, 장점, 조심할 점, 찰떡 궁합을 무료로 확인하세요." />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  :root{
-    --bg:#FFF6F3; --bg2:#FFFDFB; --card:#FFFFFF; --card2:#FFF0EE;
-    --ink:#2B2326; --muted:#7A6E72; --line:#F3DDD9;
-    --accent:#FF5C7A; --accent-dark:#E8435F; --accent-soft:#FFE3E8;
+  :root{color-scheme:light only;
+    --bg:#FFFFFF; --bg2:#F9FAFB; --card:#FFFFFF; --card2:#FFF0EE;
+    --ink:#1F2937; --muted:#6B7280; --line:#F3DDD9;
+    --accent:#FF6B8B; --accent-dark:#E85D75; --accent-soft:#FFE3E8;
     --peach:#FFB199; --lav:#C9B8FF; --mint:#8ED8C3; --yellow:#FFD166;
     --shadow:0 12px 32px rgba(232,67,95,.12);
     --radius:20px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#1E191C; --bg2:#2B2329; --card:#3A2E35; --card2:#443239;
-      --ink:#FFF3F1; --muted:#C9B8BC; --line:#6B5560;
-      --accent:#FF7A92; --accent-dark:#FF5C7A; --accent-soft:#5E3A49;
-      --shadow:0 12px 32px rgba(0,0,0,.35);
-    }
-  }
-  *{box-sizing:border-box}
+  html,body{background-color:#FFFFFF;color:#1F2937}
+    *{box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+  body{word-break:keep-all;overflow-wrap:break-word;margin:0;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,sans-serif;background:var(--bg);background-image:url(images/bg-gingham.svg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
   button{font-family:inherit;cursor:pointer;min-height:48px}
   .wrap{max-width:560px;margin:0 auto;padding:20px 18px 48px}
   /* views */
@@ -56,7 +50,7 @@
   .hero{text-align:center;padding:18px 6px 8px}
   .hearts{font-size:28px;letter-spacing:6px;margin-bottom:10px}
   .hero h1{font-size:36px;line-height:1.15;letter-spacing:-.03em;margin:0 0 12px;font-weight:900}
-  .hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(transparent 62%, var(--accent-soft) 62%)}
+  .hero h1 em{font-style:normal;color:var(--accent)}
   .hero p{color:var(--muted);font-size:16px;margin:0 auto;max-width:420px}
   .meta-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 22px}
   .meta-row span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
@@ -99,8 +93,7 @@
   /* RESULT */
   .result-card{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--shadow)}
   .result-head{background:linear-gradient(135deg,#FFD9DE,#FFEEDB);padding:26px 22px 20px;text-align:center;color:#2B2326}
-  @media (prefers-color-scheme: dark){.result-head{background:linear-gradient(135deg,#5A3340,#4A3A2E);color:#FFF3F1}}
-  .result-head .label{font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.7}
+    .result-head .label{font-size:12px;font-weight:900;letter-spacing:.1em;opacity:.7}
   .mbti-big{font-size:52px;font-weight:900;letter-spacing:.02em;line-height:1;margin:8px 0 4px}
   .nickname{font-size:22px;font-weight:900}
   .one-line{font-size:14.5px;opacity:.85;margin-top:6px}
@@ -112,15 +105,14 @@
   .stat-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
   .stat-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
   .stat-bar i{display:block;height:100%;border-radius:999px}
-  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
   .match-box{border-radius:16px;padding:14px;border:1px solid var(--line)}
   .match-box.good{background:#EAFBF4}
   .match-box.bad{background:#FFF1F1}
-  @media (prefers-color-scheme: dark){.match-box.good{background:#1F3D33}.match-box.bad{background:#422A2A}}
-  .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
+    .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
   .match-box strong{display:block;font-size:18px;margin:2px 0}
   .match-box p{font-size:12.5px;margin:0;color:var(--muted);line-height:1.5}
-  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .share-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
   .share-row button{border-radius:14px;font-weight:800;font-size:15px;padding:13px}
   .btn-share{background:var(--ink);color:var(--bg);border:none}
   .btn-copy{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
@@ -139,8 +131,7 @@
   .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
   .unlock-options{display:grid;gap:10px}
   .btn-ad{background:#111827;color:#fff;border:none;border-radius:14px;font-weight:800;font-size:15px;padding:14px;display:flex;justify-content:center;gap:8px;align-items:center}
-  @media (prefers-color-scheme: dark){.btn-ad{background:#F3F4F6;color:#111827}}
-  .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
+    .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
   .free-tag{font-size:11px;background:var(--yellow);color:#5C4300;padding:2px 7px;border-radius:999px;font-weight:900}
 
   /* MODALS */
@@ -200,11 +191,73 @@
   .type-row{display:flex;gap:10px;padding:11px 0;border-bottom:1px dashed var(--line);font-size:14px;line-height:1.65}
   .type-row:last-child{border-bottom:none;padding-bottom:0}
   .type-row .k{flex:0 0 74px;font-weight:900;color:var(--accent-dark);font-size:13px;padding-top:2px}
-  @media (prefers-color-scheme: dark){.type-row .k{color:var(--accent)}}
-  .type-row p{margin:0;color:var(--muted)}
+    .type-row p{margin:0;color:var(--muted)}
   .type-row p b{color:var(--ink)}
   .type-row p.tip{background:var(--accent-soft);border-radius:12px;padding:10px 12px;color:var(--ink);font-weight:700}
 
+</style>
+<style id="light-lock">
+/* ===== light-lock (2026-12): 삼성 인터넷 강제 다크모드 대응 + 모바일 잘림 방지 ===== */
+:root,html{color-scheme:light only}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;background-color:#FFFFFF}
+html{overflow-x:hidden}
+body{overflow-x:clip;color:#1F2937}
+/* 밝은 면(카드·박스·버튼·입력창·바)은 같은 색 background-image 를 함께 준다.
+   삼성 인터넷 강제 다크모드는 background-image 가 있는 요소를 이미지로 보고 어둡게 뒤집지 않는다. */
+body:has(> .wa-nav){padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding-left:18px;padding-right:18px}
+img,svg,canvas,video{max-width:100%}
+input,textarea,select,button{max-width:100%}
+input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
+.step-label,.field-hint,.context-line,.context-line b,.tone-why,.polish-note,.draft-box{overflow-wrap:anywhere}
+.chip-btn{min-width:0;max-width:100%}
+#situation-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#situation-chips .chip-btn{width:100%;min-width:0;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.35;font-size:13.5px;padding:10px 9px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+/* 하단 고정 내비(.wa-nav, bottom:14px)와 겹치지 않게 */
+.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:95}
+.modal-back{z-index:120}
+/* 상단 히어로: 핑크 체크 위에서도 글자가 묻히지 않게 */
+.hero{background-color:rgba(255,255,255,.74);background-image:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.74));border-radius:24px;padding:16px 12px 12px}
+.hero h1{color:#1F2937}
+.hero p,.hero .mwhattae p{color:#374151}
+
+/* 밝은 단색 배경 → 같은 색 그라데이션 */
+.meta-row span{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.btn-primary{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.btn-ghost{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.how{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.chips span{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.bar{background-color:#f3ddd9;background-image:linear-gradient(180deg,#f3ddd9,#f3ddd9)}
+.bar i{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.q-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.choice{background-color:#f9fafb;background-image:linear-gradient(180deg,#f9fafb,#f9fafb)}
+.choice:active,.choice:hover{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+.choice .badge{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.result-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.tags span{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.stat-bar{background-color:#f3ddd9;background-image:linear-gradient(180deg,#f3ddd9,#f3ddd9)}
+.match-box.good{background-color:#eafbf4;background-image:linear-gradient(180deg,#eafbf4,#eafbf4)}
+.match-box.bad{background-color:#fff1f1;background-image:linear-gradient(180deg,#fff1f1,#fff1f1)}
+.btn-copy{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.report{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.price-badge{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.lock-overlay{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.btn-pay{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.free-tag{background-color:#ffd166;background-image:linear-gradient(180deg,#ffd166,#ffd166)}
+.sheet{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.ad-progress{background-color:rgba(255,255,255,0.22);background-image:linear-gradient(180deg,rgba(255,255,255,0.22),rgba(255,255,255,0.22))}
+.ad-progress i{background-color:#ffd166;background-image:linear-gradient(180deg,#ffd166,#ffd166)}
+.faq details{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+footer.site .links a{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.more-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.more-card .emoji{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+.more-card.soon .tag-soon{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.more-card.current .tag-now{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+.type-nav .chips a{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.type-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.type-card .type-emoji{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+.type-row p.tip{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
 </style>
 </head>
 <body>
@@ -214,7 +267,7 @@
     <h1>MBTI 연애 유형<br><em>16가지</em> 한눈에 보기</h1>
     <p>이 페이지는 16가지 연애 유형을 정리한 콘텐츠 페이지예요.<br>테스트는 MBTI 연애 테스트에서 바로 할 수 있어요.</p>
     <div class="meta-row"><span>16가지 유형</span><span>궁합까지 정리</span><span>무료 정보 페이지</span></div>
-    <a class="btn-primary" href="https://whatami.kr/">MBTI 연애 테스트 하러 가기 →</a>
+    <a class="btn-primary" href="index.html">MBTI 연애 테스트 하러 가기 →</a>
   </div>
 
   <div class="types-preview type-nav">
@@ -548,7 +601,7 @@
 
   <div class="more-tests">
     <h3>다른 테스트도 해보기</h3>
-    <a class="more-card" href="https://whatami.kr/about.html">
+    <a class="more-card" href="about.html">
       <span class="emoji" aria-hidden="true">🔮</span>
       <span>
         <h4>테스트 모음 보기</h4>
@@ -557,7 +610,7 @@
       <span class="go" aria-hidden="true">›</span>
     </a>
     <div class="more-group">10대들이 가장 많이 하는 테스트</div>
-    <a class="more-card" href="https://whatami.kr/crush.html">
+    <a class="more-card" href="crush.html">
       <span class="emoji" aria-hidden="true">🥰</span>
       <span>
         <h4>짝사랑 테스트</h4>
@@ -565,7 +618,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/university.html">
+    <a class="more-card" href="university.html">
       <span class="emoji" aria-hidden="true">🎓</span>
       <span>
         <h4>내가 갈 수 있는 대학 테스트</h4>
@@ -573,7 +626,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/dream.html">
+    <a class="more-card" href="dream.html">
       <span class="emoji" aria-hidden="true">✨</span>
       <span>
         <h4>꿈을 이룰 수 있을까 테스트</h4>
@@ -581,7 +634,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/salary.html">
+    <a class="more-card" href="salary.html">
       <span class="emoji" aria-hidden="true">💰</span>
       <span>
         <h4>성인되면 얼마 벌까 테스트</h4>
@@ -589,7 +642,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/blood-type.html">
+    <a class="more-card" href="blood-type.html">
       <span class="emoji" aria-hidden="true">🩸</span>
       <span>
         <h4>혈액형 성격 테스트</h4>
@@ -597,7 +650,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/tarot.html">
+    <a class="more-card" href="tarot.html">
       <span class="emoji" aria-hidden="true">🃏</span>
       <span>
         <h4>타로 오늘의 운세</h4>
@@ -606,7 +659,7 @@
       <span class="go" aria-hidden="true">›</span>
     </a>
     <div class="more-group">20대들이 가장 많이 하는 테스트</div>
-    <a class="more-card" href="https://whatami.kr/">
+    <a class="more-card" href="index.html">
       <span class="emoji" aria-hidden="true">🩷</span>
       <span>
         <h4>MBTI 연애 테스트</h4>
@@ -614,7 +667,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/dating.html">
+    <a class="more-card" href="dating.html">
       <span class="emoji" aria-hidden="true">💌</span>
       <span>
         <h4>이 남자, 연애할 생각 있을까 테스트</h4>
@@ -622,7 +675,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/reunion.html">
+    <a class="more-card" href="reunion.html">
       <span class="emoji" aria-hidden="true">💞</span>
       <span>
         <h4>재회 가능성 테스트</h4>
@@ -631,7 +684,7 @@
       <span class="go" aria-hidden="true">›</span>
     </a>
     <div class="more-group">30대들이 가장 많이 하는 테스트</div>
-    <a class="more-card" href="https://whatami.kr/gaslighting.html">
+    <a class="more-card" href="gaslighting.html">
       <span class="emoji" aria-hidden="true">🪞</span>
       <span>
         <h4>가스라이팅 구별 테스트</h4>
@@ -639,7 +692,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/marriage.html">
+    <a class="more-card" href="marriage.html">
       <span class="emoji" aria-hidden="true">💍</span>
       <span>
         <h4>이 남자, 결혼 생각 있을까 테스트</h4>
@@ -647,7 +700,7 @@
       </span>
       <span class="go" aria-hidden="true">›</span>
     </a>
-    <a class="more-card" href="https://whatami.kr/saju.html">
+    <a class="more-card" href="saju.html">
       <span class="emoji" aria-hidden="true">📜</span>
       <span>
         <h4>사주 한 줄 풀이</h4>
@@ -660,14 +713,17 @@
 
 <footer class="site" style="max-width:560px;margin:0 auto;padding:20px 18px 48px">
   <div class="links">
-    <a href="https://whatami.kr/">테스트 홈</a>
-    <a href="https://whatami.kr/about.html">사이트 소개</a>
-    <a href="https://whatami.kr/privacy.html">개인정보처리방침</a>
-      <a href="https://whatami.kr/terms.html">이용약관</a>
-      <a href="https://whatami.kr/contact.html">문의하기</a>
+    <a href="index.html">테스트 홈</a>
+    <a href="about.html">사이트 소개</a>
+    <a href="privacy.html">개인정보처리방침</a>
+      <a href="terms.html">이용약관</a>
+      <a href="contact.html">문의하기</a>
+      <a href="terms.html">환불 정책</a>
   </div>
   <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
   <p>© 2026 whatami.kr</p>
+  <p>호스팅서비스 제공자 : Google LLC (Google Cloud)</p>
+  <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: chung.avy@goodpro.co.kr</p>
 </footer>
 </body>
 </html>
