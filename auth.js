@@ -157,8 +157,26 @@
       '.wa-nav a.on{background:var(--accent-soft,#FFE3E8);color:var(--accent-dark,#E8435F)}',
       '.wa-dark-note{display:flex;align-items:center;gap:8px;background:#FFF3CD;border:1px solid #E8A100;color:#7A5A00;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;line-height:1.5;margin:0 0 12px}',
       '.wa-dark-note button{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:0;background:#F3DDD9;font-size:13px;line-height:1}',
-      '.wa-error{font-size:13px;color:#B3261E;background:#FFF1F1;border:1px solid #F3DDD9;border-radius:12px;padding:9px 12px;margin:0 0 12px}',
-      '.wa-note{font-size:12px;color:var(--muted,#7A6E72);margin:6px 2px 0}'
+      '.wa-note{font-size:12px;color:var(--muted,#7A6E72);margin:6px 2px 0}',
+      /* 삼성 인터넷 강제 다크모드: 밝은 면은 같은 색 background-image 를 함께 줘서 뒤집히지 않게 한다 */
+      '.wa-bar{background-color:#FFFFFF;background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
+      '.wa-login-pill{background-color:#FFD84D;background-image:linear-gradient(180deg,#FFD84D,#FFD84D)}',
+      '.wa-btn{background-color:var(--card,#fff);background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
+      '.wa-btn.naver{background-color:#03C75A;background-image:linear-gradient(180deg,#03C75A,#03C75A)}',
+      '.wa-btn.kakao{background-color:#FEE500;background-image:linear-gradient(180deg,#FEE500,#FEE500)}',
+      '.wa-btn.google{background-color:#fff;background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
+      '.wa-chip{background-color:var(--accent-soft,#FFE3E8);background-image:linear-gradient(180deg,#FFE3E8,#FFE3E8)}',
+      '.wa-chip-frag{background-color:#F0EBFF;background-image:linear-gradient(180deg,#F0EBFF,#F0EBFF)}',
+      '.wa-burger{background-color:var(--card,#fff);background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
+      '.wa-menu{background-color:var(--card,#fff);background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
+      '.wa-menu a:active,.wa-menu button:active{background-color:var(--accent-soft,#FFE3E8);background-image:linear-gradient(180deg,#FFE3E8,#FFE3E8)}',
+      '.wa-modal{background-color:#fff;background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
+      '.wa-modal .wa-close{background-color:#F3DDD9;background-image:linear-gradient(180deg,#F3DDD9,#F3DDD9)}',
+      '.wa-nav{background-color:#FFFFFF;background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
+      '.wa-nav a.on{background-color:var(--accent-soft,#FFE3E8);background-image:linear-gradient(180deg,#FFE3E8,#FFE3E8)}',
+      '.wa-dark-note{background-color:#FFF3CD;background-image:linear-gradient(180deg,#FFF3CD,#FFF3CD)}',
+      '.wa-dark-note button{background-color:#F3DDD9;background-image:linear-gradient(180deg,#F3DDD9,#F3DDD9)}',
+      '.wa-error{background-color:#FFF1F1;background-image:linear-gradient(180deg,#FFF1F1,#FFF1F1)}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'whatami-auth-css';
@@ -522,7 +540,7 @@
       nav.appendChild(a);
     });
     document.body.appendChild(nav);
-    document.body.style.paddingBottom = '96px';
+    document.body.style.paddingBottom = 'calc(136px + env(safe-area-inset-bottom, 0px))';
   }
 
   /* ---------- 초기화 ---------- */

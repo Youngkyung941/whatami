@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<script>(function(){try{var s=document.createElement('style');s.textContent='html.fd .wrap>*:not(.modal-back):not(img):not(svg):not(canvas):not(video){filter:invert(1) hue-rotate(180deg)}html.fd .wrap>*:not(.modal-back) img,html.fd .wrap>*:not(.modal-back) canvas,html.fd .wrap>*:not(.modal-back) svg,html.fd .wrap>*:not(.modal-back) video{filter:invert(1) hue-rotate(180deg)}html.fd .wa-nav{filter:invert(1) hue-rotate(180deg)}@media print{html.fd .wrap>*{filter:none}html.fd .wa-nav{filter:none}}';document.head.appendChild(s);if(!/SamsungBrowser/i.test(navigator.userAgent))return;var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=1;var x=c.getContext('2d');x.drawImage(im,0,0);if(x.getImageData(0,0,1,1).data[0]<250)document.documentElement.classList.add('fd');}catch(e){}};im.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="#fff"/></svg>');}catch(e){}})();</script>
 <meta charset="utf-8" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277321459300881" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
@@ -70,7 +69,7 @@
   .stat-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
   .stat-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
   .stat-bar i{display:block;height:100%;border-radius:999px}
-  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
   .match-box{border-radius:16px;padding:14px;border:1px solid var(--line)}
   .match-box.good{background:#EAFBF4}
   .match-box.bad{background:#FFF1F1}
@@ -121,6 +120,49 @@
   .more-card .go{margin-left:auto;color:var(--accent);font-weight:900;font-size:18px}
   .more-group{font-size:14px;font-weight:900;color:var(--accent);margin:18px 0 2px}
 </style>
+<style id="light-lock">
+/* ===== light-lock (2026-12): 삼성 인터넷 강제 다크모드 대응 + 모바일 잘림 방지 ===== */
+:root,html{color-scheme:light only}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;background-color:#FFFFFF}
+html{overflow-x:hidden}
+body{overflow-x:clip;color:#1F2937}
+/* 밝은 면(카드·박스·버튼·입력창·바)은 같은 색 background-image 를 함께 준다.
+   삼성 인터넷 강제 다크모드는 background-image 가 있는 요소를 이미지로 보고 어둡게 뒤집지 않는다. */
+body:has(> .wa-nav){padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding-left:18px;padding-right:18px}
+img,svg,canvas,video{max-width:100%}
+input,textarea,select,button{max-width:100%}
+input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
+.step-label,.field-hint,.context-line,.context-line b,.tone-why,.polish-note,.draft-box{overflow-wrap:anywhere}
+.chip-btn{min-width:0;max-width:100%}
+#situation-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#situation-chips .chip-btn{width:100%;min-width:0;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.35;font-size:13.5px;padding:10px 9px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+/* 하단 고정 내비(.wa-nav, bottom:14px)와 겹치지 않게 */
+.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:95}
+.modal-back{z-index:120}
+/* 상단 히어로: 핑크 체크 위에서도 글자가 묻히지 않게 */
+.hero{background-color:rgba(255,255,255,.74);background-image:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.74));border-radius:24px;padding:16px 12px 12px}
+.hero h1{color:#1F2937}
+.hero p,.hero .mwhattae p{color:#374151}
+
+/* 밝은 단색 배경 → 같은 색 그라데이션 */
+.meta-row span{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.btn-primary{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.faq details{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.tags span{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.stat-bar{background-color:#f3ddd9;background-image:linear-gradient(180deg,#f3ddd9,#f3ddd9)}
+.match-box.good{background-color:#eafbf4;background-image:linear-gradient(180deg,#eafbf4,#eafbf4)}
+.match-box.bad{background-color:#fff1f1;background-image:linear-gradient(180deg,#fff1f1,#fff1f1)}
+.type-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.tip-box{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.compat th{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.compat td.good{background-color:#eafbf4;background-image:linear-gradient(180deg,#eafbf4,#eafbf4)}
+.compat td.careful{background-color:#fff1f1;background-image:linear-gradient(180deg,#fff1f1,#fff1f1)}
+footer.site .links a{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.more-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.more-card .emoji{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -148,10 +190,10 @@
       <p>계획적이고 꼼꼼한 타입이에요. 약속을 소중히 여기고 맡은 일은 끝까지 책임지는 스타일이죠. 처음엔 낯을 가리지만 한 번 친해지면 누구보다 깊고 오래 가는 인연을 만들어요. 다만 완벽을 추구하다 스스로를 몰아붙일 때가 있어요.</p>
       <h4>연애 스타일</h4>
       <p>연애에서도 신중하고 책임감 있는 스타일이에요. 상대의 마음을 세심하게 챙기지만, 서운한 걸 쌓아두다 한 번에 터뜨릴 수 있어요. O형처럼 밝고 여유 있는 상대와 만나면 당신의 빈틈이 자연스럽게 채워져요. 계획에 작은 여유를 남겨두면 상대가 그 안에서 빛나고, 당신도 한결 편해져요.</p>
-      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>55</span></div><div class="stat-bar"><i style="width:55%;background:var(--accent)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>72</span></div><div class="stat-bar"><i style="width:72%;background:var(--peach)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>84</span></div><div class="stat-bar"><i style="width:84%;background:var(--lav)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>66</span></div><div class="stat-bar"><i style="width:66%;background:var(--mint)"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>55</span></div><div class="stat-bar"><i style="width:55%;background:var(--accent);background-image:linear-gradient(180deg,var(--accent),var(--accent))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>72</span></div><div class="stat-bar"><i style="width:72%;background:var(--peach);background-image:linear-gradient(180deg,var(--peach),var(--peach))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>84</span></div><div class="stat-bar"><i style="width:84%;background:var(--lav);background-image:linear-gradient(180deg,var(--lav),var(--lav))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>66</span></div><div class="stat-bar"><i style="width:66%;background:var(--mint);background-image:linear-gradient(180deg,var(--mint),var(--mint))"></i></div></div>
       <h4>장점</h4>
       <ul class="mini-list">
         <li><b>꼼꼼하고 책임감 강함</b> — 맡은 일은 끝까지 해내는 신뢰감</li>
@@ -184,10 +226,10 @@
       <p>호기심 많고 자유로운 영혼이에요. 끌리는 건 바로 도전하고, 사람들과도 거리낌 없이 어울려요. 자기만의 리듬이 확실해서 남 눈치를 잘 안 봐요. 다만 즉흥적인 면이 가끔 약속이나 계획을 흔들 때도 있어요.</p>
       <h4>연애 스타일</h4>
       <p>연애에서도 자유롭고 솔직한 스타일이에요. 재밌는 건 일단 해보고, 질리면 다음 자극을 찾는 편이라 관계가 루틴해지면 흥미가 떨어질 수 있어요. AB형처럼 서로의 세계를 존중해주는 상대와 만나면 최고의 케미가 돼요. 작은 약속일수록 메모하는 습관이 신뢰를 지켜줘요.</p>
-      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>88</span></div><div class="stat-bar"><i style="width:88%;background:var(--accent)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>90</span></div><div class="stat-bar"><i style="width:90%;background:var(--peach)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>70</span></div><div class="stat-bar"><i style="width:70%;background:var(--lav)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>92</span></div><div class="stat-bar"><i style="width:92%;background:var(--mint)"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>88</span></div><div class="stat-bar"><i style="width:88%;background:var(--accent);background-image:linear-gradient(180deg,var(--accent),var(--accent))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>90</span></div><div class="stat-bar"><i style="width:90%;background:var(--peach);background-image:linear-gradient(180deg,var(--peach),var(--peach))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>70</span></div><div class="stat-bar"><i style="width:70%;background:var(--lav);background-image:linear-gradient(180deg,var(--lav),var(--lav))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>92</span></div><div class="stat-bar"><i style="width:92%;background:var(--mint);background-image:linear-gradient(180deg,var(--mint),var(--mint))"></i></div></div>
       <h4>장점</h4>
       <ul class="mini-list">
         <li><b>솔직하고 꾸밈없는 에너지</b> — '저 사람은 진짜 자기답게 산다'는 인상을 줘요</li>
@@ -220,10 +262,10 @@
       <p>낙천적이고 사교적인 타입이에요. 어디서든 사람들과 금방 친해지고, 분위기를 밝게 만드는 힘이 있어요. 결단력도 있어서 리더 역할을 자주 맡아요. 다만 남 챙기느라 정작 본인 마음은 뒤로 미루는 경우가 많아요.</p>
       <h4>연애 스타일</h4>
       <p>연애에서도 밝고 듬직한 리더예요. 주변 사람을 챙기고 분위기를 띄우는 데 에너지를 쓰다가, 혼자가 되면 갑자기 방전되기도 해요. A형처럼 세심하게 지켜주는 상대와 만나면 오래 가는 관계가 돼요. '나도 힘들다'고 말하는 용기가 필요할 때가 있어요.</p>
-      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>95</span></div><div class="stat-bar"><i style="width:95%;background:var(--accent)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>85</span></div><div class="stat-bar"><i style="width:85%;background:var(--peach)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>74</span></div><div class="stat-bar"><i style="width:74%;background:var(--lav)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>60</span></div><div class="stat-bar"><i style="width:60%;background:var(--mint)"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>95</span></div><div class="stat-bar"><i style="width:95%;background:var(--accent);background-image:linear-gradient(180deg,var(--accent),var(--accent))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>85</span></div><div class="stat-bar"><i style="width:85%;background:var(--peach);background-image:linear-gradient(180deg,var(--peach),var(--peach))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>74</span></div><div class="stat-bar"><i style="width:74%;background:var(--lav);background-image:linear-gradient(180deg,var(--lav),var(--lav))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>60</span></div><div class="stat-bar"><i style="width:60%;background:var(--mint);background-image:linear-gradient(180deg,var(--mint),var(--mint))"></i></div></div>
       <h4>장점</h4>
       <ul class="mini-list">
         <li><b>어디서든 사람을 모으는 밝은 에너지</b> — 당신 곁에서는 걱정이 절반으로 줄어요</li>
@@ -256,10 +298,10 @@
       <p>이성과 감성을 동시에 가진, 가장 독특한 타입이에요. 평소엔 쿨하고 이성적이지만, 친해지면 의외로 감성적이고 깊어요. 자기만의 세계가 뚜렷해서 남에게 쉽게 휘둘리지 않아요. 다만 속마음을 잘 안 보여줘서 '무슨 생각인지 모르겠다'는 말을 듣기도 해요.</p>
       <h4>연애 스타일</h4>
       <p>연애에서도 감정과 이성 사이에서 혼자 오래 고민하는 스타일이에요. 겉으로는 쿨해 보여도 속으로는 이미 수십 번 시뮬레이션을 돌렸죠. B형처럼 당신의 속도를 재촉하지 않는 상대와 만나면 서로의 세계를 침범하지 않고 오래 가는 관계가 돼요. '생각 중이야'라는 신호만 줘도 상대는 훨씬 안심해요.</p>
-      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>62</span></div><div class="stat-bar"><i style="width:62%;background:var(--accent)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>68</span></div><div class="stat-bar"><i style="width:68%;background:var(--peach)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>88</span></div><div class="stat-bar"><i style="width:88%;background:var(--lav)"></i></div></div>
-      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>90</span></div><div class="stat-bar"><i style="width:90%;background:var(--mint)"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>💗 사교성</span><span>62</span></div><div class="stat-bar"><i style="width:62%;background:var(--accent);background-image:linear-gradient(180deg,var(--accent),var(--accent))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🔥 추진력</span><span>68</span></div><div class="stat-bar"><i style="width:68%;background:var(--peach);background-image:linear-gradient(180deg,var(--peach),var(--peach))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🫧 감성 몰입도</span><span>88</span></div><div class="stat-bar"><i style="width:88%;background:var(--lav);background-image:linear-gradient(180deg,var(--lav),var(--lav))"></i></div></div>
+      <div class="stat"><div class="stat-top"><span>🧭 독립성</span><span>90</span></div><div class="stat-bar"><i style="width:90%;background:var(--mint);background-image:linear-gradient(180deg,var(--mint),var(--mint))"></i></div></div>
       <h4>장점</h4>
       <ul class="mini-list">
         <li><b>알수록 드러나는 반전 매력</b> — 쿨한 겉모습 뒤에 숨은 깊은 감성이 상대를 계속 궁금하게 만들어요</li>

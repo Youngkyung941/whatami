@@ -1,7 +1,6 @@
 <!doctype html>
 <html lang="ko">
 <head>
-<script>(function(){try{var s=document.createElement('style');s.textContent='html.fd .wrap>*:not(.modal-back):not(img):not(svg):not(canvas):not(video){filter:invert(1) hue-rotate(180deg)}html.fd .wrap>*:not(.modal-back) img,html.fd .wrap>*:not(.modal-back) canvas,html.fd .wrap>*:not(.modal-back) svg,html.fd .wrap>*:not(.modal-back) video{filter:invert(1) hue-rotate(180deg)}html.fd .wa-nav{filter:invert(1) hue-rotate(180deg)}@media print{html.fd .wrap>*{filter:none}html.fd .wa-nav{filter:none}}';document.head.appendChild(s);if(!/SamsungBrowser/i.test(navigator.userAgent))return;var im=new Image();im.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=1;var x=c.getContext('2d');x.drawImage(im,0,0);if(x.getImageData(0,0,1,1).data[0]<250)document.documentElement.classList.add('fd');}catch(e){}};im.src='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="#fff"/></svg>');}catch(e){}})();</script>
 <meta charset="utf-8" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6277321459300881" crossorigin="anonymous"></script>
 <!-- Google tag (gtag.js) -->
@@ -106,14 +105,14 @@
   .stat-top{display:flex;justify-content:space-between;font-size:13px;font-weight:800;margin-bottom:6px}
   .stat-bar{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
   .stat-bar i{display:block;height:100%;border-radius:999px}
-  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .match-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
   .match-box{border-radius:16px;padding:14px;border:1px solid var(--line)}
   .match-box.good{background:#EAFBF4}
   .match-box.bad{background:#FFF1F1}
     .match-box small{font-weight:900;font-size:11px;letter-spacing:.06em;opacity:.7}
   .match-box strong{display:block;font-size:18px;margin:2px 0}
   .match-box p{font-size:12.5px;margin:0;color:var(--muted);line-height:1.5}
-  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .share-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
   .share-row button{border-radius:14px;font-weight:800;font-size:15px;padding:13px}
   .btn-share{background:var(--ink);color:var(--bg);border:none}
   .btn-copy{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
@@ -203,7 +202,7 @@
   .share-preview-meta b{font-size:14px}
   .share-preview-meta span{font-size:12px;color:var(--muted);word-break:break-all}
   .btn-share-modal{width:100%;margin-top:10px;padding:13px;border-radius:14px;border:1.5px solid var(--accent);background:var(--card);color:var(--accent-dark);font-weight:800;font-size:15px;cursor:pointer}
-  .thumb-picker{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+  .thumb-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
   .thumb-picker.hidden{display:none}
   .thumb-opt{border:2px solid var(--line);border-radius:14px;background:var(--card);padding:8px;cursor:pointer;display:grid;gap:6px;font:inherit}
   .thumb-opt img{width:100%;height:64px;object-fit:cover;object-position:50% 25%;border-radius:8px}
@@ -228,6 +227,68 @@
     .print-foot{display:block !important;position:fixed;bottom:0;left:0;right:0;font-size:11px;color:#888;text-align:center}
     @page{size:A4;margin:13mm 13mm 15mm}
   }
+</style>
+<style id="light-lock">
+/* ===== light-lock (2026-12): 삼성 인터넷 강제 다크모드 대응 + 모바일 잘림 방지 ===== */
+:root,html{color-scheme:light only}
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;background-color:#FFFFFF}
+html{overflow-x:hidden}
+body{overflow-x:clip;color:#1F2937}
+/* 밝은 면(카드·박스·버튼·입력창·바)은 같은 색 background-image 를 함께 준다.
+   삼성 인터넷 강제 다크모드는 background-image 가 있는 요소를 이미지로 보고 어둡게 뒤집지 않는다. */
+body:has(> .wa-nav){padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
+.wrap{width:100%;max-width:560px;margin:0 auto;padding-left:18px;padding-right:18px}
+img,svg,canvas,video{max-width:100%}
+input,textarea,select,button{max-width:100%}
+input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
+.step-label,.field-hint,.context-line,.context-line b,.tone-why,.polish-note,.draft-box{overflow-wrap:anywhere}
+.chip-btn{min-width:0;max-width:100%}
+#situation-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#situation-chips .chip-btn{width:100%;min-width:0;max-width:100%;white-space:normal;word-break:normal;overflow-wrap:anywhere;line-height:1.35;font-size:13.5px;padding:10px 9px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+/* 하단 고정 내비(.wa-nav, bottom:14px)와 겹치지 않게 */
+.toast{bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:95}
+.modal-back{z-index:120}
+/* 상단 히어로: 핑크 체크 위에서도 글자가 묻히지 않게 */
+.hero{background-color:rgba(255,255,255,.74);background-image:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.74));border-radius:24px;padding:16px 12px 12px}
+.hero h1{color:#1F2937}
+.hero p,.hero .mwhattae p{color:#374151}
+
+/* 밝은 단색 배경 → 같은 색 그라데이션 */
+.meta-row span{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.btn-primary{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.btn-ghost{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.how{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.chips span{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.bar{background-color:#f3ddd9;background-image:linear-gradient(180deg,#f3ddd9,#f3ddd9)}
+.bar i{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.q-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.choice{background-color:#f9fafb;background-image:linear-gradient(180deg,#f9fafb,#f9fafb)}
+.choice:active,.choice:hover{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+.choice .badge{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.result-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.tags span{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.stat-bar{background-color:#f3ddd9;background-image:linear-gradient(180deg,#f3ddd9,#f3ddd9)}
+.match-box.good{background-color:#eafbf4;background-image:linear-gradient(180deg,#eafbf4,#eafbf4)}
+.match-box.bad{background-color:#fff1f1;background-image:linear-gradient(180deg,#fff1f1,#fff1f1)}
+.btn-copy{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.report{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.price-badge{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.lock-overlay{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.btn-pay{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.free-tag{background-color:#ffd166;background-image:linear-gradient(180deg,#ffd166,#ffd166)}
+.sheet{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.ad-progress{background-color:rgba(255,255,255,0.22);background-image:linear-gradient(180deg,rgba(255,255,255,0.22),rgba(255,255,255,0.22))}
+.ad-progress i{background-color:#ffd166;background-image:linear-gradient(180deg,#ffd166,#ffd166)}
+.faq details{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+footer.site .links a{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.more-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.more-card .emoji{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
+.more-card.soon .tag-soon{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.more-card.now .tag-now{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
+.share-preview{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
+.btn-share-modal{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.thumb-opt{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
 </style>
 </head>
 <body>
@@ -437,10 +498,10 @@
         <p class="desc" id="r-desc"></p>
         <div class="tags" id="r-tags"></div>
 
-        <div class="stat"><div class="stat-top"><span>💪 꿈 추진력</span><span id="s1-v"></span></div><div class="stat-bar"><i id="s1" style="background:var(--accent)"></i></div></div>
-        <div class="stat"><div class="stat-top"><span>🔥 꾸준함</span><span id="s2-v"></span></div><div class="stat-bar"><i id="s2" style="background:var(--peach)"></i></div></div>
-        <div class="stat"><div class="stat-top"><span>🗓️ 계획력</span><span id="s3-v"></span></div><div class="stat-bar"><i id="s3" style="background:var(--lav)"></i></div></div>
-        <div class="stat"><div class="stat-top"><span>💛 멘탈 회복력</span><span id="s4-v"></span></div><div class="stat-bar"><i id="s4" style="background:var(--mint)"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>💪 꿈 추진력</span><span id="s1-v"></span></div><div class="stat-bar"><i id="s1" style="background:var(--accent);background-image:linear-gradient(180deg,var(--accent),var(--accent))"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🔥 꾸준함</span><span id="s2-v"></span></div><div class="stat-bar"><i id="s2" style="background:var(--peach);background-image:linear-gradient(180deg,var(--peach),var(--peach))"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>🗓️ 계획력</span><span id="s3-v"></span></div><div class="stat-bar"><i id="s3" style="background:var(--lav);background-image:linear-gradient(180deg,var(--lav),var(--lav))"></i></div></div>
+        <div class="stat"><div class="stat-top"><span>💛 멘탈 회복력</span><span id="s4-v"></span></div><div class="stat-bar"><i id="s4" style="background:var(--mint);background-image:linear-gradient(180deg,var(--mint),var(--mint))"></i></div></div>
 
         <div class="match-grid">
           <div class="match-box good"><small>나의 강점 💪</small><strong id="r-best"></strong><p id="r-best-desc"></p></div>
@@ -505,7 +566,7 @@
         <p style="margin-top:12px;font-size:13px;font-weight:800;color:var(--accent-dark)">💎 ☁️ 1복구름 결제 시 나만을 위한 프리미엄 7개 섹션이 추가로 열려요</p>
         <p style="margin-top:12px;font-size:12px">광고는 짧은 영상 광고 시청 후 자동으로 열립니다.</p>
       </div>
-      <div class="lock-overlay hidden" id="unlocked-banner" style="background:#EAFBF4">
+      <div class="lock-overlay hidden" id="unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.</p>
       </div>
     </div>
