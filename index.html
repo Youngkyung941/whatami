@@ -191,18 +191,20 @@
   footer.site .links{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
   footer.site .links a{display:inline-block;padding:9px 15px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-size:13.5px;font-weight:800;text-decoration:none;color:var(--ink)}
   footer.site p{font-size:12.5px;color:var(--muted);margin:4px 0}
-  .more-tests{margin-top:26px;text-align:left}
-  .more-tests h3{font-size:17px;margin:0 0 10px}
-  .more-card{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px;text-decoration:none;box-shadow:var(--shadow)}
-  .more-card .emoji{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px}
-  .more-card h4{margin:0 0 2px;font-size:15px}
-  .more-card p{margin:0;color:var(--muted);font-size:13px}
-  .more-card .go{margin-left:auto;color:#FF6B8B;font-weight:900;font-size:18px}
+  .more-tests{margin-top:26px;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .more-tests h3{font-size:17px;margin:0;grid-column:1/-1}
+  .more-tests .test-tabs{grid-column:1/-1}
+  .more-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 10px;aspect-ratio:1/1;text-decoration:none;box-shadow:var(--shadow);min-width:0}
+  .more-card>span:nth-child(2){width:100%;min-width:0}
+  .more-card .emoji{flex:0 0 auto;width:48px;height:48px;border-radius:16px;background:var(--accent-soft);display:grid;place-items:center;font-size:26px}
+  .more-card h4{margin:0;font-size:16px;line-height:1.35;overflow-wrap:break-word}
+  .more-card p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.45;overflow-wrap:break-word}
+  .more-card .go{display:none}
   .more-card.soon{border-style:dashed}
-  .more-card.soon .tag-soon{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--card2);border:1px solid var(--line);padding:5px 9px;border-radius:999px;color:var(--muted)}
-  .more-group{font-size:14px;font-weight:900;color:var(--accent);margin:18px 0 2px}
+  .more-card.soon .tag-soon{position:absolute;top:10px;right:10px;margin-left:0;flex:0 0 auto;font-size:11px;font-weight:800;background:var(--card2);border:1px solid var(--line);padding:4px 8px;border-radius:999px;color:var(--muted)}
+  .more-group{font-size:14px;font-weight:900;color:var(--accent);margin:8px 0 0;grid-column:1/-1}
   .more-card.current{border-color:var(--accent)}
-  .more-card.current .tag-now{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-dark);padding:5px 9px;border-radius:999px}
+  .more-card.current .tag-now{position:absolute;top:10px;right:10px;margin-left:0;flex:0 0 auto;font-size:11px;font-weight:800;background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent-dark);padding:4px 8px;border-radius:999px}
   .test-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
   .test-tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:800;min-height:44px}
   .test-tabs button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
