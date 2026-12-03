@@ -326,6 +326,40 @@
     .print-foot{display:block !important;position:fixed;bottom:0;left:0;right:0;font-size:11px;color:#888;text-align:center}
     @page{size:A4;margin:13mm 13mm 15mm}
   }
+
+  /* [item02] 홈 첫 화면 재배치 (2026-12-03) — 블록 순서와 스타일만 변경, JS 로직·id·이벤트 untouched */
+  #view-home.view.active{display:flex;flex-direction:column}
+  #view-home.view.active>*{order:8}
+  #view-home.view.active>.ph-hero{order:1}
+  #view-home.view.active>.qk-box{order:2}
+  #view-home.view.active>.qk-result{order:3}
+  #view-home.view.active>.ph-ticket{order:4;margin:0 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #view-home.view.active>.ph-ticket .orb-left{display:none}
+  #view-home.view.active>.tk-bar{order:5}
+  #view-home.view.active>.ph-grid{order:6}
+  #view-home.view.active>#fc-machine{order:7;margin:0 auto}
+  #view-home.view.active>p{margin:16px 0}
+  #view-home.view.active .more-tests{margin-top:10px}
+  /* 로그인 상태: 포춘 캐처를 10초 처방 블록 바로 아래로 (auth.js의 wa-bar 클래스로 판별) */
+  body:has(#auth-area .wa-bar:not(.wa-logged-out)) #view-home.view.active>#fc-machine{order:4;margin-bottom:14px}
+  body:has(#auth-area .wa-bar:not(.wa-logged-out)) #view-home.view.active>.ph-ticket{order:5}
+  body:has(#auth-area .wa-bar:not(.wa-logged-out)) #view-home.view.active>.tk-bar{order:6}
+  body:has(#auth-area .wa-bar:not(.wa-logged-out)) #view-home.view.active>.ph-grid{order:7}
+  /* H2로 바뀐 MBTI 히어로 제목: 22px */
+  .hero h2{font-size:22px;line-height:1.3;letter-spacing:-.02em;margin:0 0 12px;font-weight:900}
+  .hero h2 em{font-style:normal;color:var(--accent)}
+  /* 공유 버튼 스타일 수정 (기본 회색 버튼 깨짐 해결) */
+  #btn-share-pharmacy{appearance:none;-webkit-appearance:none;background:var(--accent-soft);color:var(--accent-dark);font-weight:700;border:none;border-radius:999px;padding:12px 20px;width:auto;min-height:48px;font-size:15px}
+  /* 포춘 캐처 로그아웃 상태: 검은 박스 대신 자는 해몽이 + 높이 축소 */
+  .fc-haemongi-night{display:none}
+  .fc-screen.off{background:#FFF8E7}
+  .fc-screen.off .fc-haemongi{display:none}
+  .fc-screen.off .fc-haemongi-night{display:block;width:96px;height:auto;animation:bob 2.6s ease-in-out infinite}
+  .fc-screen.off .fc-off{display:none}
+  .fc-screen.off{min-height:110px}
+  .fc-btn-off{display:none}
+  .fc-screen.off ~ .fc-btn .fc-btn-off{display:inline}
+  .fc-screen.off ~ .fc-btn .fc-btn-on{display:none}
 </style>
 <style id="light-lock">
 /* ===== light-lock (2026-12): 삼성 인터넷 강제 다크모드 대응 + 모바일 잘림 방지 ===== */
@@ -428,21 +462,10 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
   <section id="view-home" class="view active">
     <!-- 심야 연애 상담소 -->
     <div class="ph-hero">
-      <p class="ph-brand">🦁 해몽이네 심야 연애 상담소 💊</p>
-      <h1>읽씹·밀당·권태기,<br>사주로 처방해 줄게</h1>
-      <p class="ph-sub">상대방 사주 속마음 X-RAY부터 답장 부르는 복붙 카톡까지 10초 컷!</p>
-      <div class="fc-machine" id="fc-machine">
-        <div class="fc-top"><span class="fc-dot"></span><span>해몽이 포춘 캐처</span><span class="fc-dot"></span></div>
-        <div class="fc-screen off" id="fc-screen">
-          <img class="fc-haemongi" src="images/char-haemongi-basic.png" alt="해몽이">
-          <div class="fc-off">💤<br>로그인하면<br>해몽이가 깨어나!</div>
-        </div>
-        <a class="fc-btn" href="today.html">🎰 오늘의 운세 뽑기</a>
-      </div>
-      <div class="ph-ticket">🎁 오늘 무료 1조각 지급 · 자정까지 <span class="loss-cd" id="loss-countdown">--:--:--</span> 남았어요 (안 쓰면 소멸!)<span class="orb-left" id="orb-left"></span></div>
+      <p class="ph-brand">🦁 해몽이네 심야 연애 상담소 🌙</p>
+      <h1>읽씹·밀당·권태기,<br>보낼 카톡까지 10초 처방</h1>
+      <p class="ph-sub">그 사람 이름이랑 상황만 골라줘. 로그인 없이 무료!</p>
     </div>
-    <!-- 실시간 알림 (실제 정보만 — 이용자 수는 가짜로 만들지 않아요) -->
-    <div class="tk-bar" aria-live="polite"><span class="tk-dot">●</span><span id="tk-text">💊 '읽씹·단답 처방전' — 카톡 답장 10초 만에 처방</span></div>
     <!-- 10초 퀵 처방: 이름 + 상황만으로 바로 체험 -->
     <div class="qk-box" id="qk-box">
       <h3>💊 10초 처방 — 그 사람 이름만 알려줘</h3>
@@ -475,6 +498,9 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
       </div>
       <p class="qk-note">* 해몽이의 풀이는 재미로 보는 엔터테인먼트예요 🍀</p>
     </div>
+    <div class="ph-ticket">🎁 오늘 무료 1조각 · 자정까지 <span class="loss-cd" id="loss-countdown">--:--:--</span> 남았어요<span class="orb-left" id="orb-left"></span></div>
+    <!-- 실시간 알림 (실제 정보만 — 이용자 수는 가짜로 만들지 않아요) -->
+    <div class="tk-bar" aria-live="polite"><span class="tk-dot">●</span><span id="tk-text">💊 '읽씹·단답 처방전' — 카톡 답장 10초 만에 처방</span></div>
     <div class="ph-grid">
       <a class="ph-card" href="reply.html" style="background:#FFF4E6;background-image:linear-gradient(180deg,#FFF4E6,#FFF4E6)">
         <span class="no">처방 No.01</span><span class="free">FREE</span>
@@ -519,6 +545,16 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
         <span class="badge">준비중</span>
       </button>
     </div>
+    <!-- [item02] 포춘 캐처: 로그아웃 시 처방 카드 목록 아래, 로그인 시 10초 처방 블록 바로 아래 (순서는 아래 CSS order로 제어) -->
+    <div class="fc-machine" id="fc-machine">
+      <div class="fc-top"><span class="fc-dot"></span><span>해몽이 포춘 캐처</span><span class="fc-dot"></span></div>
+      <div class="fc-screen off" id="fc-screen">
+        <img class="fc-haemongi" src="images/char-haemongi-basic.png" alt="해몽이">
+        <img class="fc-haemongi-night" src="images/char-haemongi-night-face.png" alt="자는 해몽이">
+        <div class="fc-off">💤<br>로그인하면<br>해몽이가 깨어나!</div>
+      </div>
+      <a class="fc-btn" href="today.html"><span class="fc-btn-on">🎰 오늘의 운세 뽑기</span><span class="fc-btn-off">로그인하고 오늘의 운세 뽑기</span></a>
+    </div>
     <a class="ph-banner" href="today.html">
       <img class="ph-banner-face" src="images/char-haemongi-vitamin-face.png" alt="행운 비타민 해몽이">
       <span><b>오늘의 행운 비타민</b><span>매일 공짜 운세, 오늘 나한테 찾아올 작은 행운</span></span>
@@ -536,7 +572,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     </div>
 
     <div class="hero">
-      <h1>내 연애 스타일, 해몽이가<br><em>딱 짚어줄게!</em></h1>
+      <h2>내 연애 스타일, 해몽이가<br><em>딱 짚어줄게!</em></h2>
       <p>썸 탈 때부터 연애 중일 때까지, 현실 상황 12개로 알아보는 내 진짜 연애 부캐</p>
       <div class="meta-row"><span>딱 1분 컷</span><span>16가지 연애 부캐</span><span>환상의 짝꿍 찾기</span></div>
       <button class="btn-primary" id="btn-start">테스트 시작하기 →</button>
