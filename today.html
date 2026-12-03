@@ -93,25 +93,28 @@
   .report-head{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:center}
   .report-head h3{margin:0;font-size:17px}
   .price-badge{background:var(--accent);color:#fff;font-size:12px;font-weight:900;padding:5px 9px;border-radius:999px}
-  .detail-sec{padding:16px 20px;border-top:1px dashed var(--line)}
-  .detail-sec h4{margin:0 0 8px;font-size:16px}
-  .detail-sec p{font-size:14.5px;line-height:1.8;margin:0;color:var(--ink)}
-  .detail-sec p + p{margin-top:10px}
-  .detail-intro{padding:18px 20px;border-top:1px dashed var(--line)}
-  .detail-intro h4{margin:0 0 8px;font-size:17px}
-  .detail-intro p{font-size:15px;line-height:1.8;margin:0}
-  .detail-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 20px;border-top:1px dashed var(--line)}
-  .detail-time{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
-  .detail-time h5{margin:0 0 5px;font-size:14px}
-  .detail-time p{margin:0;font-size:13.5px;line-height:1.7;color:var(--muted)}
+  .detail-sec{padding:30px 22px 32px;border-top:1px dashed var(--line)}
+  .detail-sec h4{margin:0 0 18px;font-size:23px;line-height:1.35;letter-spacing:-.01em}
+  .detail-sec p{font-size:16.5px;line-height:2.0;margin:0 0 16px;color:var(--ink)}
+  .detail-sec p:last-child{margin-bottom:0}
+  .detail-intro{padding:28px 22px 30px;border-top:1px dashed var(--line)}
+  .detail-intro h4{margin:0 0 18px;font-size:23px;line-height:1.35;letter-spacing:-.01em}
+  .detail-intro p{font-size:16.5px;line-height:2.0;margin:0 0 16px}
+  .detail-intro p:last-child{margin-bottom:0}
+  .detail-times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:24px 22px;border-top:1px dashed var(--line)}
+  .detail-time{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .detail-time h5{margin:0 0 8px;font-size:15px}
+  .detail-time p{margin:0 0 12px;font-size:14.5px;line-height:1.85;color:var(--muted)}
+  .detail-time p:last-child{margin-bottom:0}
   .detail-time p b{color:var(--ink)}
-  .detail-close{padding:18px 20px;border-top:1px dashed var(--line);background:var(--card2)}
-  .detail-close h4{margin:0 0 8px;font-size:16px}
-  .detail-close p{font-size:14.5px;line-height:1.8;margin:0}
+  .detail-close{padding:28px 22px 30px;border-top:1px dashed var(--line);background:var(--card2)}
+  .detail-close h4{margin:0 0 18px;font-size:23px;line-height:1.35;letter-spacing:-.01em}
+  .detail-close p{font-size:16.5px;line-height:2.0;margin:0 0 16px}
+  .detail-close p:last-child{margin-bottom:0}
   .lock-overlay{padding:18px 20px 20px;text-align:center;background:var(--card2);border-top:1px solid var(--line)}
   .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
   .unlock-options{display:grid;gap:10px}
-  .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
+  .btn-pay{background:#111827;background-image:linear-gradient(180deg,#111827,#111827);border:none;color:#fff;border-radius:14px;font-weight:800;font-size:16px;padding:16px}
   .free-tag{font-size:11px;background:var(--yellow);color:#5C4300;padding:2px 7px;border-radius:999px;font-weight:900}
 
   /* CHAT */
@@ -215,7 +218,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 .detail-time{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
 .detail-close{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
 .lock-overlay{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
-.btn-pay{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
+.btn-pay{background-color:#111827;background-image:linear-gradient(180deg,#111827,#111827)}
 .free-tag{background-color:#ffd166;background-image:linear-gradient(180deg,#ffd166,#ffd166)}
 .chat-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
 .chat-head{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
@@ -333,7 +336,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     <div class="chat-card">
       <div class="chat-head">
         <img src="images/mascot-haetae-heart.webp" alt="해몽이">
-        <div><b>해몽이</b><span>행운을 부르는 해태 · 온라인</span></div>
+        <div><b>해몽이</b><span>행운을 부르는 해몽이 · 온라인</span></div>
         <button class="chat-clear" id="btn-clear-chat">대화 지우기</button>
       </div>
       <div class="chat-log" id="chat-log" aria-live="polite"></div>
@@ -407,7 +410,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     <a href="contact.html">문의하기</a>
     <a href="terms.html">환불 정책</a>
   </div>
-  <p>whatami.kr — 재미로 알아보는 심리 테스트</p>
+  <p>whatami.kr — 해몽이네 심야 연애 상담소</p>
   <p>© 2026 whatami.kr</p>
   <p>호스팅서비스 제공자 : Google LLC (Google Cloud)</p>
   <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: chung.avy@goodpro.co.kr</p>
@@ -536,23 +539,37 @@ var DETAIL = {
   ]
 };
 
+function splitParas(text){
+  var sents = text.replace(/([.!?])\s+/g, '$1\n').split('\n');
+  var out = [];
+  for(var i=0;i<sents.length;i+=2){
+    out.push(sents.slice(i, i+2).join(' '));
+  }
+  return out;
+}
+function parasHTML(text){
+  var ps = splitParas(text);
+  var h = '';
+  for(var i=0;i<ps.length;i++){ h += '<p>' + ps[i] + '</p>'; }
+  return h;
+}
 function buildDetailHTML(f){
   var rnd = mulberry32(hashSeed('whatami-detail-' + f.key));
   var intro = pick(DETAIL.intros, rnd);
   var html = '';
-  html += '<div class="detail-intro"><h4>' + intro.h + '</h4><p>' + fillTpl(intro.b, f) + '</p></div>';
+  html += '<div class="detail-intro"><h4>' + intro.h + '</h4>' + parasHTML(fillTpl(intro.b, f)) + '</div>';
   DETAIL.themes.forEach(function(th){
     var v = pick(th.variants, rnd);
-    html += '<div class="detail-sec"><h4>' + v.h + '</h4><p>' + fillTpl(v.b, f) + '</p></div>';
+    html += '<div class="detail-sec"><h4>' + v.h + '</h4>' + parasHTML(fillTpl(v.b, f)) + '</div>';
   });
   html += '<div class="detail-times">';
   DETAIL.times.forEach(function(tm){
     var v = pick(tm.variants, rnd);
-    html += '<div class="detail-time"><h5>' + tm.t + '</h5><p>' + fillTpl(v.b, f) + '</p></div>';
+    html += '<div class="detail-time"><h5>' + tm.t + '</h5>' + parasHTML(fillTpl(v.b, f)) + '</div>';
   });
   html += '</div>';
   var close = pick(DETAIL.closings, rnd);
-  html += '<div class="detail-close"><h4>' + close.h + '</h4><p>' + fillTpl(close.b, f) + '</p></div>';
+  html += '<div class="detail-close"><h4>' + close.h + '</h4>' + parasHTML(fillTpl(close.b, f)) + '</div>';
   return html;
 }
 
@@ -582,11 +599,11 @@ function renderDetail(){
 
 /* ================= 해몽이와 대화하기 (무료, 내장 규칙 기반) ================= */
 var CHAT_KEY = 'whatami_chat_today_v1';
-var CHAT_GREETING = '안녕! 나는 행운을 부르는 해태, 해몽이야. 뭐가 궁금해? 뭐가 고민이야?';
+var CHAT_GREETING = '안녕! 나는 해몽이야. 뭐가 궁금해? 뭐가 고민이야?';
 var CHAT = {
   greeting: [
     '안녕! 오늘도 해몽이가 여기 있어요. 오늘 하루는 어땠어요? 좋은 일 있었어요?',
-    '반가워요! 나는 행운을 부르는 해태, 해몽이예요. 오늘 뭐가 궁금해요?',
+    '반가워요! 나는 해몽이예요. 오늘 뭐가 궁금해요?',
     '안녕! 잘 왔어요. 오늘의 운세는 이미 봤어요? 안 봤으면 위에서 먼저 보고 와도 좋아요.'
   ],
   love: [
@@ -623,7 +640,7 @@ var CHAT = {
   ],
   def: [
     '음, 그건 해몽이도 조금 더 생각해봐야겠어요. 그래도 오늘 당신의 행운 지수는 {{score}}점이에요. 오늘은 행운의 아이템 {{item}}을 가까이 두고, 작은 행운 하나를 찾아보는 건 어때요? 또 다른 고민이 있으면 편하게 이야기해요.',
-    '좋은 질문이에요. 해몽이는 생년월일·오행 기운과 상황 데이터를 조합해서 맞춤 연애 리포트를 만들어주는 해태예요. 그래서 어려운 답은 못 해줄 수도 있지만, 당신의 하루를 응원하는 건 누구보다 잘해요. 오늘은 어떤 하루를 보내고 싶어요? 연애, 돈, 건강 중에 골라서 이야기해봐요.',
+    '좋은 질문이에요. 해몽이는 생년월일·오행 기운과 상황 데이터를 조합해서 맞춤 연애 리포트를 만들어주는 해몽이예요. 그래서 어려운 답은 못 해줄 수도 있지만, 당신의 하루를 응원하는 건 누구보다 잘해요. 오늘은 어떤 하루를 보내고 싶어요? 연애, 돈, 건강 중에 골라서 이야기해봐요.',
     '그 얘기, 더 자세히 들려줄래요? 해몽이가 더 잘 들어줄 수 있게요. 아니면 위에서 오늘의 운세를 먼저 보고 오는 것도 좋아요. 오늘의 행운 지수와 행운의 아이템이 힌트가 될 수 있어요.',
     '오늘은 당신의 하루를 응원하는 날이에요. 무슨 얘기든 좋아요. 연애, 돈, 일, 친구, 건강. 편하게 이야기해요. 해몽이가 끝까지 들어줄게요.'
   ]
