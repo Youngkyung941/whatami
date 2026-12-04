@@ -1134,11 +1134,10 @@ function generateReplies(situation, relation, theirMsg, myFeeling){
      없으면(온통 반말 / 온통 존댓말) 신호 1개만으로도 바꿔요. */
   var polite = isPolite(relation);
   var detected = detectSpeechLevel(theirMsg, myFeeling);
-  /* 4차: 직장·가족은 존댓말로 고정해요. '내 마음' 칸은 혼잣말이라 자연스럽게
-     반말로 쓰는데, 그 신호로 상사·부모님께 보낼 답장이 반말로 뒤집히면 안 돼요.
-     상대방이 반말로 써도 상사·부모님께는 존댓말로 답하는 게 맞아요.
-     (상사·동료를 칩에서 구분할 수 없어서, 동료 반말 케이스까지 존댓말로 통일해요.) */
-  if(detected && relation !== 'work' && relation !== 'family'){
+  /* 말투 원칙(2026-12-04, 사용자 지시): 말투는 관계가 아니라 사용자 말투를 따라가요.
+     사용자가 반말로 입력하면 가족/직장 포함 반말로 답장하고, 존댓말로 입력하면 존댓말로 답장해요.
+     관계 기본값(isPolite)은 신호가 없을 때만 적용돼요. */
+  if(detected){
     var s1 = scoreSpeech(theirMsg), s2 = scoreSpeech(myFeeling);
     var banmalScore = s1.banmal * 2 + s2.banmal;
     var politeScore = s1.polite * 2 + s2.polite;
