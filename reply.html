@@ -308,7 +308,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     <p class="field-hint">상대방 생년월일을 알려주면 사주 기운까지 싹 훑어서 진짜 속마음을 더 깊게 읽어줄 수 있어! (몰라도 괜찮아!)</p>
     <div class="step-label">6. 내 생년월일 (선택)</div>
     <input class="field" id="my-birth" type="text" inputmode="numeric" maxlength="10" placeholder="예) 1996-07-22" />
-    <p class="field-hint">내 생년월일을 알려주면 나와 상대방 오행 케미까지 비교해서 맞춤 처방을 해줄게! (몰라도 괜찮아!)</p>
+    <p class="field-hint">내 생년월일을 알려주면 나와 상대방 오행 케미까지 비교해서 맞춤 답장을 써줄게! (몰라도 괜찮아!)</p>
     <div style="margin-top:18px"><button class="btn-primary" id="btn-generate">💌 해몽이한테 답장 부탁하기</button></div>
   </div>
 
@@ -339,7 +339,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
         <div class="paywall-cta">
           <img src="images/char-haemongi-shh.png" alt="해몽이 쉿" onerror="this.style.display='none'">
           <h4>가려진 진짜 속마음, 마저 다 알려줄까?</h4>
-          <p>쉿, 여기부턴 우리 둘만의 비밀 처방이야 🤫</p>
+          <p>쉿, 여기부턴 우리 둘만의 비밀 답장이야 🤫</p>
           <ul class="paywall-perks">
             <li>✅ 상대방 머릿속 속마음 풀이</li>
             <li>✅ 지금 보내면 통하는 말 2가지</li>
@@ -359,14 +359,14 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     <div id="receipt-row" class="hidden no-print">
       <div class="receipt" id="receipt-card">
         <div class="receipt-head">🧾 해몽이네 심야 연애 상담소</div>
-        <div class="receipt-line"><span>처방명</span><b>카톡 답장 처방약</b></div>
+        <div class="receipt-line"><span>답장명</span><b>카톡 답장 3종 세트</b></div>
         <div class="receipt-line"><span>주문번호</span><b id="receipt-no">-</b></div>
-        <div class="receipt-line"><span>처방일</span><b id="receipt-date">-</b></div>
+        <div class="receipt-line"><span>작성일</span><b id="receipt-date">-</b></div>
         <div class="receipt-line"><span>오행 케미</span><b id="receipt-element">-</b></div>
         <div class="receipt-barcode" aria-hidden="true"></div>
-        <div class="receipt-stamp">수석 약사 해몽이 🐾 조제 완료</div>
+        <div class="receipt-stamp">수석 답장가 해몽이 🐾 작성 완료</div>
       </div>
-      <button class="btn-ghost" id="btn-receipt" style="margin-top:10px;width:100%">📸 처방 영수증 저장/공유</button>
+      <button class="btn-ghost" id="btn-receipt" style="margin-top:10px;width:100%">📸 답장 영수증 저장/공유</button>
     </div>
   </div>
 
@@ -1267,7 +1267,7 @@ function renderTones(){
     html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span></div>';
     html += '<p class="tone-why">' + escapeHtml(t.why) + '</p>';
     html += '<div class="draft-box">' + escapeHtml(t.text) + '</div>';
-    if(t.rxWhy){ html += '<div class="rx-why">💊 처방 이유: ' + escapeHtml(t.rxWhy) + '</div>'; }
+    if(t.rxWhy){ html += '<div class="rx-why">💡 왜 이 답장이 통하는지: ' + escapeHtml(t.rxWhy) + '</div>'; }
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy="' + t.key + '">📋 복사하기</button><button class="btn-reroll-sm" data-reroll="' + t.key + '">↻ 다른 버전</button></div>';
     html += '</div>';
   });
@@ -1339,7 +1339,7 @@ function renderPolished(){
     mindHtml += '<b>' + ELEMENT_EMOJI[el] + ' ' + el + '의 기운</b>';
     mindHtml += '<div style="margin-top:8px"><b>💭 속마음 풀이</b></div>' + fmtPassage(mp.mind || m.mind, [el + ' 기운', el + '의 기운']);
     mindHtml += '<div style="margin-top:8px"><b>💡 이럴 때 통하는 말</b></div>' + fmtPassage(politeMind ? need.p : need.c, [el + ' 기운']);
-    mindHtml += '<div class="forbidden-box"><div class="forbidden-head"><img src="images/char-haemongi-sweat.png" alt="해몽이 진땀"><b>🚨 복용 금지! 절대 보내면 안 되는 지뢰 멘트</b></div><div class="forbidden-body">' + escapeHtml(politeMind ? avoid.p : avoid.c) + '</div></div>';
+    mindHtml += '<div class="forbidden-box"><div class="forbidden-head"><img src="images/char-haemongi-sweat.png" alt="해몽이 진땀"><b>🚨 절대 금지! 보내면 안 되는 지뢰 멘트</b></div><div class="forbidden-body">' + escapeHtml(politeMind ? avoid.p : avoid.c) + '</div></div>';
     mindHtml += '<div style="margin-top:8px"><b>⏰ 골든타임</b></div>' + fmtPassage(mp.golden || m.golden, [el + ' 기운']);
     mindHtml += fmtPassage(sitText, []);
   } else {
@@ -1393,7 +1393,7 @@ function refreshOrbButton(){
   var b = document.getElementById('btn-pay-unlock');
   if(!b) return;
   if(window.WhatamiOrb && window.WhatamiOrb.left() > 0){
-    b.textContent = '🎟️ 오늘 무료 처방권으로 열기';
+    b.textContent = '🎟️ 오늘 무료 다듬기권으로 열기';
   } else {
     b.textContent = '🔓 💠 1조각으로 가려진 내용 전부 열기';
   }
@@ -1411,7 +1411,7 @@ function doGenerate(){
   var ctx = '<b>' + RELATIONS[state.relation] + '</b> · <b>' + SITUATIONS[state.situation] + '</b>';
   var note = buildContextNote(theirMsg, myFeeling);
   if(note){ ctx += '<br>' + escapeHtml(note); }
-  if(state.speechDetected){ ctx += '<br>🗣️ 네 말투(' + (state.speech === 'banmal' ? '반말' : '존댓말') + ')에 맞춰 썼어요'; }
+  if(state.speechDetected){ if(state.relation === 'work'){ ctx += '<br>🗣️ 직장 상사라 존댓말로 썼어요'; } else { ctx += '<br>🗣️ 네 말투(' + (state.speech === 'banmal' ? '반말' : '존댓말') + ')에 맞춰 썼어요'; } }
   if(state.stance){ ctx += '<br>💡 네 마음(' + STANCE_LABEL[state.stance] + ')에 맞춰 썼어요'; }
   document.getElementById('result-context').innerHTML = ctx;
   renderChemi();
@@ -1593,7 +1593,7 @@ document.getElementById('btn-pay-unlock').addEventListener('click', function(){
   if(!waLoggedIn()) waSetPending(); openPayModal();
 });
 document.getElementById('btn-receipt').addEventListener('click', function(){
-  var lines = ['🧾 해몽이네 심야 연애 상담소', '처방명: 카톡 답장 처방약', '주문번호: ' + document.getElementById('receipt-no').textContent, '처방일: ' + document.getElementById('receipt-date').textContent, '오행 케미: ' + document.getElementById('receipt-element').textContent, '수석 약사 해몽이 🐾 조제 완료', '👉 https://whatami.kr/reply.html'];
+  var lines = ['🧾 해몽이네 심야 연애 상담소', '답장명: 카톡 답장 3종 세트', '주문번호: ' + document.getElementById('receipt-no').textContent, '작성일: ' + document.getElementById('receipt-date').textContent, '오행 케미: ' + document.getElementById('receipt-element').textContent, '수석 답장가 해몽이 🐾 작성 완료', '👉 https://whatami.kr/reply.html'];
   copyText(lines.join('\n'), true);
 });
 document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
