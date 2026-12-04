@@ -592,7 +592,7 @@ function detectStance(situation, theirMsg, myFeeling){
     return null;
   }
   if(situation === 'fight'){
-    if(has(['미친','너임','변한건','화나','열받','사과해','네잘못','니잘못','어이없','빡쳐','짜증','너때문','네탓'])) return 'angry';
+    if(has(['미친','너임','변한건','화나','열받','사과해','네잘못','니잘못','어이없','빡쳐','짜증','너때문','네탓','항상','맨날','매번','답답','안해','안하고'])) return 'angry';
     return null;
   }
   return null;
@@ -786,20 +786,25 @@ var CHECKS = {
 };
 
 /* ================= 상대방 마음 읽어주기 (사주 오행) — 유료 전용 =================
-   saju.html / profile.html과 같은 규칙: 생년월일 숫자의 합 % 5 → 오행(목/화/토/금/수).
+   saju.html 만세력 간지 엔진과 같은 규칙: 양력 생년월일 → JDN → 일주 천간 → 오행(목/화/토/금/수).
+   일간(日干)이 그 사람의 기운이에요. 생년월일 숫자 합 % 5 토이 엔진은 쓰지 않아요.
    오행별 "지금 그 사람이 어떻게 생각하고 있을까" + "이럴 때 통하는 말", 상황별 한 줄.
    사주는 재미로 보는 풀이예요. 단정하지 않고 "있을 거예요 / 확률이 높아요"로 써요. */
-var ELEMENT_ORDER = ["목","화","토","금","수"];
+var MS_STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+var MS_STEM_EL = ['목','목','화','화','토','토','금','금','수','수'];
 var ELEMENT_EMOJI = {목:'🌳', 화:'🔥', 토:'🌾', 금:'✨', 수:'💧'};
-function digitSum(str){
-  var s = 0;
-  for(var i=0;i<str.length;i++){ var n = parseInt(str.charAt(i), 10); if(!isNaN(n)) s += n; }
-  return s;
+function msJdn(y, m, d){
+  var a = Math.floor((14 - m) / 12);
+  var yy = y + 4800 - a;
+  var mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
 }
 function elementFromBirth(birth){
   var d = String(birth || '').replace(/[^0-9]/g, '');
   if(d.length !== 8) return '';
-  return ELEMENT_ORDER[digitSum(d) % 5];
+  var y = parseInt(d.slice(0, 4), 10), m = parseInt(d.slice(4, 6), 10), dd = parseInt(d.slice(6, 8), 10);
+  if(!y || m < 1 || m > 12 || dd < 1 || dd > 31) return '';
+  return MS_STEM_EL[((msJdn(y, m, dd) + 9) % 10 + 10) % 10];
 }
 /* 오행 프로필: 비교 카드 + 케미 요약 + 멘트 맞춤 */
 var EL_PROFILE = {
@@ -818,11 +823,18 @@ function chemiKind(a, b){
   if(EL_GEN[a] === b || EL_GEN[b] === a) return 'gen';
   return 'clash';
 }
-function chemiSummary(a, b){
+function chemiSummary(a, b, situation, relation){
   var k = chemiKind(a, b);
+  /* 가족·직장·싸움 맥락에서는 연애 언어(끌림·설렘)를 쓰지 않아요.
+     "서로 속도가 다르다"는 현실적인 말로 바꿔요. */
+  var plain = (relation === 'family' || relation === 'work' || situation === 'fight');
   if(k === 'same') return ['같은 기운이라 말이 통하는 속도가 빨라요.', '다만 닮은 만큼 부딪히는 지점도 같아서, 한 발짝씩만 양보하면 오래 가요.'];
-  if(k === 'gen') return ['네 기운이 상대 기운을 살려주는 상생 케미예요.', '네가 먼저 건네는 한마디가 상대에게는 큰 힘이 돼요.'];
-  return ['서로 다른 기운이라 부딪히기도 하지만, 그래서 더 끌리는 케미예요.', '상대의 속도를 존중해주면 긴장이 설렘으로 바뀌어요.'];
+  if(k === 'gen') return plain
+    ? ['네 기운이 상대 기운을 살려주는 상생 케미예요.', '네가 먼저 건네는 한마디가 상대 마음을 풀어줘요.']
+    : ['네 기운이 상대 기운을 살려주는 상생 케미예요.', '네가 먼저 건네는 한마디가 상대에게는 큰 힘이 돼요.'];
+  return plain
+    ? ['서로 속도와 방식이 달라서 부딪히기도 해요.', '상대의 방식을 인정해주면 긴장이 풀리고 말이 다시 통해요.']
+    : ['서로 다른 기운이라 부딪히기도 하지만, 그래서 더 끌리는 케미예요.', '상대의 속도를 존중해주면 긴장이 설렘으로 바뀌어요.'];
 }
 /* 멘트 오행 맞춤: 각 톤에 붙는 한 문장(보내는 말이라 반말/존댓말 두 가지) */
 var EL_TAILOR = {
@@ -841,6 +853,22 @@ var EL_TAILOR = {
   수:{warm:{c:'말은 아끼는데, 마음은 진심이야. 오늘 네가 궁금했어', p:'말은 아끼지만 마음은 진심이에요. 오늘 궁금했어요'},
       calm:{c:'조용히 기다릴게, 편할 때 연락줘', p:'조용히 기다릴게요. 편하실 때 연락주세요'},
       witty:{c:'겉으론 쿨한 척, 속으론 네 답장 기다리는 중 😄', p:'겉으론 쿨한 척이지만 속으론 답장을 기다리고 있어요 😄'}}
+};
+/* 싸움·가족 맥락 오행 맞춤: 연애용 문장 대신, 상대 기운에 맞는 현실적인 한마디.
+   EL_TAILOR는 썸·연인용이라 가족 싸움에는 "보고 싶어" 같은 문장이 안 맞아요. */
+var EL_TAILOR_FIGHT = {
+  목:{c:'서운한 건 나도 마찬가지야. 오늘은 우리 먼저 풀자.', p:'서운한 마음은 저도 같아요. 오늘은 먼저 풀고 넘어가요.'},
+  화:{c:'화난 건 알겠어. 일단 오늘 일부터 정리하자.', p:'화나신 건 알겠어요. 일단 오늘 일부터 정리해요.'},
+  토:{c:'천천히 해도 돼. 근데 오늘 안에만 해줘.', p:'천천히 하셔도 돼요. 오늘 안에만 해주시면 돼요.'},
+  금:{c:'말보다 행동으로 보여줘. 오늘 안에만 해줘.', p:'말보다 행동으로 보여주세요. 오늘 안에만 해주시면 돼요.'},
+  수:{c:'재촉은 안 할게. 대신 오늘 안에만 해줘.', p:'재촉하지 않을게요. 대신 오늘 안에만 해주세요.'}
+};
+var RX_WHY_FIGHT = {
+  목:'목 기운은 서운함을 오래 간직해요. 먼저 인정해주고 오늘 안에 정리하자고 하면 마음이 풀려요.',
+  화:'화 기운은 돌려 말하면 답답해해요. 짧고 분명한 말이 가장 빨리 통해요.',
+  토:'토 기운은 신중해서 여유를 줘야 해요. "오늘 안에만"이라는 기한이 신뢰가 돼요.',
+  금:'금 기운은 말보다 행동을 봐요. 오늘 안에 행동으로 보여주면 믿음이 생겨요.',
+  수:'수 기운은 재촉하면 더 닫혀요. 여유를 주되 기한은 분명히 하면 스르륵 열려요.'
 };
 /* 처방 이유: 왜 이 사주에 먹히는지 1줄 (해몽이 설명 말투) */
 var RX_WHY = {
@@ -931,7 +959,7 @@ function scoreSpeech(text){
   if(!text) return {polite:0, banmal:0};
   var t = String(text);
   var politeRe = /(요|습니다|세요|입니다|드려요|드릴게요|드릴께요|주세요|주셔서|죄송합니다|죄송해요|감사합니다|감사해요|해요|이에요|예요|거예요|네요|죠|군요|나요|합니다)([.!?~…\s]|$)/g;
-  var banmalRe = /(너|니가|네가|야|잖아|거든|했어|하지마|하지 마|줘|봐|냐|그래|뭐|꺼져|었어|았어|겠어)([.!?~…\s]|$)|(^|[^위대])해([.!?~…\s]|$)/g;
+  var banmalRe = /(너|니가|네가|야|잖아|거든|했어|하지마|하지 마|줘|봐|냐|그래|뭐|꺼져|었어|았어|겠어|할게|할께|할래|할까)([.!?~…\s]|$)|(한다)(?!요)|(^|[^위대])해([.!?~…\s]|$)/g;
   var p = 0, b = 0, m;
   while((m = politeRe.exec(t)) !== null){ p++; }
   while((m = banmalRe.exec(t)) !== null){ b++; }
@@ -960,15 +988,16 @@ function truncate(s, n){ return s.length > n ? s.slice(0, n) + '…' : s; }
 function generateReplies(situation, relation, theirMsg, myFeeling){
   /* 관계 칩은 기본값일 뿐이에요. 사용자가 직접 쓴 말투가 기본값과 다르면 그 말투로 써줘요.
      다만 혼잣말식 반말 한마디("엄마한테 미안해")에 존댓말 관계가 뒤집히지 않게,
-     반대 말투 신호가 2개 이상일 때만 기본값을 바꿔요. */
+     반대 말투 신호가 2개 이상일 때만 기본값을 바꿔요. 단, 반대쪽 신호가 하나도
+     없으면(온통 반말 / 온통 존댓말) 신호 1개만으로도 바꿔요. */
   var polite = isPolite(relation);
   var detected = detectSpeechLevel(theirMsg, myFeeling);
   if(detected){
     var s1 = scoreSpeech(theirMsg), s2 = scoreSpeech(myFeeling);
     var banmalScore = s1.banmal * 2 + s2.banmal;
     var politeScore = s1.polite * 2 + s2.polite;
-    if(detected === 'banmal' && polite && banmalScore >= 2) polite = false;
-    if(detected === 'jondaet' && !polite && politeScore >= 2) polite = true;
+    if(detected === 'banmal' && polite && (banmalScore >= 2 || (banmalScore >= 1 && politeScore === 0))) polite = false;
+    if(detected === 'jondaet' && !polite && (politeScore >= 2 || (politeScore >= 1 && banmalScore === 0))) polite = true;
   }
   state.speech = polite ? 'jondaet' : 'banmal';
   state.speechDetected = !!detected;
@@ -991,9 +1020,15 @@ function generateReplies(situation, relation, theirMsg, myFeeling){
     var idx = state.variantIdx[key] % arr.length;
     var text = arr[idx];
     var rxWhy = RX_WHY_FALLBACK[key];
+    var fightCtx = (situation === 'fight' || relation === 'family' || relation === 'work');
     if(theirEl && EL_TAILOR[theirEl] && EL_TAILOR[theirEl][key]){
-      text = text + ' ' + (polite ? EL_TAILOR[theirEl][key].p : EL_TAILOR[theirEl][key].c);
-      rxWhy = RX_WHY[theirEl][key];
+      if(fightCtx && EL_TAILOR_FIGHT[theirEl]){
+        text = text + ' ' + (polite ? EL_TAILOR_FIGHT[theirEl].p : EL_TAILOR_FIGHT[theirEl].c);
+        rxWhy = RX_WHY_FIGHT[theirEl];
+      } else {
+        text = text + ' ' + (polite ? EL_TAILOR[theirEl][key].p : EL_TAILOR[theirEl][key].c);
+        rxWhy = RX_WHY[theirEl][key];
+      }
     } else if(myFeeling){
       rxWhy = '네 마음 "' + truncate(myFeeling, 20) + '"을 그대로 담았어요. ' + RX_WHY_FALLBACK[key];
     }
@@ -1026,7 +1061,7 @@ function renderChemi(){
     }
     return '<div class="chemi-side"><b>—</b><span>' + label + ' · 생년월일 미입력<br>입력하면 오행 케미를 더 정확히 봐줄게요</span></div>';
   }
-  var sum = chemiSummary(myEl, theirEl);
+  var sum = chemiSummary(myEl, theirEl, state.situation, state.relation);
   var html = '<div class="chemi-card"><h4>⚖️ 우리 둘 오행 케미</h4><div class="chemi-vs">' + side('나', myEl) + '<span class="vs">VS</span>' + side('상대', theirEl) + '</div>';
   html += '<div class="chemi-sum">' + sum.map(function(s){ return '<p>' + escapeHtml(s) + '</p>'; }).join('') + '</div></div>';
   card.innerHTML = html;
