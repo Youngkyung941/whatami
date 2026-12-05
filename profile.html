@@ -386,7 +386,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
         <div class="unlock-options">
           <button class="btn-pay" id="btn-pay-unlock">💠 1조각으로 다듬기 열기</button>
         </div>
-        <p style="margin-top:12px;font-size:12px">풀버전 3종 + 보내기 전 체크 + PDF 저장까지. 모든 메뉴 1조각(330원), 숨은 가격 없어요.</p>
+        <p style="margin-top:12px;font-size:12px">풀버전 3종 + 보내기 전 체크 + PDF 저장까지. 가격은 이 1조각(330원)이 전부, 숨은 가격 없어요.</p>
       </div>
       <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">💎 기깔나게 다듬기가 열렸어요! 아래 내용을 확인해보세요.</p>
@@ -860,12 +860,16 @@ function renderPolished(){
   });
   var a = state.answers;
   var notes = [];
-  notes.push('오행 <b>"' + state.element + ' · ' + escapeHtml(ELEMENTS[state.element].nick) + '"</b>의 기운을 소개글에 녹였어요.');
-  if(state.mbti){ notes.push('MBTI <b>"' + state.mbti + '"</b>의 특징을 소개글에 녹였어요.'); }
-  notes.push('성격 <b>"' + escapeHtml(optionLabel('personality', a.personality)) + '"</b>, 주말 <b>"' + escapeHtml(optionLabel('weekend', a.weekend)) + '"</b>을 소개글에 반영했어요.');
-  notes.push('취미 <b>"' + escapeHtml(optionLabel('hobby', a.hobby)) + '"</b>와 연애 스타일 <b>"' + escapeHtml(optionLabel('love', a.love)) + '"</b>을 소개글에 녹였어요.');
-  notes.push('만나고 싶은 사람 <b>"' + escapeHtml(optionLabel('ideal', a.ideal)) + '"</b>을 마무리 문장에 담았어요.');
-  notes.push('직업·라이프스타일 <b>"' + escapeHtml(optionLabel('job', a.job)) + '"</b>은 소개글의 배경으로 참고했어요.');
+  if(aiFull && aiFull.polished && aiFull.polished.length){
+    notes.push('사주 오행' + (state.mbti ? '·MBTI' : '') + '와 당신이 고른 답을 읽고 해몽이(생성형 AI)가 새로 쓴 소개글이에요. 사실과 다른 부분은 꼭 고쳐 주세요.');
+  } else {
+    notes.push('오행 <b>"' + state.element + ' · ' + escapeHtml(ELEMENTS[state.element].nick) + '"</b>의 기운을 소개글에 녹였어요.');
+    if(state.mbti){ notes.push('MBTI <b>"' + state.mbti + '"</b>의 특징을 소개글에 녹였어요.'); }
+    notes.push('성격 <b>"' + escapeHtml(optionLabel('personality', a.personality)) + '"</b>, 주말 <b>"' + escapeHtml(optionLabel('weekend', a.weekend)) + '"</b>을 소개글에 반영했어요.');
+    notes.push('취미 <b>"' + escapeHtml(optionLabel('hobby', a.hobby)) + '"</b>와 연애 스타일 <b>"' + escapeHtml(optionLabel('love', a.love)) + '"</b>을 소개글에 녹였어요.');
+    notes.push('만나고 싶은 사람 <b>"' + escapeHtml(optionLabel('ideal', a.ideal)) + '"</b>을 마무리 문장에 담았어요.');
+    notes.push('직업·라이프스타일 <b>"' + escapeHtml(optionLabel('job', a.job)) + '"</b>은 소개글의 배경으로 참고했어요.');
+  }
   if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
   notes.push('쓰기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
   html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';

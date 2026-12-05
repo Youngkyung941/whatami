@@ -296,7 +296,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
         <div class="unlock-options">
           <button class="btn-pay" id="btn-pay-unlock">1복구름(990원)으로 다듬기 열기</button>
         </div>
-        <p style="margin-top:12px;font-size:12px">풀버전 3종 + 보내기 전 체크 + PDF 저장까지. 모든 메뉴 1복구름, 숨은 가격 없어요.</p>
+        <p style="margin-top:12px;font-size:12px">풀버전 3종 + 보내기 전 체크 + PDF 저장까지. 가격은 이 1복구름(990원)이 전부, 숨은 가격 없어요.</p>
       </div>
       <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">💎 기깔나게 다듬기가 열렸어요! 아래 내용을 확인해보세요.</p>
@@ -731,8 +731,12 @@ function renderPolished(){
     html += '</div>';
   });
   var notes = [];
-  if(state.name){ notes.push('받는 사람 <b>"' + escapeHtml(state.name) + '"</b>의 이름을 편지 첫머리에 넣었어요.'); }
-  if(state.memory){ notes.push('당신의 추억 <b>"' + escapeHtml(truncate(state.memory, 40)) + '"</b>을 편지 가운데 문단에 녹였어요.'); }
+  if(aiFull && aiFull.polished && aiFull.polished.length){
+    notes.push('받는 사람 이름과 당신이 적어준 이야기를 읽고 해몽이(생성형 AI)가 새로 쓴 편지예요. 사실과 다른 부분은 꼭 고쳐 주세요.');
+  } else {
+    if(state.name){ notes.push('받는 사람 <b>"' + escapeHtml(state.name) + '"</b>의 이름을 편지 첫머리에 넣었어요.'); }
+    if(state.memory){ notes.push('편지 가운데 문단에 당신의 추억 <b>"' + escapeHtml(truncate(state.memory, 40)) + '"</b>도 녹였어요.'); }
+  }
   if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
   notes.push('보내기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
   html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';

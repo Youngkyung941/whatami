@@ -299,7 +299,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
         <div class="unlock-options">
           <button class="btn-pay" id="btn-pay-unlock">1복구름(990원)으로 전체 완성본 열기</button>
         </div>
-        <p style="margin-top:12px;font-size:12px">3개 항목 × 2가지 분위기 + 합격 체크 + PDF 저장까지. 모든 메뉴 1복구름, 숨은 가격 없어요.</p>
+        <p style="margin-top:12px;font-size:12px">3개 항목 × 2가지 분위기 + 합격 체크 + PDF 저장까지. 가격은 이 1복구름(990원)이 전부, 숨은 가격 없어요.</p>
       </div>
       <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">💎 전체 완성본이 열렸어요! 아래 내용을 확인해보세요.</p>
@@ -680,8 +680,12 @@ function renderPaid(){
     html += '</ul></div>';
   });
   var notes = [];
-  if(state.company){ notes.push('지원하는 곳 <b>"' + escapeHtml(state.company) + '"</b>의 이름을 글 안에 자연스럽게 넣었어요.'); }
-  if(state.role){ notes.push('지원 직무 <b>"' + escapeHtml(state.role) + '"</b>에 맞춰 문장을 다듬었어요.'); }
+  if(aiFull && aiFull.sections && aiFull.sections.length){
+    notes.push('지원하는 곳과 직무, 당신이 쓴 초안을 읽고 해몽이(생성형 AI)가 다듬은 글이에요. 경험과 숫자가 사실과 맞는지 꼭 확인해 주세요.');
+  } else {
+    if(state.company){ notes.push('지원하는 곳 <b>"' + escapeHtml(state.company) + '"</b>의 이름을 글 안에 자연스럽게 넣었어요.'); }
+    if(state.role){ notes.push('지원 직무 <b>"' + escapeHtml(state.role) + '"</b>에 맞춰 문장을 다듬었어요.'); }
+  }
   notes.push('제출하기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투와 사실에 맞게 고쳐 쓰는 게 좋아요. 이 글의 주인공은 끝까지 당신이에요.');
   html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';
   box.innerHTML = html;
