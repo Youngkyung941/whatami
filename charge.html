@@ -11,14 +11,14 @@
   gtag('config', 'G-JYW2H5B3SR');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light only" />
-<meta name="supported-color-schemes" content="light" />
+<meta name="color-scheme" content="dark" />
+<meta name="supported-color-schemes" content="dark" />
 <link rel="icon" href="data:," />
 <title>복구름 충전 — whatami.kr</title>
 <meta name="description" content="복구름을 충전하고 심층 리포트를 열어보세요. 1복구름 990원, 1구름조각 330원. 많이 충전할수록 보너스가 커져요." />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  :root{color-scheme:light only;
+  :root{color-scheme:dark;
     --bg:#FFFFFF; --bg2:#F9FAFB; --card:#FFFFFF; --card2:#FFF0EE;
     --ink:#1F2937; --muted:#6B7280; --line:#F3DDD9;
     --accent:#FF6B8B; --accent-dark:#E85D75; --accent-soft:#FFE3E8;
@@ -88,14 +88,11 @@
   .hidden{display:none !important}
 </style>
 <style id="light-lock">
-/* ===== light-lock (2026-12): 삼성 인터넷 강제 다크모드 대응 + 모바일 잘림 방지 ===== */
-:root,html{color-scheme:light only}
+/* ===== layout-lock: 모바일 잘림 방지 (색은 night.css) ===== */
 *,*::before,*::after{box-sizing:border-box}
-html,body{max-width:100%;background-color:#FFFFFF}
+html,body{max-width:100%}
 html{overflow-x:hidden}
-body{overflow-x:clip;color:#1F2937}
-/* 밝은 면(카드·박스·버튼·입력창·바)은 같은 색 background-image 를 함께 준다.
-   삼성 인터넷 강제 다크모드는 background-image 가 있는 요소를 이미지로 보고 어둡게 뒤집지 않는다. */
+body{overflow-x:clip}
 body:has(> .wa-nav){padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
 .wrap{width:100%;max-width:560px;margin:0 auto;padding-left:18px;padding-right:18px}
 img,svg,canvas,video{max-width:100%}
@@ -108,25 +105,13 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 /* 하단 고정 내비(.wa-nav, bottom:14px)와 겹치지 않게 */
 .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:95}
 .modal-back{z-index:120}
-/* 상단 히어로: 핑크 체크 위에서도 글자가 묻히지 않게 */
-.hero{background-color:rgba(255,255,255,.74);background-image:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.74));border-radius:24px;padding:16px 12px 12px}
-.hero h1{color:#1F2937}
-.hero p,.hero .mwhattae p{color:#374151}
 
-/* 밝은 단색 배경 → 같은 색 그라데이션 */
-.mybal{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.ticket{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.ticket .menu-tag{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
-.exchange{background-color:#fff0f3;background-image:linear-gradient(180deg,#fff0f3,#fff0f3)}
-.pkg{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.pkg.selected .radio::after{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
-.best-tag{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
-.sticky-pay button{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
-.sheet{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.sheet-handle{background-color:#f3ddd9;background-image:linear-gradient(180deg,#f3ddd9,#f3ddd9)}
-.sheet .btn-primary{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
-footer.site .links a{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
 </style>
+<meta name="theme-color" content="#12141f" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Nanum+Pen+Script&display=swap" />
+<link rel="stylesheet" href="night.css" />
 <meta property="og:image" content="https://whatami.kr/images/og-default.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />

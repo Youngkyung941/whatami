@@ -13,8 +13,8 @@
   gtag('config', 'G-JYW2H5B3SR');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light only" />
-<meta name="supported-color-schemes" content="light" />
+<meta name="color-scheme" content="dark" />
+<meta name="supported-color-schemes" content="dark" />
 <link rel="icon" href="data:," />
 <title>일상 메시지 써주기 — 해몽이가 대신 써줄게</title>
 <meta name="description" content="매일 보내는 아침 인사, 잘 자, 밥 먹었어? 해몽이가 따뜻하게·담백하게·위트있게 써줘요. 1조각(330원), 회원가입 없음." />
@@ -31,7 +31,7 @@
 <meta property="og:description" content="매일 보내는 아침 인사, 잘 자, 밥 먹었어? 카테고리와 톤만 고르면 해몽이가 써줘요. 복사해서 바로 보내기!" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
-  :root{color-scheme:light only;
+  :root{color-scheme:dark;
     --bg:#FFFFFF; --bg2:#F9FAFB; --card:#FFFFFF; --card2:#FFF0EE;
     --ink:#1F2937; --muted:#6B7280; --line:#F3DDD9;
     --accent:#FF6B8B; --accent-dark:#E85D75; --accent-soft:#FFE3E8;
@@ -159,14 +159,11 @@
   }
 </style>
 <style id="light-lock">
-/* ===== light-lock (2026-12): 삼성 인터넷 강제 다크모드 대응 + 모바일 잘림 방지 ===== */
-:root,html{color-scheme:light only}
+/* ===== layout-lock: 모바일 잘림 방지 (색은 night.css) ===== */
 *,*::before,*::after{box-sizing:border-box}
-html,body{max-width:100%;background-color:#FFFFFF}
+html,body{max-width:100%}
 html{overflow-x:hidden}
-body{overflow-x:clip;color:#1F2937}
-/* 밝은 면(카드·박스·버튼·입력창·바)은 같은 색 background-image 를 함께 준다.
-   삼성 인터넷 강제 다크모드는 background-image 가 있는 요소를 이미지로 보고 어둡게 뒤집지 않는다. */
+body{overflow-x:clip}
 body:has(> .wa-nav){padding-bottom:calc(136px + env(safe-area-inset-bottom,0px))}
 .wrap{width:100%;max-width:560px;margin:0 auto;padding-left:18px;padding-right:18px}
 img,svg,canvas,video{max-width:100%}
@@ -179,40 +176,17 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 /* 하단 고정 내비(.wa-nav, bottom:14px)와 겹치지 않게 */
 .toast{bottom:calc(100px + env(safe-area-inset-bottom,0px));z-index:95}
 .modal-back{z-index:120}
-/* 상단 히어로: 핑크 체크 위에서도 글자가 묻히지 않게 */
-.hero{background-color:rgba(255,255,255,.74);background-image:linear-gradient(180deg,rgba(255,255,255,.74),rgba(255,255,255,.74));border-radius:24px;padding:16px 12px 12px}
-.hero h1{color:#1F2937}
-.hero p,.hero .mwhattae p{color:#374151}
 
-/* 밝은 단색 배경 → 같은 색 그라데이션 */
-.meta-row span{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.btn-primary{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
-.btn-ghost{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.input-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.chip-btn{background-color:#f9fafb;background-image:linear-gradient(180deg,#f9fafb,#f9fafb)}
-.chip-btn.sel{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
-.field{background-color:#f9fafb;background-image:linear-gradient(180deg,#f9fafb,#f9fafb)}
-.tone-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.tone-tag{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
-.draft-box{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
-.btn-copy-sm{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.btn-reroll-sm{background-color:#f9fafb;background-image:linear-gradient(180deg,#f9fafb,#f9fafb)}
-.btn-copy{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.report{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.price-badge{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
-.polish-note{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
-.check-list li{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
-.lock-overlay{background-color:#fff0ee;background-image:linear-gradient(180deg,#fff0ee,#fff0ee)}
-.btn-pay{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.more-card{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-.more-card .emoji{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
-.more-card .tag-now{background-color:#ffe3e8;background-image:linear-gradient(180deg,#ffe3e8,#ffe3e8)}
-.sheet{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
-footer.site .links a{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
 </style>
+<meta name="theme-color" content="#12141f" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Nanum+Pen+Script&display=swap" />
+<link rel="stylesheet" href="night.css" />
 </head>
 <body>
 <div class="wrap">
+<header class="site-head"><a class="wa-brand" href="index.html"><b>whatami</b><span>해몽이네 심야 연애 상담소</span></a></header>
   <div class="hero">
     <div class="hearts" aria-hidden="true">☀️ 💌 🌙</div>
     <div class="mwhattae"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"><p>안녕, 나는 해몽이야! 매일 보내는 인사는 내가 대신 써줄게 🍀</p></div>

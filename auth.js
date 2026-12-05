@@ -117,66 +117,51 @@
   function injectCss() {
     if ($('whatami-auth-css')) return;
     var css = [
-      '#auth-area{margin:0 0 12px}',
-      '.wa-bar{display:flex;align-items:center;gap:8px;background:#FFFFFF;color:#1F2937;border:1px solid var(--line,#F3DDD9);border-radius:999px;padding:6px 8px 6px 12px;box-shadow:var(--shadow,0 12px 32px rgba(232,67,95,.12))}',
-      '.wa-bar.wa-logged-out{justify-content:flex-end;background:transparent;border-color:transparent;box-shadow:none;padding:2px}',
-      '.wa-bar.wa-sticky{position:sticky;top:8px;z-index:60}',
-      '.wa-login-pill{display:inline-flex;align-items:center;gap:6px;background:#FFD84D;color:#2B2326;font-size:13.5px;font-weight:900;border:1.5px solid #F5C400;border-radius:999px;padding:8px 14px;min-height:36px;box-shadow:0 3px 10px rgba(0,0,0,.10)}',
+      /* 디자인 A「심야 상담소」(2026-12-05): 밤 바탕 + 금색 선 */
+      '#auth-area{margin:0 0 14px}',
+      '.wa-bar{display:flex;align-items:center;gap:8px;background:rgba(18,20,31,.94);color:#efe4cb;border:0;border-bottom:1px solid rgba(201,164,92,.28);border-radius:0;padding:10px 0;box-shadow:none}',
+      '.wa-bar.wa-sticky{position:sticky;top:0;z-index:60}',
+      '.wa-brand{display:flex;flex-direction:column;gap:1px;text-decoration:none;margin-right:auto;min-width:0}',
+      '.wa-brand b{font-family:"Noto Serif KR",serif;font-weight:900;font-size:20px;line-height:1.15;color:#f4e8cc;letter-spacing:-.02em}',
+      '.wa-brand span{font-size:10.5px;letter-spacing:.2em;color:#c9a45c;white-space:nowrap}',
+      '.wa-login-pill{display:inline-flex;align-items:center;gap:6px;background:transparent;color:#efe4cb;font-size:13px;font-weight:700;border:1px solid rgba(201,164,92,.6);border-radius:999px;padding:8px 14px;min-height:40px}',
       '.wa-login-pill:active{transform:scale(.97)}',
       '.wa-ico{display:inline-flex;flex:0 0 auto}',
       '.wa-ico svg{display:block}',
-      '.wa-btn{border:1.5px solid var(--line,#F3DDD9);background:var(--card,#fff);color:var(--ink,#2B2326);font-size:13.5px;font-weight:800;border-radius:999px;padding:9px 13px;min-height:40px}',
+      '.wa-btn{border:1px solid rgba(239,228,203,.32);background:transparent;color:#efe4cb;font-size:13.5px;font-weight:700;border-radius:4px;padding:9px 13px;min-height:44px}',
       '.wa-btn:active{transform:scale(.98)}',
       '.wa-btn.naver{background:#03C75A;border-color:#03C75A;color:#fff}',
       '.wa-btn.kakao{background:#FEE500;border-color:#FEE500;color:#3C1E1E}',
-      '.wa-btn.google{background:#fff}',
-      '.wa-user{display:flex;align-items:center;gap:8px;min-width:0;flex:1}',
-      '.wa-user img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--accent,#FF5C7A);flex:0 0 auto}',
-      '.wa-user .wa-nick{font-weight:900;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}',
-      '.wa-chip{font-size:12px;font-weight:900;color:var(--accent-dark,#E8435F);background:var(--accent-soft,#FFE3E8);border:1px solid var(--accent,#FF5C7A);padding:4px 8px;border-radius:999px;white-space:nowrap}',
-      '.wa-chip-frag{color:#6B4FD8;background:#F0EBFF;border-color:#C9B8FF}',
-      '.wa-burger{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line,#F3DDD9);background:var(--card,#fff);color:var(--ink,#2B2326);font-size:17px;font-weight:900;line-height:1}',
-      '.wa-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:185px;background:var(--card,#fff);border:1px solid var(--line,#F3DDD9);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.18);overflow:hidden;z-index:80;display:none}',
+      '.wa-btn.google{background:#fff;border-color:#fff;color:#1f1f1f}',
+      '.wa-user{display:flex;align-items:center;gap:6px;min-width:0}',
+      '.wa-user img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid #c9a45c;flex:0 0 auto}',
+      '.wa-user .wa-nick{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:80px}',
+      '.wa-chip{font-size:12px;font-weight:700;color:#e2b866;background:transparent;border:1px solid rgba(201,164,92,.55);padding:4px 8px;border-radius:999px;white-space:nowrap}',
+      '.wa-chip-frag{color:#efe4cb;border-color:rgba(239,228,203,.35)}',
+      '.wa-burger{flex:0 0 auto;width:44px;height:44px;border-radius:4px;border:0;background:transparent;color:#efe4cb;font-size:21px;font-weight:400;line-height:1}',
+      '.wa-menu{position:absolute;top:calc(100% + 6px);right:0;min-width:190px;background:#1a1d2b;border:1px solid rgba(201,164,92,.35);border-radius:6px;box-shadow:0 16px 40px rgba(0,0,0,.5);overflow:hidden;z-index:80;display:none}',
       '.wa-menu.open{display:block}',
-      '.wa-menu a,.wa-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;font-size:14px;font-weight:800;color:var(--ink,#2B2326);text-decoration:none;background:none;border:0;border-bottom:1px solid var(--line,#F3DDD9);text-align:left}',
+      '.wa-menu a,.wa-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:13px 14px;font-size:14px;font-weight:600;color:#efe4cb;text-decoration:none;background:none;border:0;border-bottom:1px solid rgba(201,164,92,.2);text-align:left}',
       '.wa-menu a:last-child,.wa-menu button:last-child{border-bottom:0}',
-      '.wa-menu a:active,.wa-menu button:active{background:var(--accent-soft,#FFE3E8)}',
-      '.wa-modal-backdrop{position:fixed;inset:0;background:rgba(43,35,38,.45);z-index:100;display:none;align-items:flex-end;justify-content:center}',
+      '.wa-menu a:active,.wa-menu button:active{background:rgba(226,184,102,.12)}',
+      '.wa-modal-backdrop{position:fixed;inset:0;background:rgba(5,6,10,.7);z-index:100;display:none;align-items:flex-end;justify-content:center}',
       '.wa-modal-backdrop.open{display:flex}',
-      '.wa-modal{background:#fff;border-radius:22px 22px 0 0;padding:18px 18px 26px;width:100%;max-width:480px;box-shadow:0 -8px 40px rgba(0,0,0,.25)}',
+      '.wa-modal{background:#1a1d2b;color:#efe4cb;border:1px solid rgba(201,164,92,.3);border-bottom:0;border-radius:10px 10px 0 0;padding:18px 18px 26px;width:100%;max-width:480px;box-shadow:0 -8px 40px rgba(0,0,0,.5)}',
       '.wa-modal-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}',
-      '.wa-modal-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #FFD9E2;flex:0 0 auto}',
-      '.wa-modal-head b{font-size:16px}',
-      '.wa-modal-head p{font-size:12.5px;color:var(--muted,#7A6E72);margin:2px 0 0;font-weight:700}',
-      '.wa-modal .wa-close{margin-left:auto;width:32px;height:32px;border-radius:50%;border:0;background:#F3DDD9;font-size:16px;line-height:1;flex:0 0 auto}',
+      '.wa-modal-head img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:1.5px solid #c9a45c;background:#efe4cb;flex:0 0 auto}',
+      '.wa-modal-head b{font-size:16px;font-family:"Noto Serif KR",serif;color:#f4e8cc}',
+      '.wa-modal-head p{font-size:12.5px;color:#a99f88;margin:2px 0 0;font-weight:500}',
+      '.wa-modal .wa-close{margin-left:auto;width:36px;height:36px;border-radius:4px;border:1px solid rgba(239,228,203,.25);background:transparent;color:#efe4cb;font-size:16px;line-height:1;flex:0 0 auto}',
       '.wa-modal .wa-btns{display:flex;flex-direction:column;gap:8px;margin-top:14px}',
-      '.wa-modal .wa-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px;font-size:14.5px;box-shadow:0 3px 10px rgba(232,67,95,.10)}',
-      '.wa-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:70;display:flex;gap:2px;background:#FFFFFF;border:1px solid var(--line,#F3DDD9);border-radius:999px;padding:6px 8px;box-shadow:0 12px 32px rgba(0,0,0,.20)}',
-      '.wa-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 13px;border-radius:999px;text-decoration:none;color:#1F2937;font-size:11px;font-weight:800;line-height:1.2;white-space:nowrap}',
-      '.wa-nav a .wa-nav-ico{font-size:19px;line-height:1}',
-      '.wa-nav a.on{background:var(--accent-soft,#FFE3E8);color:var(--accent-dark,#E8435F)}',
-      '.wa-dark-note{display:flex;align-items:center;gap:8px;background:#FFF3CD;border:1px solid #E8A100;color:#7A5A00;border-radius:12px;padding:9px 12px;font-size:13px;font-weight:800;line-height:1.5;margin:0 0 12px}',
-      '.wa-dark-note button{margin-left:auto;flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:0;background:#F3DDD9;font-size:13px;line-height:1}',
-      '.wa-note{font-size:12px;color:var(--muted,#7A6E72);margin:6px 2px 0}',
-      /* 삼성 인터넷 강제 다크모드: 밝은 면은 같은 색 background-image 를 함께 줘서 뒤집히지 않게 한다 */
-      '.wa-bar{background-color:#FFFFFF;background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
-      '.wa-login-pill{background-color:#FFD84D;background-image:linear-gradient(180deg,#FFD84D,#FFD84D)}',
-      '.wa-btn{background-color:var(--card,#fff);background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
-      '.wa-btn.naver{background-color:#03C75A;background-image:linear-gradient(180deg,#03C75A,#03C75A)}',
-      '.wa-btn.kakao{background-color:#FEE500;background-image:linear-gradient(180deg,#FEE500,#FEE500)}',
-      '.wa-btn.google{background-color:#fff;background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
-      '.wa-chip{background-color:var(--accent-soft,#FFE3E8);background-image:linear-gradient(180deg,#FFE3E8,#FFE3E8)}',
-      '.wa-chip-frag{background-color:#F0EBFF;background-image:linear-gradient(180deg,#F0EBFF,#F0EBFF)}',
-      '.wa-burger{background-color:var(--card,#fff);background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
-      '.wa-menu{background-color:var(--card,#fff);background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
-      '.wa-menu a:active,.wa-menu button:active{background-color:var(--accent-soft,#FFE3E8);background-image:linear-gradient(180deg,#FFE3E8,#FFE3E8)}',
-      '.wa-modal{background-color:#fff;background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
-      '.wa-modal .wa-close{background-color:#F3DDD9;background-image:linear-gradient(180deg,#F3DDD9,#F3DDD9)}',
-      '.wa-nav{background-color:#FFFFFF;background-image:linear-gradient(180deg,#FFFFFF,#FFFFFF)}',
-      '.wa-nav a.on{background-color:var(--accent-soft,#FFE3E8);background-image:linear-gradient(180deg,#FFE3E8,#FFE3E8)}',
-      '.wa-dark-note{background-color:#FFF3CD;background-image:linear-gradient(180deg,#FFF3CD,#FFF3CD)}',
-      '.wa-dark-note button{background-color:#F3DDD9;background-image:linear-gradient(180deg,#F3DDD9,#F3DDD9)}',
-      '.wa-error{background-color:#FFF1F1;background-image:linear-gradient(180deg,#FFF1F1,#FFF1F1)}'
+      '.wa-modal .wa-btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px;font-size:14.5px;box-shadow:none}',
+      '.wa-nav{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:70;display:flex;gap:2px;background:rgba(26,29,43,.97);border:1px solid rgba(201,164,92,.35);border-radius:999px;padding:6px 8px;box-shadow:0 12px 32px rgba(0,0,0,.5)}',
+      '.wa-nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 13px;border-radius:999px;text-decoration:none;color:#c8bda3;font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap}',
+      '.wa-nav a .wa-nav-ico{display:block;width:20px;height:20px}',
+      '.wa-nav a .wa-nav-ico svg{display:block;width:20px;height:20px}',
+      '.wa-nav a.on{background:rgba(226,184,102,.16);color:#e2b866}',
+      '.wa-note{font-size:12px;color:#a99f88;margin:6px 2px 0}',
+      '.wa-error{background:rgba(232,85,63,.12);border:1px solid rgba(232,85,63,.45);color:#f2b8aa;border-radius:4px;padding:10px 12px;font-size:13px}',
+      '@media (max-width:400px){.wa-user .wa-nick{display:none}.wa-bar:not(.wa-logged-out) .wa-brand span{display:none}}'
     ].join('\n');
     var st = document.createElement('style');
     st.id = 'whatami-auth-css';
@@ -258,16 +243,31 @@
   function openLoginModal() { var m = ensureLoginModal(); if (m) m.classList.add('open'); }
   function closeLoginModal() { var m = $('wa-login-modal'); if (m) m.classList.remove('open'); }
 
+  /* 왼쪽 브랜드 (디자인 A) */
+  function brandLink() {
+    var a = document.createElement('a');
+    a.className = 'wa-brand';
+    a.href = 'index.html';
+    var b = document.createElement('b');
+    b.textContent = 'whatami';
+    var sub = document.createElement('span');
+    sub.textContent = '해몽이네 심야 연애 상담소';
+    a.appendChild(b);
+    a.appendChild(sub);
+    return a;
+  }
+
   function renderLoggedOut() {
     var mount = $(MOUNT_ID);
     if (!mount) return;
     mount.innerHTML = '';
     var bar = document.createElement('div');
     bar.className = 'wa-bar wa-logged-out wa-sticky';
+    bar.appendChild(brandLink());
     var pill = document.createElement('button');
     pill.type = 'button';
     pill.className = 'wa-login-pill';
-    pill.textContent = '🔑 로그인';
+    pill.textContent = '로그인';
     pill.addEventListener('click', openLoginModal);
     bar.appendChild(pill);
     mount.appendChild(bar);
@@ -279,6 +279,7 @@
     mount.innerHTML = '';
     var bar = document.createElement('div');
     bar.className = 'wa-bar wa-sticky';
+    bar.appendChild(brandLink());
 
     var userBox = document.createElement('div');
     userBox.className = 'wa-user';
@@ -489,64 +490,25 @@
       .catch(function () { return { ok: false, reason: 'error' }; });
   }
 
-  /* ---------- 삼성 인터넷 강제 다크모드 감지 + 안내 ----------
-   * 삼성 인터넷은 폰 다크모드일 때 그리는 단계에서 페이지 색을 강제로
-   * 어둡게 바꾼다. color-scheme: only light도 무시한다 (2026-11 블로그
-   * 실측 결론). 사이트 코드로는 막을 수 없고, 사용자가 브라우저에서
-   * 라이트 모드로 바꿔야 한다. 감지되면 안내 바를 한 번만 보여준다.
-   * 감지법: 흰색 SVG를 캔버스에 그리고 픽셀을 읽는다 (블로그 기법). */
-  function detectForcedDark() {
-    return new Promise(function (resolve) {
-      if (!/SamsungBrowser/i.test(navigator.userAgent)) { resolve(false); return; }
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"><rect width="1" height="1" fill="#fff"/></svg>';
-      var image = new Image();
-      image.onload = function () {
-        try {
-          var canvas = document.createElement('canvas');
-          canvas.width = canvas.height = 1;
-          var ctx = canvas.getContext('2d');
-          if (!ctx) { resolve(false); return; }
-          ctx.drawImage(image, 0, 0, 1, 1);
-          resolve(ctx.getImageData(0, 0, 1, 1).data[0] < 250);
-        } catch (e) { resolve(false); }
-      };
-      image.onerror = function () { resolve(false); };
-      image.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
-    });
-  }
-
-  function maybeShowDarkNote() {
-    if (safeGet('whatami_dark_note_off', localStorage)) return;
-    detectForcedDark().then(function (on) {
-      if (!on) return;
-      var bar = document.createElement('div');
-      bar.className = 'wa-dark-note';
-      var txt = document.createElement('span');
-      txt.textContent = '📱 화면이 어둡게 보이나요? 삼성 인터넷 메뉴(≡) → 라이트 모드를 누르면 원래 색으로 보여요.';
-      bar.appendChild(txt);
-      var x = document.createElement('button');
-      x.type = 'button';
-      x.textContent = '✕';
-      x.setAttribute('aria-label', '닫기');
-      x.addEventListener('click', function () {
-        safeSet('whatami_dark_note_off', '1', localStorage);
-        bar.remove();
-      });
-      bar.appendChild(x);
-      if (document.body) document.body.insertBefore(bar, document.body.firstChild);
-    });
-  }
-
   /* ---------- 하단 네비 (사주아이식 플로팅 바) ---------- */
+
+  /* 하단 네비 선 아이콘 (고정 문자열, 사용자 입력 없음) */
+  var NAV_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">';
+  var NAV_ICONS = {
+    home: NAV_SVG + '<path d="M4 11.2 12 4.8l8 6.4V19a1 1 0 0 1-1 1h-4.6v-5.2H9.6V20H5a1 1 0 0 1-1-1z"/></svg>',
+    chat: NAV_SVG + '<path d="M5 5.5h14a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1h-7.2L8 19v-3H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/></svg>',
+    moon: NAV_SVG + '<path d="M19.2 14.6A7.6 7.6 0 0 1 9.4 4.8a7.6 7.6 0 1 0 9.8 9.8z"/><path d="M16.5 4.5v3M15 6h3"/></svg>',
+    user: NAV_SVG + '<circle cx="12" cy="8.6" r="3.6"/><path d="M5 20c.8-3.7 3.6-5.6 7-5.6s6.2 1.9 7 5.6"/></svg>'
+  };
 
   function injectBottomNav() {
     if (document.body.hasAttribute('data-no-nav')) return;
     if (document.querySelector('.wa-nav')) return;
     var items = [
-      { href: 'index.html', ico: '🏠', label: '홈', match: ['index.html', '', '/'] },
-      { href: 'reply.html', ico: '💬', label: '상담', match: ['reply.html'] },
-      { href: 'today.html', ico: '🍀', label: '오늘의 운세', match: ['today.html'] },
-      { href: 'my-history.html', ico: '👤', label: '내 기록', match: ['my-history.html', 'charge.html'] }
+      { href: 'index.html', ico: 'home', label: '홈', match: ['index.html', '', '/'] },
+      { href: 'reply.html', ico: 'chat', label: '상담', match: ['reply.html'] },
+      { href: 'today.html', ico: 'moon', label: '오늘의 운세', match: ['today.html'] },
+      { href: 'my-history.html', ico: 'user', label: '내 기록', match: ['my-history.html', 'charge.html'] }
     ];
     var here = (location.pathname.split('/').pop() || 'index.html');
     var nav = document.createElement('nav');
@@ -558,7 +520,8 @@
       if (it.match.indexOf(here) !== -1) a.className = 'on';
       var ico = document.createElement('span');
       ico.className = 'wa-nav-ico';
-      ico.textContent = it.ico;
+      ico.setAttribute('aria-hidden', 'true');
+      ico.innerHTML = NAV_ICONS[it.ico];
       var lab = document.createElement('span');
       lab.textContent = it.label;
       a.appendChild(ico);
@@ -614,7 +577,6 @@
     };
 
     injectBottomNav();
-    maybeShowDarkNote(); // 삼성 인터넷 강제 다크모드면 안내 바 표시
 
     // 햄버거 메뉴: 바깥을 누르면 닫힌다 (한 번만 등록).
     document.addEventListener('click', function (e) {
