@@ -1327,7 +1327,7 @@ function renderPolished(){
   });
   var notes = [];
   if(theirMsg){ notes.push('받은 메시지 <b>"' + escapeHtml(truncate(theirMsg, 40)) + '"</b>도 염두에 두고 다듬었어요.'); }
-  if(myFeeling){ notes.push('당신의 마음 <b>"' + escapeHtml(myFeeling) + '"</b>을 담아 다듬었어요.'); }
+  if(myFeeling){ notes.push('당신의 마음 <b>"' + escapeHtml(myFeeling) + '"</b>도 담아 다듬었어요.'); }
   if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
   notes.push('보내기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
   html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';

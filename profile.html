@@ -865,10 +865,10 @@ function renderPolished(){
   } else {
     notes.push('오행 <b>"' + state.element + ' · ' + escapeHtml(ELEMENTS[state.element].nick) + '"</b>의 기운을 소개글에 녹였어요.');
     if(state.mbti){ notes.push('MBTI <b>"' + state.mbti + '"</b>의 특징을 소개글에 녹였어요.'); }
-    notes.push('성격 <b>"' + escapeHtml(optionLabel('personality', a.personality)) + '"</b>, 주말 <b>"' + escapeHtml(optionLabel('weekend', a.weekend)) + '"</b>을 소개글에 반영했어요.');
-    notes.push('취미 <b>"' + escapeHtml(optionLabel('hobby', a.hobby)) + '"</b>와 연애 스타일 <b>"' + escapeHtml(optionLabel('love', a.love)) + '"</b>을 소개글에 녹였어요.');
-    notes.push('만나고 싶은 사람 <b>"' + escapeHtml(optionLabel('ideal', a.ideal)) + '"</b>을 마무리 문장에 담았어요.');
-    notes.push('직업·라이프스타일 <b>"' + escapeHtml(optionLabel('job', a.job)) + '"</b>은 소개글의 배경으로 참고했어요.');
+    notes.push('성격 <b>"' + escapeHtml(optionLabel('personality', a.personality)) + '"</b>, 주말 <b>"' + escapeHtml(optionLabel('weekend', a.weekend)) + '"</b>도 소개글에 반영했어요.');
+    notes.push('취미 <b>"' + escapeHtml(optionLabel('hobby', a.hobby)) + '"</b>, 연애 스타일 <b>"' + escapeHtml(optionLabel('love', a.love)) + '"</b>도 소개글에 녹였어요.');
+    notes.push('만나고 싶은 사람 <b>"' + escapeHtml(optionLabel('ideal', a.ideal)) + '"</b>도 마무리 문장에 담았어요.');
+    notes.push('직업·라이프스타일 <b>"' + escapeHtml(optionLabel('job', a.job)) + '"</b>도 소개글의 배경으로 참고했어요.');
   }
   if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
   notes.push('쓰기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');

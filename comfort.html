@@ -574,7 +574,7 @@ function renderPolished(){
     html += '</div>';
   });
   var notes = [];
-  if(memo){ notes.push('한 줄 메모 <b>"' + escapeHtml(truncate(memo, 40)) + '"</b>를 참고해 다듬었어요. 메모는 메시지 본문에 들어가지 않아요.'); }
+  if(memo){ notes.push('한 줄 메모 <b>"' + escapeHtml(truncate(memo, 40)) + '"</b>도 참고해 다듬었어요. 메모는 메시지 본문에 옮기지 않도록 했어요.'); }
   if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
   notes.push('보내기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
   html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';
