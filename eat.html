@@ -808,6 +808,12 @@ document.getElementById('btn-share').addEventListener('click', function(){
     show(m);
     hide('shared-banner', false);
     sel.mood = '';   // 내 기분은 내가 다시 골라요
+    /* 결과는 원래 입력칸 아래에 있어서, 공유 링크로 열면 입력칸만 보였어요.
+       결과를 맨 위(소개 위)로 올리고 첫 화면에서 바로 보이게 해요. */
+    var hero = document.querySelector('.e-hero'), res = document.getElementById('result');
+    if(hero) hero.parentNode.insertBefore(res, hero);
+    if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    window.scrollTo(0, 0);
   }catch(e){}
 })();
 </script>

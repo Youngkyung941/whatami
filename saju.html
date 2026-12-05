@@ -252,6 +252,9 @@
     .print-foot{display:block !important;position:fixed;bottom:0;left:0;right:0;font-size:11px;color:#888;text-align:center}
     @page{size:A4;margin:13mm 13mm 15mm}
   }
+  .shared-banner{border:1px dashed #d9b46a;border-radius:4px;padding:12px 14px;margin:0 0 14px;font-size:14px;line-height:1.7}
+  .shared-banner a{font-weight:800;text-decoration:underline}
+  .is-shared .stat, .is-shared .match-grid, .is-shared .share-row, .is-shared .btn-share-modal, .is-shared #ms-wrap, .is-shared #report{display:none !important}
 </style>
 <style id="light-lock">
 /* ===== layout-lock: 모바일 잘림 방지 (색은 night.css) ===== */
@@ -486,6 +489,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
   <!-- RESULT -->
   <section id="view-result" class="view">
     <div class="print-head"><b>whatami.kr · 해몽이 프리미엄 리포트</b> · <span id="print-date"></span></div>
+    <div class="shared-banner hidden" id="shared-banner">친구가 보낸 사주 결과예요. 생년월일은 빼고 일간(태어난 날의 천간)만 담아 왔어요. <a href="saju.html">내 생년월일로 직접 보기 →</a></div>
     <div class="mwhattae-sm"><img src="images/mascot-haetae-heart.webp" alt="해몽이 마스코트"></div>
     <div class="result-card" id="result-card">
       <div class="result-head">
@@ -1039,6 +1043,10 @@ document.getElementById('btn-see').addEventListener('click', function(){
   if(res.error){ toast(res.error); return; }
   saju = res;
   birth = {y: res.solar.y, m: res.solar.m, d: res.solar.d, h: res.input.h};
+  /* 친구 결과를 보다가 내 걸 보면 친구 보기 상태를 풀어요 */
+  document.getElementById('view-result').classList.remove('is-shared');
+  document.getElementById('shared-banner').classList.add('hidden');
+  document.querySelector('#result-card .label').textContent = '나의 일간 · 오늘의 한 줄';
   showView('view-loading');
   setTimeout(function(){
     renderResult();
@@ -1088,11 +1096,12 @@ fillYearMonth();
 var SHARE_SLUG = 'saju';
 var SHARE_TEST_NAME = '사주 한 줄 풀이';
 var SAJU_ROMAN = {'목':'mok','화':'hwa','토':'to','금':'geum','수':'su'};
+var STEM_ROMAN = ['gap','eul','byeong','jeong','mu','gi','gyeong','sin','im','gye'];
 function shareCurrentKey(){ return SAJU_ROMAN[myElement]; }
 function sharePageUrl(){
   var suf = shareThumbPref() === 'default' ? '-d' : '';
-  var bd = '' + birth.y + ('0' + birth.m).slice(-2) + ('0' + birth.d).slice(-2);
-  return 'https://whatami.kr/share/saju-' + shareCurrentKey() + suf + '.html?bd=' + bd;
+  /* 생년월일은 주소에 넣지 않아요. 받는 사람에게는 일간(태어난 날의 천간) 하나만 전해요. */
+  return 'https://whatami.kr/share/saju-' + shareCurrentKey() + suf + '.html?dm=' + STEM_ROMAN[saju.dayMaster.stem];
 }
 function shareAppText(){
   return '오늘의 사주 한 줄 풀이: 나는 "' + myElement + '의 기운" 🌿\n"' + myLine + '"';
@@ -1166,19 +1175,39 @@ document.getElementById('btn-share-delete').addEventListener('click', function()
   toast('이 결과의 공유 기록을 삭제했어요');
   document.getElementById('share-delete-note').classList.remove('hidden');
 });
-/* 딥링크: 공유 링크(?bd=생년월일)로 들어오면 해당 오행 결과를 바로 보여주기 */
+/* 딥링크: 친구가 보낸 공유 링크(?dm=일간)로 들어오면 친구 결과를 바로 보여줘요.
+   예전에 나간 링크(?bd=생년월일)도 일간만 뽑아 보여주고, 주소창에서 생년월일은 지워요. */
+function renderShared(stem){
+  var dmEl = ['목','화','토','금','수'][Math.floor(stem / 2)];
+  var el = ELEMENTS[dmEl];
+  var tp = Saju.todayPillar(new Date());
+  var ten = Saju.tenGod(stem, tp.stem);
+  myElement = dmEl;
+  myLine = TEN_TODAY[ten.name];
+  document.getElementById('view-result').classList.add('is-shared');
+  document.getElementById('shared-banner').classList.remove('hidden');
+  document.querySelector('#result-card .label').textContent = '친구의 일간 · 오늘의 한 줄';
+  document.getElementById('r-type').textContent = Saju.STEMS[stem] + ' ' + dmEl;
+  document.getElementById('r-nick').textContent = STEM_IMAGE[stem] + ' 같은 사람 · ' + el.nick;
+  document.getElementById('r-one').textContent = myLine;
+  document.getElementById('r-who').textContent = '일간 ' + Saju.STEMS[stem] + '(' + Saju.STEMS_KO[stem] + dmEl + ') · 오늘(' + tp.date.m + '월 ' + tp.date.d + '일 ' + tp.ko + '일)은 친구에게 ' + ten.name + '의 날';
+  document.getElementById('r-desc').textContent = el.desc;
+  var tags = document.getElementById('r-tags'); tags.innerHTML = '';
+  el.tags.forEach(function(t){ var sp = document.createElement('span'); sp.textContent = t; tags.appendChild(sp); });
+}
 (function(){
   try{
     var q = new URLSearchParams(location.search);
+    var stem = STEM_ROMAN.indexOf(q.get('dm'));
     var bd = q.get('bd');
-    if(bd && /^\d{8}$/.test(bd)){
-      var y = parseInt(bd.slice(0,4),10), m = parseInt(bd.slice(4,6),10), d = parseInt(bd.slice(6,8),10);
-      var chk = new Date(y, m-1, d);
-      if(chk.getFullYear()===y && chk.getMonth()===m-1 && chk.getDate()===d){
-        birth = {y:y, m:m, d:d};
-        renderResult(); showView('view-result');
-      }
+    if(stem < 0 && bd && /^\d{8}$/.test(bd)){
+      var res = Saju.compute({y: +bd.slice(0,4), m: +bd.slice(4,6), d: +bd.slice(6,8), calendar: 'solar'});
+      if(res && !res.error) stem = res.dayMaster.stem;
     }
+    if(stem < 0) return;
+    if(history.replaceState) history.replaceState(null, '', location.pathname);
+    renderShared(stem);
+    showView('view-result');
   }catch(e){}
 })();
 </script>
