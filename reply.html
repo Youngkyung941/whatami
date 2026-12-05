@@ -672,9 +672,13 @@ var TIP_MONEY = '돈 거절은 이유를 길게 대지 않는 게 핵심이에�
 
 /* 어색한 대화 · 진행 중인 대화(상대가 방금 뭔가 말함) — "오랜만에", "거미줄" 같은
    끊긴 대화용 문장 대신 상대 말에 반응해요. 힘든 얘기엔 웃지 않고, 질문엔 내 답 자리(○○)를 남겨요. */
+/* 죽고 싶다·사라지고 싶다 같은 위험 신호 — 상대 메시지든 내 마음이든 */
+var CRISIS_RE = /(죽고싶|죽을래|죽어버리|사라지고싶|없어지고싶|살기싫|그만살|자살|극단적|목숨|삶을끝|다끝내고싶|그만두고사라|살고싶지않)/;
+function isCrisis(theirMsg, myFeeling){ return CRISIS_RE.test(String((theirMsg || '') + ' ' + (myFeeling || '')).replace(/\s+/g, '')); }
 function ongoingKind(m){
   var raw = String(m || '').trim();
   var t = raw.replace(/\s+/g, '');
+  if(CRISIS_RE.test(t)) return 'down';
   if(/(힘들|우울|아파|아프|슬퍼|속상|지쳐|지친|헤어졌|떨어졌|망했|서러|눈물|울었|혼났|깨졌|욕먹|잘렸|짤렸|다쳤|차였|싸웠|최악|스트레스|억울|짜증|열받|빡쳐|미치겠|죽겠)/.test(t)) return 'down';
   if(/[?？]/.test(raw) || /(할래|갈래|볼래|먹을래|어때|어떄|어딨|어디야|언제야|뭐야|뭔데|누구야|어떻게생각)[.!~ㅋㅎ]*$/.test(t)) return 'q';
   return 'say';
@@ -2607,6 +2611,8 @@ function doGenerate(){
   if(note){ ctx += '<br>' + escapeHtml(note); }
   if(state.speechDetected){ if(state.relation === 'work'){ ctx += '<br>🗣️ 직장 상사라 존댓말로 썼어요'; } else { ctx += '<br>🗣️ 네 말투(' + (state.speech === 'banmal' ? '반말' : '존댓말') + ')에 맞춰 썼어요'; } }
   if(state.stance){ ctx += '<br>💡 네 마음(' + STANCE_LABEL[state.stance] + ')에 맞춰 썼어요'; }
+  /* 6차: 위험 신호가 있으면 AI가 꺼져 있어도 상담 번호를 늘 보여줘요 */
+  if(isCrisis(theirMsg, myFeeling)){ ctx += '<br>🫂 마음이 많이 힘들다는 말이 보여서 덧붙여요. 상대든 나든 혼자 감당하기 어려우면 자살예방 상담전화 <b>109</b>, 정신건강위기상담전화 <b>1577-0199</b>(둘 다 24시간)에 연락할 수 있어요. 지금 위험한 상황이면 112·119에 바로 연락하세요.'; }
   document.getElementById('result-context').innerHTML = ctx;
   renderChemi();
   aiDraftTones(['warm','calm','witty'], document.getElementById('btn-generate'), currentTones);
