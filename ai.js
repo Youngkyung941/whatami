@@ -114,6 +114,16 @@
     });
   }
 
+  /* A/S 받기 — 열린 풀버전이 마음에 안 들 때 한 번 더, 더 길게 (2026-12-06)
+   *   이미 값을 낸 풀버전을 다시 쓰는 거라 지갑에서 다시 빼지 않고, 하루 무료 AI 횟수로 써요.
+   *   o = { tool, fields(마음에 안 든 풀버전 칸 포함), keys }
+   *   결과: { ok: true, data | null } — null이면 페이지의 템플릿 A/S 버전으로 보여줘요. */
+  function redo(o) {
+    return call({ tool: o.tool, mode: 'full', fields: o.fields, keys: o.keys, pay: 'orb', as: true }).then(function (res) {
+      return { ok: true, data: res.ok ? res.data : null };
+    });
+  }
+
   /* 템플릿 톤 카드 배열에 AI 초안을 덮어써요. 바뀐 개수를 돌려줘요.
    * tones: [{ key, why, text, ... }]  drafts: [{ key, why, text }] */
   function mergeDrafts(tones, drafts) {
@@ -198,7 +208,7 @@
   }
 
   window.WhatamiAI = {
-    draft: draft, full: full, chat: chat, unlock: unlock,
+    draft: draft, full: full, chat: chat, unlock: unlock, redo: redo,
     mergeDrafts: mergeDrafts, writing: writing, badge: badge, busy: busy,
     sajuOf: sajuOf, todayLine: todayLine,
     paymentsLive: PAYMENTS_LIVE,

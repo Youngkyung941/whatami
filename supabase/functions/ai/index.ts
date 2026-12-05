@@ -114,6 +114,14 @@ const REPLY_RULES = `'내 마음'과 '내 태도'를 따라:
 이름을 모르면 이름이나 호칭 없이 써. ○○ 같은 빈칸은 넣지 마.
 상대나 내 메시지에 사라지고 싶다·죽고 싶다 같은 위험 신호가 있으면 위트 톤도 농담하지 말고 진지하고 따뜻하게 써.
 "~구나요"처럼 어색한 어미 없이, 실제로 보내도 맞춤법이 자연스러운 문장으로 써.`;
+/* 소개글 원칙 — 2026-12-06 "소개팅 어플 소개글에 사주가 어쩌구 하면 웃기다, 살아온 모습으로 풀어서 길게" */
+const PROFILE_RULES = `소개글을 읽는 사람은 사주를 모르는 소개팅 상대야. 소개글에는 사주·오행·일간·십신·기운·목화토금수·재물복·인복·궁합 같은 사주 말을 절대 쓰지 마.
+'사주 풀이' 칸의 성향은 그 사람이 실제로 살아온 모습처럼 1인칭으로 풀어. 예) 재성이 강하면 "운이 따르는 편이라 살면서 감사한 일이 많았어요", 인성이 강하면 "사람 복이 있는 편이라 좋은 사람들을 많이 만났어요", 관성이 강하면 "맡은 일은 끝까지 해서 믿고 맡긴다는 말을 자주 들어요", 비겁이 강하면 "오래된 친구들이 아직 곁에 많아요", 식상이 강하면 "센스 있다는 말을 자주 들어요". 일지(배우자 자리)는 연애할 때 모습으로 풀어.
+MBTI는 그대로 써도 돼. 고른 답(성격·주말·취미·연애 스타일·만나고 싶은 사람)은 눈에 그려지는 장면으로 쓰고, 직업은 배경으로만.
+숫자·지명·가게 이름·구체적인 사건은 지어내지 마. "~한 편이에요"처럼 자연스럽게, 광고 문구나 AI 말투 없이 써.`;
+/* A/S — 열린 풀버전이 마음에 안 들어서 한 번 더 쓸 때 (모든 도구 공통) */
+const AS_RULE = `[A/S 요청] 사용자가 방금 받은 풀버전이 마음에 들지 않았어. '마음에 안 든 풀버전' 칸의 글과 첫 문장·표현·순서가 겹치지 않게 처음부터 새로 써.
+각 글은 앞의 풀버전보다 확실히 더 길게(1.5배쯤), 더 구체적인 장면과 마음을 담아 써.`;
 const TOOLS: Record<string, Tool> = {
   reply: {
     name: "곤란한 카톡 답장",
@@ -282,13 +290,20 @@ sections에 항목마다 하나씩: section(영어 이름), polished(톤마다 7
     price: { currency: "fragments", amount: 1 },
     free: {
       shape: "drafts",
-      prompt: `소개팅·데이팅 앱 프로필 소개글을 요청한 톤으로 하나 써. 사주 오행 성향, MBTI, 성격·주말·취미·연애 스타일·이상형 답을 자연스럽게 녹여 4~6문장.
-사주 용어를 늘어놓지 말고 '그래서 어떤 사람인지'가 보이게. 직업 정보는 배경으로만. why는 한 문장.`,
+      prompt: `소개팅·데이팅 앱 프로필 소개글을 요청한 톤으로 하나 써. 9~11문장, 문단 4~5개(문단 사이 빈 줄).
+흐름: 인사 → 나는 이런 사람 → 살아온 모습 한 가지 → 평일과 주말 → 연애할 때 나와 만나고 싶은 사람.
+${PROFILE_RULES}
+why는 이 톤이 왜 통하는지 한 문장.`,
+      maxTokens: 5000,
     },
     full: {
       shape: "polished",
-      prompt: `풀버전을 써. polished: 톤마다 소개글 하나씩(5~8문장). 첫 문장에서 호기심이 생기게, 마지막은 대화를 걸고 싶어지는 한 줄로.
+      prompt: `풀버전을 써. polished: 톤마다 소개글 하나씩(15~18문장, 문단 6개 안팎, 문단 사이 빈 줄).
+첫 문장은 인사 대신 스크롤을 멈추게 하는 한 줄로 시작해: 이 사람만의 구체적인 모습이나 살짝 반전 있는 한마디.
+흐름: 첫 줄 → 나는 이런 사람 → 살아온 모습 두 가지와 웃으며 넘길 수 있는 작은 단점 한 줄(장점으로 이어지게) → 평일과 쉬는 날 → 연애할 때 나 → 만나고 싶은 사람, 마지막 줄은 상대가 답장하고 싶어지는 질문이나 첫 대화 제안.
+${PROFILE_RULES}
 tip은 프로필 사진·첫 메시지와 어울리게 쓰는 요령 한두 문장. ${CHECKS_RULE}`,
+      maxTokens: 9000,
     },
   },
   xray: {
@@ -359,6 +374,7 @@ const escapeTags = (s: string) => s.replace(/</g, "‹").replace(/>/g, "›");
 type Req = {
   tool: string; mode: "free" | "full"; fields: [string, string][]; keys: string[];
   history: { role: "user" | "assistant"; text: string }[]; pay: "orb" | "wallet" | null;
+  as: boolean;  // A/S: 열린 풀버전을 한 번 더, 더 길게 (지갑 대신 하루 무료 횟수로)
 };
 function parseReq(body: any): Req | string {
   if (!body || typeof body !== "object") return "body";
@@ -381,14 +397,15 @@ function parseReq(body: any): Req | string {
   const history = (Array.isArray(body.history) ? body.history : []).slice(-8)
     .map((h: any) => ({ role: h?.role === "assistant" ? "assistant" : "user", text: clean(h?.text, 400) }))
     .filter((h: any) => h.text) as Req["history"];
-  const pay = mode === "full" ? (body.pay === "wallet" ? "wallet" : "orb") : null;
-  return { tool, mode, fields, keys, history, pay };
+  const isAs = mode === "full" && body.as === true;
+  const pay = mode === "full" ? (body.pay === "wallet" && !isAs ? "wallet" : "orb") : null;
+  return { tool, mode, fields, keys, history, pay, as: isAs };
 }
 
 function buildUserText(r: Req): string {
   const t = TOOLS[r.tool];
   const lines: string[] = [];
-  lines.push(`[도구] ${t.name} — ${r.mode === "full" ? "풀버전" : "무료 초안"}`);
+  lines.push(`[도구] ${t.name} — ${r.mode === "full" ? (r.as ? "풀버전 A/S(다시, 더 길게)" : "풀버전") : "무료 초안"}`);
   if (r.keys.length) lines.push(`[톤] ${r.keys.map((k) => `${k} = ${TONE[k] ?? k}`).join(", ")}  (key에는 왼쪽 영어 이름을 그대로 써)`);
   if (r.history.length) {
     lines.push("<chat_history>");
@@ -554,10 +571,11 @@ Deno.serve(async (req) => {
     : { apiKey, timeout: 50_000, maxRetries: 1 });
   const params: Record<string, unknown> = {
     model: MODEL,
-    max_tokens: spec.maxTokens ?? 4000,
+    max_tokens: r.as ? Math.min(Math.round((spec.maxTokens ?? 4000) * 1.5), 16000) : (spec.maxTokens ?? 4000),
     system: [
       { type: "text", text: BRAND, cache_control: { type: "ephemeral" } },
       { type: "text", text: spec.prompt },
+      ...(r.as ? [{ type: "text", text: AS_RULE }] : []),
     ],
     messages: [{ role: "user", content: buildUserText(r) }],
     output_config: { effort: EFFORT, format: { type: "json_schema", schema: schemaFor(spec.shape, r.keys) } },
