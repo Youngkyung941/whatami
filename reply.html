@@ -22,9 +22,13 @@
 <meta property="og:site_name" content="whatami.kr" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://whatami.kr/reply.html" />
+<meta property="og:image" content="https://whatami.kr/images/og/reply.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://whatami.kr/images/og/reply.jpg" />
 <meta property="og:title" content="곤란한 카톡 답장 써주기 — 해몽이가 대신 써줄게" />
 <meta property="og:description" content="뭐라고 답장할지 막막하지? 상황만 골라주면 해몽이가 3가지 톤으로 답장을 써줘. 복사해서 카톡에 바로 붙여넣기!" />
-<meta property="og:image" content="https://whatami.kr/images/mascot-og.jpg" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{color-scheme:light only;
@@ -126,7 +130,7 @@
   .paywall-cta p{margin:0 0 12px;font-size:13px;color:var(--muted)}
   .paywall-perks{list-style:none;margin:0 0 14px;padding:12px 14px;background:rgba(255,255,255,.8);border-radius:12px;text-align:left;font-size:13px;line-height:1.9;color:var(--ink)}
   .paywall-cta .btn-pay{width:100%;background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(255,107,139,.35)}
-  /* 복용 금지 박스 (상담소) */
+  /* 절대 금지 박스 (상담소) */
   .forbidden-box{background:#FFF0F3;border:1px solid #FFC9D4;border-radius:16px;padding:12px 14px;margin-top:8px}
   .forbidden-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
   .forbidden-head img{width:44px;height:auto;flex:none}
@@ -141,10 +145,10 @@
   .chemi-vs .vs{font-size:18px;font-weight:900;color:var(--accent-dark)}
   .chemi-sum{margin:10px 0 0;font-size:14px;line-height:1.8}
   .chemi-sum p{margin:0 0 6px}
-  /* 처방 이유 */
+  /* 답장 이유 */
   .rx-why{margin-top:8px;font-size:13px;line-height:1.6;color:#7A5A00;background:#FFF3CD;border-radius:10px;padding:8px 10px}
   .polish-note p{margin:0 0 8px;line-height:1.8}
-  /* 처방 영수증 */
+  /* 답장 영수증 */
   .receipt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;font-size:13.5px;box-shadow:var(--shadow)}
   .receipt-head{text-align:center;font-weight:900;font-size:15px;margin-bottom:10px}
   .receipt-line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
@@ -308,7 +312,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     <p class="field-hint">상대방 생년월일을 알려주면 사주 기운까지 싹 훑어서 진짜 속마음을 더 깊게 읽어줄 수 있어! (몰라도 괜찮아!)</p>
     <div class="step-label">6. 내 생년월일 (선택)</div>
     <input class="field" id="my-birth" type="text" inputmode="numeric" maxlength="10" placeholder="예) 1996-07-22" />
-    <p class="field-hint">내 생년월일을 알려주면 나와 상대방 오행 케미까지 비교해서 맞춤 처방을 해줄게! (몰라도 괜찮아!)</p>
+    <p class="field-hint">내 생년월일을 알려주면 나와 상대방 오행 케미까지 비교해서 맞춤 답장을 써줄게! (몰라도 괜찮아!)</p>
     <div style="margin-top:18px"><button class="btn-primary" id="btn-generate">💌 해몽이한테 답장 부탁하기</button></div>
   </div>
 
@@ -339,7 +343,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
         <div class="paywall-cta">
           <img src="images/char-haemongi-shh.png" alt="해몽이 쉿" onerror="this.style.display='none'">
           <h4>가려진 진짜 속마음, 마저 다 알려줄까?</h4>
-          <p>쉿, 여기부턴 우리 둘만의 비밀 처방이야 🤫</p>
+          <p>쉿, 여기부턴 우리 둘만의 비밀 답장이야 🤫</p>
           <ul class="paywall-perks">
             <li>✅ 상대방 머릿속 속마음 풀이</li>
             <li>✅ 지금 보내면 통하는 말 2가지</li>
@@ -347,7 +351,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
           </ul>
           <button class="btn-pay" id="btn-pay-unlock">🔓 💠 1조각으로 가려진 내용 전부 열기</button>
         </div>
-        <p style="margin-top:12px;font-size:12px">다듬은 답장 3종 + 보내기 전 체크 + 상대방 마음 읽어주기 + PDF 저장까지. 모든 메뉴 1조각(330원), 숨은 가격 없어요.</p>
+        <p style="margin-top:12px;font-size:12px">다듬은 답장 3종 + 보내기 전 체크 + 상대방 마음 읽어주기 + PDF 저장까지. 가격은 이 1조각(330원)이 전부, 숨은 가격 없어요.</p>
       </div>
       <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">💎 기깔나게 다듬기가 열렸어요! 아래 내용을 확인해보세요.</p>
@@ -359,14 +363,14 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     <div id="receipt-row" class="hidden no-print">
       <div class="receipt" id="receipt-card">
         <div class="receipt-head">🧾 해몽이네 심야 연애 상담소</div>
-        <div class="receipt-line"><span>처방명</span><b>카톡 답장 처방약</b></div>
+        <div class="receipt-line"><span>답장명</span><b>카톡 답장 3종 세트</b></div>
         <div class="receipt-line"><span>주문번호</span><b id="receipt-no">-</b></div>
-        <div class="receipt-line"><span>처방일</span><b id="receipt-date">-</b></div>
+        <div class="receipt-line"><span>작성일</span><b id="receipt-date">-</b></div>
         <div class="receipt-line"><span>오행 케미</span><b id="receipt-element">-</b></div>
         <div class="receipt-barcode" aria-hidden="true"></div>
-        <div class="receipt-stamp">수석 약사 해몽이 🐾 조제 완료</div>
+        <div class="receipt-stamp">수석 답장가 해몽이 🐾 작성 완료</div>
       </div>
-      <button class="btn-ghost" id="btn-receipt" style="margin-top:10px;width:100%">📸 처방 영수증 저장/공유</button>
+      <button class="btn-ghost" id="btn-receipt" style="margin-top:10px;width:100%">📸 답장 영수증 저장/공유</button>
     </div>
   </div>
 
@@ -450,7 +454,9 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
+<script src="saju.js"></script>
 <script src="orb.js"></script>
+<script src="ai.js"></script>
 <script>
 /* ================= 카톡 답장 써주기 — 규칙 기반 템플릿 엔진 ================= */
 var RELATIONS = {crush:'썸 타는 중', lover:'연인', friend:'친구', work:'직장 상사·동료', family:'가족'};
@@ -510,7 +516,7 @@ var DRAFTS = {
   fight: {
     warm: {
       c:['아까는 내가 너무 예민했어. 미안해. 우리 얘기 좀 하자 🥺','싸우고 나서 마음이 너무 무겁네. 내가 먼저 사과할게, 미안해.'],
-      p:['아까는 제가 말이 좀 거칠었어요. 죄송해요. 다시 얘기 나눠볼까요?','오늘 일로 마음이 많이 무거우실 것 같아 연락드렸어요. 제가 사과할게요.']
+      p:['아까는 제가 말이 좀 거칠었어요. 죄송해요. 다시 얘기 나눠볼까요?','오늘 일로 마음이 많이 무거우실 것 같아요. 연락드렸어요. 제가 사과할게요.']
     },
     calm: {
       c:['아까 일, 내가 잘못한 부분은 사과할게. 미안해.','감정이 격해졌던 것 같아. 차분하게 다시 얘기해보자.'],
@@ -538,11 +544,11 @@ var DRAFTS = {
   favor: {
     warm: {
       c:['부탁해줘서 고마워. 사실 지금은 좀 어려울 것 같아. 다음에 꼭 도와줄게!','나한테 부탁해줘서 고마운데, 이번엔 상황이 여의치가 않네. 미안해.'],
-      p:['저를 믿고 부탁해주셔서 감사해요. 아쉽지만 이번에는 여의치가 않네요. 다음 기회에 꼭 도와드릴게요.','부탁해주셔서 고마워요. 지금 상황으로는 도와드리기가 어려울 것 같아요. 죄송해요.']
+      p:['알겠어요. 이번 주말은 일정이 있어 어려울 것 같아요. 다음 기회에 꼭 도와드릴게요.','알겠어요. 이번에는 일정이 있어 어려울 것 같아요. 죄송해요. 다음에 꼭 도와드릴게요.']
     },
     calm: {
       c:['부탁은 들었는데, 이번엔 내가 도와주기가 좀 어려울 것 같아. 미안해.','솔직히 말하면 지금은 여유가 없어서 어렵겠어. 이해해줘.'],
-      p:['부탁은 잘 들었어요. 다만 지금은 여의치가 않아서 도와드리기가 어려울 것 같습니다.','솔직히 말씀드리면 지금 상황으로는 어렵겠어요. 이해해주시면 감사하겠습니다.']
+      p:['네, 알겠어요. 이번 주말은 일정이 있어 어려울 것 같아요. 양해해주시면 감사하겠습니다.','솔직히 말씀드리면 지금 상황으로는 어렵겠어요. 이해해주시면 감사하겠습니다.']
     },
     witty: {
       c:['내 슈퍼파워가 오늘은 충전 중이라ㅋㅋ 이번엔 좀 어려울 것 같아!','나도 그거 도와주고 싶은데, 지금 내 일정이 이미 만렙이야ㅋㅋ 미안!'],
@@ -592,7 +598,7 @@ function detectStance(situation, theirMsg, myFeeling){
     return null;
   }
   if(situation === 'fight'){
-    if(has(['미친','너임','변한건','화나','열받','사과해','네잘못','니잘못','어이없','빡쳐','짜증','너때문','네탓'])) return 'angry';
+    if(has(['미친','너임','변한건','화나','열받','사과해','네잘못','니잘못','어이없','빡쳐','짜증','너때문','네탓','항상','맨날','매번','답답','안해','안하고'])) return 'angry';
     return null;
   }
   return null;
@@ -651,6 +657,85 @@ var WHY_STANCE = {
   }
 };
 
+/* ================= 관계별 존댓말 오버라이드 (3차, 2026-12-04) =================
+   실장님 7케이스 테스트 피드백 반영. 상황 × 관계 × 존댓말일 때만 기본 템플릿을
+   바꿔요. 반말(c)은 건드리지 않아요 — 상사·가족에게 반말은 안 쓰니까요.
+   - favor + work: 상사에게 "부탁은 잘 들었어요"는 부탁을 평가하는 말투라 부적절.
+     "네, 말씀 잘 들었습니다"로 받고 이유 + 양해로 거절해요. 동료에게도 어색하지 않은 중립 정중 말투.
+   - reject + family: 가족끼리 "제안해주셔서 감사해요"는 어색하고, "빈자리"는 예약
+     자리라 가족 방문 맥락에 안 맞아요. "마음은 고마워" 계열 + "시간"으로 바꿔요.
+   4차(2026-12-04, 전수 감사): favor 기본 존댓말이 고객센터 말투라 연인/썸/친구용으로
+   바꾸고, 가족용은 따로 오버라이드. no_reply + family warm의 "안녕하세요!"는
+   비즈니스 인사라 가족용으로 바꿔요. */
+var DRAFTS_REL = {
+  favor: {
+    work: {
+      warm: { p:['네, 말씀 잘 들었습니다. 이번 주말은 개인 일정이 있어 어려울 것 같아요. 양해해주시면 감사하겠습니다.','말씀해주셔서 감사합니다. 확인해봤는데 이번 주말은 일정이 있어 어려울 것 같아요. 다음 기회에 꼭 도와드릴게요.'] },
+      calm: { p:['네, 말씀 잘 들었습니다. 다만 지금은 여의치가 않아서 도와드리기가 어려울 것 같습니다.','말씀 잘 들었습니다. 솔직히 말씀드리면 지금 상황으로는 어렵겠어요. 이해해주시면 감사하겠습니다.'] },
+      witty: { p:['말씀 잘 들었습니다. 이번 주말은 제 일정이 이미 꽉 차서 어려울 것 같아요. 다음 기회에 꼭 도와드릴게요.','말씀해주셔서 감사합니다. 이번에는 일정이 여의치가 않아서 어렵겠어요. 다음에 여유 생기면 제가 먼저 도와드릴게요.'] }
+    },
+    /* 4차: 가족용 부탁 거절. 기본 템플릿은 연인/썸/친구용으로 바꿨고, 가족은 더 부드럽게. */
+    family: {
+      warm: { p:['알겠어요. 이번 주말은 좀 어려울 것 같아요. 다음에 꼭 도와드릴게요.','알겠어요. 이번에는 좀 어려울 것 같아요. 다음에 꼭 도와드릴게요.'] },
+      calm: { p:['알겠어요. 이번 주말은 좀 어려울 것 같아요. 다음에 꼭 도와드릴게요.','솔직히 말씀드리면 지금은 좀 어려울 것 같아요. 이해해주시면 감사하겠습니다.'] }
+    }
+  },
+  no_reply: {
+    /* 4차: 가족에게 "안녕하세요!"는 비즈니스 인사처럼 어색해요. */
+    family: {
+      warm: { p:['잘 지내세요? 요즘 어떻게 지내세요? 시간 되실 때 답장 주셔도 돼요.','요즘 어떻게 지내세요? 갑자기 생각나서 연락드렸어요!'] }
+    }
+  },
+  reject: {
+    family: {
+      warm: { p:['마음은 정말 감사해요. 이번 주말은 좀 어려울 것 같아요. 다음에 꼭 갈게요.','마음 써주셔서 정말 고마워요. 이번 주말은 사정이 있어서 어려울 것 같아요. 다음에 꼭 함께해요.'] },
+      calm: { p:['마음은 감사한데, 이번 주말은 좀 어려울 것 같아요. 다음 주에 가면 안 될까요?','이번 주말은 좀 어려울 것 같아요. 다음에 시간 되면 제가 먼저 연락드릴게요.'] },
+      witty: { p:['이번 주말은 제 일정이 이미 꽉 차서 어려울 것 같아요. 다음에 시간 되면 제가 먼저 연락드릴게요!','이번에는 좀 어려울 것 같아요. 다음 주에 시간 나면 제가 먼저 갈게요!'] }
+    }
+  }
+};
+
+/* ================= "나중에" 미루기 감지 (3차, 2026-12-04) =================
+   awkward 상황에서 상대 메시지가 "나중에 할게" 계열이면, 대화가 끊긴 게 아니라
+   진행 중인 약속이 미뤄지고 있는 거예요. generic opener("오랜만에 연락드려요")가
+   아니라 약속을 짚는 답장을 써야 해요. 설거지·청소 같은 핵심 단어가 있으면 답장에 넣어줘요. */
+function detectDefer(theirMsg, myFeeling){
+  var t = String((theirMsg || '') + ' ' + (myFeeling || '')).replace(/\s+/g, '');
+  return /나중에(할게|할께|할게요|할께요|하겠다고|한다고|할거야|해)/.test(t);
+}
+/* 대화가 끊긴 게 확실한 신호 — 이럴 때는 "오랜만에" opener가 맞아요.
+   (예: 4번 케이스 "대화가 끊겼는데 이어가고 싶어") */
+function isStalledContext(theirMsg, myFeeling){
+  var t = String((theirMsg || '') + ' ' + (myFeeling || ''));
+  return /끊겼|끊긴|오랜만|뜸해|연락이 없|안 온 지|안온지/.test(t);
+}
+var DEFER_CHORES = ['설거지','청소','빨래','분리수거','쓰레기','장보기'];
+function detectChore(theirMsg, myFeeling){
+  var t = String((theirMsg || '') + ' ' + (myFeeling || ''));
+  for(var i = 0; i < DEFER_CHORES.length; i++){ if(t.indexOf(DEFER_CHORES[i]) !== -1) return DEFER_CHORES[i]; }
+  return '그거';
+}
+/* 미루기 상황 awkward 초안 — {chore} 자리에 핵심 단어를 넣어줘요. */
+var DRAFTS_DEFER = {
+  warm: {
+    c:['{chore}는 나중에 말고 지금 해줘. 미루면 결국 안 하잖아. 약속했으니까.','{chore}는 나중에 말고 지금 하자. 약속했잖아, 미루면 또 안 하게 돼.'],
+    p:['{chore}는 나중에 말고 지금 해주시면 안 될까요? 미루면 결국 안 하게 되더라고요.','{chore}는 나중에 말고 지금 해주세요. 약속하셨잖아요.']
+  },
+  calm: {
+    c:['{chore}는 나중에 말고 지금 해줘. 미루면 또 안 하게 되잖아.','나중에 한다고 했는데, {chore}는 지금 하는 게 어때?'],
+    p:['{chore}는 나중에 말고 지금 해주시면 좋겠어요. 미루면 또 안 하게 되니까요.','나중에 하신다고 했는데, {chore}는 지금 하시는 게 어떨까요?']
+  },
+  witty: {
+    c:['"나중에"가 언제야ㅋㅋ {chore}는 지금 바로 고고!','"나중에"는 내일도 나중에야ㅋㅋ {chore} 지금 해줘!'],
+    p:['"나중에"가 언제인지 궁금해요ㅋㅋ {chore}는 지금 바로 하시면 어때요?','나중에는 내일도 나중에예요ㅋㅋ {chore} 지금 해주시면 안 될까요?']
+  }
+};
+var WHY_DEFER = {
+  warm:'"나중에"만 반복되면 약속이 흐지부지돼요. 미루지 말고 지금 해달라고 따뜻하게 짚어주는 게 제일 확실해요.',
+  calm:'미루는 약속은 담백하게 짚는 게 제일 잘 통해요. "나중에"가 아니라 "지금"을 콕 집어주는 거예요.',
+  witty:'"나중에"는 영원히 안 와요. 농담으로 웃기면서 지금 하자고 하면 상대도 웃으면서 움직여요.'
+};
+
 /* stance별 유료 풀버전 — 상황 × stance × 톤 × {c, p} */
 var POLISHED_STANCE = {
   confession: {
@@ -684,6 +769,52 @@ var POLISHED_STANCE = {
         p:'싸우고 나서 생각해봤는데, 이번에는 제가 먼저 사과하기 어려울 것 같아요ㅋㅋ 먼저 말씀해주시면 좋겠어요. 화가 풀리면 커피는 제가 살게요.'
       }
     }
+  }
+};
+
+/* ================= 관계별 존댓말 유료 풀버전 (3차, 2026-12-04) =================
+   DRAFTS_REL과 같은 조건(상황 × 관계 × 존댓말)으로 유료 풀버전도 바꿔요.
+   4차: favor + family, no_reply + family 오버라이드 추가. */
+var POLISHED_REL = {
+  favor: {
+    work: {
+      warm: { p:'네, 말씀 잘 들었습니다. 이번 주말은 개인 일정이 있어 어려울 것 같아요. 양해해주시면 감사하겠습니다. 다음 기회에 도움이 필요하시면 제가 먼저 도와드릴게요. 혹시 다른 방법이 있을지 함께 고민해봐도 좋을 것 같아요.' },
+      calm: { p:'네, 말씀 잘 들었습니다. 솔직히 말씀드리면 지금은 도와드릴 여유가 없어서 어려울 것 같습니다. 가볍게 넘기는 게 아니라서 솔직하게 말씀드리는 거예요. 이해해주시면 감사하겠습니다. 다음 기회에 꼭 도와드릴게요.' },
+      witty: { p:'말씀해주셔서 감사합니다. 이번 주말은 제 일정이 이미 꽉 차서 도와드리기가 어려울 것 같아요. 다음에 여유 생기면 제가 먼저 도와드릴게요. 이번에는 다른 분께 부탁드리는 게 어떨까요?' }
+    },
+    /* 4차: 가족용 부탁 거절 풀버전. */
+    family: {
+      warm: { p:'알겠어요. 이번 주말은 좀 어려울 것 같아요. 다음에 꼭 도와드릴게요. 대신 다음에 도움이 필요하시면 제가 먼저 도와드릴게요. 혹시 다른 방법이 있을지 함께 고민해봐도 좋을 것 같아요.' },
+      calm: { p:'알겠어요. 솔직히 말씀드리면 지금은 좀 어려울 것 같아요. 가볍게 넘기는 게 아니라서 솔직하게 말씀드리는 거예요. 이해해주시면 감사하겠습니다. 다음 기회에 꼭 도와드릴게요.' }
+    }
+  },
+  no_reply: {
+    /* 4차: 가족용 답장 재촉 풀버전 — "안녕하세요." 빼고. */
+    family: {
+      warm: { p:'잘 지내세요? 요즘 어떻게 지내세요? 답장이 늦어지셔도 괜찮아요, 바쁘신 거 잘 알아요. 그냥 오늘 문득 생각이 나서 연락드렸어요. 시간 되실 때 천천히 답장 주시면 돼요 😊' }
+    }
+  },
+  reject: {
+    family: {
+      warm: { p:'마음은 정말 감사해요. 이번 주말은 좀 어려울 것 같아요. 다음에 꼭 갈게요. 저를 생각해주셔서 고마운 마음이에요. 다음에 좋은 기회가 있으면 꼭 함께해요.' },
+      calm: { p:'마음은 감사한데, 이번 주말은 좀 어려울 것 같아요. 다음 주에 가면 안 될까요? 솔직히 말씀드리면 지금 제 상황이 여의치가 않아요. 이해해주시면 감사하겠습니다. 다음 기회에 꼭 함께해요.' },
+      witty: { p:'이번 주말은 제 일정이 이미 꽉 차서 어려울 것 같아요. 다음에 시간 되면 제가 먼저 연락드릴게요! 이번에는 양해해주시면 감사하겠습니다. 다음에 꼭 함께해요.' }
+    }
+  }
+};
+/* 미루기 상황 awkward 유료 풀버전 — {chore} 자리에 핵심 단어를 넣어줘요. */
+var POLISHED_DEFER = {
+  warm: {
+    c:'{chore}는 나중에 말고 지금 해줘. 미루면 결국 안 하잖아. 약속했으니까. 매번 "나중에"만 하다 보면 결국 아무것도 안 하게 돼. 오늘은 딱 한 번만, 지금 하자. 네가 해주면 나도 기분 좋아질 거야.',
+    p:'{chore}는 나중에 말고 지금 해주시면 안 될까요? 미루면 결국 안 하게 되더라고요. 매번 "나중에"만 하다 보면 결국 아무것도 안 하게 돼요. 오늘은 딱 한 번만 지금 해주세요. 해주시면 저도 정말 고마울 거예요.'
+  },
+  calm: {
+    c:'{chore}는 나중에 말고 지금 해줘. 미루면 또 안 하게 되잖아. 나중에 한다고 했는데 계속 미뤄지면 결국 안 하게 되는 거, 너도 알잖아. 지금 하는 게 제일 깔끔해.',
+    p:'{chore}는 나중에 말고 지금 해주시면 좋겠어요. 미루면 또 안 하게 되니까요. 나중에 하신다고 했는데 계속 미뤄지면 결국 안 하게 되는 거, 아시잖아요. 지금 하시는 게 제일 깔끔해요.'
+  },
+  witty: {
+    c:'"나중에"가 언제야ㅋㅋ {chore}는 지금 바로 고고! 나중에는 내일도 나중에야. 오늘은 딱 한 번만 바로 해줘. 내가 응원할게ㅋㅋ',
+    p:'"나중에"가 언제인지 궁금해요ㅋㅋ {chore}는 지금 바로 하시면 어때요? 나중에는 내일도 나중에예요. 오늘은 딱 한 번만 바로 해주세요. 제가 응원할게요.'
   }
 };
 
@@ -734,11 +865,11 @@ var POLISHED = {
   favor: {
     warm: {
       c:'나한테 부탁해줘서 고마워. 사실 이번에는 상황이 여의치가 않아서 도와주기가 어려울 것 같아. 미안해. 대신 다음에 네가 도움이 필요할 때는 내가 먼저 달려갈게. 이번 일, 다른 방법이 있을지 같이 고민해볼까?',
-      p:'저를 믿고 부탁해주셔서 감사해요. 아쉽지만 이번에는 상황이 여의치가 않아 도와드리기가 어려울 것 같아요. 죄송해요. 대신 다음에 도움이 필요하실 때는 제가 먼저 도와드릴게요. 혹시 다른 방법이 있을지 함께 고민해봐도 좋을 것 같아요.'
+      p:'알겠어요. 이번 주말은 일정이 있어 어려울 것 같아요. 다음 기회에 꼭 도와드릴게요. 대신 다음에 도움이 필요하시면 제가 먼저 도와드릴게요. 혹시 다른 방법이 있을지 함께 고민해봐도 좋을 것 같아요.'
     },
     calm: {
       c:'부탁은 잘 들었어. 솔직히 말하면 지금은 내가 도와줄 여유가 없어서 어려울 것 같아. 미안해. 네 부탁을 가볍게 넘기는 게 아니라서, 이렇게 솔직하게 말하는 거야. 이해해줘. 다음에는 내가 먼저 도울게.',
-      p:'부탁은 잘 들었습니다. 솔직히 말씀드리면 지금은 도와드릴 여유가 없어서 어려울 것 같습니다. 가볍게 넘기는 게 아니라서 솔직하게 말씀드리는 거예요. 이해해주시면 감사하겠습니다. 다음 기회에 꼭 도와드릴게요.'
+      p:'알겠어요. 솔직히 말씀드리면 지금은 도와드릴 여유가 없어서 어려울 것 같습니다. 가볍게 넘기는 게 아니라서 솔직하게 말씀드리는 거예요. 이해해주시면 감사하겠습니다. 다음 기회에 꼭 도와드릴게요.'
     },
     witty: {
       c:'내 슈퍼파워가 오늘은 충전 중이라ㅋㅋ 이번엔 좀 어려울 것 같아! 다음에 내 파워 만렙 되면 내가 먼저 도와줄게. 이번 일은 다른 히어로를 찾아보는 게 어때? 😄 미안해!',
@@ -769,8 +900,8 @@ var POLISHED = {
       p:'제안해주셔서 감사해요. 다만 이번에는 여의치가 않아서 어렵겠습니다. 솔직히 말씀드리면 지금 제 상황이 여의치가 않아요. 이해해주시면 감사하겠습니다. 다음 기회에 꼭 함께해요.'
     },
     witty: {
-      c:'나도 가고 싶지만 내 캘린더가 이미 SOS야ㅋㅋ 일정표가 벌써 만석이라 이번엔 어려울 것 같아! 다음에 빈자리 나면 내가 먼저 연락할게 😄 이번에는 양해해줘!',
-      p:'저도 함께하고 싶지만 일정이 이미 만석이라ㅋㅋ 이번에는 함께하기 어려울 것 같아요. 다음에 빈자리가 나면 제가 먼저 연락드릴게요. 이번에는 양해해주시면 감사하겠습니다.'
+      c:'나도 가고 싶지만 내 캘린더가 이미 SOS야ㅋㅋ 일정표가 벌써 만석이라 이번엔 어려울 것 같아! 다음에 시간 되면 내가 먼저 연락할게 😄 이번에는 양해해줘!',
+      p:'저도 함께하고 싶지만 일정이 이미 만석이라ㅋㅋ 이번에는 함께하기 어려울 것 같아요. 다음에 시간 되면 제가 먼저 연락드릴게요. 이번에는 양해해주시면 감사하겠습니다.'
     }
   }
 };
@@ -786,20 +917,27 @@ var CHECKS = {
 };
 
 /* ================= 상대방 마음 읽어주기 (사주 오행) — 유료 전용 =================
-   saju.html / profile.html과 같은 규칙: 생년월일 숫자의 합 % 5 → 오행(목/화/토/금/수).
+   saju.html 만세력 간지 엔진과 같은 규칙: 양력 생년월일 → JDN → 일주 천간 → 오행(목/화/토/금/수).
+   일간(日干)이 그 사람의 기운이에요. 생년월일 숫자 합 % 5 토이 엔진은 쓰지 않아요.
    오행별 "지금 그 사람이 어떻게 생각하고 있을까" + "이럴 때 통하는 말", 상황별 한 줄.
    사주는 재미로 보는 풀이예요. 단정하지 않고 "있을 거예요 / 확률이 높아요"로 써요. */
-var ELEMENT_ORDER = ["목","화","토","금","수"];
+var MS_STEMS = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
+var MS_STEM_EL = ['목','목','화','화','토','토','금','금','수','수'];
 var ELEMENT_EMOJI = {목:'🌳', 화:'🔥', 토:'🌾', 금:'✨', 수:'💧'};
-function digitSum(str){
-  var s = 0;
-  for(var i=0;i<str.length;i++){ var n = parseInt(str.charAt(i), 10); if(!isNaN(n)) s += n; }
-  return s;
+function msJdn(y, m, d){
+  var a = Math.floor((14 - m) / 12);
+  var yy = y + 4800 - a;
+  var mm = m + 12 * a - 3;
+  return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
 }
 function elementFromBirth(birth){
+  /* saju.js(만세력 엔진)가 있으면 그걸로 계산해요. 결과는 아래 JDN 계산과 같아요. */
+  if(window.Saju && window.Saju.elementFromBirth) return window.Saju.elementFromBirth(birth);
   var d = String(birth || '').replace(/[^0-9]/g, '');
   if(d.length !== 8) return '';
-  return ELEMENT_ORDER[digitSum(d) % 5];
+  var y = parseInt(d.slice(0, 4), 10), m = parseInt(d.slice(4, 6), 10), dd = parseInt(d.slice(6, 8), 10);
+  if(!y || m < 1 || m > 12 || dd < 1 || dd > 31) return '';
+  return MS_STEM_EL[((msJdn(y, m, dd) + 9) % 10 + 10) % 10];
 }
 /* 오행 프로필: 비교 카드 + 케미 요약 + 멘트 맞춤 */
 var EL_PROFILE = {
@@ -818,11 +956,18 @@ function chemiKind(a, b){
   if(EL_GEN[a] === b || EL_GEN[b] === a) return 'gen';
   return 'clash';
 }
-function chemiSummary(a, b){
+function chemiSummary(a, b, situation, relation){
   var k = chemiKind(a, b);
+  /* 가족·직장·싸움 맥락에서는 연애 언어(끌림·설렘)를 쓰지 않아요.
+     "서로 속도가 다르다"는 현실적인 말로 바꿔요. */
+  var plain = (relation === 'family' || relation === 'work' || situation === 'fight');
   if(k === 'same') return ['같은 기운이라 말이 통하는 속도가 빨라요.', '다만 닮은 만큼 부딪히는 지점도 같아서, 한 발짝씩만 양보하면 오래 가요.'];
-  if(k === 'gen') return ['네 기운이 상대 기운을 살려주는 상생 케미예요.', '네가 먼저 건네는 한마디가 상대에게는 큰 힘이 돼요.'];
-  return ['서로 다른 기운이라 부딪히기도 하지만, 그래서 더 끌리는 케미예요.', '상대의 속도를 존중해주면 긴장이 설렘으로 바뀌어요.'];
+  if(k === 'gen') return plain
+    ? ['네 기운이 상대 기운을 살려주는 상생 케미예요.', '네가 먼저 건네는 한마디가 상대 마음을 풀어줘요.']
+    : ['네 기운이 상대 기운을 살려주는 상생 케미예요.', '네가 먼저 건네는 한마디가 상대에게는 큰 힘이 돼요.'];
+  return plain
+    ? ['서로 속도와 방식이 달라서 부딪히기도 해요.', '상대의 방식을 인정해주면 긴장이 풀리고 말이 다시 통해요.']
+    : ['서로 다른 기운이라 부딪히기도 하지만, 그래서 더 끌리는 케미예요.', '상대의 속도를 존중해주면 긴장이 설렘으로 바뀌어요.'];
 }
 /* 멘트 오행 맞춤: 각 톤에 붙는 한 문장(보내는 말이라 반말/존댓말 두 가지) */
 var EL_TAILOR = {
@@ -842,7 +987,23 @@ var EL_TAILOR = {
       calm:{c:'조용히 기다릴게, 편할 때 연락줘', p:'조용히 기다릴게요. 편하실 때 연락주세요'},
       witty:{c:'겉으론 쿨한 척, 속으론 네 답장 기다리는 중 😄', p:'겉으론 쿨한 척이지만 속으론 답장을 기다리고 있어요 😄'}}
 };
-/* 처방 이유: 왜 이 사주에 먹히는지 1줄 (해몽이 설명 말투) */
+/* 싸움·가족 맥락 오행 맞춤: 연애용 문장 대신, 상대 기운에 맞는 현실적인 한마디.
+   EL_TAILOR는 썸·연인용이라 가족 싸움에는 "보고 싶어" 같은 문장이 안 맞아요. */
+var EL_TAILOR_FIGHT = {
+  목:{c:'서운한 건 나도 마찬가지야. 오늘은 우리 먼저 풀자.', p:'서운한 마음은 저도 같아요. 오늘은 먼저 풀고 넘어가요.'},
+  화:{c:'화난 건 알겠어. 일단 오늘 일부터 정리하자.', p:'화나신 건 알겠어요. 일단 오늘 일부터 정리해요.'},
+  토:{c:'천천히 해도 돼. 근데 오늘 안에만 해줘.', p:'천천히 하셔도 돼요. 오늘 안에만 해주시면 돼요.'},
+  금:{c:'말보다 행동으로 보여줘. 오늘 안에만 해줘.', p:'말보다 행동으로 보여주세요. 오늘 안에만 해주시면 돼요.'},
+  수:{c:'재촉은 안 할게. 대신 오늘 안에만 해줘.', p:'재촉하지 않을게요. 대신 오늘 안에만 해주세요.'}
+};
+var RX_WHY_FIGHT = {
+  목:'목 기운은 서운함을 오래 간직해요. 먼저 인정해주고 오늘 안에 정리하자고 하면 마음이 풀려요.',
+  화:'화 기운은 돌려 말하면 답답해해요. 짧고 분명한 말이 가장 빨리 통해요.',
+  토:'토 기운은 신중해서 여유를 줘야 해요. "오늘 안에만"이라는 기한이 신뢰가 돼요.',
+  금:'금 기운은 말보다 행동을 봐요. 오늘 안에 행동으로 보여주면 믿음이 생겨요.',
+  수:'수 기운은 재촉하면 더 닫혀요. 여유를 주되 기한은 분명히 하면 스르륵 열려요.'
+};
+/* 답장 이유: 왜 이 사주에 먹히는지 1줄 (해몽이 설명 말투) */
 var RX_WHY = {
   목:{warm:'목 기운은 서운함을 오래 간직해요. 먼저 건네는 따뜻한 안부가 닫힌 문을 열어요.',
       calm:'목 기운은 재촉하면 더 닫혀요. 부담 없는 한마디가 가장 빨리 닿아요.',
@@ -916,6 +1077,23 @@ var MIND_SIT = {
   reject:'거절을 들은 사람은 아쉬워하겠지만, 따뜻하게 전하면 관계는 그대로 유지돼요. 단호하면서도 고마운 마음을 전하는 게 핵심이에요. "고마워, 네 마음은 잘 알겠어" 같은 한마디가 있으면, 거절당한 사람도 "내 마음이 헛되지 않았구나" 하고 안심해요. 거절은 끝이 아니라, 관계를 지키는 또 다른 방법이에요.'
 };
 
+/* MIND 현실 버전 — 가족·직장·싸움 맥락에서는 연애 언어(애정·마음을 얻는 비결·
+   붙잡기·마음 식었어·관심·사랑의 표현)를 쓰지 않아요. chemiSummary와 같은 기준
+   (isPolite 관계 또는 fight 상황)으로 골라요. 썸·연인 맥락은 MIND 원본을 그대로
+   쓰고, 여기에 없는 항목은 MIND 원본으로 폴백해요. */
+var MIND_PLAIN = {
+  목:{mind:'목 기운인 그 사람은 겉으로는 괜찮은 척하지만, 서운한 마음이 오래 남는 편이에요. 겉으로는 아무렇지 않은 척, 평소와 똑같이 행동하는데 속으로는 그날의 말을 몇 번이고 되새기고 있을 거예요. "내가 먼저 연락하면 지는 걸까", "내가 너무 예민하게 받아들인 건 아닐까" 하면서 혼자서 수십 번도 더 곱씹고 있을 거예요. 목 기운은 자라나는 나무처럼 한 번 마음을 주면 깊게 주는 타입이라, 상처도 그만큼 오래 가요. 하지만 그만큼 당신을 소중하게 생각하기 때문에 더 서운해하고, 더 오래 기다리는 거예요. 지금 그 사람은 "내가 먼저 손 내미는 게 맞을까" 하고 망설이는 중이지, 당신을 미워하는 게 아니에요. 먼저 따뜻하게 손을 내밀어주면, 닫혔던 마음이 조금씩 풀릴 거예요. 다만 서운함을 직접 말하기 어려워하는 타입이라, "괜찮아?"라고 묻기보다 먼저 안부를 건네는 게 훨씬 잘 통해요. "너를 잊지 않았다"는 신호를 자주 보내주면, 그 사람도 안심하고 다시 다가올 거예요.'},
+  토:{mind:'토 기운인 그 사람은 말은 안 하지만 속으로 오래 곱씹는 편이에요. 겉은 평소처럼 보여도 마음속 정리가 아직 안 됐을 수 있어요. 신중하고 안정적인 것을 좋아해서, 급하게 몰아붙이면 오히려 마음의 문을 닫아버려요. 토 기운은 흙처럼 묵묵히 견디는 타입이라, 속상한 일이 있어도 티를 잘 안 내요. 대신 혼자서 몇 날 며칠을 생각해요. "내가 뭘 잘못했을까", "그 사람이 진짜로 원하는 게 뭘까" 하고 몇 번이고 되짚어보는 중이에요. 겉으로는 평온해 보여도 속으로는 지금 가장 바쁘게 생각하고 있을 거예요. 천천히, 꾸준히, 안정적인 태도로 다가가는 게 가장 좋아요. 한 번 신뢰가 쌓이면 누구보다 든든하게 곁을 지켜주는 사람이에요. 이 사람에게 통하는 건 화려한 말이 아니라, "나는 여기 있어"라는 꾸준한 존재감이에요.'},
+  금:{avoid:{c:'"답장 왜 이렇게 늦어? 나 무시하는 거야?" 같은 감정적인 보챔은 금 기운에게 가장 큰 피로감을 줘요. 금 기운은 감정적인 압박을 제일 싫어해요. 따지고 몰아붙이면 "이 사람은 내 마음을 몰라" 하고 더 차갑게 굴어요. 예) "왜 이렇게 늦어? 나만 기다리게 하네." / "나 무시하는 거야?" — 이렇게 감정적으로 몰아붙이면 금 기운은 아예 연락을 끊어버릴 수도 있어요. 대신 짧고 정중한 안부가 훨씬 잘 통해요.', p:'"답장이 왜 이렇게 늦으세요?" 같은 감정적인 보챔은 금 기운에게 가장 큰 피로감을 줘요. 금 기운은 감정적인 압박을 제일 싫어해요. 따지고 몰아붙이면 "이 사람은 내 마음을 몰라" 하고 더 차갑게 굴어요. 예) "답장이 늦으셔서 무시당하는 기분이에요." / "저를 무시하시는 건가요?" — 이렇게 감정적으로 몰아붙이면 금 기운은 아예 연락을 끊어버릴 수도 있어요. 대신 짧고 정중한 안부가 훨씬 잘 통해요.'}},
+  수:{mind:'수 기운인 그 사람은 겉은 차분해 보이지만 속으로는 생각이 정말 많아요. 혼자 오래 생각하는 중이라 답이 늦을 수 있어요. 감정을 겉으로 잘 드러내지 않아서 "무관심한 건가" 하고 오해하기 쉽지만, 사실은 누구보다 깊게 고민하고 있는 중이에요. 물처럼 고요해 보이지만 속으로는 수많은 생각이 흐르고 있어요. "내가 뭘 잘못했을까", "지금 연락하면 부담스러워하지 않을까", "이대로 괜찮은 걸까" 하고 몇 날 며칠을 고민해요. 재촉하면 더 닫히니까, 여유를 두고 기다려주는 게 좋아요. "천천히 생각해도 돼"라는 말이 가장 큰 위로가 돼요. 수 기운은 한 번 마음을 열면 누구보다 깊고 오래가는 사람이에요. 지금의 침묵은 무관심이 아니라, 당신을 소중하게 생각해서 더 신중해지는 중이라는 신호예요.',
+    need:{c:'"천천히 생각해도 돼"라는 여유가 가장 큰 위로예요. 수 기운은 혼자 생각할 시간이 꼭 필요한 사람이니까, 기다려주는 태도 자체가 가장 큰 배려예요. 예) "급한 거 아니야, 천천히 생각해봐. 나는 기다릴게." / "오늘 하루 어땠어? 그냥 궁금해서." — 이렇게 부담 없이 건네면, 수 기운은 안심하고 마음을 열어요. "기다릴게"라는 말 한마디가 이 사람에게는 가장 큰 안정감이에요.', p:'"천천히 생각하셔도 돼요"라는 여유가 가장 큰 위로예요. 수 기운은 혼자 생각할 시간이 꼭 필요한 분이니까, 기다려주는 태도 자체가 가장 큰 배려예요. 예) "급한 건 아니에요, 천천히 생각해보세요. 저는 기다릴게요." / "오늘 하루 어떠셨어요? 그냥 궁금해서요." — 이렇게 부담 없이 건네면, 수 기운은 안심하고 마음을 열어요. "기다릴게요"라는 말 한마디가 이분에게는 가장 큰 안정감이에요.'}}
+};
+var MIND_SIT_PLAIN = {
+  no_reply:'답장이 늦는 건 신경을 안 써서가 아니라, 무슨 말부터 해야 할지 고민하고 있을 확률이 커요. "이렇게 보내면 부담스러워할까", "지금 연락해도 될까" 하고 몇 번이고 쓰고 지우고 있을 거예요. 가볍게 안부부터 건네면 상대도 답하기 쉬워져요. "오늘 하루 어땠어?" 같은 짧은 한마디가, 그 사람이 기다리던 신호일 수 있어요.',
+  awkward:'대화가 끊긴 건 신경을 안 써서가 아니라, 무슨 말부터 꺼내야 할지 몰라서일 확률이 커요. "뭐라고 보내야 자연스러울까" 하고 몇 번이고 고민하다가, 결국 아무것도 못 보내고 있을 거예요. 가벼운 질문 하나면 다시 이어져요. "오늘 날씨 좋다" 같은 가벼운 말로 시작하면, 상대도 "아, 나도 연락하고 싶었어" 하고 반갑게 받아요.'
+};
+function isPlainContext(){ return isPolite(state.relation) || state.situation === 'fight'; }
+
 
 /* ================= 상태 ================= */
 var state = {relation:null, situation:null, paid:false, variantIdx:{warm:0, calm:0, witty:0}, speech:null, speechDetected:false, stance:null};
@@ -931,7 +1109,7 @@ function scoreSpeech(text){
   if(!text) return {polite:0, banmal:0};
   var t = String(text);
   var politeRe = /(요|습니다|세요|입니다|드려요|드릴게요|드릴께요|주세요|주셔서|죄송합니다|죄송해요|감사합니다|감사해요|해요|이에요|예요|거예요|네요|죠|군요|나요|합니다)([.!?~…\s]|$)/g;
-  var banmalRe = /(너|니가|네가|야|잖아|거든|했어|하지마|하지 마|줘|봐|냐|그래|뭐|꺼져|었어|았어|겠어)([.!?~…\s]|$)|(^|[^위대])해([.!?~…\s]|$)/g;
+  var banmalRe = /(너|니가|네가|야|잖아|거든|했어|하지마|하지 마|줘|봐|냐|그래|뭐|꺼져|었어|았어|겠어|할게|할께|할래|할까)([.!?~…\s]|$)|(한다)(?!요)|(^|[^위대])해([.!?~…\s]|$)/g;
   var p = 0, b = 0, m;
   while((m = politeRe.exec(t)) !== null){ p++; }
   while((m = banmalRe.exec(t)) !== null){ b++; }
@@ -951,24 +1129,24 @@ function escapeHtml(s){
 function truncate(s, n){ return s.length > n ? s.slice(0, n) + '…' : s; }
 
 /* ================= 답장 생성 (규칙 기반) =================
-   TODO: 나중에 실제 AI API로 교체할 지점 — 지금은 내장 템플릿만 사용해요.
-   교체 예시:
-     const res = await fetch('https://api.example.com/reply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({situation: situation, relation: relation, theirMsg: theirMsg, myFeeling: myFeeling})});
-     const data = await res.json();
-     return data.tones; // [{key:'warm', title:'따뜻하게', emoji:'💗', why:'...', text:'...'}, ...]
-   이 함수만 교체하면 칩 선택, 렌더링, 복사, 결제, PDF 로직은 그대로 쓸 수 있어요. */
+   진짜 AI(해몽이)는 아래 '해몽이 AI 연결' 칸에서 붙여요(ai.js → Supabase 함수 ai).
+   이 함수는 AI가 바쁘거나 실패할 때 쓰는 기본 문장이자, AI 결과를 덮어쓸 카드 틀이에요. */
 function generateReplies(situation, relation, theirMsg, myFeeling){
   /* 관계 칩은 기본값일 뿐이에요. 사용자가 직접 쓴 말투가 기본값과 다르면 그 말투로 써줘요.
      다만 혼잣말식 반말 한마디("엄마한테 미안해")에 존댓말 관계가 뒤집히지 않게,
-     반대 말투 신호가 2개 이상일 때만 기본값을 바꿔요. */
+     반대 말투 신호가 2개 이상일 때만 기본값을 바꿔요. 단, 반대쪽 신호가 하나도
+     없으면(온통 반말 / 온통 존댓말) 신호 1개만으로도 바꿔요. */
   var polite = isPolite(relation);
   var detected = detectSpeechLevel(theirMsg, myFeeling);
-  if(detected){
+  /* 말투 원칙(2026-12-04, 사용자 지시): 가족은 사람따라 사용자 말투를 따라가고,
+     직장 상사는 사회적 약속이라 무조건 존댓말. 사용자가 반말로 입력해도 직장은 존댓말로 답장해요.
+     관계 기본값(isPolite)은 신호가 없을 때만 적용돼요. */
+  if(detected && relation !== 'work'){
     var s1 = scoreSpeech(theirMsg), s2 = scoreSpeech(myFeeling);
     var banmalScore = s1.banmal * 2 + s2.banmal;
     var politeScore = s1.polite * 2 + s2.polite;
-    if(detected === 'banmal' && polite && banmalScore >= 2) polite = false;
-    if(detected === 'jondaet' && !polite && politeScore >= 2) polite = true;
+    if(detected === 'banmal' && polite && (banmalScore >= 2 || (banmalScore >= 1 && politeScore === 0))) polite = false;
+    if(detected === 'jondaet' && !polite && (politeScore >= 2 || (politeScore >= 1 && banmalScore === 0))) polite = true;
   }
   state.speech = polite ? 'jondaet' : 'banmal';
   state.speechDetected = !!detected;
@@ -983,17 +1161,68 @@ function generateReplies(situation, relation, theirMsg, myFeeling){
     pool = DRAFTS_STANCE[situation][stance];
     whyPool = WHY_STANCE[situation][stance];
   }
+  /* 3차: 관계별 존댓말 오버라이드 (상사-safe / 가족 말투). 반말은 그대로 두고
+     존댓말(p) 배열만 바꿔요. 원본 DRAFTS를 건드리지 않게 새 객체로 만들어요. */
+  if (polite && DRAFTS_REL[situation] && DRAFTS_REL[situation][relation]) {
+    var relPool = DRAFTS_REL[situation][relation];
+    var rp = {};
+    ['warm','calm','witty'].forEach(function(key){
+      rp[key] = { c: pool[key].c, p: (relPool[key] && relPool[key].p) ? relPool[key].p : pool[key].p };
+    });
+    pool = rp;
+  }
+  /* 3차: awkward + "나중에" 미루기 — 약속을 짚는 초안으로 바꿔요. 핵심 단어(설거지 등)를 넣어줘요. */
+  var deferChore = '';
+  if (situation === 'awkward' && detectDefer(theirMsg, myFeeling)) {
+    deferChore = detectChore(theirMsg, myFeeling);
+    var dp = {};
+    ['warm','calm','witty'].forEach(function(key){
+      dp[key] = {
+        c: DRAFTS_DEFER[key].c.map(function(s){ return s.split('{chore}').join(deferChore); }),
+        p: DRAFTS_DEFER[key].p.map(function(s){ return s.split('{chore}').join(deferChore); })
+      };
+    });
+    pool = dp;
+    whyPool = WHY_DEFER;
+  }
+  /* 3차: awkward인데 상대 메시지가 있으면 진행 중인 대화예요. 대화가 끊긴 게
+     확실할 때만 쓰는 "오랜만에" opener는 빼요. (메시지 없거나, "끊겼" 신호가
+     있으면 원래대로 — 4번 케이스처럼 정말 끊긴 경우예요) */
+  if (situation === 'awkward' && !deferChore && theirMsg && !isStalledContext(theirMsg, myFeeling)) {
+    var fp = {};
+    ['warm','calm','witty'].forEach(function(key){
+      function noLongGap(arr){
+        var out = arr.filter(function(s){ return s.indexOf('오랜만에') === -1; });
+        return out.length ? out : arr;
+      }
+      fp[key] = { c: noLongGap(pool[key].c), p: noLongGap(pool[key].p) };
+    });
+    pool = fp;
+  }
   var tones = [];
-  /* 상대방 오행이 있으면 각 멘트에 오행 맞춤 한 문장을 붙이고 처방 이유를 달아요. */
+  /* 상대방 오행이 있으면 각 멘트에 오행 맞춤 한 문장을 붙이고 답장 이유를 달아요. */
   var theirEl = elementFromBirth((document.getElementById('their-birth') || {}).value || '');
   ['warm','calm','witty'].forEach(function(key){
     var arr = polite ? pool[key].p : pool[key].c;
     var idx = state.variantIdx[key] % arr.length;
     var text = arr[idx];
     var rxWhy = RX_WHY_FALLBACK[key];
+    /* 4차: 싸움 꼬리는 싸움 상황일 때만 붙여요. 가족·직장이라고 싸움이 아닌데도
+       "풀고 넘어가요" 같은 싸움 해결용 꼬리가 붙으면 앞뒤가 안 맞아요. */
+    var fightCtx = (situation === 'fight');
+    /* 4차: EL_TAILOR 꼬리는 "먼저 연락하는" 상황(no_reply/awkward)용이에요.
+       거절·부탁·고백 답장에 붙으면 "나는 네가 좋아" 같은 말이 모순이 돼요. */
+    var contactCtx = (situation === 'no_reply' || situation === 'awkward');
     if(theirEl && EL_TAILOR[theirEl] && EL_TAILOR[theirEl][key]){
-      text = text + ' ' + (polite ? EL_TAILOR[theirEl][key].p : EL_TAILOR[theirEl][key].c);
-      rxWhy = RX_WHY[theirEl][key];
+      if(fightCtx && EL_TAILOR_FIGHT[theirEl]){
+        text = text + ' ' + (polite ? EL_TAILOR_FIGHT[theirEl].p : EL_TAILOR_FIGHT[theirEl].c);
+        rxWhy = RX_WHY_FIGHT[theirEl];
+      } else if(contactCtx){
+        text = text + ' ' + (polite ? EL_TAILOR[theirEl][key].p : EL_TAILOR[theirEl][key].c);
+        rxWhy = RX_WHY[theirEl][key];
+      } else if(myFeeling){
+        rxWhy = '네 마음 "' + truncate(myFeeling, 20) + '"을 그대로 담았어요. ' + RX_WHY_FALLBACK[key];
+      }
     } else if(myFeeling){
       rxWhy = '네 마음 "' + truncate(myFeeling, 20) + '"을 그대로 담았어요. ' + RX_WHY_FALLBACK[key];
     }
@@ -1026,7 +1255,7 @@ function renderChemi(){
     }
     return '<div class="chemi-side"><b>—</b><span>' + label + ' · 생년월일 미입력<br>입력하면 오행 케미를 더 정확히 봐줄게요</span></div>';
   }
-  var sum = chemiSummary(myEl, theirEl);
+  var sum = chemiSummary(myEl, theirEl, state.situation, state.relation);
   var html = '<div class="chemi-card"><h4>⚖️ 우리 둘 오행 케미</h4><div class="chemi-vs">' + side('나', myEl) + '<span class="vs">VS</span>' + side('상대', theirEl) + '</div>';
   html += '<div class="chemi-sum">' + sum.map(function(s){ return '<p>' + escapeHtml(s) + '</p>'; }).join('') + '</div></div>';
   card.innerHTML = html;
@@ -1039,10 +1268,10 @@ function renderTones(){
   var html = '';
   currentTones.forEach(function(t){
     html += '<div class="tone-card">';
-    html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span></div>';
+    html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span>' + (t.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
     html += '<p class="tone-why">' + escapeHtml(t.why) + '</p>';
     html += '<div class="draft-box">' + escapeHtml(t.text) + '</div>';
-    if(t.rxWhy){ html += '<div class="rx-why">💊 처방 이유: ' + escapeHtml(t.rxWhy) + '</div>'; }
+    if(t.rxWhy){ html += '<div class="rx-why">💡 왜 이 답장이 통하는지: ' + escapeHtml(t.rxWhy) + '</div>'; }
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy="' + t.key + '">📋 복사하기</button><button class="btn-reroll-sm" data-reroll="' + t.key + '">↻ 다른 버전</button></div>';
     html += '</div>';
   });
@@ -1056,6 +1285,8 @@ function politeNow(){
    태도(stance)와 말투(state.speech)를 지금 입력값에서 다시 읽어서,
    화면에 보이는 문장과 복사되는 문장이 달라지지 않게 해요. */
 function polishedText(key){
+  var aiP = aiPolished(key);
+  if(aiP) return aiP;
   var theirMsg = document.getElementById('their-msg').value.trim();
   var myFeeling = document.getElementById('my-feeling').value.trim();
   var stance = detectStance(state.situation, theirMsg, myFeeling);
@@ -1063,8 +1294,24 @@ function polishedText(key){
   if (stance && POLISHED_STANCE[state.situation] && POLISHED_STANCE[state.situation][stance]) {
     pool = POLISHED_STANCE[state.situation][stance];
   }
+  /* 3차: 관계별 존댓말 오버라이드 (상사-safe / 가족 말투). */
+  if (politeNow() && POLISHED_REL[state.situation] && POLISHED_REL[state.situation][state.relation] && POLISHED_REL[state.situation][state.relation][key] && POLISHED_REL[state.situation][state.relation][key].p) {
+    return POLISHED_REL[state.situation][state.relation][key].p;
+  }
+  /* 3차: awkward + "나중에" 미루기 — 약속을 짚는 풀버전. */
+  if (state.situation === 'awkward' && detectDefer(theirMsg, myFeeling)) {
+    var chore = detectChore(theirMsg, myFeeling);
+    var d = POLISHED_DEFER[key];
+    return (politeNow() ? d.p : d.c).split('{chore}').join(chore);
+  }
   var p = pool[key];
-  return politeNow() ? p.p : p.c;
+  var text = politeNow() ? p.p : p.c;
+  /* 3차: awkward인데 상대 메시지가 있으면 진행 중인 대화 — "오랜만에" opener 빼요.
+     단, "끊겼" 신호가 있으면 정말 끊긴 경우라 원래대로 둬요. */
+  if (state.situation === 'awkward' && theirMsg && !isStalledContext(theirMsg, myFeeling)) {
+    text = text.replace('오랜만에 연락드립니다. ', '').replace('오랜만에 연락드려요! ', '').replace('오랜만에 연락해본다. ', '');
+  }
+  return text;
 }
 function renderPolished(){
   var box = document.getElementById('polished-content');
@@ -1073,37 +1320,45 @@ function renderPolished(){
   var html = '';
   ['warm','calm','witty'].forEach(function(key){
     html += '<div class="polish-sec">';
-    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 다듬은 답장</h4>';
+    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 다듬은 답장' + (aiPolished(key) && window.WhatamiAI ? WhatamiAI.badge() : '') + '</h4>';
     html += '<div class="draft-box">' + escapeHtml(polishedText(key)) + '</div>';
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 복사하기</button></div>';
     html += '</div>';
   });
   var notes = [];
-  if(theirMsg){ notes.push('받은 메시지 <b>"' + escapeHtml(truncate(theirMsg, 40)) + '"</b>를 염두에 두고 다듬었어요.'); }
-  if(myFeeling){ notes.push('당신의 마음 <b>"' + escapeHtml(myFeeling) + '"</b>을 담아 다듬었어요.'); }
+  if(theirMsg){ notes.push('받은 메시지 <b>"' + escapeHtml(truncate(theirMsg, 40)) + '"</b>도 염두에 두고 다듬었어요.'); }
+  if(myFeeling){ notes.push('당신의 마음 <b>"' + escapeHtml(myFeeling) + '"</b>도 담아 다듬었어요.'); }
+  if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
   notes.push('보내기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
   html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';
   html += '<div class="polish-sec"><h4>💭 상대방 마음 읽어주기</h4>';
   var birth = document.getElementById('their-birth').value.trim();
   var el = elementFromBirth(birth);
   var mindHtml = '';
-  if(el){
+  var plainCtx = isPlainContext();
+  var sitText = plainCtx ? (MIND_SIT_PLAIN[state.situation] || MIND_SIT[state.situation]) : MIND_SIT[state.situation];
+  if(aiFull && aiFull.mind && aiFull.mind.read){
+    mindHtml += aiMindHtml(el);
+  } else if(el){
     var m = MIND[el];
+    var mp = plainCtx ? (MIND_PLAIN[el] || {}) : {};
     var politeMind = politeNow();
+    var need = mp.need || m.need;
+    var avoid = mp.avoid || m.avoid;
     mindHtml += '<b>' + ELEMENT_EMOJI[el] + ' ' + el + '의 기운</b>';
-    mindHtml += '<div style="margin-top:8px"><b>💭 속마음 풀이</b></div>' + fmtPassage(m.mind, [el + ' 기운', el + '의 기운']);
-    mindHtml += '<div style="margin-top:8px"><b>💡 이럴 때 통하는 말</b></div>' + fmtPassage(politeMind ? m.need.p : m.need.c, [el + ' 기운']);
-    mindHtml += '<div class="forbidden-box"><div class="forbidden-head"><img src="images/char-haemongi-sweat.png" alt="해몽이 진땀"><b>🚨 복용 금지! 절대 보내면 안 되는 지뢰 멘트</b></div><div class="forbidden-body">' + escapeHtml(politeMind ? m.avoid.p : m.avoid.c) + '</div></div>';
-    mindHtml += '<div style="margin-top:8px"><b>⏰ 골든타임</b></div>' + fmtPassage(m.golden, [el + ' 기운']);
-    mindHtml += fmtPassage(MIND_SIT[state.situation], []);
+    mindHtml += '<div style="margin-top:8px"><b>💭 속마음 풀이</b></div>' + fmtPassage(mp.mind || m.mind, [el + ' 기운', el + '의 기운']);
+    mindHtml += '<div style="margin-top:8px"><b>💡 이럴 때 통하는 말</b></div>' + fmtPassage(politeMind ? need.p : need.c, [el + ' 기운']);
+    mindHtml += '<div class="forbidden-box"><div class="forbidden-head"><img src="images/char-haemongi-sweat.png" alt="해몽이 진땀"><b>🚨 절대 금지! 보내면 안 되는 지뢰 멘트</b></div><div class="forbidden-body">' + escapeHtml(politeMind ? avoid.p : avoid.c) + '</div></div>';
+    mindHtml += '<div style="margin-top:8px"><b>⏰ 골든타임</b></div>' + fmtPassage(mp.golden || m.golden, [el + ' 기운']);
+    mindHtml += fmtPassage(sitText, []);
   } else {
-    mindHtml += fmtPassage(MIND_SIT[state.situation], []);
+    mindHtml += fmtPassage(sitText, []);
     if(!birth){ mindHtml += '<p>상대방 생년월일을 입력하면 사주(오행)로 더 자세히 읽어줘요.</p>'; }
   }
   html += '<div class="polish-note">' + mindHtml + '</div>';
   html += '<p style="font-size:12px;color:var(--muted);margin:10px 0 0">사주는 재미로 보는 풀이예요. 상대의 마음을 100% 알 수는 없지만, 어떤 말을 건네면 좋을지 참고해보세요.</p></div>';
   html += '<div class="polish-sec"><h4>✅ 보내기 전 체크</h4><ul class="check-list">';
-  CHECKS[state.situation].forEach(function(c, i){
+  aiChecks(CHECKS[state.situation]).forEach(function(c, i){
     html += '<li><b>체크 ' + (i + 1) + '.</b> ' + escapeHtml(c) + '</li>';
   });
   html += '</ul></div>';
@@ -1120,6 +1375,7 @@ function renderPaywallPreview(){
 }
 function resetPaid(){
   state.paid = false;
+  aiFull = null;
   document.getElementById('polished-content').classList.add('hidden');
   document.getElementById('polished-content').classList.remove('reveal');
   document.getElementById('polished-content').innerHTML = '';
@@ -1132,7 +1388,7 @@ function resetPaid(){
   document.getElementById('pdf-row').classList.add('hidden');
   document.getElementById('receipt-row').classList.add('hidden');
 }
-/* 처방 영수증 채우기 */
+/* 답장 영수증 채우기 */
 function fillReceipt(){
   var now = new Date();
   var ymd = now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
@@ -1142,12 +1398,12 @@ function fillReceipt(){
   var el = elementFromBirth(birth);
   document.getElementById('receipt-element').textContent = el ? (ELEMENT_EMOJI[el] + ' ' + el + '의 기운') : '생년월일 미입력';
 }
-/* 무료 처방권(오브) 상태에 따라 잠금 버튼 문구 바꾸기 */
+/* 무료 이용권(오브) 상태에 따라 잠금 버튼 문구 바꾸기 */
 function refreshOrbButton(){
   var b = document.getElementById('btn-pay-unlock');
   if(!b) return;
   if(window.WhatamiOrb && window.WhatamiOrb.left() > 0){
-    b.textContent = '🎟️ 오늘 무료 처방권으로 열기';
+    b.textContent = '🎟️ 오늘 무료 다듬기권으로 열기';
   } else {
     b.textContent = '🔓 💠 1조각으로 가려진 내용 전부 열기';
   }
@@ -1165,11 +1421,11 @@ function doGenerate(){
   var ctx = '<b>' + RELATIONS[state.relation] + '</b> · <b>' + SITUATIONS[state.situation] + '</b>';
   var note = buildContextNote(theirMsg, myFeeling);
   if(note){ ctx += '<br>' + escapeHtml(note); }
-  if(state.speechDetected){ ctx += '<br>🗣️ 네 말투(' + (state.speech === 'banmal' ? '반말' : '존댓말') + ')에 맞춰 썼어요'; }
+  if(state.speechDetected){ if(state.relation === 'work'){ ctx += '<br>🗣️ 직장 상사라 존댓말로 썼어요'; } else { ctx += '<br>🗣️ 네 말투(' + (state.speech === 'banmal' ? '반말' : '존댓말') + ')에 맞춰 썼어요'; } }
   if(state.stance){ ctx += '<br>💡 네 마음(' + STANCE_LABEL[state.stance] + ')에 맞춰 썼어요'; }
   document.getElementById('result-context').innerHTML = ctx;
   renderChemi();
-  renderTones();
+  aiDraftTones(['warm','calm','witty'], document.getElementById('btn-generate'), currentTones);
   renderPaywallPreview();
   fillReceipt();
   document.getElementById('receipt-row').classList.remove('hidden');
@@ -1268,6 +1524,75 @@ function shareText(){
   return lines.join('\n');
 }
 
+/* ================= 해몽이 AI 연결 (ai.js) =================
+   템플릿으로 톤 카드를 먼저 만들어 두고, AI가 쓴 문장이 오면 덮어써요.
+   AI가 바쁘거나 실패하면(키 없음·한도·오류) 템플릿 그대로 보여줘요. */
+var aiFull = null;   // 잠금을 풀 때 AI가 쓴 풀버전 (없으면 템플릿 풀버전)
+var aiSeq = 0;       // 늦게 도착한 응답이 새 결과를 덮지 않게
+function aiFields(prev){
+  var theirMsg = document.getElementById('their-msg').value.trim();
+  var myFeeling = document.getElementById('my-feeling').value.trim();
+  var f = {'관계': RELATIONS[state.relation], '상황': SITUATIONS[state.situation], '말투': politeNow() ? '존댓말' : '반말'};
+  if(theirMsg) f['상대가 보낸 메시지'] = theirMsg;
+  if(myFeeling) f['내 마음'] = myFeeling;
+  if(state.stance) f['내 태도'] = STANCE_LABEL[state.stance];
+  if(window.WhatamiAI){
+    var ts = WhatamiAI.sajuOf(document.getElementById('their-birth').value);
+    var ms = WhatamiAI.sajuOf(document.getElementById('my-birth').value);
+    if(ts) f['상대 사주'] = ts;
+    if(ms) f['내 사주'] = ms;
+  }
+  if(prev) f['방금 초안(이와 다르게)'] = prev;
+  return f;
+}
+/* fresh: 템플릿으로 새로 만든 카드(AI가 실패하면 이걸 보여줘요)
+   prevTones: '다시 쓰기'일 때 지금 화면의 카드(AI가 쓰는 동안 그대로 둬요) */
+function aiDraftTones(keys, btn, fresh, prevTones, doneMsg){
+  if(!window.WhatamiAI || WhatamiAI.isOffline()){
+    currentTones = fresh; renderTones(); if(doneMsg) toast(doneMsg); return;
+  }
+  var seq = ++aiSeq;
+  var list = document.getElementById('tone-list');
+  if(prevTones){ currentTones = prevTones; renderTones(); } else { list.innerHTML = ''; }
+  var stop = WhatamiAI.writing(list, prevTones ? '해몽이가 다른 버전을 쓰는 중이에요…' : null);
+  WhatamiAI.busy(btn, true);
+  var prevText = prevTones ? prevTones.filter(function(t){ return keys.indexOf(t.key) >= 0; }).map(function(t){ return t.text; }).join('\n---\n') : '';
+  WhatamiAI.draft('reply', aiFields(prevText), keys).then(function(res){
+    stop(); WhatamiAI.busy(btn, false);
+    if(seq !== aiSeq) return;
+    currentTones = fresh;
+    if(res.ok){ WhatamiAI.mergeDrafts(currentTones, res.data.drafts); }
+    renderTones();
+    if(doneMsg) toast(doneMsg);
+  });
+}
+function aiUnlock(via, btn){
+  if(!window.WhatamiAI){ unlockReport(via === 'confirm'); return; }
+  WhatamiAI.busy(btn, true, '해몽이가 풀버전을 쓰는 중…');
+  WhatamiAI.unlock({tool:'reply', fields: aiFields(), keys:['warm','calm','witty'], via: via,
+    price:{currency:'fragments', amount:1}, reason:'reply_polish'}).then(function(r){
+    WhatamiAI.busy(btn, false);
+    if(!r.ok){ toast(r.error === 'insufficient' ? '💠 조각이 모자라요. 충전하고 다시 열어주세요' : '지금은 열 수 없어요. 잠시 뒤 다시 해주세요'); return; }
+    aiFull = r.data;
+    unlockReport(via === 'confirm');
+  });
+}
+function aiPolished(key){
+  if(!aiFull || !aiFull.polished) return '';
+  var p = aiFull.polished.filter(function(x){ return x.key === key; })[0];
+  return p ? p.text : '';
+}
+function aiChecks(list){ return (aiFull && aiFull.checks && aiFull.checks.length) ? aiFull.checks : list; }
+function aiMindHtml(el){
+  var m = aiFull.mind, h = '';
+  if(el){ h += '<b>' + ELEMENT_EMOJI[el] + ' ' + el + '의 기운</b>'; }
+  h += '<div style="margin-top:8px"><b>💭 속마음 풀이</b></div>' + fmtPassage(m.read, []);
+  if(m.say){ h += '<div style="margin-top:8px"><b>💡 이럴 때 통하는 말</b></div>' + fmtPassage(m.say, []); }
+  if(m.avoid){ h += '<div class="forbidden-box"><div class="forbidden-head"><img src="images/char-haemongi-sweat.png" alt="해몽이 진땀"><b>🚨 절대 금지! 보내면 안 되는 지뢰 멘트</b></div><div class="forbidden-body">' + escapeHtml(m.avoid) + '</div></div>'; }
+  if(m.golden){ h += '<div style="margin-top:8px"><b>⏰ 골든타임</b></div>' + fmtPassage(m.golden, []); }
+  return h;
+}
+
 /* ================= 이벤트 ================= */
 document.querySelectorAll('#relation-chips .chip-btn').forEach(function(b){
   b.addEventListener('click', function(){
@@ -1283,7 +1608,7 @@ document.querySelectorAll('#situation-chips .chip-btn').forEach(function(b){
     state.situation = b.getAttribute('data-sit');
   });
 });
-/* 홈 퀵 처방에서 넘어온 상황 미리 선택 (whatami_quick, 1회성) */
+/* 홈 퀵 풀이에서 넘어온 상황 미리 선택 (whatami_quick, 1회성) */
 try {
   var _qk = JSON.parse(localStorage.getItem('whatami_quick') || 'null');
   if (_qk && _qk.sit) {
@@ -1298,9 +1623,8 @@ document.getElementById('btn-regen').addEventListener('click', function(){
   ['warm','calm','witty'].forEach(function(k){ state.variantIdx[k]++; });
   var theirMsg = document.getElementById('their-msg').value.trim();
   var myFeeling = document.getElementById('my-feeling').value.trim();
-  currentTones = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
-  renderTones();
-  toast('다른 버전으로 다시 써봤어요');
+  var fresh = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
+  aiDraftTones(['warm','calm','witty'], this, fresh, currentTones, '다른 버전으로 다시 써봤어요');
 });
 document.getElementById('tone-list').addEventListener('click', function(e){
   var t = e.target;
@@ -1314,8 +1638,10 @@ document.getElementById('tone-list').addEventListener('click', function(e){
     state.variantIdx[key2]++;
     var theirMsg = document.getElementById('their-msg').value.trim();
     var myFeeling = document.getElementById('my-feeling').value.trim();
-    currentTones = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
-    renderTones();
+    var prev = currentTones;
+    var freshAll = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
+    var fresh = prev.map(function(x){ return x.key === key2 ? (freshAll.filter(function(y){ return y.key === key2; })[0] || x) : x; });
+    aiDraftTones([key2], null, fresh, prev);
   }
 });
 document.getElementById('polished-content').addEventListener('click', function(e){
@@ -1337,20 +1663,20 @@ document.getElementById('btn-copy').addEventListener('click', function(){
   copyText('곤란한 카톡 답장, 해몽이가 대신 써줘요 💌');
 });
 document.getElementById('btn-pay-unlock').addEventListener('click', function(){
-  // 오늘 무료 처방권이 있으면 로그인 없이 바로 열기
+  // 오늘 무료 이용권이 있으면 로그인 없이 바로 열기
   if(window.WhatamiOrb && window.WhatamiOrb.left() > 0){
     window.WhatamiOrb.use();
-    unlockReport(false);
     refreshOrbButton();
+    aiUnlock('orb', this);
     return;
   }
   if(!waLoggedIn()) waSetPending(); openPayModal();
 });
 document.getElementById('btn-receipt').addEventListener('click', function(){
-  var lines = ['🧾 해몽이네 심야 연애 상담소', '처방명: 카톡 답장 처방약', '주문번호: ' + document.getElementById('receipt-no').textContent, '처방일: ' + document.getElementById('receipt-date').textContent, '오행 케미: ' + document.getElementById('receipt-element').textContent, '수석 약사 해몽이 🐾 조제 완료', '👉 https://whatami.kr/reply.html'];
+  var lines = ['🧾 해몽이네 심야 연애 상담소', '답장명: 카톡 답장 3종 세트', '주문번호: ' + document.getElementById('receipt-no').textContent, '작성일: ' + document.getElementById('receipt-date').textContent, '오행 케미: ' + document.getElementById('receipt-element').textContent, '수석 답장가 해몽이 🐾 작성 완료', '👉 https://whatami.kr/reply.html'];
   copyText(lines.join('\n'), true);
 });
-document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ aiUnlock('confirm', this); });
 document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
 document.getElementById('btn-pdf').addEventListener('click', function(){ window.print(); });
 document.querySelectorAll('.modal-back').forEach(function(m){

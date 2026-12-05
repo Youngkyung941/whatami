@@ -1,0 +1,9 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "apphosting.yaml", "tools/**", "supabase/**", "build-share-pages.py", "share-config.json"],
+    "headers": [
+      {"source": "**/*.@(html)", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}
+    ]
+  }
+}

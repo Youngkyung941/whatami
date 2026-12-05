@@ -15,13 +15,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light only" />
     <meta name="supported-color-schemes" content="light" />
-    <meta name="description" content="whatami.kr 개인정보처리방침 — 테스트 이용 시 개인정보를 수집하지 않으며, 답변과 결과는 이용자 기기 안에서만 처리됩니다." />
+    <meta name="description" content="whatami.kr 개인정보처리방침 — 로그인 없이 쓸 수 있고, AI 도구에 적은 내용은 답을 만드는 데만 쓰고 저장하지 않습니다. 처리 항목·위탁·국외 이전 안내." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="whatami.kr" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://whatami.kr/privacy.html" />
+<meta property="og:image" content="https://whatami.kr/images/og-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://whatami.kr/images/og-default.jpg" />
 <meta property="og:title" content="개인정보처리방침 | whatami.kr" />
-<meta property="og:description" content="whatami.kr 개인정보처리방침 — 테스트 이용 시 개인정보를 수집하지 않으며, 답변과 결과는 이용자 기기 안에서만 처리됩니다." />
+<meta property="og:description" content="whatami.kr 개인정보처리방침 — 로그인 없이 쓸 수 있고, AI 도구에 적은 내용은 답을 만드는 데만 쓰고 저장하지 않습니다. 처리 항목·위탁·국외 이전 안내." />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <title>개인정보처리방침 | whatami.kr</title>
@@ -128,9 +133,9 @@ article.policy{background-color:#ffffff;background-image:linear-gradient(180deg,
       <header class="hero">
         <div class="shield" aria-hidden="true">🔒</div>
         <h1>개인정보<em>처리방침</em></h1>
-        <p>whatami.kr(이하 “사이트”)는 이용자의 개인정보를 소중히 여기며, 테스트 이용 과정에서 개인정보를 수집하지 않는 것을 원칙으로 합니다.</p>
+        <p>whatami.kr(이하 “사이트”)는 이용자의 개인정보를 소중히 여기며, 서비스에 꼭 필요한 정보만 최소한으로 처리합니다. 대부분의 테스트는 로그인 없이, 이용자의 기기 안에서만 처리됩니다.</p>
         <div class="meta-row">
-          <span>시행일 2026년 11월 27일</span>
+          <span>시행일 2026년 12월 5일</span>
           <span>whatami.kr</span>
         </div>
       </header>
@@ -138,77 +143,110 @@ article.policy{background-color:#ffffff;background-image:linear-gradient(180deg,
       <section class="summary" aria-label="핵심 요약">
         <h2>한눈에 보기</h2>
         <ul>
-          <li><span class="dot">1</span><span><b>개인정보를 수집하지 않습니다.</b> 이름, 연락처, 이메일 등 어떤 개인정보도 입력받지 않습니다.</span></li>
-          <li><span class="dot">2</span><span><b>답변과 결과는 내 기기 안에서만 처리됩니다.</b> 테스트 답변과 결과는 서버로 전송되지 않습니다.</span></li>
-          <li><span class="dot">3</span><span><b>광고 쿠키가 사용될 수 있습니다.</b> Google AdSense 등 제3자 광고 사업자가 맞춤 광고를 위해 쿠키를 사용할 수 있으며, 언제든 해제할 수 있습니다.</span></li>
+          <li><span class="dot">1</span><span><b>로그인 없이 쓸 수 있습니다.</b> 로그인은 선택이며, 로그인하면 소셜 계정의 고유 ID·이메일·닉네임·프로필 사진만 받습니다.</span></li>
+          <li><span class="dot">2</span><span><b>AI 도구에 적은 내용은 저장하지 않습니다.</b> 답을 만들기 위해 AI 제공자(Anthropic, 미국)에게 전달되며, 사이트 서버에는 남기지 않습니다.</span></li>
+          <li><span class="dot">3</span><span><b>심리테스트 답변은 내 기기 안에서 처리됩니다.</b> 로그인한 경우에만 테스트 이름과 결과가 ‘내 기록’에 저장됩니다.</span></li>
+          <li><span class="dot">4</span><span><b>광고·통계 쿠키가 사용될 수 있습니다.</b> Google AdSense·Analytics가 쿠키를 사용할 수 있으며, 언제든 해제할 수 있습니다.</span></li>
         </ul>
       </section>
 
       <nav class="toc" aria-label="목차">
         <h2>목차</h2>
         <ol>
-          <li><a href="#art1">개인정보의 수집</a></li>
-          <li><a href="#art2">테스트 답변과 결과의 처리</a></li>
-          <li><a href="#art3">광고와 쿠키 (Google AdSense)</a></li>
-          <li><a href="#art4">쿠키의 사용과 거부 방법</a></li>
+          <li><a href="#art1">처리하는 개인정보와 목적</a></li>
+          <li><a href="#art2">AI 도구와 해몽이 대화</a></li>
+          <li><a href="#art3">처리 위탁과 국외 이전</a></li>
+          <li><a href="#art4">광고와 쿠키 (Google AdSense·Analytics)</a></li>
           <li><a href="#art5">개인정보의 보유 및 파기</a></li>
           <li><a href="#art6">이용자의 권리</a></li>
-          <li><a href="#art7">문의</a></li>
+          <li><a href="#art7">개인정보 보호책임자와 문의</a></li>
           <li><a href="#art8">방침의 변경</a></li>
         </ol>
       </nav>
 
       <article class="policy" id="art1">
-        <h2><span class="no">제1조</span>개인정보의 수집</h2>
-        <p>사이트는 회원가입 절차가 없으며, 테스트 이용 시 이름, 연락처, 이메일 주소, 생년월일 등 개인을 식별할 수 있는 정보를 수집하지 않습니다.</p>
-        <p>문의 과정에서 이용자가 자발적으로 제공한 정보가 있는 경우, 해당 정보는 문의 응대 목적으로만 사용하고 목적이 달성되면 지체 없이 파기합니다.</p>
+        <h2><span class="no">제1조</span>처리하는 개인정보와 목적</h2>
+        <p>사이트는 로그인 없이 이용할 수 있으며, 이용자가 선택한 경우에만 아래 정보를 처리합니다.</p>
+        <ul>
+          <li><b>로그인(선택)</b> — Google·네이버·카카오 계정으로 로그인하면 계정 고유 ID, 이메일 주소(소셜 서비스가 제공하는 경우), 닉네임, 프로필 사진 주소, 로그인 수단을 받습니다. 목적: 로그인 유지, 복구름·조각 잔액 관리, ‘내 기록’ 제공.</li>
+          <li><b>이용 기록(로그인한 경우)</b> — 테스트 이름과 결과, 복구름·조각의 충전·사용 내역. 목적: ‘내 기록’ 제공, 잔액 관리, 환불·문의 응대.</li>
+          <li><b>AI 이용 횟수 기록</b> — 이용 일시, 도구 이름, 사용량(처리한 글자 수에 해당하는 토큰 수), 이용자 구분값(로그인한 경우 계정 ID, 로그인하지 않은 경우 IP 주소를 하루 단위로 바꿔 만든 암호화 값). IP 주소 원문은 저장하지 않습니다. 목적: 하루 무료 이용 횟수 관리, 남용 방지.</li>
+        </ul>
+        <p>만 14세 미만 아동은 로그인(회원 가입)을 하지 않도록 안내하며, 만 14세 미만 아동의 개인정보임을 알게 되면 지체 없이 파기합니다.</p>
       </article>
 
       <article class="policy" id="art2">
-        <h2><span class="no">제2조</span>테스트 답변과 결과의 처리</h2>
-        <p>이용자가 테스트에서 선택한 답변과 그에 따라 산출된 결과는 이용자의 기기(브라우저) 내에서만 처리됩니다. 답변과 결과는 사이트의 서버로 전송되지 않으며, 서버에 저장되지 않습니다.</p>
-        <p>따라서 사이트 운영자는 이용자의 답변 내용이나 테스트 결과를 열람하거나 수집할 수 없습니다. 브라우저를 닫거나 기기의 브라우저 데이터를 삭제하면 처리 과정에서 사용된 정보도 함께 사라집니다.</p>
+        <h2><span class="no">제2조</span>AI 도구와 해몽이 대화</h2>
+        <p>답장·편지·소개글·자기소개서 등 AI 도구와 ‘해몽이와 대화하기’는 생성형 AI가 글을 씁니다. 이용자가 <b>만들기·보내기</b>를 누르면, 그 화면에 적은 내용(상황 설명, 받은 메시지, 메모, 생년월일로 계산한 사주 간지·오행, 대화 내용 등)이 답을 만들기 위해 AI 제공자에게 전달됩니다.</p>
+        <ul>
+          <li>사이트 서버에는 입력한 내용과 AI가 쓴 글을 저장하지 않습니다. 대화 기록은 이용자의 기기(브라우저)에만 저장되며, ‘대화 지우기’로 지울 수 있습니다.</li>
+          <li>실명, 전화번호, 주소처럼 다른 사람을 알아볼 수 있는 정보는 적지 않는 것을 권장합니다.</li>
+          <li>AI가 쓴 글은 재미와 참고를 위한 것이며, 사실과 다르거나 상황에 맞지 않을 수 있습니다.</li>
+        </ul>
+        <p>심리테스트 답변과 그 결과는 이용자의 기기(브라우저) 안에서 처리되며 서버로 전송되지 않습니다. 로그인한 경우에만 테스트 이름과 결과가 ‘내 기록’에 저장됩니다.</p>
       </article>
 
       <article class="policy" id="art3">
-        <h2><span class="no">제3조</span>광고와 쿠키 (Google AdSense)</h2>
+        <h2><span class="no">제3조</span>처리 위탁과 국외 이전</h2>
+        <p>사이트는 서비스 운영을 위해 아래 업체에 개인정보 처리를 맡기고 있습니다.</p>
+        <ul>
+          <li><b>Supabase, Inc.</b> — 로그인 처리, 회원 정보·잔액·이용 기록 저장. 저장 위치: 대한민국(서울 리전). 보유: 회원 탈퇴 또는 위탁 계약 종료 시까지.</li>
+          <li><b>Google LLC</b> — 웹사이트 호스팅(Firebase Hosting), 방문 통계(Google Analytics), 광고(Google AdSense).</li>
+        </ul>
+        <p><b>국외 이전 안내</b> — AI 도구와 해몽이 대화를 이용하는 경우, 아래와 같이 개인정보가 국외로 이전됩니다.</p>
+        <ul>
+          <li>이전받는 자: Anthropic, PBC (개인정보 문의: privacy@anthropic.com)</li>
+          <li>이전되는 국가: 미국</li>
+          <li>이전 일시와 방법: 이용자가 AI 도구에서 만들기·보내기를 누를 때마다, 암호화된 통신(HTTPS)으로 전송</li>
+          <li>이전 항목: 해당 화면에 이용자가 입력한 내용과 선택한 항목</li>
+          <li>이용 목적: AI 답변(글) 생성</li>
+          <li>보유 기간: 사이트는 저장하지 않으며, Anthropic은 자체 데이터 보관 정책에 따라 보관 후 삭제합니다.</li>
+          <li>거부 방법: 국외 이전을 원하지 않으면 AI 도구와 해몽이 대화를 이용하지 않으면 됩니다. 심리테스트 등 다른 서비스는 국외 이전 없이 이용할 수 있습니다.</li>
+        </ul>
+      </article>
+
+      <article class="policy" id="art4">
+        <h2><span class="no">제4조</span>광고와 쿠키 (Google AdSense·Analytics)</h2>
         <p>사이트는 Google AdSense를 통한 광고를 게재할 수 있습니다. 이 경우 Google을 비롯한 제3자 광고 사업자는 쿠키를 사용하여 이용자의 이전 방문 기록 등을 바탕으로 맞춤 광고를 제공할 수 있습니다.</p>
         <ul>
           <li>Google은 광고 쿠키를 사용해 이용자가 이 사이트 또는 다른 사이트를 방문한 기록을 바탕으로 광고를 게재할 수 있습니다.</li>
           <li>이용자는 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google 광고 설정</a>에서 맞춤 광고를 해제할 수 있습니다.</li>
           <li>제3자 광고 사업자의 쿠키 사용에 관한 사항은 각 사업자의 개인정보처리방침이 적용됩니다.</li>
         </ul>
-        <p class="soft">광고 쿠키를 통해 처리되는 정보는 사이트가 수집하는 개인정보가 아니며, 사이트는 해당 정보를 제공받거나 저장하지 않습니다.</p>
-        <p>사이트는 방문 통계 분석을 위해 Google Analytics를 사용합니다. Google Analytics는 쿠키를 이용해 방문자 수, 페이지 조회, 접속 기기 및 대략적인 연령대 등 통계 정보를 수집하며, 개인을 식별할 수 있는 정보는 수집하지 않습니다. 관련 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 참고해 주세요.</p>
-      </article>
-
-      <article class="policy" id="art4">
-        <h2><span class="no">제4조</span>쿠키의 사용과 거부 방법</h2>
-        <p>쿠키는 웹사이트 이용 시 브라우저에 저장되는 작은 텍스트 파일입니다. 사이트 자체는 이용자를 식별하기 위한 쿠키를 사용하지 않으며, 쿠키가 사용되는 경우는 위 제3조의 광고 게재 및 방문 통계 분석과 관련된 경우로 한정됩니다.</p>
-        <p>이용자는 사용하는 브라우저의 설정에서 쿠키 저장을 거부하거나 이미 저장된 쿠키를 삭제할 수 있습니다. 다만 쿠키 저장을 거부하면 광고를 포함한 일부 서비스 이용에 제한이 생길 수 있습니다.</p>
+        <p>사이트는 방문 통계 분석을 위해 Google Analytics를 사용합니다. Google Analytics는 쿠키를 이용해 방문자 수, 페이지 조회, 접속 기기 및 대략적인 연령대 등 통계 정보를 수집합니다. 관련 내용은 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 개인정보처리방침</a>을 참고해 주세요.</p>
+        <p>이용자는 브라우저 설정에서 쿠키 저장을 거부하거나 이미 저장된 쿠키를 삭제할 수 있습니다. 다만 쿠키 저장을 거부하면 로그인 유지 등 일부 기능 이용에 제한이 생길 수 있습니다.</p>
       </article>
 
       <article class="policy" id="art5">
         <h2><span class="no">제5조</span>개인정보의 보유 및 파기</h2>
-        <p>사이트는 테스트 이용과 관련하여 개인정보를 수집·보유하지 않으므로, 보유하거나 파기할 개인정보가 없습니다.</p>
-        <p>문의 응대 과정에서 제공받은 정보가 있는 경우에는 응대가 완료되는 즉시 파기합니다. 광고 쿠키의 보유 기간과 파기는 해당 쿠키를 설정한 광고 사업자의 정책에 따릅니다.</p>
+        <ul>
+          <li>회원 정보와 이용 기록: 회원 탈퇴(계정 삭제) 요청 시 지체 없이 파기합니다.</li>
+          <li>AI 이용 횟수 기록: 이용일로부터 1년 보관 후 파기합니다.</li>
+          <li>결제와 관련된 기록: 유료 결제가 시작되면 전자상거래 등에서의 소비자보호에 관한 법률에 따라 계약·결제 기록 5년, 소비자 불만·분쟁 처리 기록 3년 보관합니다.</li>
+          <li>문의 과정에서 받은 정보: 응대가 끝나면 지체 없이 파기합니다.</li>
+        </ul>
+        <p>전자 파일은 복구할 수 없는 방법으로 삭제합니다.</p>
       </article>
 
       <article class="policy" id="art6">
         <h2><span class="no">제6조</span>이용자의 권리</h2>
-        <p>이용자는 자신의 개인정보에 대해 열람, 정정, 삭제, 처리정지를 요구할 수 있습니다. 다만 사이트는 테스트 이용 과정에서 개인정보를 수집·보유하지 않으므로, 별도로 보관 중인 이용자의 개인정보는 없습니다.</p>
-        <p>광고 맞춤 설정과 쿠키 삭제는 제3조와 제4조에 안내된 방법으로 이용자가 직접 관리할 수 있습니다.</p>
+        <p>이용자는 언제든지 자신의 개인정보에 대해 열람, 정정, 삭제, 처리정지를 요구할 수 있고, 회원 탈퇴(계정 삭제)를 요청할 수 있습니다. 아래 문의처로 요청하면 지체 없이 처리합니다.</p>
+        <p>광고 맞춤 설정과 쿠키 삭제는 제4조에 안내된 방법으로 이용자가 직접 관리할 수 있습니다.</p>
       </article>
 
       <article class="policy" id="art7">
-        <h2><span class="no">제7조</span>문의</h2>
-        <p>본 개인정보처리방침이나 사이트의 개인정보 처리에 관해 궁금한 점이 있으면 사이트 운영자에게 문의해 주시기 바랍니다. 사이트는 개인정보를 수집·보유하지 않으므로, 문의 시에도 응대에 필요한 범위 외의 개인정보 제공을 요청하지 않습니다.</p>
+        <h2><span class="no">제7조</span>개인정보 보호책임자와 문의</h2>
+        <ul>
+          <li>개인정보 보호책임자: 정영경 (주식회사 굿프로 대표)</li>
+          <li>연락처: 02-473-9848 · chung.avy@goodpro.co.kr</li>
+        </ul>
+        <p>개인정보 침해에 대한 신고나 상담은 개인정보침해신고센터(privacy.kisa.or.kr, 국번 없이 118), 개인정보분쟁조정위원회(www.kopico.go.kr, 1833-6972)에 문의할 수 있습니다.</p>
       </article>
 
       <article class="policy" id="art8">
         <h2><span class="no">제8조</span>방침의 변경</h2>
         <p>본 방침은 법령이나 서비스 내용의 변경에 따라 개정될 수 있습니다. 방침이 변경되는 경우, 변경 내용과 시행일을 이 페이지를 통해 공지합니다.</p>
-        <p class="soft">본 방침은 2026년 11월 27일부터 시행합니다.</p>
+        <p class="soft">본 방침은 2026년 12월 5일부터 시행합니다. (이전 방침: 2026년 11월 27일 시행)</p>
       </article>
 
       <div class="nav-btns">
@@ -219,7 +257,7 @@ article.policy{background-color:#ffffff;background-image:linear-gradient(180deg,
       <footer>
         <span class="site">whatami.kr</span><br />
         <a href="index.html">테스트 홈</a> · <a href="about.html">사이트 소개</a> · <a href="terms.html">이용약관</a> · <a href="contact.html">문의하기</a> · <a href="terms.html">환불 정책</a><br />
-        개인정보처리방침 · 시행일 2026년 11월 27일<br />
+        개인정보처리방침 · 시행일 2026년 12월 5일<br />
         호스팅서비스 제공자 : Google LLC (Google Cloud)<br />
         상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: 02-473-9848 · chung.avy@goodpro.co.kr
       </footer>
