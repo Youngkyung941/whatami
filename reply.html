@@ -22,9 +22,13 @@
 <meta property="og:site_name" content="whatami.kr" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://whatami.kr/reply.html" />
+<meta property="og:image" content="https://whatami.kr/images/og/reply.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://whatami.kr/images/og/reply.jpg" />
 <meta property="og:title" content="곤란한 카톡 답장 써주기 — 해몽이가 대신 써줄게" />
 <meta property="og:description" content="뭐라고 답장할지 막막하지? 상황만 골라주면 해몽이가 3가지 톤으로 답장을 써줘. 복사해서 카톡에 바로 붙여넣기!" />
-<meta property="og:image" content="https://whatami.kr/images/mascot-og.jpg" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{color-scheme:light only;
@@ -126,7 +130,7 @@
   .paywall-cta p{margin:0 0 12px;font-size:13px;color:var(--muted)}
   .paywall-perks{list-style:none;margin:0 0 14px;padding:12px 14px;background:rgba(255,255,255,.8);border-radius:12px;text-align:left;font-size:13px;line-height:1.9;color:var(--ink)}
   .paywall-cta .btn-pay{width:100%;background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(255,107,139,.35)}
-  /* 복용 금지 박스 (상담소) */
+  /* 절대 금지 박스 (상담소) */
   .forbidden-box{background:#FFF0F3;border:1px solid #FFC9D4;border-radius:16px;padding:12px 14px;margin-top:8px}
   .forbidden-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
   .forbidden-head img{width:44px;height:auto;flex:none}
@@ -141,10 +145,10 @@
   .chemi-vs .vs{font-size:18px;font-weight:900;color:var(--accent-dark)}
   .chemi-sum{margin:10px 0 0;font-size:14px;line-height:1.8}
   .chemi-sum p{margin:0 0 6px}
-  /* 처방 이유 */
+  /* 답장 이유 */
   .rx-why{margin-top:8px;font-size:13px;line-height:1.6;color:#7A5A00;background:#FFF3CD;border-radius:10px;padding:8px 10px}
   .polish-note p{margin:0 0 8px;line-height:1.8}
-  /* 처방 영수증 */
+  /* 답장 영수증 */
   .receipt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px;font-size:13.5px;box-shadow:var(--shadow)}
   .receipt-head{text-align:center;font-weight:900;font-size:15px;margin-bottom:10px}
   .receipt-line{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px dashed var(--line)}
@@ -995,7 +999,7 @@ var RX_WHY_FIGHT = {
   금:'금 기운은 말보다 행동을 봐요. 오늘 안에 행동으로 보여주면 믿음이 생겨요.',
   수:'수 기운은 재촉하면 더 닫혀요. 여유를 주되 기한은 분명히 하면 스르륵 열려요.'
 };
-/* 처방 이유: 왜 이 사주에 먹히는지 1줄 (해몽이 설명 말투) */
+/* 답장 이유: 왜 이 사주에 먹히는지 1줄 (해몽이 설명 말투) */
 var RX_WHY = {
   목:{warm:'목 기운은 서운함을 오래 간직해요. 먼저 건네는 따뜻한 안부가 닫힌 문을 열어요.',
       calm:'목 기운은 재촉하면 더 닫혀요. 부담 없는 한마디가 가장 빨리 닿아요.',
@@ -1196,7 +1200,7 @@ function generateReplies(situation, relation, theirMsg, myFeeling){
     pool = fp;
   }
   var tones = [];
-  /* 상대방 오행이 있으면 각 멘트에 오행 맞춤 한 문장을 붙이고 처방 이유를 달아요. */
+  /* 상대방 오행이 있으면 각 멘트에 오행 맞춤 한 문장을 붙이고 답장 이유를 달아요. */
   var theirEl = elementFromBirth((document.getElementById('their-birth') || {}).value || '');
   ['warm','calm','witty'].forEach(function(key){
     var arr = polite ? pool[key].p : pool[key].c;
@@ -1378,7 +1382,7 @@ function resetPaid(){
   document.getElementById('pdf-row').classList.add('hidden');
   document.getElementById('receipt-row').classList.add('hidden');
 }
-/* 처방 영수증 채우기 */
+/* 답장 영수증 채우기 */
 function fillReceipt(){
   var now = new Date();
   var ymd = now.getFullYear() + String(now.getMonth()+1).padStart(2,'0') + String(now.getDate()).padStart(2,'0');
@@ -1388,7 +1392,7 @@ function fillReceipt(){
   var el = elementFromBirth(birth);
   document.getElementById('receipt-element').textContent = el ? (ELEMENT_EMOJI[el] + ' ' + el + '의 기운') : '생년월일 미입력';
 }
-/* 무료 처방권(오브) 상태에 따라 잠금 버튼 문구 바꾸기 */
+/* 무료 이용권(오브) 상태에 따라 잠금 버튼 문구 바꾸기 */
 function refreshOrbButton(){
   var b = document.getElementById('btn-pay-unlock');
   if(!b) return;
@@ -1529,7 +1533,7 @@ document.querySelectorAll('#situation-chips .chip-btn').forEach(function(b){
     state.situation = b.getAttribute('data-sit');
   });
 });
-/* 홈 퀵 처방에서 넘어온 상황 미리 선택 (whatami_quick, 1회성) */
+/* 홈 퀵 풀이에서 넘어온 상황 미리 선택 (whatami_quick, 1회성) */
 try {
   var _qk = JSON.parse(localStorage.getItem('whatami_quick') || 'null');
   if (_qk && _qk.sit) {
@@ -1583,7 +1587,7 @@ document.getElementById('btn-copy').addEventListener('click', function(){
   copyText('곤란한 카톡 답장, 해몽이가 대신 써줘요 💌');
 });
 document.getElementById('btn-pay-unlock').addEventListener('click', function(){
-  // 오늘 무료 처방권이 있으면 로그인 없이 바로 열기
+  // 오늘 무료 이용권이 있으면 로그인 없이 바로 열기
   if(window.WhatamiOrb && window.WhatamiOrb.left() > 0){
     window.WhatamiOrb.use();
     unlockReport(false);

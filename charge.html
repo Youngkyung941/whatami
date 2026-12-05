@@ -127,6 +127,11 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 .sheet .btn-primary{background-color:#ff6b8b;background-image:linear-gradient(180deg,#ff6b8b,#ff6b8b)}
 footer.site .links a{background-color:#ffffff;background-image:linear-gradient(180deg,#ffffff,#ffffff)}
 </style>
+<meta property="og:image" content="https://whatami.kr/images/og-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://whatami.kr/images/og-default.jpg" />
 </head>
 <body data-no-nav>
 <div class="wrap">
@@ -145,30 +150,30 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     </div>
   </div>
   <div class="pkgs" id="pkgs">
-    <label class="pkg selected" data-id="taste" data-name="맛보기 처방" data-price="990">
+    <label class="pkg selected" data-id="taste" data-name="맛보기 팩" data-price="990">
       <input type="radio" name="pkg" value="taste" checked>
       <span class="ico">☁️</span>
-      <span class="info"><b>맛보기 처방</b><span class="gets">☁️ 1복구름</span></span>
+      <span class="info"><b>맛보기 팩</b><span class="gets">☁️ 1복구름</span></span>
       <span class="price">990원</span><span class="radio"></span>
     </label>
-    <label class="pkg" data-id="regular" data-name="단골 처방" data-price="2970">
+    <label class="pkg" data-id="regular" data-name="단골 팩" data-price="2970">
       <span class="best-tag">BEST!</span>
       <input type="radio" name="pkg" value="regular">
       <span class="ico">☁️×3<small>💠 +1</small></span>
-      <span class="info"><b>단골 처방</b><span class="gets">☁️ 3복구름</span><span class="bonus">+ 💠 1조각 보너스</span></span>
+      <span class="info"><b>단골 팩</b><span class="gets">☁️ 3복구름</span><span class="bonus">+ 💠 1조각 보너스</span></span>
       <span class="price">2,970원</span><span class="radio"></span>
     </label>
-    <label class="pkg" data-id="loyal" data-name="애착 처방" data-price="4950">
+    <label class="pkg" data-id="loyal" data-name="애착 팩" data-price="4950">
       <input type="radio" name="pkg" value="loyal">
       <span class="ico">☁️✨<small>💠 +2</small></span>
-      <span class="info"><b>애착 처방</b><span class="gets">☁️ 5복구름</span><span class="bonus">+ 💠 2조각 보너스</span></span>
+      <span class="info"><b>애착 팩</b><span class="gets">☁️ 5복구름</span><span class="bonus">+ 💠 2조각 보너스</span></span>
       <span class="price">4,950원</span><span class="radio"></span>
     </label>
-    <label class="pkg vip" data-id="best" data-name="최애 처방" data-price="9900">
+    <label class="pkg vip" data-id="best" data-name="최애 팩" data-price="9900">
       <span class="vip-tag">👑 VIP</span>
       <input type="radio" name="pkg" value="best">
       <span class="ico">☁️👑<small>💠 +5 · ☁️ +1</small></span>
-      <span class="info"><b>최애 처방</b><span class="gets">☁️ 10복구름</span><span class="bonus">+ 💠 5조각 보너스<br>+ ☁️ 1복구름 보너스</span></span>
+      <span class="info"><b>최애 팩</b><span class="gets">☁️ 10복구름</span><span class="bonus">+ 💠 5조각 보너스<br>+ ☁️ 1복구름 보너스</span></span>
       <span class="price">9,900원</span><span class="radio"></span>
     </label>
   </div>
@@ -185,12 +190,12 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: 02-473-9848 · chung.avy@goodpro.co.kr</p>
   </footer>
 </div>
-<div class="sticky-pay"><div class="in"><button type="button" id="btn-pay">맛보기 처방 결제하기</button></div></div>
+<div class="sticky-pay"><div class="in"><button type="button" id="btn-pay">맛보기 팩 결제하기</button></div></div>
 <div class="modal-back" id="modal-demo" role="dialog" aria-modal="true" aria-label="무료 체험 안내">
   <div class="sheet">
     <div class="sheet-handle" aria-hidden="true"></div>
     <h3>오픈 기념 무료 체험 중이에요 🎁</h3>
-    <p id="demo-text">맛보기 처방(990원)을 골랐어요. 토스페이먼츠 연결이 끝나면 여기서 실제 충전이 시작돼요. 지금은 돈이 나가지 않아요.</p>
+    <p id="demo-text">맛보기 팩(990원)을 골랐어요. 토스페이먼츠 연결이 끝나면 여기서 실제 충전이 시작돼요. 지금은 돈이 나가지 않아요.</p>
     <p>연결이 끝나면 충전한 복구름·조각이 내 지갑에 바로 들어와요.</p>
     <button class="btn-primary" id="btn-demo-close" type="button">알겠어요</button>
   </div>
@@ -210,7 +215,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
-  var selected = { id: 'taste', name: '맛보기 처방', price: '990' };
+  var selected = { id: 'taste', name: '맛보기 팩', price: '990' };
   function refreshCta() {
     $('btn-pay').textContent = selected.name + ' 결제하기';
   }

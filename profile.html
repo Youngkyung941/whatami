@@ -22,9 +22,13 @@
 <meta property="og:site_name" content="whatami.kr" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://whatami.kr/profile.html" />
+<meta property="og:image" content="https://whatami.kr/images/og/profile.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://whatami.kr/images/og/profile.jpg" />
 <meta property="og:title" content="사주 기반 소개글 써주기 — 해몽이가 써줄게" />
 <meta property="og:description" content="사주 기운 + 객관식 6문항으로 만드는 나만의 소개글. 복사해서 바로 쓰기!" />
-<meta property="og:image" content="https://whatami.kr/images/mascot-og.jpg" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{color-scheme:light only;
@@ -1080,7 +1084,7 @@ document.getElementById('btn-mini-accept').addEventListener('click', function(){
   if(!miniResultType) return;
   setMbti(miniResultType);
   closeMiniTest();
-  toast('MBTI ' + miniResultType + '(으)로 소개글을 써줄게요');
+  toast('MBTI ' + miniResultType + '로 소개글을 써줄게요');
 });
 document.getElementById('btn-mini-retake').addEventListener('click', function(){
   miniAnswers = {};

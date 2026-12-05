@@ -22,9 +22,13 @@
 <meta property="og:site_name" content="whatami.kr" />
 <meta property="og:locale" content="ko_KR" />
 <meta property="og:url" content="https://whatami.kr/selfintro.html" />
+<meta property="og:image" content="https://whatami.kr/images/og/selfintro.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://whatami.kr/images/og/selfintro.jpg" />
 <meta property="og:title" content="자기소개서 기깔나게 작성하기 — 해몽이가 다듬어줄게" />
 <meta property="og:description" content="네 얘기를 기깔나게 다듬어주는 도구야. 대필이 아니라 다듬기야. 초안만 적으면 해몽이가 지원동기·장단점·포부를 다듬어줘요." />
-<meta property="og:image" content="https://whatami.kr/images/mascot-og.jpg" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   :root{color-scheme:light only;
@@ -607,7 +611,7 @@ function buildChecks(section){
     if(draft.indexOf(w) !== -1 && hits.indexOf(w) === -1){ hits.push(w); }
   });
   if(hits.length){
-    checks.push('<b>흔한 표현 주의.</b> 초안에 "' + escapeHtml(hits.join('", "')) + '"이(가) 들어가 있어요. 대부분의 지원서가 쓰는 말이라 읽는 사람의 눈에는 잘 안 들어와요. 구체적인 장면으로 바꿔보세요.');
+    checks.push('<b>흔한 표현 주의.</b> 초안에 "' + escapeHtml(hits.join('", "')) + '"' + ((function(w){var c=w.charCodeAt(w.length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28!==0;})(hits[hits.length-1]) ? '이' : '가') + ' 들어가 있어요. 대부분의 지원서가 쓰는 말이라 읽는 사람의 눈에는 잘 안 들어와요. 구체적인 장면으로 바꿔보세요.');
   }
   if(draft.trim() && draft.trim().length < 30){
     checks.push('<b>초안이 너무 짧아요.</b> 구체적인 경험 한 줄만 더하면 설득력이 확 올라가요. "언제, 무엇을, 어떻게" 중 하나만 넣어도 달라져요.');
