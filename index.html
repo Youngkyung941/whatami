@@ -419,9 +419,9 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
         <li><a class="ph-row" href="reply.html"><span class="n">01</span><span class="t"><b>읽씹·단답 답장 비서</b><span>상대 사주 맞춤, 답장 부르는 복붙 카톡 3종</span></span><span class="p">초안 무료<br>풀버전 1조각</span></a></li>
         <li><a class="ph-row" href="xray.html"><span class="n">02</span><span class="t"><b>그 사람 속마음 X-RAY</b><span>오늘 밤 머릿속 1인칭 대사 + 절대 금지어까지</span></span><span class="p">풀버전<br>1복구름</span></a></li>
         <li><button class="ph-row" type="button" id="ph-mbti"><span class="n">03</span><span class="t"><b>내 연애 본캐 진단서</b><span>해몽이가 짚어주는 16가지 실전 연애 사용설명서</span></span><span class="p">무료</span></button></li>
-        <li><a class="ph-row" href="match.html" id="ph-match"><span class="n">04</span><span class="t"><b>우리 둘 궁합 + 먹히는 말</b><span>그(그녀)에게 통하는 말투, 나에게 빠지게 하는 3단계</span></span><span class="p">무료</span></a></li>
+        <li><a class="ph-row" href="match.html" id="ph-match"><span class="n">04</span><span class="t"><b>우리 둘 궁합 + 먹히는 말</b><span>그(그녀)에게 통하는 말투, 나에게 빠지게 하는 3단계</span></span><span class="p">궁합 무료<br>풀버전 1복구름</span></a></li>
         <li><a class="ph-row" href="reunion.html"><span class="n">05</span><span class="t"><b>재회 골든타임 풀이</b><span>다시 연락 올 각과 선톡 타이밍 정밀 분석</span></span><span class="p">풀버전<br>1복구름</span></a></li>
-        <li><button class="ph-row soon" type="button" id="ph-soon"><span class="n">06</span><span class="t"><b>시크릿 신메뉴</b><span>해몽이가 다음 메뉴 준비 중이야...</span></span><span class="p">준비 중</span></button></li>
+        <li><a class="ph-row" href="eat.html" id="ph-eat"><span class="n">06</span><span class="t"><b>오늘 밤 뭐 먹지?</b><span>기분이랑 땡기는 맛만 고르면 야식 결정</span></span><span class="p">무료</span></a></li>
       </ol>
       <p class="pen-note ph-menu-pen" aria-hidden="true">이런 메시지도 써줘요 ↓</p>
       <div class="ph-chips">
@@ -1351,7 +1351,6 @@ var _pd=document.getElementById('print-date'); if(_pd) _pd.textContent=new Date(
   // MBTI 카드 / 궁합 카드 → 퀴즈 시작 (궁합은 MBTI 결과의 환상의 짝꿍에서 확인)
   function startQuiz(){ var b = document.getElementById('btn-start'); if(b) b.click(); }
   var mb = document.getElementById('ph-mbti'); if(mb) mb.addEventListener('click', startQuiz);
-  var soon = document.getElementById('ph-soon'); if(soon) soon.addEventListener('click', function(){ toast('해몽이가 다음 메뉴 준비 중이야... 조금만 기다려줘 🤫'); });
   // 실시간 알림 티커 — 실제 정보만 돌린다 (가짜 이용자 수는 쓰지 않음)
   var TK_ITEMS = [
     "'읽씹·단답 답장 비서' — 카톡 답장 10초 만에 완성",

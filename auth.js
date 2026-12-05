@@ -498,6 +498,7 @@
     home: NAV_SVG + '<path d="M4 11.2 12 4.8l8 6.4V19a1 1 0 0 1-1 1h-4.6v-5.2H9.6V20H5a1 1 0 0 1-1-1z"/></svg>',
     chat: NAV_SVG + '<path d="M5 5.5h14a1 1 0 0 1 1 1v8.5a1 1 0 0 1-1 1h-7.2L8 19v-3H5a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z"/></svg>',
     moon: NAV_SVG + '<path d="M19.2 14.6A7.6 7.6 0 0 1 9.4 4.8a7.6 7.6 0 1 0 9.8 9.8z"/><path d="M16.5 4.5v3M15 6h3"/></svg>',
+    bowl: NAV_SVG + '<path d="M3.8 11.5h16.4a8.2 8.2 0 0 1-16.4 0z"/><path d="M9.6 19.4h4.8"/><path d="M9.2 8.6c0-1.3 1.2-1.6 1.2-3M13.2 8.6c0-1.3 1.2-1.6 1.2-3"/></svg>',
     user: NAV_SVG + '<circle cx="12" cy="8.6" r="3.6"/><path d="M5 20c.8-3.7 3.6-5.6 7-5.6s6.2 1.9 7 5.6"/></svg>'
   };
 
@@ -508,6 +509,7 @@
       { href: 'index.html', ico: 'home', label: '홈', match: ['index.html', '', '/'] },
       { href: 'reply.html', ico: 'chat', label: '상담', match: ['reply.html'] },
       { href: 'today.html', ico: 'moon', label: '오늘의 운세', match: ['today.html'] },
+      { href: 'eat.html', ico: 'bowl', label: '뭐 먹지', match: ['eat.html'] },
       { href: 'my-history.html', ico: 'user', label: '내 기록', match: ['my-history.html', 'charge.html'] }
     ];
     var here = (location.pathname.split('/').pop() || 'index.html');
