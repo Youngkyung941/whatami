@@ -454,6 +454,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
+<script src="saju.js"></script>
 <script src="orb.js"></script>
 <script>
 /* ================= 카톡 답장 써주기 — 규칙 기반 템플릿 엔진 ================= */
@@ -929,6 +930,8 @@ function msJdn(y, m, d){
   return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
 }
 function elementFromBirth(birth){
+  /* saju.js(만세력 엔진)가 있으면 그걸로 계산해요. 결과는 아래 JDN 계산과 같아요. */
+  if(window.Saju && window.Saju.elementFromBirth) return window.Saju.elementFromBirth(birth);
   var d = String(birth || '').replace(/[^0-9]/g, '');
   if(d.length !== 8) return '';
   var y = parseInt(d.slice(0, 4), 10), m = parseInt(d.slice(4, 6), 10), dd = parseInt(d.slice(6, 8), 10);
