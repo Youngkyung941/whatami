@@ -17,7 +17,7 @@ No deploy. Re-run after test content changes.
 import re, os, json, html
 from datetime import datetime
 
-HOST = '/home/hatch/workspace/your_files/mbti-yeonae-teseuteu/hosting/'
+HOST = os.environ.get('WHATAMI_HOST') or (os.path.dirname(os.path.abspath(__file__)) + '/')
 SHARE_DIR = HOST + 'share/'
 SITE = 'https://whatami.kr'
 MASCOT_OG = SITE + '/images/mascot-og.jpg'
@@ -35,6 +35,8 @@ TESTS = [
     ('reunion',    'reunion',     '재회 가능성 테스트', '/reunion.html'),
     ('gaslighting','gaslighting', '가스라이팅 구별 테스트', '/gaslighting.html'),
     ('marriage',   'marriage',    '이 남자, 결혼 생각 있을까 테스트', '/marriage.html'),
+    ('attachment', 'attachment',  '애착유형 테스트', '/attachment.html'),
+    ('kkondae',    'kkondae',     '꼰대테스트', '/kkondae.html'),
 ]
 
 SAJU_ROMAN = {'목': 'mok', '화': 'hwa', '토': 'to', '금': 'geum', '수': 'su'}
@@ -80,7 +82,7 @@ PAGE_TEMPLATE = """<!DOCTYPE html>
   <h1>{title}</h1>
   <p>{desc}</p>
   <a class="btn" id="go" href="{target_href}">결과 보러 가기 &rarr;</a>
-  <p class="sub">whatami.kr — 재미로 알아보는 심리 테스트</p>
+  <p class="sub">whatami.kr — 해몽이네 심야 연애 상담소</p>
 </main>
 <script>
 {redirect_js}
@@ -98,6 +100,12 @@ def parse_results(fname):
     m = re.search(r'var RESULTS\s*=\s*\{', src)
     assert m, fname + ': RESULTS not found'
     seg = src[m.start():m.start() + 90000]
+    # attachment / kkondae keep RESULTS as one-line JSON: var RESULTS = {"secure": {...}, ...};
+    line0 = seg.split('\n', 1)[0]
+    jm = re.match(r'var RESULTS\s*=\s*(\{.*\});?\s*$', line0)
+    if jm:
+        data = json.loads(jm.group(1))
+        return [(k, v['nick'], v['one']) for k, v in data.items()]
     out = []
     for line in seg.split('\n'):
         mm = re.match(r'\s{2}([A-Za-z0-9_\-]+):\{', line)
@@ -176,11 +184,11 @@ def main():
     with open(HOST + 'share-config.json', 'w', encoding='utf-8') as f:
         json.dump(manifest, f, ensure_ascii=False, indent=2)
 
-    with open('/tmp/share-pages-log.txt', 'w', encoding='utf-8') as f:
+    with open(os.path.join(os.environ.get('TEMP', '/tmp'), 'share-pages-log.txt'), 'w', encoding='utf-8') as f:
         f.write('\n'.join(log))
     print(f'generated {count} share pages in {SHARE_DIR}')
     print(f'manifest: {HOST}share-config.json ({len(manifest["pages"])} entries)')
-    print(f'OG log: /tmp/share-pages-log.txt')
+    print('OG log written')
 
 if __name__ == '__main__':
     main()

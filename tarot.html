@@ -286,7 +286,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       <p>메이저 아르카나 22장 중 마음이 가는 3장을 직접 뽑아보는<br>오늘의 타로 운세 테스트</p>
       <div class="meta-row"><span>메이저 22장</span><span>직접 3장 뽑기</span><span>연애·금전·행운</span></div>
       <button class="btn-primary" id="btn-start">타로 카드 뽑기 →</button>
-      <p class="note">무료로 오늘의 운세를 확인할 수 있어요.<br>심층 리포트는 광고를 보거나 990원으로 열 수 있어요.</p>
+      <p class="note">무료로 오늘의 운세를 확인할 수 있어요.<br>심층 리포트는 ☁️ 1복구름으로 열 수 있어요.</p>
     </div>
 
     <div class="how">
@@ -295,7 +295,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
         <li>펼쳐진 22장 중 <b>끌리는 카드 3장</b>을 직접 고르기</li>
         <li>1번째는 <b>연애운</b>, 2번째는 <b>금전·커리어운</b>, 3번째는 <b>오늘의 행운</b></li>
         <li>뽑은 카드의 <b>오늘의 한 줄 운세</b> 바로 무료 확인</li>
-        <li>심층 리포트는 <b>광고 보고 무료</b> 또는 <b>☁️ 1복구름</b>으로 열기</li>
+        <li>심층 리포트는 <b>☁️ 1복구름</b>으로 열기</li>
       </ol>
     </div>
 
@@ -518,13 +518,11 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       </div>
 
       <div class="lock-overlay" id="lock-overlay">
-        <p>여기까지가 무료 결과예요.<br>심층 리포트는 아래 방법 중 하나로 열 수 있어요.</p>
+        <p>여기까지가 무료 결과예요.<br>심층 리포트는 아래 버튼으로 열 수 있어요.</p>
         <div class="unlock-options">
-          <button class="btn-ad" id="btn-ad-unlock">▶ 광고 보고 무료로 열기 (기본 리포트) <span class="free-tag">FREE · 15초</span></button>
           <button class="btn-pay" id="btn-pay-unlock">☁️ 1복구름으로 프리미엄 리포트 열기</button>
         </div>
         <p style="margin-top:8px;font-size:13px;font-weight:800;color:var(--accent-dark)">💎 ☁️ 1복구름 결제 시 나만을 위한 프리미엄 7개 섹션이 추가로 열려요</p>
-        <p style="margin-top:12px;font-size:12px">광고는 짧은 영상 광고 시청 후 자동으로 열립니다.</p>
       </div>
       <div class="lock-overlay hidden" id="unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.</p>
@@ -651,22 +649,6 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 </div>
 
 <!-- AD MODAL -->
-<div class="modal-back" id="modal-ad" role="dialog" aria-modal="true" aria-label="광고 시청">
-  <div class="sheet">
-    <h3>광고 보고 무료로 열기</h3>
-    <p>광고가 끝날 때까지 기다려주세요. 끝나면 심층 리포트가 자동으로 열립니다.</p>
-    <div class="ad-box">
-      <div class="ad-label">AD · 광고</div>
-      <strong>오늘의 운세도<br>함께 확인해보세요 ✨</strong>
-      <small>사주 · 혈액형 · 연애운 — 12월~1월 신년운세 시즌 오픈</small>
-      <div class="ad-progress"><i id="ad-bar"></i></div>
-      <div class="countdown" id="ad-count">15초 후 리포트가 열립니다</div>
-    </div>
-    <button class="close-btn" id="ad-close" disabled style="opacity:.45">광고 시청 중에는 닫을 수 없어요</button>
-  </div>
-</div>
-
-<!-- PAY MODAL -->
 <div class="modal-back" id="modal-pay" role="dialog" aria-modal="true" aria-label="결제">
   <div class="sheet">
     <h3>심층 리포트 열기</h3>
@@ -677,7 +659,6 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">☁️ 1복구름</b></div>
     <div class="row">
       <button class="btn-primary" id="btn-pay-confirm">☁️ 1복구름으로 열기</button>
-      <button class="btn-ghost" id="btn-pay-ad-alt">돈 내기 싫어요 — 광고 보고 무료로 열기</button>
       <button class="close-btn" id="pay-close">닫기</button>
     </div>
     <p style="font-size:12px;text-align:center;margin-top:6px">지금은 오픈 기념 무료 체험 기간이에요. 실제 결제는 토스페이먼츠 연결이 끝나면 시작돼요.</p>
@@ -1143,41 +1124,18 @@ function unlockReport(paid){
     document.querySelector('#unlocked-banner p').textContent = '🎉 심층 리포트가 열렸어요! 위 내용을 확인해보세요.';
     toast('심층 리포트가 열렸어요 🔮');
   }
-  closeModal('modal-ad'); closeModal('modal-pay');
+  closeModal('modal-pay');
   document.getElementById('report').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 function openModal(id){ document.getElementById(id).classList.add('open'); }
 function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 
-function startAd(){
-  closeModal('modal-pay');
-  openModal('modal-ad');
-  var sec = 15;
-  var bar = document.getElementById('ad-bar');
-  var count = document.getElementById('ad-count');
-  var closeBtn = document.getElementById('ad-close');
-  bar.style.transition = 'none'; bar.style.width = '0%';
-  closeBtn.disabled = true; closeBtn.style.opacity = '.45'; closeBtn.textContent = '광고 시청 중에는 닫을 수 없어요';
-  setTimeout(function(){ bar.style.transition = 'width 15s linear'; bar.style.width = '100%'; }, 50);
-  count.textContent = sec + '초 후 리포트가 열립니다';
-  if(adTimer) clearInterval(adTimer);
-  adTimer = setInterval(function(){
-    sec--;
-    if(sec > 0){ count.textContent = sec + '초 후 리포트가 열립니다'; }
-    else {
-      clearInterval(adTimer);
-      count.textContent = '광고 시청 완료!';
-      closeBtn.disabled = false; closeBtn.style.opacity = '1'; closeBtn.textContent = '닫고 리포트 보기';
-      unlockReport(false);
-    }
-  }, 1000);
-}
 
 function copyText(text){
-  text = text + '\n👉 ' + location.href;
+  text = text + '\n👉 ' + waShareUrl();
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(text).then(function(){ toast('결과가 복사됐어요! 친구에게 붙여넣어 공유해보세요'); }).catch(function(){ toast('복사에 실패했어요'); });
+    navigator.clipboard.writeText(text).then(function(){ toast('결과가 복사됐어요! 친구에게 붙여넣어 공유해보세요'); }).catch(function(){ if(waLegacyCopy(text)) (function(){ toast('결과가 복사됐어요! 친구에게 붙여넣어 공유해보세요'); })(); });
   } else {
     var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); toast('결과가 복사됐어요!'); }catch(e){ toast('복사에 실패했어요'); }
@@ -1202,7 +1160,7 @@ document.getElementById('btn-retry').addEventListener('click', function(){
 document.getElementById('btn-share').addEventListener('click', function(){
   var text = shareText();
   if(navigator.share){
-    navigator.share({title:'타로 오늘의 운세', text:text, url:location.href}).catch(function(){});
+    navigator.share({title:'타로 오늘의 운세', text:text, url:waShareUrl()}).catch(function(e){ if(!e || e.name !== 'AbortError') copyText(text); });
   } else {
     copyText(text);
   }
@@ -1210,11 +1168,8 @@ document.getElementById('btn-share').addEventListener('click', function(){
 document.getElementById('btn-copy').addEventListener('click', function(){
   copyText(shareText());
 });
-document.getElementById('btn-ad-unlock').addEventListener('click', startAd);
 document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
-document.getElementById('btn-pay-ad-alt').addEventListener('click', startAd);
 document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
-document.getElementById('ad-close').addEventListener('click', function(){ closeModal('modal-ad'); });
 document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
 document.querySelectorAll('.modal-back').forEach(function(m){
   m.addEventListener('click', function(e){ if(e.target===m && m.id==='modal-pay') closeModal(m.id); });
@@ -1269,7 +1224,7 @@ function copyShareLink(){
   var url = sharePageUrl();
   var done = function(){ shareRecord('copy'); toast('공유 링크를 복사했어요 🔗'); };
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(url).then(done).catch(function(){ toast('복사에 실패했어요'); });
+    navigator.clipboard.writeText(url).then(done).catch(function(){ if(waLegacyCopy(url)) (done)(); });
   } else {
     var ta = document.createElement('textarea'); ta.value = url; document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); done(); }catch(e){ toast('복사에 실패했어요'); }
@@ -1324,6 +1279,25 @@ document.getElementById('btn-share-delete').addEventListener('click', function()
     }
   }catch(e){}
 })();
+</script>
+<script>
+/* 공유·복사 도우미 (2026-12-05)
+   - waShareUrl: 결과마다 만든 공유 페이지(share/…) 주소. 지금 주소(location.href)를 보내면 받는 사람은 결과가 아니라 첫 화면을 봐요.
+   - waLegacyCopy: 복사 API가 막힌 브라우저(카톡·인스타 인앱 브라우저 등)에서 예전 방식으로 복사하고, 그것도 막히면 직접 복사할 창을 띄워요. */
+function waShareUrl(){
+  try{ if(typeof sharePageUrl === 'function' && typeof shareCurrentKey === 'function' && shareCurrentKey()) return sharePageUrl(); }catch(e){}
+  return location.href;
+}
+function waLegacyCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ ta.setSelectionRange(0, text.length); }catch(e){}
+  var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  if(!ok){ try{ window.prompt('길게 눌러 복사해주세요', text); }catch(e){} }
+  return ok;
+}
 </script>
 </body>
 </html>

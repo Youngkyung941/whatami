@@ -524,7 +524,7 @@ function toast(msg){
 function copyText(text, noLink){
   var full = noLink ? text : text + '\n👉 ' + location.href;
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(full).then(function(){ toast('복사됐어요! 바로 보내보세요'); }).catch(function(){ toast('복사에 실패했어요'); });
+    navigator.clipboard.writeText(full).then(function(){ toast('복사됐어요! 바로 보내보세요'); }).catch(function(){ if(waLegacyCopy(full)) (function(){ toast('복사됐어요! 바로 보내보세요'); })(); });
   } else {
     var ta = document.createElement('textarea'); ta.value = full; document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); toast('복사됐어요!'); }catch(e){ toast('복사에 실패했어요'); }
@@ -670,6 +670,25 @@ document.getElementById('btn-pdf').addEventListener('click', function(){ window.
 document.querySelectorAll('.modal-back').forEach(function(m){
   m.addEventListener('click', function(e){ if(e.target===m && m.id==='modal-pay') closeModal(m.id); });
 });
+</script>
+<script>
+/* 공유·복사 도우미 (2026-12-05)
+   - waShareUrl: 결과마다 만든 공유 페이지(share/…) 주소. 지금 주소(location.href)를 보내면 받는 사람은 결과가 아니라 첫 화면을 봐요.
+   - waLegacyCopy: 복사 API가 막힌 브라우저(카톡·인스타 인앱 브라우저 등)에서 예전 방식으로 복사하고, 그것도 막히면 직접 복사할 창을 띄워요. */
+function waShareUrl(){
+  try{ if(typeof sharePageUrl === 'function' && typeof shareCurrentKey === 'function' && shareCurrentKey()) return sharePageUrl(); }catch(e){}
+  return location.href;
+}
+function waLegacyCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ ta.setSelectionRange(0, text.length); }catch(e){}
+  var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  if(!ok){ try{ window.prompt('길게 눌러 복사해주세요', text); }catch(e){} }
+  return ok;
+}
 </script>
 </body>
 </html>

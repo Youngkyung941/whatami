@@ -582,6 +582,86 @@
       "file": "share/tarot-d.html",
       "og_image": "https://whatami.kr/images/og-default.jpg",
       "target": "https://whatami.kr/tarot.html"
+    },
+    {
+      "file": "share/attachment-secure.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/attachment.html?r=secure"
+    },
+    {
+      "file": "share/attachment-secure-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/attachment.html?r=secure"
+    },
+    {
+      "file": "share/attachment-anxious.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/attachment.html?r=anxious"
+    },
+    {
+      "file": "share/attachment-anxious-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/attachment.html?r=anxious"
+    },
+    {
+      "file": "share/attachment-avoidant.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/attachment.html?r=avoidant"
+    },
+    {
+      "file": "share/attachment-avoidant-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/attachment.html?r=avoidant"
+    },
+    {
+      "file": "share/attachment-fearful.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/attachment.html?r=fearful"
+    },
+    {
+      "file": "share/attachment-fearful-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/attachment.html?r=fearful"
+    },
+    {
+      "file": "share/kkondae-lv0.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/kkondae.html?r=lv0"
+    },
+    {
+      "file": "share/kkondae-lv0-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/kkondae.html?r=lv0"
+    },
+    {
+      "file": "share/kkondae-lv1.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/kkondae.html?r=lv1"
+    },
+    {
+      "file": "share/kkondae-lv1-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/kkondae.html?r=lv1"
+    },
+    {
+      "file": "share/kkondae-lv2.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/kkondae.html?r=lv2"
+    },
+    {
+      "file": "share/kkondae-lv2-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/kkondae.html?r=lv2"
+    },
+    {
+      "file": "share/kkondae-lv3.html",
+      "og_image": "https://whatami.kr/images/mascot-og.jpg",
+      "target": "https://whatami.kr/kkondae.html?r=lv3"
+    },
+    {
+      "file": "share/kkondae-lv3-d.html",
+      "og_image": "https://whatami.kr/images/og-default.jpg",
+      "target": "https://whatami.kr/kkondae.html?r=lv3"
     }
   ]
 }
