@@ -350,7 +350,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
         <button id="btn-send">보내기</button>
       </div>
     </div>
-    <p class="chat-note">해몽이와의 대화는 재미로 보는 콘텐츠예요. 진짜 사주나 심리 상담이 아니에요.<br>힘든 일이 있으면 주변 사람이나 전문가와 이야기해보는 게 좋아요.</p>
+    <p class="chat-note">해몽이는 <b>생성형 AI</b>가 답하는 재미 콘텐츠예요. 진짜 사주나 심리 상담이 아니에요.<br>보낸 말은 답을 만들 때만 AI에게 전달되고, whatami 서버에는 대화 내용을 저장하지 않아요.<br>힘든 일이 있으면 주변 사람이나 전문가와 이야기해보는 게 좋아요.</p>
   </section>
 
   <div class="info">
@@ -420,6 +420,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
   <p>호스팅서비스 제공자 : Google LLC (Google Cloud)</p>
   <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: 02-473-9848 · chung.avy@goodpro.co.kr</p>
 </footer>
+<script src="ai.js"></script>
 <script>
 /* ================= 오늘의 운세 (날짜 기반 결정적) ================= */
 function hashSeed(str){
@@ -661,16 +662,20 @@ function hasAny(text, words){
 }
 function pickResp(list){ return list[Math.floor(Math.random() * list.length)]; }
 async function askMwhattae(text){
-  // TODO: 나중에 실제 AI API로 교체할 지점 — 지금은 내장 규칙 기반 응답만 사용해요.
-  // 교체 예시:
-  //   const res = await fetch('https://api.example.com/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({message: text})});
-  //   const data = await res.json();
-  //   return data.reply;
-  // 이 함수만 교체하면 채팅 UI, 저장, 전송 로직은 그대로 쓸 수 있어요.
-  await new Promise(function(r){ setTimeout(r, 500 + Math.random() * 500); });
+  // 해몽이 AI(ai.js → Supabase 함수 ai)가 먼저 답하고, 바쁘거나 실패하면(키 없음·한도·오류) 아래 규칙 답장으로 대신해요.
+  // 위기 신호는 AI를 기다리지 않고 바로 상담 전화를 안내해요.
   var t = text.toLowerCase();
-  if(hasAny(t, ['죽고 싶','죽고싶','자살'])){
+  if(hasAny(t, ['죽고 싶','죽고싶','자살','자해','살기 싫','사라지고 싶','사라지고싶'])){
+    await new Promise(function(r){ setTimeout(r, 400); });
     return '힘든 마음이 크구나. 혼자 끙끙대지 말아요. 지금 당장 이야기할 사람이 필요하다면 자살예방상담전화 1393번이나 정신건강위기상담전화 1577-0199번으로 연락해보세요. 24시간 도움을 받을 수 있어요. 당신의 하루는 소중해요. 해몽이도 당신의 내일을 응원할게요.';
+  }
+  if(window.WhatamiAI && !WhatamiAI.isOffline()){
+    // 방금 보낸 말(마지막 줄)은 빼고, 그 앞 대화 8줄까지 함께 보내요
+    var history = chatLog.slice(-9, -1).map(function(m){ return {role: m.role === 'bot' ? 'assistant' : 'user', text: m.text}; });
+    var res = await WhatamiAI.chat(text, history);
+    if(res.ok && res.data && res.data.reply) return res.data.reply;
+  } else {
+    await new Promise(function(r){ setTimeout(r, 500 + Math.random() * 500); });
   }
   var reply;
   // NOTE: 부분 문자열 매칭이라 '돈까스'의 '돈'처럼 엉뚱한 단어가 걸릴 수 있어요.
@@ -727,10 +732,12 @@ function pushChat(role, text){
   saveChat();
   addBubble(role, text);
 }
+var chatBusy = false;
 async function sendChat(){
   var input = document.getElementById('chat-input');
   var text = input.value.trim();
-  if(!text) return;
+  if(!text || chatBusy) return;
+  chatBusy = true;
   input.value = '';
   pushChat('me', text);
   var log = document.getElementById('chat-log');
@@ -742,6 +749,7 @@ async function sendChat(){
   var reply = await askMwhattae(text);
   try{ log.removeChild(typing); }catch(e){}
   pushChat('bot', reply);
+  chatBusy = false;
   input.focus();
 }
 function initChat(){

@@ -463,6 +463,32 @@
   function getBalance() { return currentBalance; }
   function getFragments() { return currentFragments; }
 
+  /* AI 함수(ai.js) 호출용: 로그인했으면 그 사람의 토큰, 아니면 null */
+  function getAccessToken() {
+    if (!client) return Promise.resolve(null);
+    return client.auth.getSession().then(function (res) {
+      var s = res && res.data ? res.data.session : null;
+      return s ? s.access_token : null;
+    }).catch(function () { return null; });
+  }
+
+  /* 내 지갑에서 쓰기. 잔액 검사·차감·기록은 서버의 spend() 함수가 해요.
+   * currency: 'clouds'(복구름) | 'fragments'(조각). 결과: { ok, balance, fragments } 또는 { ok:false, reason } */
+  function spend(currency, amount, reason) {
+    if (!client || !currentUser) return Promise.resolve({ ok: false, reason: 'login' });
+    return client.rpc('spend', { p_currency: currency, p_amount: amount, p_reason: reason || '' })
+      .then(function (res) {
+        if (res.error || !res.data) return { ok: false, reason: 'error' };
+        if (res.data.ok) {
+          currentBalance = res.data.balance;
+          currentFragments = res.data.fragments;
+          render();
+        }
+        return res.data;
+      })
+      .catch(function () { return { ok: false, reason: 'error' }; });
+  }
+
   /* ---------- 삼성 인터넷 강제 다크모드 감지 + 안내 ----------
    * 삼성 인터넷은 폰 다크모드일 때 그리는 단계에서 페이지 색을 강제로
    * 어둡게 바꾼다. color-scheme: only light도 무시한다 (2026-11 블로그
@@ -556,6 +582,8 @@
         supabase: null, getUser: getUser, getBalance: getBalance, getFragments: getFragments,
         recordTest: recordTest, signIn: signIn, signOut: signOut, openLogin: openLoginModal,
         referralCode: referralCode, ready: readyPromise,
+        getAccessToken: getAccessToken, spend: spend,
+        config: { url: SUPABASE_URL, anonKey: SUPABASE_ANON_KEY },
         SIGNUP_BONUS_CLOUDS: SIGNUP_BONUS_CLOUDS,
         REFERRER_BONUS_CLOUDS: REFERRER_BONUS_CLOUDS
       };
@@ -579,6 +607,8 @@
       supabase: client, getUser: getUser, getBalance: getBalance, getFragments: getFragments,
       recordTest: recordTest, signIn: signIn, signOut: signOut, openLogin: openLoginModal,
       referralCode: referralCode, ready: readyPromise,
+        getAccessToken: getAccessToken, spend: spend,
+        config: { url: SUPABASE_URL, anonKey: SUPABASE_ANON_KEY },
       SIGNUP_BONUS_CLOUDS: SIGNUP_BONUS_CLOUDS,
       REFERRER_BONUS_CLOUDS: REFERRER_BONUS_CLOUDS
     };

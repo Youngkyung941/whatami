@@ -1,0 +1,207 @@
+/* whatami.kr — 해몽이 AI 연결 (모든 도구 페이지 공용)
+ *
+ * 페이지는 WhatamiAI.draft / full / chat / unlock 을 부르고,
+ * 결과가 ok가 아니면 원래 있던 템플릿 문장으로 그대로 보여줘요.
+ * 서버: Supabase Edge Function 'ai'  (supabase/functions/ai/index.ts)
+ *
+ * 결제 스위치: PAYMENTS_LIVE
+ *   false (지금) — '오픈 기념 무료 체험'. 풀버전도 하루 무료 AI 횟수로 열어요.
+ *   true         — 토스 결제가 열리면 바꿔요. 풀버전은 로그인한 사람의 복구름·조각에서
+ *                  서버가 직접 차감하고, AI가 실패하면 서버가 돌려줘요.
+ */
+(function () {
+  'use strict';
+
+  var FN_URL = 'https://nejcuhgtyjttihqdszjv.supabase.co/functions/v1/ai';
+  // 공개(anon) 키 — auth.js와 같은 값. 브라우저에 공개돼도 되는 키예요.
+  var ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5lamN1aGd0eWp0dGlocWRzemp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMTk1MDAsImV4cCI6MjExMTU5NTUwMH0.8B70tSd4dpzIy66JhxMWC0r_UYF1TuOCxECGrsi4oYA';
+  var PAYMENTS_LIVE = false;
+  // 서버(index.ts)의 기다리는 시간보다 조금 길게: 무료 초안 60초, 풀버전 135초
+  var TIMEOUT_FREE_MS = 60000;
+  var TIMEOUT_FULL_MS = 135000;
+
+  var offline = false;   // 서버에 아직 키가 없으면(not_configured) 이 페이지에선 다시 부르지 않아요
+  var limitShown = false;
+
+  function anonKey() {
+    var W = window.Whatami;
+    return (W && W.config && W.config.anonKey) || ANON_KEY;
+  }
+  function userToken() {
+    var W = window.Whatami;
+    if (W && W.getAccessToken) return W.getAccessToken().catch(function () { return null; });
+    return Promise.resolve(null);
+  }
+
+  function post(body, bearer) {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, body.mode === 'full' ? TIMEOUT_FULL_MS : TIMEOUT_FREE_MS);
+    return fetch(FN_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', apikey: anonKey(), Authorization: 'Bearer ' + bearer },
+      body: JSON.stringify(body),
+      signal: ctl ? ctl.signal : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return null; }).then(function (j) {
+        clearTimeout(timer);
+        if (j && typeof j.ok === 'boolean') { j.status = r.status; return j; }
+        return { ok: false, error: r.status === 401 ? 'auth' : 'upstream', status: r.status };
+      });
+    }).catch(function () {
+      clearTimeout(timer);
+      return { ok: false, error: 'network' };
+    });
+  }
+
+  function call(body) {
+    if (offline) return Promise.resolve({ ok: false, error: 'not_configured' });
+    return userToken().then(function (tok) {
+      return post(body, tok || anonKey()).then(function (res) {
+        // 로그인 토큰이 막 만료된 경우: 무료 요청이면 공개 키로 한 번 더
+        if (!res.ok && res.error === 'auth' && tok && body.pay !== 'wallet') return post(body, anonKey());
+        return res;
+      });
+    }).then(function (res) {
+      if (res.error === 'not_configured') offline = true;
+      if (res.error === 'limit' && !limitShown) {
+        limitShown = true;
+        notice(res.scope === 'global'
+          ? '지금 찾는 사람이 많아서 오늘은 미리 준비한 문장으로 보여드릴게요.'
+          : '오늘 AI 무료 횟수를 다 썼어요. 지금은 미리 준비한 문장으로 보여드려요. 내일 다시 채워져요!');
+      }
+      return res;
+    });
+  }
+
+  /* 페이지에 있는 toast()를 빌려 써요 (없으면 조용히) */
+  function notice(msg) {
+    try { if (typeof window.toast === 'function') window.toast(msg); } catch (e) {}
+  }
+
+  /* ---------- 공개 함수 ---------- */
+
+  // 무료 초안. fields: { '관계': '연인', ... }  keys: ['warm','calm','witty']
+  function draft(tool, fields, keys) {
+    return call({ tool: tool, mode: 'free', fields: fields, keys: keys });
+  }
+  // 풀버전 (pay: 'orb' = 무료 이용권/체험, 'wallet' = 지갑 차감)
+  function full(tool, fields, keys, pay) {
+    return call({ tool: tool, mode: 'full', fields: fields, keys: keys, pay: pay || 'orb' });
+  }
+  // 해몽이 상담. history: [{ role: 'user'|'assistant', text }]
+  function chat(text, history) {
+    return call({ tool: 'chat', mode: 'free', fields: { '고민': text }, history: history || [] });
+  }
+
+  /* 잠금 풀기 — 결과: { ok: true, data | null } 또는 { ok: false, error }
+   *   data가 있으면 AI가 쓴 풀버전, null이면 페이지의 템플릿 풀버전으로 열어요.
+   *   o = { tool, fields, keys, via: 'orb'|'confirm', price: { currency, amount }, reason } */
+  function unlock(o) {
+    var useWallet = PAYMENTS_LIVE && o.via === 'confirm';
+    return full(o.tool, o.fields, o.keys, useWallet ? 'wallet' : 'orb').then(function (res) {
+      if (res.ok) return { ok: true, data: res.data };
+      if (!useWallet) return { ok: true, data: null };
+      if (res.error === 'insufficient' || res.error === 'login') return { ok: false, error: res.error };
+      // 연결이 끊긴 경우: 서버가 이미 값을 받았을 수 있어서 다시 받지 않고 템플릿 풀버전으로 열어요
+      if (res.error === 'network') return { ok: true, data: null };
+      // AI는 못 썼고 돈도 안 나갔어요 → 지갑에서 내고 템플릿 풀버전으로 열어요
+      var W = window.Whatami;
+      if (!W || !W.spend || !o.price) return { ok: false, error: 'wallet' };
+      return W.spend(o.price.currency, o.price.amount, o.reason || o.tool).then(function (sp) {
+        if (sp && sp.ok) return { ok: true, data: null };
+        return { ok: false, error: (sp && sp.reason) || 'wallet' };
+      });
+    });
+  }
+
+  /* 템플릿 톤 카드 배열에 AI 초안을 덮어써요. 바뀐 개수를 돌려줘요.
+   * tones: [{ key, why, text, ... }]  drafts: [{ key, why, text }] */
+  function mergeDrafts(tones, drafts) {
+    var n = 0;
+    (drafts || []).forEach(function (d) {
+      for (var i = 0; i < tones.length; i++) {
+        if (tones[i].key === d.key && d.text) {
+          tones[i].text = d.text;
+          if (d.why) tones[i].why = d.why;
+          tones[i].ai = true;
+          if ('rxWhy' in tones[i]) tones[i].rxWhy = '';
+          n++;
+          break;
+        }
+      }
+    });
+    return n;
+  }
+
+  /* '쓰는 중' 표시: el 안에 넣고, 끄는 함수를 돌려줘요 */
+  var CSS_DONE = false;
+  function injectCss() {
+    if (CSS_DONE) return;
+    CSS_DONE = true;
+    var s = document.createElement('style');
+    s.textContent =
+      '.ai-writing{display:flex;align-items:center;gap:10px;padding:16px 18px;margin:10px 0;border-radius:16px;' +
+      'background:#fff;border:1.5px dashed #FFB3C4;color:#7A5A66;font-weight:700;font-size:14px}' +
+      '.ai-writing .ai-dots{display:inline-flex;gap:4px}' +
+      '.ai-writing .ai-dots i{width:7px;height:7px;border-radius:50%;background:#FF5A7E;opacity:.3;animation:aiDot 1.2s infinite}' +
+      '.ai-writing .ai-dots i:nth-child(2){animation-delay:.2s}.ai-writing .ai-dots i:nth-child(3){animation-delay:.4s}' +
+      '@keyframes aiDot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}' +
+      '.ai-badge{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;' +
+      'background:#F1EAFF;color:#6B4FD8;vertical-align:middle}' +
+      '@media (prefers-reduced-motion:reduce){.ai-writing .ai-dots i{animation:none;opacity:.7}}';
+    document.head.appendChild(s);
+  }
+  function writing(el, msg) {
+    if (!el) return function () {};
+    injectCss();
+    var box = document.createElement('div');
+    box.className = 'ai-writing';
+    box.setAttribute('role', 'status');
+    box.innerHTML = '<span class="ai-dots" aria-hidden="true"><i></i><i></i><i></i></span><span></span>';
+    box.lastChild.textContent = msg || '해몽이가 쓰는 중이에요… 10초쯤 걸려요';
+    el.appendChild(box);
+    return function () { if (box.parentNode) box.parentNode.removeChild(box); };
+  }
+  // AI가 쓴 결과 옆에 붙이는 작은 표시 (생성형 AI 결과물 표시)
+  function badge() {
+    injectCss();
+    return '<span class="ai-badge" title="생성형 AI가 쓴 문장이에요">✨ AI 작성</span>';
+  }
+  // 버튼 잠깐 막기
+  function busy(btn, on, label) {
+    if (!btn) return;
+    if (on) {
+      btn.dataset.aiLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = label || '해몽이가 쓰는 중…';
+    } else {
+      btn.disabled = false;
+      if (btn.dataset.aiLabel) btn.textContent = btn.dataset.aiLabel;
+    }
+  }
+
+  /* 생년월일 글자 → 만세력 사주 한 줄 (saju.js가 있을 때만). 예) '1995-03-14' */
+  function sajuOf(birth) {
+    var S = window.Saju;
+    if (!S || !S.compute) return '';
+    var s = String(birth || '').replace(/[^0-9]/g, '');
+    if (s.length !== 8) return '';
+    var r = S.compute({ y: +s.slice(0, 4), m: +s.slice(4, 6), d: +s.slice(6, 8) });
+    return r && !r.error ? S.summary(r) : '';
+  }
+  /* 오늘의 일진 한 줄 */
+  function todayLine() {
+    var S = window.Saju;
+    if (!S || !S.todayPillar) return '';
+    var p = S.todayPillar(new Date());
+    return p ? '오늘 일진 ' + p.ko + '(' + p.hanja + ') — ' + p.stemEl + '의 날' : '';
+  }
+
+  window.WhatamiAI = {
+    draft: draft, full: full, chat: chat, unlock: unlock,
+    mergeDrafts: mergeDrafts, writing: writing, badge: badge, busy: busy,
+    sajuOf: sajuOf, todayLine: todayLine,
+    paymentsLive: PAYMENTS_LIVE,
+    isOffline: function () { return offline; }
+  };
+})();

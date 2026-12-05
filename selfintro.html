@@ -313,7 +313,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
   <div class="info">
     <h3>해몽이의 자기소개서는 어떻게 만들어지나요?</h3>
     <p>네 초안을 <b>상황 → 행동 → 결과</b> 흐름으로 다시 짜요. 결론을 맨 앞으로 옮기고(두괄식), 추상적인 말은 구체적인 장면으로 바꾸고, 단점 뒤에는 보완 노력을 붙여요. <b>대필이 아니라 다듬기</b>라서, 글의 주인공은 끝까지 당신이에요.</p>
-    <p>지금은 <b>규칙 기반으로 만든 다듬기</b>예요. 진짜 AI가 당신의 얘기를 이해해서 써주는 건 아니에요. 그래서 제출하기 전에 한 번 더 읽어보고, 당신의 말투와 사실에 맞게 고쳐 쓰는 게 좋아요. 3개 항목 전체를 2가지 분위기로 다듬은 완성본과 합격 체크는 <b>1복구름(990원)</b>으로 열 수 있어요.</p>
+    <p>해몽이(<b>생성형 AI</b>)가 당신이 쓴 초안을 읽고 다듬은 글이에요. 연결이 바쁠 때는 미리 준비해 둔 틀로 대신 보여드려요. 그래서 제출하기 전에 한 번 더 읽어보고, 당신의 말투와 사실에 맞게 고쳐 쓰는 게 좋아요. 3개 항목 전체를 2가지 분위기로 다듬은 완성본과 합격 체크는 <b>1복구름(990원)</b>으로 열 수 있어요.</p>
   </div>
 
   <div class="more-tests">
@@ -385,6 +385,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
   <p>호스팅서비스 제공자 : Google LLC (Google Cloud)</p>
   <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: 02-473-9848 · chung.avy@goodpro.co.kr</p>
 </footer>
+<script src="ai.js"></script>
 <script>
 /* ================= 자기소개서 다듬기 — 규칙 기반 템플릿 엔진 ================= */
 var SECTIONS = {
@@ -566,13 +567,8 @@ function cleanDraft(d){
 }
 
 /* ================= 다듬기 엔진 (규칙 기반) =================
-   TODO: 나중에 실제 AI API로 교체할 지점 — 지금은 내장 템플릿만 사용해요.
-   교체 예시:
-     const res = await fetch('https://api.example.com/selfintro', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({section: section, tone: tone, draft: userDraft, company: company, role: role})});
-     const data = await res.json();
-     return data.polished; // {section:'motive', tone:'confident', text:'...', point:'...', scaffold:false}
-   이 함수만 교체하면 분위기 선택, 렌더링, 복사, 결제, PDF 로직은 그대로 쓸 수 있어요.
-   다듬기 원칙: 결론을 맨 앞으로(두괄식), 추상적인 말은 구체적인 장면으로, 단점 뒤에는 보완 노력을 붙인다. */
+   진짜 AI(해몽이)는 아래 '해몽이 AI 연결' 칸에서 붙여요(ai.js → Supabase 함수 ai).
+   이 함수는 AI가 바쁘거나 실패할 때 쓰는 기본 문장이자, AI 결과를 덮어쓸 카드 틀이에요. */
 function polishIntro(section, tone, userDraft, company, role){
   var arr = TEMPLATES[section][tone];
   var idx = state.variantIdx[tone] % arr.length;
@@ -649,9 +645,10 @@ function renderFree(){
   var sec = SECTIONS[res.section];
   var html = '<h3 class="sec-title">' + sec.emoji + ' ' + sec.title + ' — 무료 맛보기</h3>';
   html += '<div class="tone-card">';
-  html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + TONES[res.tone].emoji + '</span><h4>' + TONES[res.tone].title + '</h4><span class="tone-tag">무료 맛보기</span></div>';
+  html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + TONES[res.tone].emoji + '</span><h4>' + TONES[res.tone].title + '</h4><span class="tone-tag">무료 맛보기</span>' + (res.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
   html += '<p class="tone-why">' + escapeHtml(WHY[res.section][res.tone]) + '</p>';
   html += sectionBodyHtml(res);
+  if(res.point){ html += '<p class="tone-why">💡 ' + escapeHtml(res.point) + '</p>'; }
   html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy="free">📋 다듬은 글 복사하기</button><button class="btn-reroll-sm" data-reroll="free">↻ 다른 버전</button></div>';
   html += '</div>';
   wrap.innerHTML = html;
@@ -666,18 +663,18 @@ function renderPaid(){
     var sec = SECTIONS[secKey];
     html += '<div class="polish-sec">';
     html += '<h4>' + sec.emoji + ' ' + sec.num + '. ' + sec.title + '</h4>';
-    html += '<div class="polish-note"><b>💡 다듬기 포인트.</b> ' + escapeHtml(POINTS[secKey]) + '</div>';
+    html += '<div class="polish-note"><b>💡 다듬기 포인트.</b> ' + escapeHtml((aiSection(secKey) && aiSection(secKey).point) || POINTS[secKey]) + '</div>';
     tones.forEach(function(toneKey){
-      var res = buildPolishedText(secKey, toneKey);
+      var res = aiIntroRes(secKey, toneKey);
       html += '<div class="tone-card" style="box-shadow:none">';
-      html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + TONES[toneKey].emoji + '</span><h4>' + TONES[toneKey].title + ' — 풀버전</h4><span class="tone-tag">전체 완성본</span></div>';
+      html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + TONES[toneKey].emoji + '</span><h4>' + TONES[toneKey].title + ' — 풀버전</h4><span class="tone-tag">전체 완성본</span>' + (res.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
       html += '<p class="tone-why">' + escapeHtml(WHY[secKey][toneKey]) + '</p>';
       html += sectionBodyHtml(res);
       html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-paid="' + secKey + ':' + toneKey + '">📋 다듬은 글 복사하기</button></div>';
       html += '</div>';
     });
     html += '<h4 style="margin-top:18px">✅ ' + sec.title + ' 합격 체크</h4><ul class="check-list">';
-    buildChecks(secKey).forEach(function(c, i){
+    aiSecChecks(secKey).forEach(function(c, i){
       html += '<li><b>체크 ' + (i + 1) + '.</b> ' + c + '</li>';
     });
     html += '</ul></div>';
@@ -691,6 +688,7 @@ function renderPaid(){
 }
 function resetPaid(){
   state.paid = false;
+  aiFull = null;
   document.getElementById('polished-content').classList.add('hidden');
   document.getElementById('polished-content').innerHTML = '';
   document.getElementById('polish-lock-overlay').classList.remove('hidden');
@@ -711,7 +709,7 @@ function doGenerate(){
   state.drafts.vision = document.getElementById('draft-vision').value;
   currentFree = polishIntro('motive', state.tone, state.drafts.motive, state.company, state.role);
   document.getElementById('result-context').innerHTML = '<b>' + escapeHtml(buildContextNote()) + '</b>';
-  renderFree();
+  aiDraftIntro(document.getElementById('btn-generate'), currentFree);
   document.getElementById('result-section').classList.remove('hidden');
   document.getElementById('result-section').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -753,6 +751,80 @@ function shareText(){
   return lines.join('\n');
 }
 
+/* ================= 해몽이 AI 연결 (ai.js) =================
+   초안이 있으면 AI가 다듬고, 비어 있으면 빈칸 템플릿을 그대로 보여줘요.
+   AI가 바쁘거나 실패하면(키 없음·한도·오류) 템플릿 다듬기 그대로 보여줘요. */
+var aiFull = null;   // 잠금을 풀 때 AI가 쓴 세 항목 완성본 (없으면 템플릿)
+var aiSeq = 0;
+function aiFields(section, prev){
+  var f = {'항목': SECTIONS[section].title};
+  if(state.company) f['지원 회사'] = state.company;
+  if(state.role) f['지원 직무'] = state.role;
+  f['내 초안'] = state.drafts[section];
+  if(prev) f['방금 다듬은 글(이와 다르게)'] = prev;
+  return f;
+}
+function aiFullFields(){
+  var f = {};
+  if(state.company) f['지원 회사'] = state.company;
+  if(state.role) f['지원 직무'] = state.role;
+  SECTION_ORDER.forEach(function(k){ f[SECTIONS[k].title + '(' + k + ') 초안'] = state.drafts[k].trim() || '(비어 있음)'; });
+  return f;
+}
+function aiDraftIntro(btn, fresh, prev, doneMsg){
+  if(!window.WhatamiAI || WhatamiAI.isOffline() || fresh.scaffold){
+    currentFree = fresh; renderFree(); if(doneMsg) toast(doneMsg); return;
+  }
+  var seq = ++aiSeq;
+  var wrap = document.getElementById('free-wrap');
+  if(prev){ currentFree = prev; renderFree(); } else { wrap.innerHTML = ''; }
+  var stop = WhatamiAI.writing(wrap, prev ? '해몽이가 다른 버전으로 다듬는 중이에요…' : '해몽이가 초안을 읽고 다듬는 중이에요… 15초쯤 걸려요');
+  WhatamiAI.busy(btn, true);
+  WhatamiAI.draft('selfintro', aiFields(fresh.section, prev && !prev.scaffold ? prev.text : ''), [fresh.tone]).then(function(res){
+    stop(); WhatamiAI.busy(btn, false);
+    if(seq !== aiSeq) return;
+    currentFree = fresh;
+    if(res.ok && res.data.text){ currentFree.text = res.data.text; currentFree.point = res.data.point; currentFree.ai = true; }
+    renderFree();
+    if(doneMsg) toast(doneMsg);
+  });
+}
+function paidTones(){
+  var tones = [state.tone];
+  TONE_ORDER.forEach(function(t){ if(t !== state.tone){ tones.push(t); } });
+  return tones.slice(0, 2);
+}
+function aiUnlock(via, btn){
+  if(!window.WhatamiAI){ unlockReport(via === 'confirm'); return; }
+  WhatamiAI.busy(btn, true, '해몽이가 세 항목을 다듬는 중… 1분쯤 걸려요');
+  WhatamiAI.unlock({tool:'selfintro', fields: aiFullFields(), keys: paidTones(), via: via,
+    price:{currency:'clouds', amount:1}, reason:'selfintro_full'}).then(function(r){
+    WhatamiAI.busy(btn, false);
+    if(!r.ok){ toast(r.error === 'insufficient' ? '☁️ 복구름이 모자라요. 충전하고 다시 열어주세요' : '지금은 열 수 없어요. 잠시 뒤 다시 해주세요'); return; }
+    aiFull = r.data;
+    unlockReport(via === 'confirm');
+  });
+}
+function aiSection(secKey){
+  if(!aiFull || !aiFull.sections) return null;
+  return aiFull.sections.filter(function(s){ return s.section === secKey; })[0] || null;
+}
+/* 풀버전 한 칸: AI가 쓴 글이 있으면 그것, 없으면 템플릿 */
+function aiIntroRes(secKey, toneKey){
+  var s = aiSection(secKey);
+  var p = s && s.polished.filter(function(x){ return x.key === toneKey; })[0];
+  if(p){ return {section:secKey, tone:toneKey, text:p.text, scaffold:false, ai:true}; }
+  return buildPolishedText(secKey, toneKey);
+}
+/* 합격 체크: 초안에서 찾은 규칙 체크(흔한 표현·짧음 등) + AI 체크 */
+function aiSecChecks(secKey){
+  var rule = buildChecks(secKey);
+  var s = aiSection(secKey);
+  if(!s || !s.checks || !s.checks.length) return rule;
+  var keep = rule.filter(function(c){ return c.indexOf('무난해요') === -1; });
+  return keep.concat(s.checks.map(escapeHtml)).slice(0, 3);
+}
+
 /* ================= 이벤트 ================= */
 document.querySelectorAll('#tone-chips .chip-btn').forEach(function(b){
   b.addEventListener('click', function(){
@@ -765,9 +837,8 @@ document.getElementById('btn-generate').addEventListener('click', doGenerate);
 document.getElementById('btn-regen').addEventListener('click', function(){
   if(!currentFree) return;
   state.variantIdx[currentFree.tone]++;
-  currentFree = polishIntro('motive', state.tone, state.drafts.motive, state.company, state.role);
-  renderFree();
-  toast('다른 버전으로 다시 다듬었어요');
+  var fresh = polishIntro('motive', state.tone, state.drafts.motive, state.company, state.role);
+  aiDraftIntro(this, fresh, currentFree, '다른 버전으로 다시 다듬었어요');
 });
 document.getElementById('free-wrap').addEventListener('click', function(e){
   var t = e.target;
@@ -778,15 +849,15 @@ document.getElementById('free-wrap').addEventListener('click', function(e){
   if(t.hasAttribute('data-reroll')){
     if(!currentFree) return;
     state.variantIdx[currentFree.tone]++;
-    currentFree = polishIntro('motive', state.tone, state.drafts.motive, state.company, state.role);
-    renderFree();
+    var fresh = polishIntro('motive', state.tone, state.drafts.motive, state.company, state.role);
+    aiDraftIntro(null, fresh, currentFree);
   }
 });
 document.getElementById('polished-content').addEventListener('click', function(e){
   var t = e.target;
   if(t.hasAttribute('data-copy-paid')){
     var parts = t.getAttribute('data-copy-paid').split(':');
-    var res = buildPolishedText(parts[0], parts[1]);
+    var res = aiIntroRes(parts[0], parts[1]);
     if(res.scaffold){ toast('빈칸 템플릿이에요. 네 얘기로 채워서 다시 다듬어보세요'); }
     else { copyText(res.text, true); }
   }
@@ -803,7 +874,7 @@ document.getElementById('btn-copy').addEventListener('click', function(){
   copyText('네 얘기를 기깔나게 다듬어주는 도구야. 대필이 아니라 다듬기야 💼');
 });
 document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
-document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ aiUnlock('confirm', this); });
 document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
 document.getElementById('btn-pdf').addEventListener('click', function(){ window.print(); });
 document.querySelectorAll('.modal-back').forEach(function(m){

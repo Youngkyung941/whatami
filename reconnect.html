@@ -281,8 +281,8 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
 
   <div class="info">
     <h3>해몽이의 연락은 어떻게 만들어지나요?</h3>
-    <p>누구에게 연락할지, 어떤 느낌으로 전하고 싶은지 고르면, <b>해몽이가 상황별로 준비한 연락 초안</b> 중에서 3가지 톤으로 골라줘요. <b>반갑게 / 담백하게 / 위트있게</b> — 같은 상대라도 톤마다 전해지는 느낌이 달라요. 마음에 드는 걸 골라 복사해서 카톡에 붙여넣으면 끝이에요.</p>
-    <p>지금은 <b>규칙 기반으로 만든 초안</b>이에요. 진짜 AI가 당신의 말을 이해해서 써주는 건 아니에요. 그래서 보내기 전에 한 번 더 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요. 더 길고 당신에게 맞게 다듬은 풀버전은 <b>1복구름(990원)</b>으로 열 수 있어요.</p>
+    <p>누구에게 연락할지, 어떤 느낌으로 전하고 싶은지 고르면, <b>해몽이(생성형 AI)가 고른 상황에 맞춰 연락 초안</b>을 3가지 톤으로 써줘요. <b>반갑게 / 담백하게 / 위트있게</b> — 같은 상대라도 톤마다 전해지는 느낌이 달라요. 마음에 드는 걸 골라 복사해서 카톡에 붙여넣으면 끝이에요.</p>
+    <p>해몽이(<b>생성형 AI</b>)가 당신이 적은 상황을 읽고 쓴 초안이에요. 연결이 바쁠 때는 미리 준비해 둔 문장으로 대신 보여드려요. 그래서 보내기 전에 한 번 더 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요. 더 길고 당신에게 맞게 다듬은 풀버전은 <b>1복구름(990원)</b>으로 열 수 있어요.</p>
   </div>
 
   <div class="more-tests">
@@ -339,6 +339,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
 </div>
 
 <div class="toast" id="toast"></div>
+<script src="ai.js"></script>
 <script>
 /* ================= 오랜만에 연락하기 — 규칙 기반 템플릿 엔진 ================= */
 var SITUATIONS = {friend:'옛 친구', acquaintance:'오랜 지인', colleague:'예전 동료', family:'오래 안 본 가족'};
@@ -434,14 +435,8 @@ function escapeHtml(s){
 function truncate(s, n){ return s.length > n ? s.slice(0, n) + '…' : s; }
 
 /* ================= 연락 생성 (규칙 기반) =================
-   TODO: 나중에 실제 AI API로 교체할 지점 — 지금은 내장 템플릿만 사용해요.
-   교체 예시:
-     const res = await fetch('https://api.example.com/reconnect', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({situation: situation, tone: tone, memo: memo})});
-     const data = await res.json();
-     return data.tones; // [{key:'glad', title:'반갑게', emoji:'😊', why:'...', text:'...'}, ...]
-   이 함수만 교체하면 칩 선택, 렌더링, 복사, 결제, PDF 로직은 그대로 쓸 수 있어요.
-   참고: 한 줄 메모(memo)는 초안 본문에는 절대 들어가지 않아요. 결과 화면의 메모와
-   다듬기 노트에만 표시해요. */
+   진짜 AI(해몽이)는 아래 '해몽이 AI 연결' 칸에서 붙여요(ai.js → Supabase 함수 ai).
+   이 함수는 AI가 바쁘거나 실패할 때 쓰는 기본 문장이자, AI 결과를 덮어쓸 카드 틀이에요. */
 function generateDrafts(situation, memo){
   var tones = [];
   ['glad','calm','witty'].forEach(function(key){
@@ -467,7 +462,7 @@ function renderTones(){
     if(!t){ return; }
     var tag = (key === state.tone) ? '이 느낌으로 추천' : '무료 초안';
     html += '<div class="tone-card">';
-    html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">' + tag + '</span></div>';
+    html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">' + tag + '</span>' + (t.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
     html += '<p class="tone-why">' + escapeHtml(t.why) + '</p>';
     html += '<div class="draft-box">' + escapeHtml(t.text) + '</div>';
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy="' + t.key + '">📋 복사하기</button><button class="btn-reroll-sm" data-reroll="' + t.key + '">↻ 다른 버전</button></div>';
@@ -481,17 +476,18 @@ function renderPolished(){
   var html = '';
   ['glad','calm','witty'].forEach(function(key){
     html += '<div class="polish-sec">';
-    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 풀버전</h4>';
-    html += '<div class="draft-box">' + escapeHtml(POLISHED[state.situation][key]) + '</div>';
+    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 풀버전' + (aiPolished(key) && window.WhatamiAI ? WhatamiAI.badge() : '') + '</h4>';
+    html += '<div class="draft-box">' + escapeHtml((aiPolished(key) || POLISHED[state.situation][key])) + '</div>';
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 복사하기</button></div>';
     html += '</div>';
   });
   var notes = [];
   if(memo){ notes.push('한 줄 메모 <b>"' + escapeHtml(truncate(memo, 40)) + '"</b>를 염두에 두고 다듬었어요.'); }
+  if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
   notes.push('보내기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
   html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';
   html += '<div class="polish-sec"><h4>✅ 보내기 전 체크</h4><ul class="check-list">';
-  CHECKS[state.situation].forEach(function(c, i){
+  aiChecks(CHECKS[state.situation]).forEach(function(c, i){
     html += '<li><b>체크 ' + (i + 1) + '.</b> ' + escapeHtml(c) + '</li>';
   });
   html += '</ul></div>';
@@ -499,6 +495,7 @@ function renderPolished(){
 }
 function resetPaid(){
   state.paid = false;
+  aiFull = null;
   document.getElementById('polished-content').classList.add('hidden');
   document.getElementById('polished-content').innerHTML = '';
   document.getElementById('polish-lock-overlay').classList.remove('hidden');
@@ -518,7 +515,7 @@ function doGenerate(){
   var note = buildContextNote(memo);
   if(note){ ctx += '<br>' + escapeHtml(note); }
   document.getElementById('result-context').innerHTML = ctx;
-  renderTones();
+  aiDraftTones(currentTones.map(function(t){ return t.key; }), document.getElementById('btn-generate'), currentTones);
   document.getElementById('result-section').classList.remove('hidden');
   document.getElementById('result-section').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -561,6 +558,57 @@ function shareText(){
   return lines.join('\n');
 }
 
+/* ================= 해몽이 AI 연결 (ai.js) =================
+   템플릿으로 카드를 먼저 만들어 두고, AI가 쓴 문장이 오면 덮어써요.
+   AI가 바쁘거나 실패하면(키 없음·한도·오류) 템플릿 그대로 보여줘요.
+   메모는 '비공개 메모'로 보내요 — AI는 상황 이해에만 쓰고 문장에 옮기지 않아요. */
+var AI_TOOL = 'reconnect';
+var aiFull = null;   // 잠금을 풀 때 AI가 쓴 풀버전 (없으면 템플릿 풀버전)
+var aiSeq = 0;       // 늦게 도착한 응답이 새 결과를 덮지 않게
+function aiFields(prev){
+  var memo = document.getElementById('memo').value.trim();
+  var f = {'다시 연락할 사람': SITUATIONS[state.situation], '고른 느낌': TONES[state.tone].title};
+  if(memo) f['비공개 메모'] = memo;
+  if(prev) f['방금 초안(이와 다르게)'] = prev;
+  return f;
+}
+function aiDraftTones(keys, btn, fresh, prevTones, doneMsg){
+  if(!window.WhatamiAI || WhatamiAI.isOffline()){
+    currentTones = fresh; renderTones(); if(doneMsg) toast(doneMsg); return;
+  }
+  var seq = ++aiSeq;
+  var list = document.getElementById('tone-list');
+  if(prevTones){ currentTones = prevTones; renderTones(); } else { list.innerHTML = ''; }
+  var stop = WhatamiAI.writing(list, prevTones ? '해몽이가 다른 버전을 쓰는 중이에요…' : null);
+  WhatamiAI.busy(btn, true);
+  var prevText = prevTones ? prevTones.filter(function(t){ return keys.indexOf(t.key) >= 0; }).map(function(t){ return t.text; }).join('\n---\n') : '';
+  WhatamiAI.draft(AI_TOOL, aiFields(prevText), keys).then(function(res){
+    stop(); WhatamiAI.busy(btn, false);
+    if(seq !== aiSeq) return;
+    currentTones = fresh;
+    if(res.ok){ WhatamiAI.mergeDrafts(currentTones, res.data.drafts); }
+    renderTones();
+    if(doneMsg) toast(doneMsg);
+  });
+}
+function aiUnlock(via, btn){
+  if(!window.WhatamiAI){ unlockReport(via === 'confirm'); return; }
+  WhatamiAI.busy(btn, true, '해몽이가 풀버전을 쓰는 중…');
+  WhatamiAI.unlock({tool: AI_TOOL, fields: aiFields(), keys: ['glad','calm','witty'], via: via,
+    price:{currency:'clouds', amount:1}, reason: AI_TOOL + '_polish'}).then(function(r){
+    WhatamiAI.busy(btn, false);
+    if(!r.ok){ toast(r.error === 'insufficient' ? '잔액이 모자라요. 충전하고 다시 열어주세요' : '지금은 열 수 없어요. 잠시 뒤 다시 해주세요'); return; }
+    aiFull = r.data;
+    unlockReport(via === 'confirm');
+  });
+}
+function aiPolished(key){
+  if(!aiFull || !aiFull.polished) return '';
+  var p = aiFull.polished.filter(function(x){ return x.key === key; })[0];
+  return p ? p.text : '';
+}
+function aiChecks(list){ return (aiFull && aiFull.checks && aiFull.checks.length) ? aiFull.checks : list; }
+
 /* ================= 이벤트 ================= */
 document.querySelectorAll('#situation-chips .chip-btn').forEach(function(b){
   b.addEventListener('click', function(){
@@ -581,9 +629,8 @@ document.getElementById('btn-regen').addEventListener('click', function(){
   if(!currentTones.length) return;
   ['glad','calm','witty'].forEach(function(k){ state.variantIdx[k]++; });
   var memo = document.getElementById('memo').value.trim();
-  currentTones = generateDrafts(state.situation, memo);
-  renderTones();
-  toast('다른 버전으로 다시 써봤어요');
+  var fresh = generateDrafts(state.situation, memo);
+  aiDraftTones(fresh.map(function(t){ return t.key; }), this, fresh, currentTones, '다른 버전으로 다시 써봤어요');
 });
 document.getElementById('tone-list').addEventListener('click', function(e){
   var t = e.target;
@@ -596,15 +643,17 @@ document.getElementById('tone-list').addEventListener('click', function(e){
     var key2 = t.getAttribute('data-reroll');
     state.variantIdx[key2]++;
     var memo = document.getElementById('memo').value.trim();
-    currentTones = generateDrafts(state.situation, memo);
-    renderTones();
+    var prev = currentTones;
+    var freshAll = generateDrafts(state.situation, memo);
+    var fresh = prev.map(function(x){ return x.key === key2 ? (freshAll.filter(function(y){ return y.key === key2; })[0] || x) : x; });
+    aiDraftTones([key2], null, fresh, prev);
   }
 });
 document.getElementById('polished-content').addEventListener('click', function(e){
   var t = e.target;
   if(t.hasAttribute('data-copy-polished')){
     var key = t.getAttribute('data-copy-polished');
-    var p = POLISHED[state.situation][key];
+    var p = (aiPolished(key) || POLISHED[state.situation][key]);
     copyText(p, true);
   }
 });
@@ -620,7 +669,7 @@ document.getElementById('btn-copy').addEventListener('click', function(){
   copyText('오랜만에 연락하기, 해몽이가 대신 써줘요 💌');
 });
 document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
-document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ aiUnlock('confirm', this); });
 document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
 document.getElementById('btn-pdf').addEventListener('click', function(){ window.print(); });
 document.querySelectorAll('.modal-back').forEach(function(m){

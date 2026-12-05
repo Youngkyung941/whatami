@@ -309,8 +309,8 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
 
   <div class="info">
     <h3>해몽이의 편지는 어떻게 만들어지나요?</h3>
-    <p>편지 종류와 분위기를 고르면, <b>해몽이가 상황별로 준비한 편지 초안</b> 중에서 골라줘요. <b>따뜻하게 / 담백하게 / 설레게</b> — 같은 편지라도 분위기마다 전해지는 느낌이 달라요. 마음에 드는 걸 골라 복사해서 보내면 끝이에요.</p>
-    <p>지금은 <b>규칙 기반으로 만든 초안</b>이에요. 진짜 AI가 당신의 말을 이해해서 써주는 건 아니에요. 그래서 보내기 전에 한 번 더 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요. 더 길고 당신에게 맞게 다듬은 풀버전은 <b>1복구름(990원)</b>으로 열 수 있어요.</p>
+    <p>편지 종류와 분위기를 고르면, <b>해몽이(생성형 AI)가 고른 상황에 맞춰 편지 초안</b>을 써줘요. <b>따뜻하게 / 담백하게 / 설레게</b> — 같은 편지라도 분위기마다 전해지는 느낌이 달라요. 마음에 드는 걸 골라 복사해서 보내면 끝이에요.</p>
+    <p>해몽이(<b>생성형 AI</b>)가 당신이 적은 상황을 읽고 쓴 초안이에요. 연결이 바쁠 때는 미리 준비해 둔 문장으로 대신 보여드려요. 그래서 보내기 전에 한 번 더 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요. 더 길고 당신에게 맞게 다듬은 풀버전은 <b>1복구름(990원)</b>으로 열 수 있어요.</p>
   </div>
 
   <div class="more-tests">
@@ -374,6 +374,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
   <p>호스팅서비스 제공자 : Google LLC (Google Cloud)</p>
   <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: 02-473-9848 · chung.avy@goodpro.co.kr</p>
 </footer>
+<script src="ai.js"></script>
 <script>
 /* ================= 연인에게 편지 써주기 — 규칙 기반 템플릿 엔진 ================= */
 var MODES = {confess:'고백', apology:'사과', anniversary:'기념일', thanks:'감사'};
@@ -649,12 +650,8 @@ function buildMemoryPara(memory, mode){
 }
 
 /* ================= 편지 생성 (규칙 기반) =================
-   TODO: 나중에 실제 AI API로 교체할 지점 — 지금은 내장 템플릿만 사용해요.
-   교체 예시:
-     const res = await fetch('https://api.example.com/letter', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({mode: mode, tone: tone, name: name, memory: memory})});
-     const data = await res.json();
-     return data.letter; // {key:'warm', title:'따뜻하게', emoji:'💗', why:'...', text:'...'}
-   이 함수만 교체하면 칩 선택, 렌더링, 복사, 결제, PDF 로직은 그대로 쓸 수 있어요. */
+   진짜 AI(해몽이)는 아래 '해몽이 AI 연결' 칸에서 붙여요(ai.js → Supabase 함수 ai).
+   이 함수는 AI가 바쁘거나 실패할 때 쓰는 기본 문장이자, AI 결과를 덮어쓸 카드 틀이에요. */
 function generateLetter(mode, tone, name, memory){
   var arr;
   if(mode === 'apology' && state.fightCause && FIGHT_LETTERS[state.fightCause] && FIGHT_LETTERS[state.fightCause][tone]){
@@ -711,7 +708,7 @@ function renderFree(){
   var wrap = document.getElementById('letter-wrap');
   var t = currentLetter;
   var html = '<div class="tone-card">';
-  html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span></div>';
+  html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span>' + (t.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
   html += '<p class="tone-why">' + escapeHtml(t.why) + '</p>';
   html += '<div class="letter-paper"><div class="letter-body">' + escapeHtml(t.text) + '</div><div class="letter-sign">— 해몽이가 대신 전해주는 마음 💌</div></div>';
   if(t.timingNote){
@@ -725,9 +722,9 @@ function renderPolished(){
   var box = document.getElementById('polished-content');
   var html = '';
   ['warm','calm','flutter'].forEach(function(key){
-    var text = buildPolishedText(state.mode, key, state.name, state.memory);
+    var text = (aiPolished(key) || buildPolishedText(state.mode, key, state.name, state.memory));
     html += '<div class="polish-sec">';
-    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 풀버전</h4>';
+    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 풀버전' + (aiPolished(key) && window.WhatamiAI ? WhatamiAI.badge() : '') + '</h4>';
     html += '<p class="tone-why">' + escapeHtml(WHY[state.mode][key]) + '</p>';
     html += '<div class="letter-paper"><div class="letter-body">' + escapeHtml(text) + '</div><div class="letter-sign">— 해몽이가 대신 전해주는 마음 💌</div></div>';
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 편지 복사하기</button></div>';
@@ -736,6 +733,7 @@ function renderPolished(){
   var notes = [];
   if(state.name){ notes.push('받는 사람 <b>"' + escapeHtml(state.name) + '"</b>의 이름을 편지 첫머리에 넣었어요.'); }
   if(state.memory){ notes.push('당신의 추억 <b>"' + escapeHtml(truncate(state.memory, 40)) + '"</b>을 편지 가운데 문단에 녹였어요.'); }
+  if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
   notes.push('보내기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
   html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';
   html += '<div class="polish-sec"><h4>✅ 보내기 전 체크</h4><ul class="check-list">';
@@ -747,6 +745,7 @@ function renderPolished(){
     if(state.fightCause === 'money'){ checks.push(FIGHT_CHECKS.money); }
     if(state.fightCause === 'promise'){ checks.push(FIGHT_CHECKS.promise); }
   }
+  checks = aiChecks(checks);
   checks.forEach(function(c, i){
     html += '<li><b>체크 ' + (i + 1) + '.</b> ' + escapeHtml(c) + '</li>';
   });
@@ -758,6 +757,7 @@ function renderPolished(){
 }
 function resetPaid(){
   state.paid = false;
+  aiFull = null;
   document.getElementById('polished-content').classList.add('hidden');
   document.getElementById('polished-content').innerHTML = '';
   document.getElementById('polish-lock-overlay').classList.remove('hidden');
@@ -778,7 +778,7 @@ function doGenerate(){
   var note = buildContextNote(state.name, state.memory);
   if(note){ ctx += '<br>' + escapeHtml(note); }
   document.getElementById('result-context').innerHTML = ctx;
-  renderFree();
+  aiDraftLetter(document.getElementById('btn-generate'), currentLetter);
   document.getElementById('result-section').classList.remove('hidden');
   document.getElementById('result-section').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -818,6 +818,60 @@ function shareText(){
   lines.push('너도 말하기 어려운 마음, 해몽이에게 맡겨봐!');
   return lines.join('\n');
 }
+
+/* ================= 해몽이 AI 연결 (ai.js) =================
+   템플릿 편지를 먼저 만들어 두고, AI가 쓴 편지가 오면 덮어써요.
+   AI가 바쁘거나 실패하면(키 없음·한도·오류) 템플릿 편지 그대로 보여줘요.
+   이름·추억(전하고 싶은 말)은 편지에 넣으라고 적은 것이라 그대로 보내요. */
+var AI_TOOL = 'letter';
+var aiFull = null;   // 잠금을 풀 때 AI가 쓴 풀버전 (없으면 템플릿 풀버전)
+var aiSeq = 0;       // 늦게 도착한 응답이 새 결과를 덮지 않게
+function aiFields(prev){
+  var f = {'편지 종류': MODES[state.mode], '고른 분위기': TONES[state.tone].title};
+  if(state.name) f['받는 사람 이름'] = state.name;
+  if(state.memory) f['함께한 추억'] = state.memory;
+  if(state.mode === 'apology' && state.fightCause) f['싸움 원인'] = FIGHT_CAUSES[state.fightCause];
+  if(state.mode === 'apology' && state.fightTiming) f['싸운 지'] = FIGHT_TIMINGS[state.fightTiming];
+  if(prev) f['방금 초안(이와 다르게)'] = prev;
+  return f;
+}
+/* fresh: 템플릿으로 새로 만든 편지(AI가 실패하면 이걸 보여줘요)
+   prev: '다른 버전'일 때 지금 화면의 편지(AI가 쓰는 동안 그대로 둬요) */
+function aiDraftLetter(btn, fresh, prev, doneMsg){
+  if(!window.WhatamiAI || WhatamiAI.isOffline()){
+    currentLetter = fresh; renderFree(); if(doneMsg) toast(doneMsg); return;
+  }
+  var seq = ++aiSeq;
+  var wrap = document.getElementById('letter-wrap');
+  if(prev){ currentLetter = prev; renderFree(); } else { wrap.innerHTML = ''; }
+  var stop = WhatamiAI.writing(wrap, prev ? '해몽이가 다른 버전을 쓰는 중이에요…' : '해몽이가 편지를 쓰는 중이에요… 15초쯤 걸려요');
+  WhatamiAI.busy(btn, true);
+  WhatamiAI.draft(AI_TOOL, aiFields(prev ? prev.text : ''), [fresh.key]).then(function(res){
+    stop(); WhatamiAI.busy(btn, false);
+    if(seq !== aiSeq) return;
+    currentLetter = fresh;
+    if(res.ok){ WhatamiAI.mergeDrafts([currentLetter], res.data.drafts); }
+    renderFree();
+    if(doneMsg) toast(doneMsg);
+  });
+}
+function aiUnlock(via, btn){
+  if(!window.WhatamiAI){ unlockReport(via === 'confirm'); return; }
+  WhatamiAI.busy(btn, true, '해몽이가 풀버전을 쓰는 중…');
+  WhatamiAI.unlock({tool: AI_TOOL, fields: aiFields(), keys: ['warm','calm','flutter'], via: via,
+    price:{currency:'clouds', amount:1}, reason: AI_TOOL + '_polish'}).then(function(r){
+    WhatamiAI.busy(btn, false);
+    if(!r.ok){ toast(r.error === 'insufficient' ? '☁️ 복구름이 모자라요. 충전하고 다시 열어주세요' : '지금은 열 수 없어요. 잠시 뒤 다시 해주세요'); return; }
+    aiFull = r.data;
+    unlockReport(via === 'confirm');
+  });
+}
+function aiPolished(key){
+  if(!aiFull || !aiFull.polished) return '';
+  var p = aiFull.polished.filter(function(x){ return x.key === key; })[0];
+  return p ? p.text : '';
+}
+function aiChecks(list){ return (aiFull && aiFull.checks && aiFull.checks.length) ? aiFull.checks : list; }
 
 /* ================= 이벤트 ================= */
 document.querySelectorAll('#mode-chips .chip-btn').forEach(function(b){
@@ -866,9 +920,8 @@ document.getElementById('btn-generate').addEventListener('click', doGenerate);
 document.getElementById('btn-regen').addEventListener('click', function(){
   if(!currentLetter) return;
   state.variantIdx[currentLetter.key]++;
-  currentLetter = generateLetter(state.mode, state.tone, state.name, state.memory);
-  renderFree();
-  toast('다른 버전으로 다시 써봤어요');
+  var fresh = generateLetter(state.mode, state.tone, state.name, state.memory);
+  aiDraftLetter(this, fresh, currentLetter, '다른 버전으로 다시 써봤어요');
 });
 document.getElementById('letter-wrap').addEventListener('click', function(e){
   var t = e.target;
@@ -878,15 +931,15 @@ document.getElementById('letter-wrap').addEventListener('click', function(e){
   if(t.hasAttribute('data-reroll')){
     if(!currentLetter) return;
     state.variantIdx[currentLetter.key]++;
-    currentLetter = generateLetter(state.mode, state.tone, state.name, state.memory);
-    renderFree();
+    var fresh = generateLetter(state.mode, state.tone, state.name, state.memory);
+    aiDraftLetter(null, fresh, currentLetter);
   }
 });
 document.getElementById('polished-content').addEventListener('click', function(e){
   var t = e.target;
   if(t.hasAttribute('data-copy-polished')){
     var key = t.getAttribute('data-copy-polished');
-    copyText(buildPolishedText(state.mode, key, state.name, state.memory), true);
+    copyText((aiPolished(key) || buildPolishedText(state.mode, key, state.name, state.memory)), true);
   }
 });
 document.getElementById('btn-share').addEventListener('click', function(){
@@ -901,7 +954,7 @@ document.getElementById('btn-copy').addEventListener('click', function(){
   copyText('말하기 어려운 마음, 해몽이가 편지로 대신 전해줘요 💌');
 });
 document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
-document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ aiUnlock('confirm', this); });
 document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
 document.getElementById('btn-pdf').addEventListener('click', function(){ window.print(); });
 document.querySelectorAll('.modal-back').forEach(function(m){

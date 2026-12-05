@@ -456,6 +456,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
 <script src="auth.js"></script>
 <script src="saju.js"></script>
 <script src="orb.js"></script>
+<script src="ai.js"></script>
 <script>
 /* ================= 카톡 답장 써주기 — 규칙 기반 템플릿 엔진 ================= */
 var RELATIONS = {crush:'썸 타는 중', lover:'연인', friend:'친구', work:'직장 상사·동료', family:'가족'};
@@ -1128,12 +1129,8 @@ function escapeHtml(s){
 function truncate(s, n){ return s.length > n ? s.slice(0, n) + '…' : s; }
 
 /* ================= 답장 생성 (규칙 기반) =================
-   TODO: 나중에 실제 AI API로 교체할 지점 — 지금은 내장 템플릿만 사용해요.
-   교체 예시:
-     const res = await fetch('https://api.example.com/reply', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({situation: situation, relation: relation, theirMsg: theirMsg, myFeeling: myFeeling})});
-     const data = await res.json();
-     return data.tones; // [{key:'warm', title:'따뜻하게', emoji:'💗', why:'...', text:'...'}, ...]
-   이 함수만 교체하면 칩 선택, 렌더링, 복사, 결제, PDF 로직은 그대로 쓸 수 있어요. */
+   진짜 AI(해몽이)는 아래 '해몽이 AI 연결' 칸에서 붙여요(ai.js → Supabase 함수 ai).
+   이 함수는 AI가 바쁘거나 실패할 때 쓰는 기본 문장이자, AI 결과를 덮어쓸 카드 틀이에요. */
 function generateReplies(situation, relation, theirMsg, myFeeling){
   /* 관계 칩은 기본값일 뿐이에요. 사용자가 직접 쓴 말투가 기본값과 다르면 그 말투로 써줘요.
      다만 혼잣말식 반말 한마디("엄마한테 미안해")에 존댓말 관계가 뒤집히지 않게,
@@ -1271,7 +1268,7 @@ function renderTones(){
   var html = '';
   currentTones.forEach(function(t){
     html += '<div class="tone-card">';
-    html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span></div>';
+    html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span>' + (t.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
     html += '<p class="tone-why">' + escapeHtml(t.why) + '</p>';
     html += '<div class="draft-box">' + escapeHtml(t.text) + '</div>';
     if(t.rxWhy){ html += '<div class="rx-why">💡 왜 이 답장이 통하는지: ' + escapeHtml(t.rxWhy) + '</div>'; }
@@ -1288,6 +1285,8 @@ function politeNow(){
    태도(stance)와 말투(state.speech)를 지금 입력값에서 다시 읽어서,
    화면에 보이는 문장과 복사되는 문장이 달라지지 않게 해요. */
 function polishedText(key){
+  var aiP = aiPolished(key);
+  if(aiP) return aiP;
   var theirMsg = document.getElementById('their-msg').value.trim();
   var myFeeling = document.getElementById('my-feeling').value.trim();
   var stance = detectStance(state.situation, theirMsg, myFeeling);
@@ -1321,7 +1320,7 @@ function renderPolished(){
   var html = '';
   ['warm','calm','witty'].forEach(function(key){
     html += '<div class="polish-sec">';
-    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 다듬은 답장</h4>';
+    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 다듬은 답장' + (aiPolished(key) && window.WhatamiAI ? WhatamiAI.badge() : '') + '</h4>';
     html += '<div class="draft-box">' + escapeHtml(polishedText(key)) + '</div>';
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 복사하기</button></div>';
     html += '</div>';
@@ -1329,6 +1328,7 @@ function renderPolished(){
   var notes = [];
   if(theirMsg){ notes.push('받은 메시지 <b>"' + escapeHtml(truncate(theirMsg, 40)) + '"</b>를 염두에 두고 다듬었어요.'); }
   if(myFeeling){ notes.push('당신의 마음 <b>"' + escapeHtml(myFeeling) + '"</b>을 담아 다듬었어요.'); }
+  if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
   notes.push('보내기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
   html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';
   html += '<div class="polish-sec"><h4>💭 상대방 마음 읽어주기</h4>';
@@ -1337,7 +1337,9 @@ function renderPolished(){
   var mindHtml = '';
   var plainCtx = isPlainContext();
   var sitText = plainCtx ? (MIND_SIT_PLAIN[state.situation] || MIND_SIT[state.situation]) : MIND_SIT[state.situation];
-  if(el){
+  if(aiFull && aiFull.mind && aiFull.mind.read){
+    mindHtml += aiMindHtml(el);
+  } else if(el){
     var m = MIND[el];
     var mp = plainCtx ? (MIND_PLAIN[el] || {}) : {};
     var politeMind = politeNow();
@@ -1356,7 +1358,7 @@ function renderPolished(){
   html += '<div class="polish-note">' + mindHtml + '</div>';
   html += '<p style="font-size:12px;color:var(--muted);margin:10px 0 0">사주는 재미로 보는 풀이예요. 상대의 마음을 100% 알 수는 없지만, 어떤 말을 건네면 좋을지 참고해보세요.</p></div>';
   html += '<div class="polish-sec"><h4>✅ 보내기 전 체크</h4><ul class="check-list">';
-  CHECKS[state.situation].forEach(function(c, i){
+  aiChecks(CHECKS[state.situation]).forEach(function(c, i){
     html += '<li><b>체크 ' + (i + 1) + '.</b> ' + escapeHtml(c) + '</li>';
   });
   html += '</ul></div>';
@@ -1373,6 +1375,7 @@ function renderPaywallPreview(){
 }
 function resetPaid(){
   state.paid = false;
+  aiFull = null;
   document.getElementById('polished-content').classList.add('hidden');
   document.getElementById('polished-content').classList.remove('reveal');
   document.getElementById('polished-content').innerHTML = '';
@@ -1422,7 +1425,7 @@ function doGenerate(){
   if(state.stance){ ctx += '<br>💡 네 마음(' + STANCE_LABEL[state.stance] + ')에 맞춰 썼어요'; }
   document.getElementById('result-context').innerHTML = ctx;
   renderChemi();
-  renderTones();
+  aiDraftTones(['warm','calm','witty'], document.getElementById('btn-generate'), currentTones);
   renderPaywallPreview();
   fillReceipt();
   document.getElementById('receipt-row').classList.remove('hidden');
@@ -1521,6 +1524,75 @@ function shareText(){
   return lines.join('\n');
 }
 
+/* ================= 해몽이 AI 연결 (ai.js) =================
+   템플릿으로 톤 카드를 먼저 만들어 두고, AI가 쓴 문장이 오면 덮어써요.
+   AI가 바쁘거나 실패하면(키 없음·한도·오류) 템플릿 그대로 보여줘요. */
+var aiFull = null;   // 잠금을 풀 때 AI가 쓴 풀버전 (없으면 템플릿 풀버전)
+var aiSeq = 0;       // 늦게 도착한 응답이 새 결과를 덮지 않게
+function aiFields(prev){
+  var theirMsg = document.getElementById('their-msg').value.trim();
+  var myFeeling = document.getElementById('my-feeling').value.trim();
+  var f = {'관계': RELATIONS[state.relation], '상황': SITUATIONS[state.situation], '말투': politeNow() ? '존댓말' : '반말'};
+  if(theirMsg) f['상대가 보낸 메시지'] = theirMsg;
+  if(myFeeling) f['내 마음'] = myFeeling;
+  if(state.stance) f['내 태도'] = STANCE_LABEL[state.stance];
+  if(window.WhatamiAI){
+    var ts = WhatamiAI.sajuOf(document.getElementById('their-birth').value);
+    var ms = WhatamiAI.sajuOf(document.getElementById('my-birth').value);
+    if(ts) f['상대 사주'] = ts;
+    if(ms) f['내 사주'] = ms;
+  }
+  if(prev) f['방금 초안(이와 다르게)'] = prev;
+  return f;
+}
+/* fresh: 템플릿으로 새로 만든 카드(AI가 실패하면 이걸 보여줘요)
+   prevTones: '다시 쓰기'일 때 지금 화면의 카드(AI가 쓰는 동안 그대로 둬요) */
+function aiDraftTones(keys, btn, fresh, prevTones, doneMsg){
+  if(!window.WhatamiAI || WhatamiAI.isOffline()){
+    currentTones = fresh; renderTones(); if(doneMsg) toast(doneMsg); return;
+  }
+  var seq = ++aiSeq;
+  var list = document.getElementById('tone-list');
+  if(prevTones){ currentTones = prevTones; renderTones(); } else { list.innerHTML = ''; }
+  var stop = WhatamiAI.writing(list, prevTones ? '해몽이가 다른 버전을 쓰는 중이에요…' : null);
+  WhatamiAI.busy(btn, true);
+  var prevText = prevTones ? prevTones.filter(function(t){ return keys.indexOf(t.key) >= 0; }).map(function(t){ return t.text; }).join('\n---\n') : '';
+  WhatamiAI.draft('reply', aiFields(prevText), keys).then(function(res){
+    stop(); WhatamiAI.busy(btn, false);
+    if(seq !== aiSeq) return;
+    currentTones = fresh;
+    if(res.ok){ WhatamiAI.mergeDrafts(currentTones, res.data.drafts); }
+    renderTones();
+    if(doneMsg) toast(doneMsg);
+  });
+}
+function aiUnlock(via, btn){
+  if(!window.WhatamiAI){ unlockReport(via === 'confirm'); return; }
+  WhatamiAI.busy(btn, true, '해몽이가 풀버전을 쓰는 중…');
+  WhatamiAI.unlock({tool:'reply', fields: aiFields(), keys:['warm','calm','witty'], via: via,
+    price:{currency:'fragments', amount:1}, reason:'reply_polish'}).then(function(r){
+    WhatamiAI.busy(btn, false);
+    if(!r.ok){ toast(r.error === 'insufficient' ? '💠 조각이 모자라요. 충전하고 다시 열어주세요' : '지금은 열 수 없어요. 잠시 뒤 다시 해주세요'); return; }
+    aiFull = r.data;
+    unlockReport(via === 'confirm');
+  });
+}
+function aiPolished(key){
+  if(!aiFull || !aiFull.polished) return '';
+  var p = aiFull.polished.filter(function(x){ return x.key === key; })[0];
+  return p ? p.text : '';
+}
+function aiChecks(list){ return (aiFull && aiFull.checks && aiFull.checks.length) ? aiFull.checks : list; }
+function aiMindHtml(el){
+  var m = aiFull.mind, h = '';
+  if(el){ h += '<b>' + ELEMENT_EMOJI[el] + ' ' + el + '의 기운</b>'; }
+  h += '<div style="margin-top:8px"><b>💭 속마음 풀이</b></div>' + fmtPassage(m.read, []);
+  if(m.say){ h += '<div style="margin-top:8px"><b>💡 이럴 때 통하는 말</b></div>' + fmtPassage(m.say, []); }
+  if(m.avoid){ h += '<div class="forbidden-box"><div class="forbidden-head"><img src="images/char-haemongi-sweat.png" alt="해몽이 진땀"><b>🚨 절대 금지! 보내면 안 되는 지뢰 멘트</b></div><div class="forbidden-body">' + escapeHtml(m.avoid) + '</div></div>'; }
+  if(m.golden){ h += '<div style="margin-top:8px"><b>⏰ 골든타임</b></div>' + fmtPassage(m.golden, []); }
+  return h;
+}
+
 /* ================= 이벤트 ================= */
 document.querySelectorAll('#relation-chips .chip-btn').forEach(function(b){
   b.addEventListener('click', function(){
@@ -1551,9 +1623,8 @@ document.getElementById('btn-regen').addEventListener('click', function(){
   ['warm','calm','witty'].forEach(function(k){ state.variantIdx[k]++; });
   var theirMsg = document.getElementById('their-msg').value.trim();
   var myFeeling = document.getElementById('my-feeling').value.trim();
-  currentTones = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
-  renderTones();
-  toast('다른 버전으로 다시 써봤어요');
+  var fresh = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
+  aiDraftTones(['warm','calm','witty'], this, fresh, currentTones, '다른 버전으로 다시 써봤어요');
 });
 document.getElementById('tone-list').addEventListener('click', function(e){
   var t = e.target;
@@ -1567,8 +1638,10 @@ document.getElementById('tone-list').addEventListener('click', function(e){
     state.variantIdx[key2]++;
     var theirMsg = document.getElementById('their-msg').value.trim();
     var myFeeling = document.getElementById('my-feeling').value.trim();
-    currentTones = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
-    renderTones();
+    var prev = currentTones;
+    var freshAll = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
+    var fresh = prev.map(function(x){ return x.key === key2 ? (freshAll.filter(function(y){ return y.key === key2; })[0] || x) : x; });
+    aiDraftTones([key2], null, fresh, prev);
   }
 });
 document.getElementById('polished-content').addEventListener('click', function(e){
@@ -1593,8 +1666,8 @@ document.getElementById('btn-pay-unlock').addEventListener('click', function(){
   // 오늘 무료 이용권이 있으면 로그인 없이 바로 열기
   if(window.WhatamiOrb && window.WhatamiOrb.left() > 0){
     window.WhatamiOrb.use();
-    unlockReport(false);
     refreshOrbButton();
+    aiUnlock('orb', this);
     return;
   }
   if(!waLoggedIn()) waSetPending(); openPayModal();
@@ -1603,7 +1676,7 @@ document.getElementById('btn-receipt').addEventListener('click', function(){
   var lines = ['🧾 해몽이네 심야 연애 상담소', '답장명: 카톡 답장 3종 세트', '주문번호: ' + document.getElementById('receipt-no').textContent, '작성일: ' + document.getElementById('receipt-date').textContent, '오행 케미: ' + document.getElementById('receipt-element').textContent, '수석 답장가 해몽이 🐾 작성 완료', '👉 https://whatami.kr/reply.html'];
   copyText(lines.join('\n'), true);
 });
-document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ aiUnlock('confirm', this); });
 document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
 document.getElementById('btn-pdf').addEventListener('click', function(){ window.print(); });
 document.querySelectorAll('.modal-back').forEach(function(m){

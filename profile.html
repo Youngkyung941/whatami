@@ -401,7 +401,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
     <h3>해몽이의 소개글은 어떻게 만들어지나요?</h3>
     <p>생년월일, MBTI, 객관식 6문항, 원하는 분위기를 고르면 <b>해몽이가 사주 기운과 당신의 답을 조합해 소개글을 써줘요</b>. <b>진지하게 / 따뜻하게 / 위트있게</b> — 같은 내용이라도 분위기마다 전해지는 느낌이 달라요. 마음에 드는 걸 골라 복사해서 쓰면 끝이에요.</p>
     <p>사주 기운은 <b>생년월일 숫자의 합을 이용한 간단한 규칙</b>으로 정해져요. 사주 테스트와 같은 방식이에요. 오행(목·화·토·금·수)마다 다른 성격 키워드가 소개글에 녹아들어요.</p>
-    <p>지금은 <b>규칙 기반으로 만든 초안</b>이에요. 진짜 AI가 당신의 말을 이해해서 써주는 건 아니에요. 그래서 쓰기 전에 한 번 더 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요. 더 길고 당신에게 맞게 다듬은 풀버전은 <b>💠 1조각</b>으로 열 수 있어요.</p>
+    <p>해몽이(<b>생성형 AI</b>)가 당신이 적은 상황을 읽고 쓴 초안이에요. 연결이 바쁠 때는 미리 준비해 둔 문장으로 대신 보여드려요. 그래서 쓰기 전에 한 번 더 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요. 더 길고 당신에게 맞게 다듬은 풀버전은 <b>💠 1조각</b>으로 열 수 있어요.</p>
     <div class="faq">
       <h3>자주 묻는 질문</h3>
       <details>
@@ -489,6 +489,7 @@ footer.site .links a{background-color:#ffffff;background-image:linear-gradient(1
   <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 신고 후 기재 | 문의: 02-473-9848 · chung.avy@goodpro.co.kr</p>
 </footer>
 <script src="saju.js"></script>
+<script src="ai.js"></script>
 <script>
 /* ================= 사주 기반 소개글 — 규칙 기반 엔진 ================= */
 /* 사주 기운: saju.js 만세력으로 계산한 일간(日干)의 오행(목/화/토/금/수).
@@ -838,7 +839,7 @@ function renderFree(){
   var wrap = document.getElementById('profile-wrap');
   var t = currentProfile;
   var html = '<div class="tone-card">';
-  html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span></div>';
+  html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span>' + (t.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
   html += '<p class="tone-why">' + escapeHtml(t.why) + '</p>';
   html += '<div class="profile-paper"><div class="profile-body">' + escapeHtml(t.text) + '</div><div class="profile-sign">— 해몽이가 대신 써준 소개글 ✍️</div></div>';
   html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy="free">📋 소개글 복사하기</button><button class="btn-reroll-sm" data-reroll="free">↻ 다른 버전</button></div>';
@@ -849,9 +850,9 @@ function renderPolished(){
   var box = document.getElementById('polished-content');
   var html = '';
   ['serious','warm','witty'].forEach(function(key){
-    var text = composePolished(key);
+    var text = (aiPolished(key) || composePolished(key));
     html += '<div class="polish-sec">';
-    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 풀버전</h4>';
+    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 풀버전' + (aiPolished(key) && window.WhatamiAI ? WhatamiAI.badge() : '') + '</h4>';
     html += '<p class="tone-why">' + escapeHtml(WHY[key]) + '</p>';
     html += '<div class="profile-paper"><div class="profile-body">' + escapeHtml(text) + '</div><div class="profile-sign">— 해몽이가 대신 써준 소개글 ✍️</div></div>';
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 소개글 복사하기</button></div>';
@@ -865,10 +866,11 @@ function renderPolished(){
   notes.push('취미 <b>"' + escapeHtml(optionLabel('hobby', a.hobby)) + '"</b>와 연애 스타일 <b>"' + escapeHtml(optionLabel('love', a.love)) + '"</b>을 소개글에 녹였어요.');
   notes.push('만나고 싶은 사람 <b>"' + escapeHtml(optionLabel('ideal', a.ideal)) + '"</b>을 마무리 문장에 담았어요.');
   notes.push('직업·라이프스타일 <b>"' + escapeHtml(optionLabel('job', a.job)) + '"</b>은 소개글의 배경으로 참고했어요.');
+  if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
   notes.push('쓰기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
   html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';
   html += '<div class="polish-sec"><h4>✅ 보내기 전 체크</h4><ul class="check-list">';
-  CHECKS.forEach(function(c, i){
+  aiChecks(CHECKS).forEach(function(c, i){
     html += '<li><b>체크 ' + (i + 1) + '.</b> ' + escapeHtml(c) + '</li>';
   });
   html += '</ul></div>';
@@ -876,6 +878,7 @@ function renderPolished(){
 }
 function resetPaid(){
   state.paid = false;
+  aiFull = null;
   document.getElementById('polished-content').classList.add('hidden');
   document.getElementById('polished-content').innerHTML = '';
   document.getElementById('polish-lock-overlay').classList.remove('hidden');
@@ -909,7 +912,7 @@ function doGenerate(){
   var ctx = '<b>' + ELEMENT_EMOJI[state.element] + ' ' + state.element + '의 기운</b> · <b>' + TONES[state.tone].title + '</b>';
   ctx += '<br>' + escapeHtml(buildContextNote());
   document.getElementById('result-context').innerHTML = ctx;
-  renderFree();
+  aiDraftProfile(document.getElementById('btn-generate'), currentProfile);
   document.getElementById('result-section').classList.remove('hidden');
   document.getElementById('result-section').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -949,6 +952,67 @@ function shareText(){
   lines.push('너도 소개글 쓰기 어렵다면, 해몽이에게 맡겨봐!');
   return lines.join('\n');
 }
+
+/* ================= 해몽이 AI 연결 (ai.js) =================
+   템플릿 소개글을 먼저 만들어 두고, AI가 쓴 소개글이 오면 덮어써요.
+   AI가 바쁘거나 실패하면(키 없음·한도·오류) 템플릿 소개글 그대로 보여줘요. */
+var aiFull = null;
+var aiSeq = 0;
+function profileCard(text){
+  return {key:state.tone, title:TONES[state.tone].title, emoji:TONES[state.tone].emoji, why:WHY[state.tone], text:text};
+}
+function aiFields(prev){
+  var a = state.answers;
+  var birth = '' + state.birth.y + pad2(state.birth.m) + pad2(state.birth.d);
+  var f = {};
+  var saju = window.WhatamiAI ? WhatamiAI.sajuOf(birth) : '';
+  if(saju) f['사주'] = saju;
+  f['오행 성향'] = state.element + ' — ' + ELEMENTS[state.element].nick;
+  if(state.mbti) f['MBTI'] = state.mbti;
+  f['성격'] = optionLabel('personality', a.personality);
+  f['주말'] = optionLabel('weekend', a.weekend);
+  f['취미'] = optionLabel('hobby', a.hobby);
+  f['연애 스타일'] = optionLabel('love', a.love);
+  f['만나고 싶은 사람'] = optionLabel('ideal', a.ideal);
+  f['직업·라이프스타일'] = optionLabel('job', a.job);
+  if(prev) f['방금 초안(이와 다르게)'] = prev;
+  return f;
+}
+function aiDraftProfile(btn, fresh, prev, doneMsg){
+  if(!window.WhatamiAI || WhatamiAI.isOffline()){
+    currentProfile = fresh; renderFree(); if(doneMsg) toast(doneMsg); return;
+  }
+  var seq = ++aiSeq;
+  var wrap = document.getElementById('profile-wrap');
+  if(prev){ currentProfile = prev; renderFree(); } else { wrap.innerHTML = ''; }
+  var stop = WhatamiAI.writing(wrap, prev ? '해몽이가 다른 버전을 쓰는 중이에요…' : null);
+  WhatamiAI.busy(btn, true);
+  WhatamiAI.draft('profile', aiFields(prev ? prev.text : ''), [fresh.key]).then(function(res){
+    stop(); WhatamiAI.busy(btn, false);
+    if(seq !== aiSeq) return;
+    currentProfile = fresh;
+    if(res.ok){ WhatamiAI.mergeDrafts([currentProfile], res.data.drafts); }
+    renderFree();
+    if(doneMsg) toast(doneMsg);
+  });
+}
+function aiUnlock(via, btn){
+  if(!window.WhatamiAI){ unlockReport(via === 'confirm'); return; }
+  WhatamiAI.busy(btn, true, '해몽이가 풀버전을 쓰는 중…');
+  WhatamiAI.unlock({tool:'profile', fields: aiFields(), keys:['serious','warm','witty'], via: via,
+    price:{currency:'fragments', amount:1}, reason:'profile_polish'}).then(function(r){
+    WhatamiAI.busy(btn, false);
+    if(!r.ok){ toast(r.error === 'insufficient' ? '💠 조각이 모자라요. 충전하고 다시 열어주세요' : '지금은 열 수 없어요. 잠시 뒤 다시 해주세요'); return; }
+    aiFull = r.data;
+    unlockReport(via === 'confirm');
+  });
+}
+function aiPolished(key){
+  if(!aiFull || !aiFull.polished) return '';
+  var p = aiFull.polished.filter(function(x){ return x.key === key; })[0];
+  return p ? p.text : '';
+}
+function aiChecks(list){ return (aiFull && aiFull.checks && aiFull.checks.length) ? aiFull.checks : list; }
 
 /* ================= 이벤트 ================= */
 fillYearMonth();
@@ -1102,9 +1166,8 @@ renderMiniTest();
 document.getElementById('btn-regen').addEventListener('click', function(){
   if(!currentProfile) return;
   state.variantIdx++;
-  currentProfile.text = composeIntro(state.tone, state.variantIdx);
-  renderFree();
-  toast('다른 버전으로 다시 써봤어요');
+  var fresh = profileCard(composeIntro(state.tone, state.variantIdx));
+  aiDraftProfile(this, fresh, currentProfile, '다른 버전으로 다시 써봤어요');
 });
 document.getElementById('profile-wrap').addEventListener('click', function(e){
   var t = e.target;
@@ -1114,15 +1177,15 @@ document.getElementById('profile-wrap').addEventListener('click', function(e){
   if(t.hasAttribute('data-reroll')){
     if(!currentProfile) return;
     state.variantIdx++;
-    currentProfile.text = composeIntro(state.tone, state.variantIdx);
-    renderFree();
+    var fresh = profileCard(composeIntro(state.tone, state.variantIdx));
+    aiDraftProfile(null, fresh, currentProfile);
   }
 });
 document.getElementById('polished-content').addEventListener('click', function(e){
   var t = e.target;
   if(t.hasAttribute('data-copy-polished')){
     var key = t.getAttribute('data-copy-polished');
-    copyText(composePolished(key), true);
+    copyText((aiPolished(key) || composePolished(key)), true);
   }
 });
 document.getElementById('btn-share').addEventListener('click', function(){
@@ -1137,7 +1200,7 @@ document.getElementById('btn-copy').addEventListener('click', function(){
   copyText('결정사·소개팅·어플 소개글, 해몽이가 대신 써줘요 ✍️');
 });
 document.getElementById('btn-pay-unlock').addEventListener('click', function(){ openModal('modal-pay'); });
-document.getElementById('btn-pay-confirm').addEventListener('click', function(){ unlockReport(true); });
+document.getElementById('btn-pay-confirm').addEventListener('click', function(){ aiUnlock('confirm', this); });
 document.getElementById('pay-close').addEventListener('click', function(){ closeModal('modal-pay'); });
 document.getElementById('btn-pdf').addEventListener('click', function(){ window.print(); });
 document.querySelectorAll('.modal-back').forEach(function(m){
