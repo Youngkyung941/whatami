@@ -64,6 +64,34 @@
   .birth-row .field{flex:1;min-width:0;min-height:48px;padding:12px 14px;font-size:16px}
   .lunar{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap;cursor:pointer}
   .lunar input{width:18px;height:18px;accent-color:#b8322a}
+  .time-row{display:flex;gap:10px;align-items:center;margin-top:8px}
+  .time-row .field{flex:0 0 138px;min-width:0;min-height:44px;padding:10px 12px;font-size:15px}
+  .time-row span{font-size:12.5px;color:var(--muted);line-height:1.5}
+
+  /* 만세력 명식표 · 근거 */
+  .chart h3{font-family:var(--serif);font-size:15px;line-height:1.5;margin:16px 0 8px;color:var(--head)}
+  .chart h3 small{display:block;font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:12px;font-weight:600;color:var(--p-muted);margin-top:2px}
+  .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+  .pillar{border:1px solid var(--p-line);border-radius:4px;padding:7px 2px 6px}
+  .pillar small{display:block;font-size:11px;color:var(--label);letter-spacing:.08em}
+  .pillar b{display:block;font-family:var(--serif);font-size:21px;line-height:1.3;color:var(--head);letter-spacing:.04em}
+  .pillar span{display:block;font-size:11.5px;color:var(--p-muted);line-height:1.45}
+  .pillar.day{border:2px solid var(--n-seal)}
+  .pillar.none b{font-size:14px;line-height:2.1;color:var(--p-muted);font-family:"Pretendard Variable",Pretendard,sans-serif}
+  .el-bar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px;text-align:center}
+  .el-bar span{border:1px dashed var(--p-line);border-radius:4px;padding:3px 0;font-size:12.5px;color:var(--p-ink-hi)}
+  .el-bar span.zero{color:var(--p-muted);opacity:.6}
+  .basis-list{list-style:none;padding:0;margin:4px 0 0}
+  .basis-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px dashed var(--p-line)}
+  .basis-list li:first-child{border-top:0}
+  .basis-list b{display:block;font-size:14px;color:var(--head)}
+  .basis-list span{display:block;font-size:13px;color:var(--p-muted);line-height:1.55}
+  .basis-list em{font-style:normal;font-family:var(--serif);font-weight:900;font-size:16px;color:var(--n-seal);white-space:nowrap}
+  .basis-list li.total{border-top:2px solid var(--p-ink);margin-top:2px}
+  .paper .basis{font-size:12.5px;line-height:1.6;color:var(--p-muted);border-left:2px solid var(--n-seal);padding-left:8px;margin:-4px 0 12px}
+  .story h3{font-family:var(--serif);font-size:16px;line-height:1.45;margin:20px 0 6px;color:var(--head)}
+  .story h3:first-child{margin-top:4px}
+  .story .tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--label);border:1px solid var(--p-line);border-radius:999px;padding:1px 9px;margin:0 0 8px}
   .btn-primary{width:100%;min-height:54px;font-size:17px;margin-top:22px;cursor:pointer}
   .err{color:var(--n-seal);font-size:13.5px;margin:10px 0 0;font-weight:700}
   .fine{font-size:12px;color:var(--muted);margin:10px 0 0;text-align:center}
@@ -85,7 +113,7 @@
   .vs .side b{display:block;font-family:var(--serif);font-size:20px;margin-top:2px;color:var(--head)}
   .vs .side span{display:block;font-size:12.5px;color:var(--p-muted);margin-top:2px}
   .vs .x{font-family:var(--serif);font-weight:900;color:var(--n-seal)}
-  .note-line{border-left:3px solid var(--n-seal);padding:2px 0 2px 10px;font-size:14px !important;color:var(--p-muted);margin-top:12px !important}
+  .note-line{border-left:3px solid var(--n-seal);padding:2px 0 2px 10px;font-size:13.5px !important;color:var(--p-muted);margin-top:12px !important}
   .rules{list-style:none;padding:0;margin:0 0 6px}
   .rules li{position:relative;padding:10px 0 10px 28px;border-top:1px dashed var(--p-line);font-size:15px;line-height:1.75}
   .rules li:first-child{border-top:0}
@@ -189,15 +217,25 @@
     <div class="birth-row">
       <input class="field" id="my-birth" type="text" inputmode="numeric" maxlength="10" placeholder="예) 1996-07-22" autocomplete="off" />
       <label class="lunar"><input type="checkbox" id="my-lunar" /> 음력</label>
+      <label class="lunar hidden" id="my-leap-wrap"><input type="checkbox" id="my-leap" /> 윤달</label>
+    </div>
+    <div class="time-row">
+      <input class="field" id="my-time" type="time" aria-label="내가 태어난 시간" />
+      <span>태어난 시간 (선택) · 모르면 비워두세요</span>
     </div>
     <label class="step-label" for="their-birth">4. <span id="their-label">그</span>의 생년월일</label>
     <div class="birth-row">
       <input class="field" id="their-birth" type="text" inputmode="numeric" maxlength="10" placeholder="예) 1995-03-14" autocomplete="off" />
       <label class="lunar"><input type="checkbox" id="their-lunar" /> 음력</label>
+      <label class="lunar hidden" id="their-leap-wrap"><input type="checkbox" id="their-leap" /> 윤달</label>
+    </div>
+    <div class="time-row">
+      <input class="field" id="their-time" type="time" aria-label="상대가 태어난 시간" />
+      <span>태어난 시간 (선택) · 밤 11시 넘어 태어났다면 꼭 넣어주세요</span>
     </div>
     <p class="err hidden" id="err"></p>
     <button class="btn-primary" type="button" id="btn-go">궁합 보기</button>
-    <p class="fine">생년월일은 이 화면에서 계산만 하고 어디에도 저장하지 않아요.</p>
+    <p class="fine">만세력(절기·입춘 기준)으로 년·월·일주를 계산해요. 생년월일은 이 화면에서 계산만 하고 어디에도 저장하지 않아요.</p>
   </section>
 
   <div id="result" class="hidden">
@@ -214,15 +252,26 @@
         </div>
       </div>
       <div class="vs" id="vs"></div>
+      <p class="basis" data-basis="pair"></p>
       <p id="chem-sum"></p>
-      <p class="note-line hidden" id="chem-branch"></p>
       <p class="sub-h">우리 둘, 이것만 조심해요</p>
       <p id="chem-caution"></p>
+    </section>
+
+    <section class="paper" id="sec-chart">
+      <p class="sec-kicker">만세력 명식 · 점수 근거</p>
+      <h2>두 사람 사주, 이렇게 계산했어요</h2>
+      <div id="chart-me" class="chart"></div>
+      <div id="chart-th" class="chart"></div>
+      <p class="sub-h">점수는 이렇게 나왔어요</p>
+      <ul class="basis-list" id="basis-list"></ul>
+      <p class="note-line hidden" id="chart-note"></p>
     </section>
 
     <section class="paper" id="sec-talk">
       <p class="sec-kicker">말투 공략집 · 맛보기</p>
       <h2 id="talk-title"></h2>
+      <p class="basis" data-basis="them"></p>
       <p id="talk-one"></p>
       <p class="sub-h">이렇게 보내봐</p>
       <div id="talk-free-line"></div>
@@ -239,9 +288,16 @@
 
     <!-- 유료 -->
     <div id="paid" class="hidden">
+      <section class="paper story" id="sec-story">
+        <p class="sec-kicker">만세력 궁합 이야기 <span class="paid-badge">풀버전</span></p>
+        <h2>명식으로 읽은 우리 둘</h2>
+        <div id="story"></div>
+      </section>
+
       <section class="paper" id="sec-rules">
         <p class="sec-kicker">말투 규칙 <span class="paid-badge">풀버전</span></p>
         <h2 id="rules-title"></h2>
+        <p class="basis" data-basis="them"></p>
         <ul class="rules" id="talk-rules"></ul>
         <div class="avoid" id="talk-avoid"></div>
       </section>
@@ -249,6 +305,7 @@
       <section class="paper" id="sec-lines">
         <p class="sec-kicker">복붙 카톡 <span class="paid-badge">풀버전</span></p>
         <h2 id="lines-title"></h2>
+        <p class="basis" data-basis="them"></p>
         <div id="talk-lines"></div>
         <p class="sub-h">이럴 땐 이렇게</p>
         <div id="sit-lines"></div>
@@ -257,6 +314,7 @@
       <section class="paper" id="sec-fall">
         <p class="sec-kicker">공략 순서 <span class="paid-badge">풀버전</span></p>
         <h2 id="fall-title"></h2>
+        <p class="basis" data-basis="them"></p>
         <p id="fall-intro"></p>
         <ol class="steps" id="fall-steps"></ol>
         <div class="killer"><small id="killer-label">결정적 한마디</small><b id="killer-line"></b><button class="copy-sm" type="button" id="killer-copy">복사</button></div>
@@ -265,18 +323,21 @@
       <section class="paper" id="sec-eye">
         <p class="sec-kicker">속마음 <span class="paid-badge">풀버전</span></p>
         <h2 id="eye-title"></h2>
+        <p class="basis" data-basis="pair"></p>
         <p id="eye-text"></p>
       </section>
 
       <section class="paper" id="sec-fight">
         <p class="sec-kicker">싸웠을 때 <span class="paid-badge">풀버전</span></p>
         <h2>화해는 이렇게</h2>
+        <p class="basis" data-basis="them"></p>
         <p id="fight-how"></p>
         <div id="fight-line"></div>
       </section>
 
       <section class="paper" id="sec-more">
         <p class="sec-kicker">타이밍 <span class="paid-badge">풀버전</span></p>
+        <p class="basis" data-basis="them"></p>
         <div class="mini-grid">
           <div class="mini"><small>연락 골든타임</small><p id="more-golden"></p></div>
           <div class="mini"><small>이런 데이트에 약해요</small><p id="more-date"></p></div>
@@ -301,9 +362,9 @@
 <div class="modal-back" id="modal-pay" role="dialog" aria-modal="true" aria-label="결제">
   <div class="sheet">
     <h3>궁합 풀버전 열기</h3>
-    <p>말투 규칙 3개와 피할 말, 지금 보낼 카톡과 상황별 카톡, 빠지게 하는 3단계와 결정적 한마디, 그 사람 눈에 비친 나, 화해 공식, 연락 골든타임을 바로 볼 수 있어요.</p>
+    <p>만세력 명식으로 읽은 우리 둘 이야기(일간·천간합·일지·띠·오행·십신·계절), 말투 규칙 3개와 피할 말, 지금 보낼 카톡과 상황별 카톡, 빠지게 하는 3단계와 결정적 한마디, 그 사람 눈에 비친 나, 화해 공식, 연락 골든타임을 바로 볼 수 있어요.</p>
     <div class="pay-row"><span>우리 둘 궁합 풀버전</span><b>☁️ 1복구름</b></div>
-    <div class="pay-row"><span>포함 내용</span><span style="text-align:right">말투 · 카톡 5개 · 3단계 · 속마음 · 화해 · 타이밍</span></div>
+    <div class="pay-row"><span>포함 내용</span><span style="text-align:right">만세력 궁합 이야기 · 말투 · 카톡 5개 · 3단계 · 속마음 · 화해 · 타이밍</span></div>
     <div class="pay-row" style="border:none"><span>합계</span><b style="font-size:17px">☁️ 1복구름</b></div>
     <div class="row">
       <button class="btn-primary" type="button" id="btn-pay-confirm">☁️ 1복구름으로 열기</button>
@@ -331,18 +392,210 @@
 <script src="saju.js"></script>
 <script src="ai.js"></script>
 <script>
-/* ================= 우리 둘 궁합 (2026-12-05) =================
-   두 사람 일간(日干) 오행으로 상생·상극 관계를 보고, 일지(日支) 육합·충으로 점수를 조금 움직여요.
-   무료: 점수·케미·조심할 점 + 그 사람 말투 한 줄 + 카톡 1개
-   풀버전(☁️ 1복구름, X-RAY와 같은 결제 흐름): 말투 규칙·피할 말, 카톡 2 + 상황별 3, 3단계·결정적 한마디,
-   그 사람 눈에 비친 나, 화해 공식, 연락 골든타임·데이트
-   생년월일은 계산만 하고 저장하지 않아요. 공유 링크에는 오행·점수만 담아요. */
+/* ================= 우리 둘 궁합 (2026-12-05, 만세력 근거판 2026-12-06) =================
+   모든 풀이는 saju.js 만세력 계산(절기·입춘 기준 년·월·일·시주)에서 나와요.
+   점수 = 기본 60 + 아래 항목 합계. 항목마다 화면에 근거(간지·규칙)와 점수를 그대로 보여줘요.
+     일간 오행: 상생 +14 / 비화(같은 오행) +10 / 상극 +4
+     일간 음양: 양·음이 다르면 +3
+     천간합(甲己·乙庚·丙辛·丁壬·戊癸): +10
+     일지(배우자 자리): 육합 +10 / 삼합 두 글자 +6 / 원진 −5 / 충 −8
+     년지(띠): 육합·삼합 두 글자 +4 / 원진 −3 / 충 −4
+     오행 보완: 한쪽 명식에 없는 오행을 다른 쪽이 가지면 하나에 +2 (최대 +8)
+   무료: 점수·케미·조심할 점 + 명식표·점수 근거 + 그 사람 말투 한 줄 + 카톡 1개
+   풀버전(☁️ 1복구름, X-RAY와 같은 결제 흐름): 만세력 궁합 이야기(일간·천간합·일지·띠·오행·십신·계절),
+   말투 규칙·피할 말, 카톡 2 + 상황별 3, 3단계·결정적 한마디, 그 사람 눈에 비친 나, 화해 공식, 골든타임·데이트
+   생년월일은 계산만 하고 저장하지 않아요. 공유 링크에는 오행·점수만 담아요(명식은 담지 않아요). */
 var EL_ROMAN = {목:'mok', 화:'hwa', 토:'to', 금:'geum', 수:'su'};
 var ROMAN_EL = {mok:'목', hwa:'화', to:'토', geum:'금', su:'수'};
 var EL_ICON = {목:'🌳', 화:'🔥', 토:'⛰️', 금:'💎', 수:'🌊'};
 var EL_NAME = {목:'나무', 화:'불', 토:'흙', 금:'쇠', 수:'물'};
+var EL_HANJA = {목:'木', 화:'火', 토:'土', 금:'金', 수:'水'};
 var GEN = {목:'화', 화:'토', 토:'금', 금:'수', 수:'목'};
 var CTL = {목:'토', 토:'수', 수:'화', 화:'금', 금:'목'};
+var ELS = ['목', '화', '토', '금', '수'];
+
+/* ---------- 만세력 근거 규칙 ---------- */
+var PT = {gen:14, same:10, ctrl:4, yy:3, stemHap:10,
+          day:{hap:10, banhap:6, same:0, none:0, wonjin:-5, chung:-8},
+          year:{hap:4, banhap:4, same:0, none:0, wonjin:-3, chung:-4},
+          fill:2, fillMax:8};
+/* 천간합: 甲己→토, 乙庚→금, 丙辛→수, 丁壬→목, 戊癸→화 (작은 쪽 천간 번호로 찾아요) */
+var STEM_HAP_EL = ['토', '금', '수', '목', '화'];
+/* 삼합: 申子辰 수국, 亥卯未 목국, 寅午戌 화국, 巳酉丑 금국 */
+var SAMHAP = [{b:[8, 0, 4], el:'수', name:'申子辰'}, {b:[11, 3, 7], el:'목', name:'亥卯未'},
+              {b:[2, 6, 10], el:'화', name:'寅午戌'}, {b:[5, 9, 1], el:'금', name:'巳酉丑'}];
+/* 원진: 子未 丑午 寅酉 卯申 辰亥 巳戌 */
+var WONJIN = [[0, 7], [1, 6], [2, 9], [3, 8], [4, 11], [5, 10]];
+/* 육합 子丑 寅亥 卯戌 辰酉 巳申 午未 = 지지 번호 합이 12로 나눠 1, 충 = 번호 차이 6 */
+function branchRel(x, y){
+  if(x === y) return {k:'same'};
+  if((x + y) % 12 === 1) return {k:'hap'};
+  if(Math.abs(x - y) === 6) return {k:'chung'};
+  for(var i = 0; i < WONJIN.length; i++){
+    if((WONJIN[i][0] === x && WONJIN[i][1] === y) || (WONJIN[i][0] === y && WONJIN[i][1] === x)) return {k:'wonjin'};
+  }
+  for(var j = 0; j < SAMHAP.length; j++){
+    if(SAMHAP[j].b.indexOf(x) !== -1 && SAMHAP[j].b.indexOf(y) !== -1) return {k:'banhap', el:SAMHAP[j].el, name:SAMHAP[j].name};
+  }
+  return {k:'none'};
+}
+var BR = Saju.BRANCHES, BR_KO = Saju.BRANCHES_KO, ST = Saju.STEMS;
+/* 관례 순서(子丑, 巳申, 子午…)로: 지지 번호가 작은 글자가 앞 */
+function pairOf(x, y, ko){ var lo = Math.min(x, y), hi = Math.max(x, y); return BR[lo] + BR[hi] + (ko ? '(' + BR_KO[lo] + BR_KO[hi] + ')' : ''); }
+function relLabel(rel, x, y){
+  var pair = pairOf(x, y);
+  return {hap: pair + ' 육합', chung: pair + ' 충', wonjin: pair + ' 원진',
+          banhap: '삼합(' + rel.name + ') 중 두 글자', same: '같은 글자', none: '합·충·원진 없음'}[rel.k];
+}
+function hasBatchim(w){ w = String(w); var c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; }
+function josa(w, a, b){ return w + (hasBatchim(w) ? a : b); }
+function stemLabel(dm){ return dm.hanja + '(' + dm.ko + dm.element + ')'; }
+function seasonOf(b){ return [2, 3, 4].indexOf(b) !== -1 ? '봄' : [5, 6, 7].indexOf(b) !== -1 ? '여름' : [8, 9, 10].indexOf(b) !== -1 ? '가을' : '겨울'; }
+
+/* 두 명식으로 점수와 근거 항목을 만들어요 */
+function analyze(me, th){
+  var A = me.dayMaster, B = th.dayMaster, a = A.element, b = B.element;
+  var kind = chemKind(a, b), items = [];
+  var relTxt = {same: '같은 오행 · 비화(比和)',
+    give: a + '생' + b + '(' + EL_HANJA[a] + '生' + EL_HANJA[b] + ') · 상생', take: b + '생' + a + '(' + EL_HANJA[b] + '生' + EL_HANJA[a] + ') · 상생',
+    lead: a + '극' + b + '(' + EL_HANJA[a] + '剋' + EL_HANJA[b] + ') · 상극', pulled: b + '극' + a + '(' + EL_HANJA[b] + '剋' + EL_HANJA[a] + ') · 상극'}[kind];
+  items.push({label:'일간 오행', detail:'나 ' + stemLabel(A) + ' × ' + pron() + ' ' + stemLabel(B) + ' · ' + relTxt,
+              pt: kind === 'same' ? PT.same : (kind === 'give' || kind === 'take') ? PT.gen : PT.ctrl});
+  var yy = A.yang !== B.yang;
+  items.push({label:'일간 음양', detail:(A.yang ? '양' : '음') + '(' + A.hanja + ') × ' + (B.yang ? '양' : '음') + '(' + B.hanja + ')' + (yy ? ' · 음양이 맞물려요' : ' · 같은 음양'), pt: yy ? PT.yy : 0});
+  var stemHap = Math.abs(A.stem - B.stem) === 5 ? {pair: ST[Math.min(A.stem, B.stem)] + ST[Math.max(A.stem, B.stem)], el: STEM_HAP_EL[Math.min(A.stem, B.stem)]} : null;
+  if(stemHap) items.push({label:'천간합', detail: stemHap.pair + '합 · 두 일간이 합을 이뤄 ' + stemHap.el + ' 기운을 만든다고 봐요', pt: PT.stemHap});
+  var dA = me.pillars.day.branch, dB = th.pillars.day.branch, dRel = branchRel(dA, dB);
+  items.push({label:'일지 · 배우자 자리', detail: me.pillars.day.hanja + '일주의 ' + BR[dA] + ' × ' + th.pillars.day.hanja + '일주의 ' + BR[dB] + ' · ' + relLabel(dRel, dA, dB), pt: PT.day[dRel.k]});
+  var yA = me.pillars.year.branch, yB = th.pillars.year.branch, yRel = branchRel(yA, yB);
+  items.push({label:'띠 · 년지', detail: me.zodiac + '띠(' + BR[yA] + ') × ' + th.zodiac + '띠(' + BR[yB] + ') · ' + relLabel(yRel, yA, yB), pt: PT.year[yRel.k]});
+  var fills = [];
+  me.missing.forEach(function(el){ if(th.elements[el] > 0) fills.push({to:'me', el:el, n:th.elements[el]}); });
+  th.missing.forEach(function(el){ if(me.elements[el] > 0) fills.push({to:'them', el:el, n:me.elements[el]}); });
+  items.push({label:'오행 보완', detail: fills.length ? fills.map(function(f){
+      return f.to === 'me' ? '내게 없는 ' + josa(f.el, '을', '를') + ' ' + josa(pron(), '이', '가') + ' ' + f.n + '개' : pron() + '에게 없는 ' + josa(f.el, '을', '를') + ' 내가 ' + f.n + '개';
+    }).join(' · ') : '한쪽에 비어 있는 오행을 다른 쪽이 채워주는 경우 없음',
+    pt: Math.min(PT.fillMax, fills.length * PT.fill)});
+  var sum = items.reduce(function(s, it){ return s + it.pt; }, 0);
+  return {kind:kind, a:a, b:b, score: 60 + sum, items:items, stemHap:stemHap, dRel:dRel, yRel:yRel, fills:fills, me:me, th:th};
+}
+
+/* ---------- 만세력 궁합 이야기 (풀버전) ---------- */
+var REL_STORY = {
+  same:'두 사람 일간이 같은 {A} 기운이에요. 같은 오행끼리 만난 비화(比和) 관계라 생각하는 방식과 속도가 비슷해요. 말 안 해도 통하는 게 장점이고, 둘 다 같은 데서 고집을 부리는 게 약점이에요.',
+  give:'{a}생{b}({ah}生{bh}), 내 일간의 기운이 {그}의 일간을 살려주는 상생 관계예요. 내가 건네는 말과 행동이 {그}에게 힘이 되는 그림이라, {그}는 나와 있을 때 편안해져요. 대신 나만 계속 주는 관계가 되지 않게 균형을 챙겨요.',
+  take:'{b}생{a}({bh}生{ah}), {그}의 일간 기운이 나를 살려주는 상생 관계예요. {그} 옆에 있으면 나도 모르게 힘이 나고 마음이 놓여요. 받는 게 당연해지지 않게 고마움을 말로 꺼내주는 게 좋아요.',
+  lead:'{a}극{b}({ah}剋{bh}), 내 일간이 {그}의 일간을 다잡는 상극 관계예요. 내가 방향을 정하면 {그}가 따라오는 구도라 긴장감과 끌림이 같이 있어요. 다잡는 게 잔소리가 되지 않게 선을 지켜요.',
+  pulled:'{b}극{a}({bh}剋{ah}), {그}의 일간이 내 일간을 다잡는 상극 관계예요. {그} 앞에서 괜히 신경이 쓰이고 작아지는 느낌이 들 수 있어요. 그만큼 끌림이 센 조합이라, 내 페이스를 지키는 게 중요해요.'
+};
+var DAY_STORY = {
+  hap:'{pair} 육합이에요. 일지는 사주에서 배우자 자리라고 불러요. 이 자리가 합을 이루면 생활 리듬과 집에서의 모습이 자연스럽게 맞물리는 편이라, 같이 지낼수록 편해지는 조합으로 봐요.',
+  banhap:'{x와} {y는} {name} 삼합 가운데 두 글자예요. 같은 {el}국을 바라보는 사이라 목표나 생활 방식이 비슷한 방향으로 흘러가요. 같이 계획을 세우면 손발이 잘 맞아요.',
+  chung:'{pair}충이에요. 열두 지지에서 정반대 자리의 글자라 생활 리듬이 달라, 잠드는 시간이나 쉬는 방식 같은 사소한 걸로 부딪히기 쉬워요. 대신 서로에게 없는 모습을 보여줘서 끌림도 커요. 가까워질수록 생활 규칙을 미리 정해두는 게 좋아요.',
+  wonjin:'{pair} 원진이에요. 이유 없이 서운하고 미운 마음이 올라오기 쉬운 조합으로 봐요. 서운한 걸 쌓아두면 커지니, 그날그날 짧게 말로 푸는 게 이 조합을 오래 가게 하는 방법이에요.',
+  same:'두 사람 일지가 똑같이 {x예요}. 배우자 자리가 같은 글자라 생활 습관과 집에서의 모습이 닮은 편이에요. 편한 대신 둘 다 같은 부분에서 게을러질 수 있어요.',
+  none:'{x와} {y는} 합도 충도 원진도 없는 사이예요. 배우자 자리에서 크게 끌어당기지도 부딪히지도 않아서, 관계의 온도는 두 사람이 만들어가는 대로 가요.'
+};
+var YEAR_STORY = {
+  hap:'{za}띠와 {zb}띠는 {pair} 육합이에요. 띠끼리 잘 맞는 조합으로 꼽혀서, 서로의 가족이나 친구들과도 어울리기 편한 편이에요.',
+  banhap:'{za}띠와 {zb}띠는 {name} 삼합 가운데 두 글자예요. 같은 무리에 속하는 띠라 어울리는 사람들이나 노는 방식이 비슷해요.',
+  chung:'{za}띠와 {zb}띠는 {pair}충이에요. 띠끼리 정반대라 집안 분위기나 주변 사람들 스타일이 다를 수 있어요. 서로의 가족·친구를 대할 때 한 번 더 배려하면 돼요.',
+  wonjin:'{za}띠와 {zb}띠는 {pair} 원진이에요. 띠 궁합에서 조심하라는 조합이지만, 년지는 궁합에서 일주보다 비중이 작은 자리예요. 이것 하나로 결론 내리지 않아도 돼요.',
+  same:'둘 다 {za}띠예요. 같은 띠라 자라온 시대 분위기와 감성이 닮은 편이에요.',
+  none:'{za}띠와 {zb}띠는 합도 충도 원진도 없는 무난한 사이예요. 띠 때문에 부딪힐 일은 적어요.'
+};
+var EL_TRAIT = {목:'시작하는 힘과 성장', 화:'표현력과 열정', 토:'안정감과 중심', 금:'결단력과 정리하는 힘', 수:'생각의 깊이와 유연함'};
+/* 십신: {가}·{를}는 기준이 되는 사람(나 / 그) */
+var TG = {
+  비견:{rule:'같은 오행 · 같은 음양', feel:'친구처럼 대등하고 편한 사람', note:'편한 만큼 서로 양보를 잘 안 해요. 먼저 숙이는 쪽이 관계를 지켜요.'},
+  겁재:{rule:'같은 오행 · 다른 음양', feel:'닮았는데 묘하게 지기 싫은 사람', note:'승부욕이 생기는 사이라, 같은 편이 되면 둘도 없는 팀이 돼요.'},
+  식신:{rule:'{가} 생하는 오행 · 같은 음양', feel:'같이 있으면 편하게 웃고 챙겨주고 싶은 사람', note:'표현이 술술 나오는 사이예요. 같이 먹고 노는 시간이 관계를 키워요.'},
+  상관:{rule:'{가} 생하는 오행 · 다른 음양', feel:'앞에 있으면 말이 많아지고 솔직해지는 사람', note:'재치가 살아나는 대신, 말이 세게 나가는 날은 조심해야 해요.'},
+  편재:{rule:'{가} 극하는 오행 · 같은 음양', feel:'자꾸 이끌고 싶고 내 쪽으로 데려오고 싶은 사람', note:'설레는 만큼, 내 방식대로 하려는 마음은 조금 덜어내야 오래가요.'},
+  정재:{rule:'{가} 극하는 오행 · 다른 음양', feel:'아끼고 지키고 싶은, 현실적으로 믿음이 가는 사람', note:'꾸준히 챙기는 모습이 이 관계의 힘이에요.'},
+  편관:{rule:'{를} 극하는 오행 · 같은 음양', feel:'긴장되고 신경 쓰이는, 묘하게 끌리는 사람', note:'앞에서 자세를 고쳐 앉게 되는 사이라, 편해지기까지 시간이 걸려요.'},
+  정관:{rule:'{를} 극하는 오행 · 다른 음양', feel:'반듯하고 믿음직한 사람', note:'옆에 있으면 더 괜찮은 사람이 되고 싶어지는 사이예요.'},
+  편인:{rule:'{를} 생하는 오행 · 같은 음양', feel:'남들은 모르는 생각을 알아봐 주는 사람', note:'같이 얘기하면 생각이 깊어지지만, 말없이 각자 생각에 빠지는 날도 있어요.'},
+  정인:{rule:'{를} 생하는 오행 · 다른 음양', feel:'기대고 싶고 마음이 놓이는 사람', note:'보살핌을 주고받는 사이라, 고맙다는 말을 아끼지 않는 게 좋아요.'}
+};
+var SEASON_WEAK = {봄:'둘 다 일을 벌이기만 하고 마무리가 약해질 수 있어요', 여름:'둘 다 달아오르면 식혀줄 사람이 없어요',
+                   가을:'둘 다 냉정해지면 대화가 딱딱해져요', 겨울:'둘 다 속으로 삼키면 서운함이 오래가요'};
+function tpl(t, map){ for(var k in map){ t = t.split('{' + k + '}').join(map[k]); } return t.split('{그}').join(pron()); }
+function storyHtml(an){
+  var me = an.me, th = an.th, A = me.dayMaster, B = th.dayMaster, h = '';
+  function sec(title, tag, body){ h += '<h3>' + esc(title) + '</h3><span class="tag">근거 · ' + esc(tag) + '</span>' + body.map(function(p){ return '<p>' + esc(p) + '</p>'; }).join(''); }
+  /* 1. 일간 */
+  var p1 = ['나는 ' + me.pillars.day.hanja + '(' + me.pillars.day.ko + ')일주, 일간 ' + A.hanja + '(' + josa(A.ko + A.element, ')이에요', ')예요') + '. ' + pron() + '는 ' + th.pillars.day.hanja + '(' + th.pillars.day.ko + ')일주, 일간 ' + B.hanja + '(' + josa(B.ko + B.element, ')이에요', ')예요') + '. 일간은 사주에서 "나 자신"을 뜻하는 글자라, 궁합은 두 일간의 관계부터 봐요.',
+            tpl(REL_STORY[an.kind], {A: an.a, a: an.a, b: an.b, ah: EL_HANJA[an.a], bh: EL_HANJA[an.b]})];
+  p1.push(A.yang === B.yang
+    ? '음양으로 보면 둘 다 ' + (A.yang ? '양간이라 둘 다 앞에 나서서 드러내는' : '음간이라 둘 다 속으로 담아두는') + ' 편이에요. ' + (A.yang ? '주도권을 두고 부딪히지 않게 역할을 나누면 좋아요.' : '말로 꺼내지 않으면 서로 모를 수 있어요.')
+    : '음양으로 보면 ' + (A.yang ? '나는 드러내는 양간, ' + pron() + '는 안으로 담는 음간' : '나는 안으로 담는 음간, ' + pron() + '는 드러내는 양간') + '이라 서로 빈 곳을 맞물려 채워줘요.');
+  if(an.stemHap) p1.push('그리고 ' + an.stemHap.pair + '합, 두 일간이 천간합을 이뤄요. 천간합은 서로 끌어당겨 하나로 묶이려는 힘으로 봐서 궁합에서 반기는 관계예요. 합하면 ' + an.stemHap.el + ' 기운을 만든다고 봐요.');
+  sec('1. 일간 — 두 사람의 본바탕', '일간 ' + A.hanja + ' × ' + B.hanja, p1);
+  /* 2. 일지 */
+  var dA = me.pillars.day.branch, dB = th.pillars.day.branch;
+  sec('2. 일지 — 배우자 자리', '일지 ' + BR[dA] + '(' + BR_KO[dA] + ') × ' + BR[dB] + '(' + BR_KO[dB] + ')',
+      [tpl(DAY_STORY[an.dRel.k], {x: BR[dA] + '(' + BR_KO[dA] + ')', y: BR[dB] + '(' + BR_KO[dB] + ')',
+        x와: BR[dA] + '(' + josa(BR_KO[dA], ')과', ')와'), y는: BR[dB] + '(' + josa(BR_KO[dB], ')은', ')는'), x예요: BR[dA] + '(' + josa(BR_KO[dA], ')이에요', ')예요'),
+        pair: pairOf(dA, dB, true), name: an.dRel.name || '', el: an.dRel.el || ''})]);
+  /* 3. 띠 */
+  var yA = me.pillars.year.branch, yB = th.pillars.year.branch;
+  var p3 = [tpl(YEAR_STORY[an.yRel.k], {za: me.zodiac, zb: th.zodiac, pair: pairOf(yA, yB, true), name: an.yRel.name || ''})];
+  var ipNote = [];
+  if(me.pillars.year.branch !== (((me.solar.y - 4) % 12) + 12) % 12) ipNote.push('나');
+  if(th.pillars.year.branch !== (((th.solar.y - 4) % 12) + 12) % 12) ipNote.push(pron());
+  if(ipNote.length) p3.push(ipNote.join('와 ') + '는 입춘 전에 태어나서 띠가 전년도 띠로 계산됐어요. 사주에서 해는 1월 1일이 아니라 입춘에 바뀌어요.');
+  sec('3. 띠 — 년지', '년주 ' + me.pillars.year.hanja + ' × ' + th.pillars.year.hanja, p3);
+  /* 4. 오행 */
+  var n1 = me.input.hasTime ? 8 : 6, n2 = th.input.hasTime ? 8 : 6;
+  function dist(r){ return ELS.map(function(e){ return e + r.elements[e]; }).join(' '); }
+  var p4 = ['명식의 오행을 세어보면 나(' + n1 + '글자)는 ' + dist(me) + ', ' + pron() + '(' + n2 + '글자)는 ' + dist(th) + '. 가장 많은 기운은 나는 ' + me.strong.join('·') + ', ' + pron() + '는 ' + josa(th.strong.join('·'), '이에요', '예요') + '.'];
+  an.fills.forEach(function(f){
+    p4.push(f.to === 'me'
+      ? '내 명식에는 ' + josa(f.el, '이', '가') + ' 없는데 ' + pron() + '의 명식엔 ' + f.n + '개 있어요. 나에게 부족한 ' + EL_TRAIT[f.el] + '을 ' + pron() + '가 채워주는 그림이에요.'
+      : pron() + '의 명식에는 ' + josa(f.el, '이', '가') + ' 없는데 나는 ' + f.n + '개 갖고 있어요. ' + pron() + '에게 나는 ' + EL_TRAIT[f.el] + '을 보태주는 사람이에요.');
+  });
+  var bothMiss = me.missing.filter(function(e){ return th.missing.indexOf(e) !== -1; });
+  if(bothMiss.length) p4.push(josa(bothMiss.join('·'), '은', '는') + ' 두 사람 모두 없어요. 둘이 있을 때 ' + bothMiss.map(function(e){ return EL_TRAIT[e]; }).join(', ') + '이 부족해지기 쉬우니 의식해서 채워요.');
+  if(!an.fills.length && !bothMiss.length) p4.push(me.missing.length || th.missing.length ? '비어 있는 오행을 서로 채워주는 관계는 아니지만, 겹치는 빈자리도 없어요.' : '두 사람 모두 다섯 오행이 고루 있어서, 누가 누구를 채운다기보다 각자 단단한 조합이에요.');
+  sec('4. 오행 — 서로 채워주는 것', '오행 분포 ' + n1 + '글자 × ' + n2 + '글자', p4);
+  /* 5. 십신 */
+  var t1 = Saju.tenGod(A.stem, B.stem).name, t2 = Saju.tenGod(B.stem, A.stem).name;
+  var who = {me:{가:'내가', 를:'나를'}, them:{가: josa(pron(), '이', '가'), 를: josa(pron(), '을', '를')}};
+  sec('5. 십신 — 서로에게 어떤 사람일까', A.hanja + ' 기준 ' + B.hanja + ' = ' + t1 + ' · ' + B.hanja + ' 기준 ' + A.hanja + ' = ' + t2, [
+    pron() + '의 일간 ' + B.hanja + '(' + josa(B.ko, ')은', ')는') + ' 내 일간 ' + A.hanja + ' 기준으로 ' + tpl(TG[t1].rule, who.me) + '이라 ' + josa(t1, '이에요', '예요') + '. 나에게 ' + pron() + '는 ' + TG[t1].feel + '으로 느껴져요. ' + TG[t1].note,
+    '반대로 내 일간 ' + A.hanja + '(' + josa(A.ko, ')은', ')는') + ' ' + pron() + '의 일간 ' + B.hanja + ' 기준으로 ' + tpl(TG[t2].rule, who.them) + '이라 ' + josa(t2, '이에요', '예요') + '. ' + pron() + '에게 나는 ' + TG[t2].feel + '으로 느껴져요. ' + TG[t2].note
+  ]);
+  /* 6. 계절 */
+  var mA = me.pillars.month.branch, mB = th.pillars.month.branch, sA = seasonOf(mA), sB = seasonOf(mB);
+  var p6 = ['나는 ' + sA + '(' + BR[mA] + '월, ' + me.monthTerm + ' 이후)에, ' + pron() + '는 ' + sB + '(' + BR[mB] + '월, ' + th.monthTerm + ' 이후)에 태어났어요. 월지는 태어난 계절이라 명식의 온도를 정해요.'];
+  var pairS = [sA, sB].sort().join('');
+  if(sA === sB) p6.push('같은 계절의 기운을 타고나 감각과 리듬이 비슷해요. 대신 같은 약점도 함께 가져서, ' + SEASON_WEAK[sA] + '.');
+  else if(pairS === '겨울여름') p6.push('사주에서는 여름생은 뜨겁고 겨울생은 차갑다고 보고, 이 온도를 맞추는 걸 조후(調候)라고 해요. 두 사람은 서로의 온도를 맞춰주는 조합이라, 한 사람이 달아오르면 한 사람이 식혀주는 사이예요.');
+  else if(pairS === '가을봄') p6.push('봄은 피우는 계절, 가을은 거두는 계절이에요. 한 사람이 시작하면 한 사람이 마무리하는, 역할이 자연스럽게 나뉘는 조합이에요.');
+  else p6.push(josa(sA, '과', '와') + ' ' + sB + '은 이어지는 계절이라 명식의 온도 차이가 크지 않아요. 생활 감각이 무난하게 맞는 편이에요.');
+  sec('6. 계절 — 명식의 온도', '월주 ' + me.pillars.month.hanja + ' × ' + th.pillars.month.hanja, p6);
+  return h;
+}
+
+/* 명식표 한 사람분 */
+function chartHtml(label, r){
+  var P = r.pillars, cols = [['시주', P.hour], ['일주', P.day], ['월주', P.month], ['년주', P.year]];
+  var inp = r.input, lunarNote = inp.calendar === 'lunar'
+    ? '음력 ' + inp.m + '월 ' + inp.d + '일' + (inp.leap ? '(윤달)' : '') + ' → 양력 ' + r.solar.m + '월 ' + r.solar.d + '일로 계산'
+    : '양력으로 계산';
+  var h = '<h3>' + esc(label) + ' · 일간 ' + esc(stemLabel(r.dayMaster)) + ' · ' + (r.dayMaster.yang ? '양' : '음') +
+          '<small>' + esc(lunarNote + (inp.hasTime ? ' · 태어난 시간 반영' : ' · 시간 모름(시주 제외)')) + '</small></h3><div class="pillars">';
+  cols.forEach(function(c){
+    var p = c[1];
+    if(!p){ h += '<div class="pillar none"><small>' + c[0] + '</small><b>모름</b><span>&nbsp;</span></div>'; return; }
+    h += '<div class="pillar' + (c[0] === '일주' ? ' day' : '') + '"><small>' + c[0] + '</small><b>' + p.hanja + '</b><span>' + p.ko + '</span><span>' + p.stemEl + '·' + p.branchEl + '</span></div>';
+  });
+  h += '</div><div class="el-bar">' + ELS.map(function(e){
+    return '<span class="' + (r.elements[e] ? '' : 'zero') + '">' + e + ' ' + r.elements[e] + '</span>';
+  }).join('') + '</div>';
+  return h;
+}
 
 var CHEM = {
   same:  {base:80, name:'닮은꼴 거울 케미',
@@ -476,14 +729,10 @@ var STAGE = {
   ex:    {fall:'{그}가 다시 나를 궁금해하게 하는 3단계', intro:'헤어진 사이라면 조르기보다, 다시 궁금해지게 만드는 게 먼저예요. {그}가 분명히 거절했다면 그 마음은 존중해요.', killer:'다시 닿았을 때 한마디', lines:'다시 연락한다면 이렇게'}
 };
 var SIT_LABEL = {normal:['먼저 연락할 때','답이 늦을 때','만나자고 할 때'], ex:['먼저 연락할 때','답이 왔을 때','만나자고 할 때']};
-var BRANCH_LINE = {
-  hap:'일지(배우자 자리)가 합을 이뤄요. 같이 있으면 생활 리듬이 자연스럽게 맞는 사이예요.',
-  chung:'일지(배우자 자리)가 부딪혀요. 생활 리듬이 달라 사소한 걸로 투닥거릴 수 있지만, 그 다름이 끌림이 되기도 해요.'
-};
 
 var state = {g:'m', s:'some'};
 var paid = false, shared = false;
-var last = null;     // {a, b, kind, score, branch, stemA, stemB}
+var last = null;     // {a, b, kind, score, an}  an = analyze() 결과(공유 링크면 null)
 var copyPool = [];   // 화면의 복사 버튼이 가리키는 문장들
 function pron(){ return state.g === 'f' ? '그녀' : '그'; }
 function elLabel(el){ return el + '(' + EL_NAME[el] + ')'; }
@@ -532,10 +781,13 @@ function formatBirthInput(el){
   if(d.length > 6) out = d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6);
   el.value = out;
 }
-function parseBirth(str, lunar){
-  var s = String(str || '').replace(/[^0-9]/g, '');
+function parseBirth(who){
+  var s = String(document.getElementById(who + '-birth').value || '').replace(/[^0-9]/g, '');
   if(s.length !== 8) return {error:'생년월일 8자리를 넣어주세요 (예: 1995-03-14)'};
-  return Saju.compute({y:+s.slice(0, 4), m:+s.slice(4, 6), d:+s.slice(6, 8), calendar: lunar ? 'lunar' : 'solar'});
+  var lunar = document.getElementById(who + '-lunar').checked;
+  var tm = /^(\d{1,2}):(\d{2})/.exec(document.getElementById(who + '-time').value || '');
+  return Saju.compute({y:+s.slice(0, 4), m:+s.slice(4, 6), d:+s.slice(6, 8), calendar: lunar ? 'lunar' : 'solar',
+    leap: lunar && document.getElementById(who + '-leap').checked, h: tm ? +tm[1] : null, mi: tm ? +tm[2] : null});
 }
 function setText(id, t){ document.getElementById(id).textContent = t; }
 
@@ -547,14 +799,44 @@ function render(r){
   setText('score-num', r.score);
   setText('chem-name', c.name);
   setText('chem-grade', grade(r.score));
-  function side(label, el, stem){
-    return '<div class="side"><small>' + label + '</small><b>' + EL_ICON[el] + ' ' + el + '</b><span>' + (stem ? stem + ' · ' : '') + EL_NAME[el] + '의 기운</span></div>';
+  var an = r.an;   // 생년월일로 계산한 경우에만 있어요(공유 링크로 들어오면 없음)
+  function side(label, el, sj){
+    return '<div class="side"><small>' + label + '</small><b>' + EL_ICON[el] + ' ' + el + '</b><span>' +
+      (sj ? sj.pillars.day.hanja + '일주 · 일간 ' + sj.dayMaster.hanja : EL_NAME[el] + '의 기운') + '</span></div>';
   }
-  document.getElementById('vs').innerHTML = side('나', r.a, r.stemA) + '<span class="x">×</span>' + side(pron(), r.b, r.stemB);
+  document.getElementById('vs').innerHTML = side('나', r.a, an && an.me) + '<span class="x">×</span>' + side(pron(), r.b, an && an.th);
   setText('chem-sum', fill(c.sum, r.a, r.b));
-  var bl = document.getElementById('chem-branch');
-  if(r.branch && BRANCH_LINE[r.branch]){ bl.textContent = BRANCH_LINE[r.branch]; bl.classList.remove('hidden'); } else { bl.classList.add('hidden'); }
   setText('chem-caution', fill(c.caution, r.a, r.b));
+  /* 근거 줄: 모든 풀이 옆에 어떤 글자에서 나온 말인지 */
+  var basisPair = an ? '근거 · 일간 ' + stemLabel(an.me.dayMaster) + ' × ' + stemLabel(an.th.dayMaster) + ' · ' + an.items[0].detail.split(' · ').slice(1).join(' · ')
+                     : '근거 · 일간 오행 ' + r.a + ' × ' + r.b;
+  var basisThem = an ? fill('근거 · {그}의 일간 ') + stemLabel(an.th.dayMaster) + ' (' + an.th.pillars.day.hanja + '일주) · ' + r.b + ' 기운의 성향'
+                     : fill('근거 · {그}의 일간 오행 ') + r.b;
+  document.querySelectorAll('[data-basis]').forEach(function(p){ p.textContent = p.getAttribute('data-basis') === 'pair' ? basisPair : basisThem; });
+
+  /* 명식표 · 점수 근거 */
+  var chartSec = document.getElementById('sec-chart');
+  chartSec.classList.toggle('hidden', !an);
+  if(an){
+    document.getElementById('chart-me').innerHTML = chartHtml('나', an.me);
+    document.getElementById('chart-th').innerHTML = chartHtml(pron(), an.th);
+    document.getElementById('basis-list').innerHTML = '<li><div><b>기본 점수</b><span>모든 궁합이 60점에서 시작해요</span></div><em>60</em></li>' +
+      an.items.map(function(it){
+        return '<li><div><b>' + esc(it.label) + '</b><span>' + esc(it.detail) + '</span></div><em>' + (it.pt > 0 ? '+' + it.pt : it.pt < 0 ? '−' + (-it.pt) : '0') + '</em></li>';
+      }).join('') + '<li class="total"><div><b>합계</b><span>60 ' + an.items.map(function(it){ return it.pt < 0 ? '− ' + (-it.pt) : '+ ' + it.pt; }).join(' ') + '</span></div><em>' + an.score + '점</em></li>';
+    var notes = [];
+    [['나', an.me], [pron(), an.th]].forEach(function(x){
+      var who = x[0], sj = x[1];
+      if(sj.nearTermBoundary) notes.push(josa(who, '은', '는') + ' 절기가 바뀌는 날 근처에 태어나서, 태어난 시간에 따라 년·월주가 달라질 수 있어요. 시간을 넣으면 정확해져요.');
+      if(sj.dst) notes.push(who + '의 출생일은 서머타임 기간이라 입력한 시각에서 1시간을 빼서 계산했어요.');
+      if(sj.input.hasTime && sj.pillars.day.hanja !== Saju.compute({y:sj.solar.y, m:sj.solar.m, d:sj.solar.d}).pillars.day.hanja){
+        notes.push(josa(who, '은', '는') + ' 밤 11시(자시) 이후에 태어나서 다음 날 일주로 계산했어요.');
+      }
+    });
+    notes.push('시주는 태어난 시간을 넣었을 때만 계산해요. 궁합 점수는 일주·년주·오행 분포로만 매겨요.');
+    var cn = document.getElementById('chart-note');
+    cn.textContent = notes.join(' '); cn.classList.remove('hidden');
+  }
   setText('talk-title', fill('{그}에게는 어떤 식으로 말해야 할까?'));
   document.getElementById('talk-one').innerHTML = '<b>' + esc(P.type) + '</b> · ' + esc(fill(P.one));
   document.getElementById('talk-free-line').innerHTML = bubble(P.lines[state.s][0]);
@@ -562,6 +844,7 @@ function render(r){
   /* 잠금 안내 */
   setText('lock-title', fill('{그} 공략, 여기부터 진짜예요'));
   document.getElementById('lock-list').innerHTML = [
+    '만세력으로 읽은 우리 둘 이야기 6가지 (일간 · 일지 · 띠 · 오행 · 십신 · 계절)',
     fill('{그}한테 먹히는 말투 규칙 3개 + 절대 피할 말'),
     S.lines + ' 2개 + 상황별 카톡 3개 (' + (isEx ? SIT_LABEL.ex : SIT_LABEL.normal).join(' · ') + ')',
     fill(S.fall) + ' + ' + S.killer,
@@ -571,6 +854,7 @@ function render(r){
   ].map(function(t){ return '<li>' + esc(t) + '</li>'; }).join('');
 
   /* 풀버전 */
+  document.getElementById('story').innerHTML = an ? storyHtml(an) : '';
   setText('rules-title', fill('{그}한테 먹히는 말투 규칙'));
   document.getElementById('talk-rules').innerHTML = P.rules.map(function(t, i){ return '<li><span class="n">' + (i + 1) + '</span>' + esc(fill(t)) + '</li>'; }).join('');
   document.getElementById('talk-avoid').innerHTML = '<b>이 말은 피해요</b><br>' + esc(fill(P.avoid));
@@ -600,22 +884,15 @@ function render(r){
 function run(){
   var err = document.getElementById('err');
   err.classList.add('hidden');
-  var me = parseBirth(document.getElementById('my-birth').value, document.getElementById('my-lunar').checked);
+  var me = parseBirth('my');
   if(me.error){ err.textContent = '내 생년월일: ' + me.error; err.classList.remove('hidden'); return; }
-  var th = parseBirth(document.getElementById('their-birth').value, document.getElementById('their-lunar').checked);
+  var th = parseBirth('their');
   if(th.error){ err.textContent = pron() + '의 생년월일: ' + th.error; err.classList.remove('hidden'); return; }
-  var a = me.dayMaster.element, b = th.dayMaster.element;
-  var kind = chemKind(a, b);
-  var brA = me.pillars.day.branch, brB = th.pillars.day.branch;
-  var branch = ((brA + brB) % 12 === 1) ? 'hap' : (Math.abs(brA - brB) === 6 ? 'chung' : '');
-  var jitter = ((me.dayMaster.stem * 7 + th.dayMaster.stem * 3 + brA + brB) % 5) - 2;
-  var score = CHEM[kind].base + (branch === 'hap' ? 6 : branch === 'chung' ? -6 : 0) + jitter;
-  score = Math.max(52, Math.min(97, score));
+  var an = analyze(me, th);
   paid = false; shared = false;   // 새 두 사람이면 풀버전은 다시 잠겨요
   document.getElementById('shared-banner').classList.add('hidden');
-  render({a:a, b:b, kind:kind, score:score, branch:branch,
-          stemA: me.dayMaster.hanja + '(' + me.dayMaster.ko + ')', stemB: th.dayMaster.hanja + '(' + th.dayMaster.ko + ')'});
-  if(window.gtag){ gtag('event', 'match_result', {kind: kind, stage: state.s}); }
+  render({a:an.a, b:an.b, kind:an.kind, score:an.score, an:an});
+  if(window.gtag){ gtag('event', 'match_result', {kind: an.kind, stage: state.s}); }
   document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
 }
 function shareUrl(){
@@ -662,9 +939,17 @@ function bindChips(id, key, after){
 }
 bindChips('g-chips', 'g', function(){
   setText('their-label', pron());
+  if(last && last.an) last.an = analyze(last.an.me, last.an.th);   // 근거 문장의 "그/그녀"도 다시
   if(last) render(last);
 });
 bindChips('s-chips', 's', function(){ if(last) render(last); });
+['my', 'their'].forEach(function(who){
+  var lu = document.getElementById(who + '-lunar');
+  lu.addEventListener('change', function(){
+    document.getElementById(who + '-leap-wrap').classList.toggle('hidden', !lu.checked);
+    if(!lu.checked) document.getElementById(who + '-leap').checked = false;
+  });
+});
 ['my-birth', 'their-birth'].forEach(function(id){
   var el = document.getElementById(id);
   el.addEventListener('input', function(){ formatBirthInput(el); });
@@ -710,9 +995,9 @@ document.getElementById('btn-share').addEventListener('click', function(){
     if(g === 'f' || g === 'm'){ document.querySelector('#g-chips .chip-btn[data-g="' + g + '"]').click(); }
     if(STAGE[s]){ document.querySelector('#s-chips .chip-btn[data-s="' + s + '"]').click(); }
     var kind = chemKind(a, b);
-    var score = (p >= 52 && p <= 97) ? p : CHEM[kind].base;
+    var score = (p >= 40 && p <= 99) ? p : CHEM[kind].base;
     shared = true;
-    render({a:a, b:b, kind:kind, score:score, branch:'', stemA:'', stemB:''});
+    render({a:a, b:b, kind:kind, score:score, an:null});
     document.getElementById('shared-banner').classList.remove('hidden');
   }catch(e){}
 })();

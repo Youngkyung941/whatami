@@ -59,6 +59,13 @@
   .chip-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .chip-row.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .chip-btn{min-height:46px;padding:10px 6px;font-size:14px;cursor:pointer;line-height:1.3}
+  .chip-row:not(.three) .chip-btn:last-child:nth-child(odd){grid-column:1/-1}
+  .step-label .opt{font-weight:500;font-size:12.5px;color:var(--n-muted)}
+  .birth-row{display:flex;gap:10px;align-items:center}
+  .birth-row .field{flex:1;min-width:0;min-height:48px;padding:12px 14px;font-size:16px}
+  .lunar{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap;cursor:pointer}
+  .lunar input{width:18px;height:18px;accent-color:#b8322a}
+  .field-hint{font-size:12.5px;color:var(--n-muted);margin:7px 0 0;line-height:1.6}
   .btn-primary{width:100%;min-height:54px;font-size:17px;margin-top:22px;cursor:pointer}
   .err{color:var(--n-seal);font-size:13.5px;margin:10px 0 0;font-weight:700}
 
@@ -92,6 +99,25 @@
   .shared-banner{border:1px dashed var(--n-gold);color:var(--n-cream);border-radius:4px;padding:12px 14px;margin-top:18px;font-size:14px;line-height:1.7}
   .shared-banner a{color:var(--n-gold-hi);font-weight:800}
   .disclaimer{font-size:12px;color:var(--n-muted);text-align:center;margin:18px 0 0;line-height:1.7}
+  .me-head{font-family:var(--serif);font-size:17px !important;color:var(--head);margin:0 0 6px !important}
+  .me-head span{display:block;font-family:inherit;font-size:13px;color:var(--label);letter-spacing:.04em;margin-top:2px}
+  .crave{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 8px}
+  .crave span{border:1.5px solid var(--n-seal);color:var(--n-seal);border-radius:999px;padding:3px 11px;font-size:13.5px;font-weight:800}
+  .row p{margin:0 0 6px !important;font-size:14.5px !important;line-height:1.75 !important}
+  .row p:last-child{margin-bottom:0 !important}
+  .basis p{font-size:13.5px !important;line-height:1.7 !important}
+  .basis b{color:var(--head)}
+  .basis .fine{font-size:12px !important;color:var(--label)}
+  .me-note{font-size:12px !important;color:var(--label);margin:12px 0 0 !important}
+  .saju-cta{margin:14px 0 0;font-size:14px;text-align:center}
+  .saju-cta a{color:var(--n-gold-hi);font-weight:800;text-decoration:none;border-bottom:1px dashed var(--n-gold)}
+  .nudge{margin:16px 0 0;font-size:14px;color:var(--n-cream);border-left:3px solid var(--n-gold);padding:4px 0 4px 12px;line-height:1.7}
+  .btn-stop{width:100%;min-height:50px;margin-top:10px;font-weight:800;font-size:15px;cursor:pointer}
+  .stop-list{margin:0;padding:0;list-style:none}
+  .stop-list li{position:relative;padding:7px 0 7px 22px;font-size:14.5px;line-height:1.65;border-top:1px dashed var(--p-line)}
+  .stop-list li:first-child{border-top:none}
+  .stop-list li::before{content:'✓';position:absolute;left:2px;top:7px;color:var(--n-seal);font-weight:900}
+  .stop-again{width:100%;min-height:46px;margin-top:14px;border:1px solid var(--p-ink);background:transparent;color:var(--p-ink);border-radius:4px;font-size:14px;font-weight:800;cursor:pointer}
   .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);opacity:0;pointer-events:none;padding:12px 18px;font-size:14px;font-weight:700;transition:.25s;z-index:95;width:max-content;max-width:90vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   footer.site{margin-top:34px;padding:20px 0 8px;text-align:center}
@@ -127,6 +153,7 @@
       <button class="chip-btn" type="button" data-v="fight">싸웠어 · 서운해</button>
       <button class="chip-btn" type="button" data-v="tired">오늘 너무 지쳤어</button>
       <button class="chip-btn" type="button" data-v="bored">그냥 심심해</button>
+      <button class="chip-btn" type="button" data-v="snack">입이 심심해</button>
       <button class="chip-btn" type="button" data-v="happy">기분 좋은 날</button>
       <button class="chip-btn" type="button" data-v="diet">다이어트 중인데…</button>
     </div>
@@ -146,6 +173,12 @@
       <button class="chip-btn" type="button" data-v="light">가볍게</button>
       <button class="chip-btn sel" type="button" data-v="any">아무거나</button>
     </div>
+    <label class="step-label" for="my-birth">4. 내 생년월일 <span class="opt">(선택)</span></label>
+    <div class="birth-row">
+      <input class="field" id="my-birth" type="text" inputmode="numeric" maxlength="10" placeholder="예) 1996-07-22" autocomplete="off" />
+      <label class="lunar"><input type="checkbox" id="my-lunar" /> 음력</label>
+    </div>
+    <p class="field-hint">넣으면 내 사주로 오늘 밤 입맛까지 자세히 봐줘요. 어디에도 저장하지 않아요.</p>
     <p class="err hidden" id="err">지금 기분부터 골라줘</p>
     <button class="btn-primary" type="button" id="btn-go">오늘 야식 정해줘</button>
   </section>
@@ -172,10 +205,37 @@
       <div class="alts" id="alts"></div>
     </section>
 
+    <section class="paper hidden" id="sec-me">
+      <p class="sec-kicker">내 사주로 본 입맛</p>
+      <p class="me-head" id="me-head"></p>
+      <div class="rows">
+        <div class="row"><small>만세력 근거</small><div class="basis" id="me-basis"></div></div>
+        <div class="row"><small>내 일간과 입맛</small><div id="me-type"></div></div>
+        <div class="row"><small>오늘 일진과 나</small><div id="me-today"></div></div>
+        <div class="row"><small>오늘 밤 내 몸이 원하는 기운</small><div><div class="crave" id="me-crave"></div><p id="me-crave-why"></p></div></div>
+        <div class="row hidden" id="me-miss-row"><small>내 사주에 없는 기운 채우기</small><div id="me-miss"></div></div>
+        <div class="row"><small>이 메뉴랑 내 사주</small><div id="me-fit"></div></div>
+      </div>
+      <p class="me-note">사주는 재미로 보는 풀이예요. 생년월일은 저장하지 않고, 공유 링크에도 들어가지 않아요.</p>
+    </section>
+    <p class="saju-cta hidden" id="saju-cta"><a href="#my-birth" id="saju-cta-link">내 생년월일 넣으면 사주로 입맛까지 봐줄게 →</a></p>
+
+    <p class="nudge hidden" id="nudge"></p>
     <div class="btn-row">
       <button class="btn-share" type="button" id="btn-reroll">다른 거 추천해줘</button>
       <button class="btn-ghost" type="button" id="btn-share">결과 공유하기</button>
     </div>
+    <button class="btn-ghost btn-stop" type="button" id="btn-stop">참을래, 말려줘 ✋</button>
+
+    <section class="paper hidden" id="sec-stop">
+      <p class="sec-kicker">해몽이가 말리는 중</p>
+      <div class="talk"><img src="images/char-haemongi-shh.png" alt="" /><p id="stop-talk"></p></div>
+      <p class="sub-h">참는 대신 이거 해봐</p>
+      <ul class="stop-list" id="stop-alts"></ul>
+      <p class="sub-h">참았다고 자랑할 카톡</p>
+      <div class="bubble-row"><div class="bubble" id="stop-line"></div><button class="copy-sm" type="button" id="btn-copy-stop">복사</button></div>
+      <button class="stop-again" type="button" id="btn-stop-again">한 번 더 말려줘</button>
+    </section>
 
     <div class="cta">
       <a href="reply.html"><span><b>야식 먹자고 보낼 카톡, 대신 써줄게</b><span>받은 톡만 붙여넣으면 답장 3가지 완성</span></span><i>→</i></a>
@@ -208,88 +268,182 @@
    기분·같이 먹는 사람·땡기는 맛으로 메뉴 점수를 매기고, 오늘 일진(일간 오행)과 맞는 메뉴에 조금 더 줘요.
    저장하는 것 없음. 공유 링크에는 메뉴 id와 기분만 담아요. */
 var MENUS = [
-  {id:'tteok', n:'매운 떡볶이 + 주먹밥', e:'🌶️', t:['spicy'], m:['stress','fight','bored'], w:['alone','friends','lover'], el:'화',
+  {id:'tteok', n:'매운 떡볶이 + 주먹밥', e:'🌶️', t:['spicy'], m:['stress','fight','bored'], w:['alone','friends','lover'], el:'화', eb:'빨간 양념',
    why:'입에 불나게 매운 걸 먹으면 딴생각할 틈이 없어요.', side:'주먹밥, 시원한 우유 한 팩', tip:'맵기는 평소보다 한 단계 낮게. 다 먹고 후회하는 건 맵기 때문이 아니라 양 때문이에요.', line:'나 오늘 매운 떡볶이 시킨다. 말리지 마'},
-  {id:'dakbal', n:'불닭발 + 계란찜', e:'🔥', t:['spicy'], m:['stress','fight'], w:['friends','lover'], el:'화',
+  {id:'dakbal', n:'불닭발 + 계란찜', e:'🔥', t:['spicy'], m:['stress','fight'], w:['friends','lover'], el:'화', eb:'빨간 양념',
    why:'뜯는 맛이 있어서 스트레스 풀기엔 이만한 게 없어요.', side:'계란찜, 주먹밥', tip:'뼈 있는 걸로 시켜야 뜯는 재미가 있어요. 비닐장갑은 꼭 달라고 하기.', line:'닭발 땡기는 밤이다. 같이 뜯을 사람'},
-  {id:'fried', n:'후라이드 치킨', e:'🍗', t:['greasy'], m:['happy','bored','stress','tired'], w:['friends','family','lover','alone'], el:'금',
+  {id:'fried', n:'후라이드 치킨', e:'🍗', t:['greasy'], m:['happy','bored','stress','tired'], w:['friends','family','lover','alone'], el:'토', eb:'노릇한 튀김옷',
    why:'고민될 땐 치킨이에요. 실패 확률이 제일 낮은 메뉴.', side:'콜라, 치즈볼', tip:'바삭함이 생명이라 도착하자마자 바로 뚜껑 열기.', line:'치킨 시킬 건데 후라이드? 반반? 3초 안에 답해'},
-  {id:'yangban', n:'양념 반 후라이드 반', e:'🍗', t:['greasy','sweet'], m:['happy','bored','fight'], w:['family','friends'], el:'금',
+  {id:'yangban', n:'양념 반 후라이드 반', e:'🍗', t:['greasy','sweet'], m:['happy','bored','fight','stress'], w:['family','friends'], el:'화', eb:'빨간 양념',
    why:'취향 싸움 안 나게 해주는 평화의 메뉴예요.', side:'치킨무 추가, 콜라', tip:'양념은 식어도 맛있으니까 후라이드부터 먹어요.', line:'반반 시킨다. 양념 먼저 먹는 사람 반칙'},
-  {id:'jokbal', n:'족발 + 막국수', e:'🐷', t:['greasy'], m:['happy','tired'], w:['family','friends'], el:'수',
+  {id:'jokbal', n:'족발 + 막국수', e:'🐷', t:['greasy'], m:['happy','tired'], w:['family','friends'], el:'수', eb:'검게 졸인 간장 양념',
    why:'든든한데 생각보다 덜 느끼해요. 여럿이 먹기 좋아요.', side:'막국수, 부추무침', tip:'족발 보쌈 반반으로 시키면 고르는 싸움이 없어요.', line:'족발 시키면 막국수 같이 오는 데로 고를게'},
-  {id:'gopchang', n:'곱창 + 볶음밥', e:'🥘', t:['greasy','spicy'], m:['stress','fight','happy'], w:['friends','lover'], el:'화',
+  {id:'gopchang', n:'곱창 + 볶음밥', e:'🥘', t:['greasy','spicy'], m:['stress','fight','happy'], w:['friends','lover'], el:'화', eb:'빨간 양념',
    why:'기름진 고소함으로 오늘 일을 덮어버리는 메뉴예요.', side:'볶음밥, 사이다', tip:'마지막 볶음밥까지가 한 세트예요. 배 조금 남겨두기.', line:'오늘 곱창 각이다. 볶음밥까지 먹을 사람만 와'},
-  {id:'ramen', n:'라면 + 김밥', e:'🍜', t:['soup','spicy'], m:['tired','bored'], w:['alone'], el:'수',
+  {id:'ramen', n:'라면 + 김밥', e:'🍜', t:['soup','spicy'], m:['tired','bored'], w:['alone'], el:'화', eb:'빨간 국물',
    why:'10분이면 끝나는 확실한 행복이에요.', side:'김밥 한 줄, 계란', tip:'물은 조금 적게, 면은 꼬들하게. 계란은 마지막 30초에.', line:'물 올렸다. 계란 넣을지만 정하면 됨'},
-  {id:'jjajang', n:'짜장면 + 탕수육', e:'🥢', t:['greasy'], m:['bored','happy'], w:['family','friends','lover'], el:'수',
+  {id:'jjajang', n:'짜장면 + 탕수육', e:'🥢', t:['greasy'], m:['bored','happy'], w:['family','friends','lover'], el:'수', eb:'검은 춘장',
    why:'뭐 먹을지 모를 땐 결국 돌아오게 되는 메뉴.', side:'군만두 서비스 되는지 물어보기', tip:'탕수육은 부먹 찍먹부터 정하고 시켜요. 진심이에요.', line:'짜장 시킨다. 탕수육 부먹 찍먹 지금 정해'},
-  {id:'mala', n:'마라탕', e:'🌶️', t:['spicy','soup'], m:['stress','bored'], w:['alone','friends'], el:'화',
+  {id:'mala', n:'마라탕', e:'🌶️', t:['spicy','soup'], m:['stress','bored'], w:['alone','friends'], el:'화', eb:'빨간 국물',
    why:'재료를 내 맘대로 고르는 재미까지 있어서 스트레스가 확 풀려요.', side:'꿔바로우', tip:'처음이면 1단계. 자신 있으면 2단계. 3단계는 내일의 나한테 미안해요.', line:'마라탕 몇 단계 할 거야? 나는 오늘 2단계'},
-  {id:'gukbap', n:'뜨끈한 국밥', e:'🍲', t:['soup'], m:['tired','fight','stress'], w:['alone','friends'], el:'토',
+  {id:'gukbap', n:'뜨끈한 국밥', e:'🍲', t:['soup'], m:['tired','fight','stress'], w:['alone','friends'], el:'금', eb:'뽀얀 국물',
    why:'속이 따뜻해지면 마음도 좀 풀려요. 지친 날엔 국밥이 답이에요.', side:'깍두기, 부추', tip:'새우젓으로 간하고 다대기는 반만. 나머지는 먹다가.', line:'오늘은 국밥이다. 뜨끈한 거 먹고 자야 돼'},
-  {id:'pizza', n:'피자', e:'🍕', t:['greasy'], m:['happy','bored'], w:['friends','family','lover'], el:'토',
+  {id:'pizza', n:'피자', e:'🍕', t:['greasy'], m:['happy','bored'], w:['friends','family','lover'], el:'토', eb:'노란 치즈와 도우',
    why:'여럿이 나눠 먹기 좋고, 남으면 내일 아침까지 해결돼요.', side:'콜라, 피클', tip:'반반 피자로 시키면 토핑 싸움이 끝나요.', line:'피자 시킬 건데 토핑 하나씩만 말해'},
-  {id:'burger', n:'햄버거 세트', e:'🍔', t:['greasy'], m:['bored','tired','stress'], w:['alone'], el:'토',
+  {id:'burger', n:'햄버거 세트', e:'🍔', t:['greasy'], m:['bored','tired','stress'], w:['alone'], el:'토', eb:'노릇한 빵과 감자튀김',
    why:'혼자 먹기에 양도 딱이고 실패가 없어요.', side:'감자튀김, 콜라', tip:'감자튀김은 오자마자 먹어야 해요. 식으면 다른 음식이에요.', line:'나 버거 시킨다. 감튀 나눠줄 생각 없음'},
-  {id:'sushi', n:'초밥 · 회', e:'🍣', t:['light'], m:['happy','diet'], w:['lover','family','friends'], el:'수',
+  {id:'sushi', n:'초밥 · 회', e:'🍣', t:['light'], m:['happy','diet'], w:['lover','family','friends'], el:'금', eb:'흰 쌀밥',
    why:'기분 좋은 날 살짝 사치 부리기 좋아요. 생각보다 가볍기도 하고요.', side:'우동, 미소된장국', tip:'모둠으로 시키고 연어는 넉넉하게.', line:'오늘 좋은 일 있어서 초밥 쏜다. 올 사람'},
-  {id:'icecream', n:'아이스크림 한 통', e:'🍨', t:['sweet'], m:['fight','tired','bored'], w:['alone','lover'], el:'금',
+  {id:'icecream', n:'아이스크림 한 통', e:'🍨', k:'snack', t:['sweet'], m:['fight','tired','bored','snack'], w:['alone','lover','family'], el:'토', eb:'단맛',
    why:'단 걸 먹으면 마음이 조금 풀려요. 숟가락 하나면 끝.', side:'과자 하나', tip:'통째로 들고 먹되 반은 내일을 위해 남겨두기. 못 남기는 거 알아요.', line:'아이스크림 퍼먹는 중. 오늘은 봐줘'},
-  {id:'bungeo', n:'붕어빵 · 호떡', e:'🐟', t:['sweet'], m:['tired','bored','diet'], w:['alone','lover'], el:'토',
+  {id:'bungeo', n:'붕어빵 · 호떡', e:'🐟', k:'snack', t:['sweet'], m:['tired','bored','diet','snack'], w:['alone','lover','family'], el:'토', eb:'노릇하게 구운 반죽',
    why:'겨울밤엔 이거죠. 손에 쥐면 따뜻해서 기분까지 풀려요.', side:'따뜻한 우유', tip:'팥이냐 슈크림이냐로 싸우지 말고 반반.', line:'붕어빵 사 갈까? 팥 슈크림 몇 개씩?'},
-  {id:'goguma', n:'군고구마 + 우유', e:'🍠', t:['sweet','light'], m:['diet','tired'], w:['alone'], el:'토',
+  {id:'goguma', n:'군고구마 + 우유', e:'🍠', k:'snack', t:['sweet','light'], m:['diet','tired','snack'], w:['alone','family'], el:'토', eb:'노란 속살',
    why:'달달한데 덜 무거워요. 다이어트 중 야식으로 제일 덜 미안한 메뉴.', side:'우유, 김치 한 조각', tip:'에어프라이어 200도 20분이면 끝이에요.', line:'다이어트 중이라 고구마 먹음. 이 정도면 착한 거지'},
-  {id:'salad', n:'닭가슴살 샐러드', e:'🥗', t:['light'], m:['diet'], w:['alone'], el:'목',
+  {id:'salad', n:'닭가슴살 샐러드', e:'🥗', t:['light'], m:['diet'], w:['alone'], el:'목', eb:'초록 채소',
    why:'오늘은 착하게. 내일 아침의 나한테 칭찬받는 메뉴예요.', side:'삶은 계란, 탄산수', tip:'드레싱은 따로 받아서 찍어 먹으면 반만 먹게 돼요.', line:'나 오늘 샐러드 먹음. 칭찬해줘'},
-  {id:'tofu', n:'두부김치', e:'🥬', t:['light','spicy'], m:['diet','tired'], w:['alone','lover','friends'], el:'목',
+  {id:'tofu', n:'두부김치', e:'🥬', t:['light','spicy'], m:['diet','tired'], w:['alone','lover','friends'], el:'금', eb:'흰 두부',
    why:'든든한데 가벼워요. 맥주 한 캔이랑도 잘 맞아요.', side:'맥주 한 캔(선택)', tip:'두부는 전자레인지에 1분만 데워도 충분해요.', line:'두부김치 해 먹을 건데 너도 먹을래?'},
-  {id:'pho', n:'쌀국수', e:'🍜', t:['soup','light'], m:['tired','diet'], w:['alone','lover'], el:'목',
+  {id:'pho', n:'쌀국수', e:'🍜', t:['soup','light'], m:['tired','diet'], w:['alone','lover'], el:'목', eb:'초록 고명과 라임의 신맛',
    why:'뜨끈한데 부담이 적어요. 지친 날 속 편한 메뉴.', side:'짜조', tip:'숙주는 듬뿍, 고수는 따로.', line:'쌀국수 먹고 싶다. 국물 마시러 갈 사람'},
-  {id:'odeng', n:'어묵탕 + 우동', e:'🍢', t:['soup'], m:['tired','fight','happy'], w:['alone','lover','friends'], el:'수',
+  {id:'odeng', n:'어묵탕 + 우동', e:'🍢', t:['soup'], m:['tired','fight','happy'], w:['alone','lover','friends'], el:'수', eb:'짭짤한 국물',
    why:'국물 한 숟갈에 하루가 녹아요. 추운 날 제일 잘 어울려요.', side:'우동 사리, 맥주 한 잔(선택)', tip:'청양고추 하나 썰어 넣으면 국물이 살아나요.', line:'어묵탕 끓였다. 국물 식기 전에 와'},
-  {id:'gamjatang', n:'감자탕', e:'🍲', t:['soup','spicy'], m:['tired','happy','fight'], w:['friends','family'], el:'토',
+  {id:'gamjatang', n:'감자탕', e:'🍲', t:['soup','spicy'], m:['tired','happy','fight','stress'], w:['friends','family'], el:'화', eb:'빨간 국물',
    why:'뼈 발라 먹다 보면 오늘 일은 잊혀요. 여럿이 먹기 딱이에요.', side:'라면 사리, 볶음밥', tip:'라면 사리는 필수, 볶음밥은 선택이 아니라 의무.', line:'감자탕 콜? 라면 사리는 내가 쏜다'},
-  {id:'gangjeong', n:'닭강정', e:'🍯', t:['sweet','greasy'], m:['bored','happy'], w:['alone','friends'], el:'금',
+  {id:'gangjeong', n:'닭강정', e:'🍯', k:'snack', t:['sweet','greasy'], m:['bored','happy','snack'], w:['alone','friends'], el:'화', eb:'빨갛고 달달한 양념',
    why:'식어도 맛있어서 넷플릭스 보면서 집어 먹기 좋아요.', side:'콜라, 떡 추가', tip:'떡 추가는 고민하지 말고 그냥 해요.', line:'닭강정 시킨다. 떡 추가 할까 말까 3초'},
-  {id:'bunsik', n:'떡튀순 세트', e:'🍡', t:['spicy','greasy'], m:['bored','stress'], w:['friends','alone'], el:'화',
+  {id:'bunsik', n:'떡튀순 세트', e:'🍤', t:['spicy','greasy'], m:['bored','stress'], w:['friends','alone'], el:'화', eb:'빨간 떡볶이 국물',
    why:'떡볶이, 튀김, 순대를 한 번에. 고민을 줄여주는 메뉴예요.', side:'어묵 국물', tip:'튀김은 떡볶이 국물에 살짝 찍어서.', line:'분식 시킬 건데 순대 내장 먹는 사람?'},
-  {id:'cvs', n:'편의점 털이', e:'🏪', t:['greasy','sweet'], m:['bored','tired'], w:['alone'], el:'수',
+  {id:'cvs', n:'편의점 털이', e:'🏪', k:'snack', t:['greasy','sweet'], m:['bored','tired','snack'], w:['alone'], el:'수', eb:'짭짤한 맛',
    why:'슬리퍼 신고 5분이면 끝. 귀찮은 밤의 정답이에요.', side:'컵라면 + 삼각김밥 + 디저트 하나', tip:'2+1 행사부터 보고 고르면 마음이 덜 아파요.', line:'편의점 가는데 뭐 사다 줄까?'},
-  {id:'kimchirice', n:'김치볶음밥', e:'🍳', t:['spicy'], m:['tired','bored'], w:['alone','lover'], el:'화',
+  {id:'kimchirice', n:'김치볶음밥', e:'🍳', t:['spicy'], m:['tired','bored'], w:['alone','lover'], el:'화', eb:'빨간 김치',
    why:'냉장고 털어서 10분. 계란 프라이 하나 올리면 끝이에요.', side:'계란 프라이(반숙)', tip:'김치를 먼저 충분히 볶다가 밥은 마지막에.', line:'김치볶음밥 할 건데 계란 반숙? 완숙?'},
-  {id:'salmon', n:'연어 · 육회', e:'🍣', t:['light'], m:['happy','diet'], w:['lover','friends'], el:'수',
+  {id:'salmon', n:'연어 · 육회', e:'🍣', t:['light'], m:['happy','diet'], w:['lover','friends'], el:'화', eb:'붉은 살',
    why:'기분 낼 때 딱이에요. 생각보다 가볍고요.', side:'하이볼 한 잔(선택)', tip:'연어는 양파랑, 육회는 배랑 같이.', line:'오늘 연어 먹으면서 기분 좀 낼까?'},
-  {id:'jjimdak', n:'찜닭', e:'🍗', t:['soup','sweet','spicy'], m:['happy','tired'], w:['family','friends','lover'], el:'토',
+  {id:'jjimdak', n:'찜닭', e:'🍗', t:['soup','sweet','spicy'], m:['happy','tired'], w:['family','friends','lover'], el:'수', eb:'검은 간장 양념',
    why:'달고 짭짤해서 밥 한 공기 뚝딱이에요. 여럿이 나눠 먹기 좋아요.', side:'당면 추가, 밥', tip:'당면은 무조건 추가. 남은 양념에 밥 비비기.', line:'찜닭 시킬 건데 당면 추가 반대하는 사람 없지?'},
-  {id:'croffle', n:'크로플 · 와플', e:'🧇', t:['sweet'], m:['fight','bored','happy'], w:['lover','friends','alone'], el:'금',
+  {id:'croffle', n:'크로플 · 와플', e:'🧇', k:'snack', t:['sweet'], m:['fight','bored','happy','snack'], w:['lover','friends','alone','family'], el:'토', eb:'노릇하게 구운 반죽',
    why:'달달한 거 하나면 서운했던 마음도 조금 녹아요.', side:'디카페인 아메리카노', tip:'아이스크림 올린 걸로. 어차피 먹을 거면 제대로.', line:'달달한 거 사 갈게. 그러니까 화 풀어'},
-  {id:'gomtang', n:'곰탕 · 설렁탕', e:'🥣', t:['soup','light'], m:['tired','diet'], w:['alone','family'], el:'금',
-   why:'자극적이지 않고 속이 편해요. 늦은 밤에도 부담이 덜해요.', side:'깍두기, 소면', tip:'소금은 조금씩. 파는 듬뿍.', line:'오늘은 속 편하게 곰탕 먹으려고'}
+  {id:'gomtang', n:'곰탕 · 설렁탕', e:'🥣', t:['soup','light'], m:['tired','diet'], w:['alone','family'], el:'금', eb:'뽀얀 국물',
+   why:'자극적이지 않고 속이 편해요. 늦은 밤에도 부담이 덜해요.', side:'깍두기, 소면', tip:'소금은 조금씩. 파는 듬뿍.', line:'오늘은 속 편하게 곰탕 먹으려고'},
+  /* 입이 심심할 때: 밥 말고 주전부리 (k:'snack') */
+  {id:'chips', n:'감자칩 한 봉지', e:'🥔', k:'snack', t:['greasy'], m:['snack','bored','happy'], w:['alone','friends','lover'], el:'토', eb:'노란 감자',
+   why:'바삭 소리 들으면서 아무 생각 안 하기 좋아요. 입이 심심할 땐 소리 나는 게 최고예요.', side:'맥주 한 캔(선택), 딥 소스', tip:'봉지째 먹으면 끝이 없어요. 그릇에 한 번 덜어놓고 딱 그것만.', line:'감자칩 뜯었다. 한 봉지만 먹을 거라고 미리 말해둠'},
+  {id:'popcorn', n:'팝콘 + 영화 한 편', e:'🍿', k:'snack', t:['light','sweet'], m:['snack','bored','diet'], w:['alone','lover','friends','family'], el:'금', eb:'하얀 팝콘',
+   why:'영화 틀어놓으면 손이 알아서 바빠져요. 양에 비해 가벼운 편이고요.', side:'탄산수, 보던 영화', tip:'전자레인지 팝콘은 터지는 소리가 2초 간격으로 느려지면 바로 꺼내요. 그 이상은 탄내예요.', line:'팝콘 튀겼다. 영화 고르는 데만 30분 걸릴 예정'},
+  {id:'jelly', n:'젤리 한 봉지', e:'🍬', k:'snack', t:['sweet'], m:['snack','bored','tired'], w:['alone','lover'], el:'목', eb:'새콤한 신맛',
+   why:'오래 씹혀서 입이 심심할 때 제일 오래가요. 하나씩 까먹는 재미도 있고요.', side:'시원한 물', tip:'새콤한 거 하나, 그냥 단 거 하나 사서 번갈아 먹으면 안 질려요.', line:'젤리 사 왔다. 곰 모양은 머리부터 먹는 게 국룰'},
+  {id:'squid', n:'쥐포 · 오징어 구이', e:'🦑', k:'snack', t:['light'], m:['snack','bored','happy'], w:['alone','friends','lover','family'], el:'수', eb:'짭짤한 바다 맛',
+   why:'질겅질겅 오래 씹으니까 조금만 먹어도 입이 덜 심심해요.', side:'마요네즈 + 청양고추, 맥주 한 캔(선택)', tip:'쥐포는 전자레인지 30초면 충분해요. 1분 돌리면 과자가 돼요.', line:'쥐포 굽는 중. 마요네즈에 고추 넣는 사람 손'},
+  {id:'tteokkochi', n:'떡꼬치', e:'🍡', k:'snack', t:['sweet','spicy'], m:['snack','bored','stress'], w:['alone','friends'], el:'화', eb:'빨간 양념',
+   why:'달달하고 매콤해서 한두 개면 입이 확 깨요. 꼬치라 양 조절도 쉬워요.', side:'종이컵 어묵 국물', tip:'양념은 두 번 바르는 게 정석. 한 번만 바르면 맛이 반이에요.', line:'떡꼬치 두 개 사 간다. 둘 다 내 거임'},
+  {id:'cheesestick', n:'치즈스틱', e:'🧀', k:'snack', t:['greasy'], m:['snack','happy','bored'], w:['alone','friends','lover','family'], el:'토', eb:'노란 치즈',
+   why:'쭉 늘어나는 치즈 보는 맛까지 있어요. 두세 개면 딱 입가심이에요.', side:'케첩, 콜라', tip:'에어프라이어 180도 8분. 치즈가 새어 나오기 직전이 꺼낼 타이밍이에요.', line:'치즈스틱 돌렸다. 치즈 몇 센티 늘어나나 재보는 중'},
+  {id:'nuts', n:'견과류 · 말린 과일', e:'🥜', k:'snack', t:['light','sweet'], m:['snack','diet'], w:['alone','family'], el:'목', eb:'말린 과일의 새콤한 맛',
+   why:'입은 심심한데 양심은 지키고 싶을 때. 하나씩 집어 먹기 좋아요.', side:'따뜻한 차', tip:'한 줌만 그릇에 덜어요. 봉지째 두면 한 줌의 기준이 무너져요.', line:'견과류 먹는 중. 오늘 나 좀 착한 듯'},
+  {id:'cookie', n:'쿠키 · 마카롱', e:'🍪', k:'snack', t:['sweet'], m:['snack','fight','happy'], w:['alone','lover','friends'], el:'토', eb:'노릇하게 구운 반죽',
+   why:'달달한 거 한 입이면 입도 기분도 같이 풀려요. 크기가 작아서 딱 한두 개.', side:'우유 한 잔', tip:'쿠키는 전자레인지에 10초만 데우면 갓 구운 맛이 나요.', line:'쿠키 사 왔다. 우유는 네가 사 와'},
+  {id:'egg', n:'구운 계란 + 사이다', e:'🥚', k:'snack', t:['light'], m:['snack','diet','tired'], w:['alone','family','friends'], el:'토', eb:'노란 노른자',
+   why:'찜질방 감성. 하나 까먹고 나면 입이 조용해져요.', side:'사이다, 소금 조금', tip:'노른자부터 먹으면 목 막혀요. 사이다 옆에 두고 시작하기.', line:'구운 계란 까먹는 중. 사이다 없었으면 큰일 날 뻔'},
+  {id:'minicup', n:'작은 컵라면', e:'🍜', k:'snack', t:['soup','spicy'], m:['snack','tired','bored'], w:['alone','friends','family','lover'], el:'화', eb:'빨간 국물',
+   why:'입은 심심한데 국물이 땡길 땐 작은 컵이 딱이에요. 큰 거 말고 작은 거.', side:'단무지 몇 개', tip:'물은 선까지만. 3분 못 참고 2분에 뜯어도 꼬들해서 오히려 맛있어요.', line:'작은 컵라면 하나만 먹는다. 진짜 작은 거임'},
+  {id:'odengkochi', n:'어묵 꼬치 + 국물', e:'🍢', k:'snack', t:['soup'], m:['snack','tired','fight'], w:['alone','friends','lover','family'], el:'수', eb:'짭짤한 국물',
+   why:'꼬치 두 개에 국물 한 컵이면 입도 속도 딱 달래져요. 밥까지는 아닌 날에 좋아요.', side:'간장 찍어 먹을 와사비 조금', tip:'국물은 종이컵으로 두 번. 세 번째부터는 리필 눈치 싸움이에요.', line:'어묵 꼬치 먹으러 나왔다. 국물 리필 세 번째 도전 중'},
+  {id:'cuptteok', n:'컵 떡볶이', e:'🥡', k:'snack', t:['spicy','sweet'], m:['snack','stress','bored'], w:['alone','friends','lover'], el:'화', eb:'빨간 양념',
+   why:'떡볶이 한 접시는 부담되는데 그 맛은 땡길 때. 컵 하나면 딱 입가심이에요.', side:'어묵 국물 한 컵', tip:'이쑤시개로 먹어야 천천히 먹게 돼요. 숟가락 들면 순삭이에요.', line:'컵 떡볶이 하나만 먹는다. 진짜 컵 하나'}
 ];
 var MOOD_TALK = {
   stress:'오늘 스트레스 만땅이구나. 이런 날은 머리 말고 입을 바쁘게 해야 돼.',
   fight:'싸운 날엔 일단 배부터 채워. 배고프면 별것도 아닌 말에 또 욱해.',
   tired:'오늘 고생 많았어. 지친 날엔 따뜻하고 씹기 편한 게 최고야.',
   bored:'심심한 밤엔 고르는 재미가 반이야. 기다리는 시간까지 즐겨.',
+  snack:'배가 고픈 게 아니라 입이 심심한 거지? 그럼 밥 말고 오물오물할 거 골라줄게.',
   happy:'좋은 일 있었구나? 오늘은 칼로리 계산 금지. 축하는 원래 기름으로 하는 거야.',
   diet:'배고프면 잠도 안 와. 대신 내일 아침에 덜 후회할 걸로 골라줄게.'
 };
 var EL_NAME = {목:'나무', 화:'불', 토:'흙', 금:'쇠', 수:'물'};
-var TODAY_EL = {
-  목:'초록 채소, 상큼한 게 유난히 잘 받는 날이에요.',
-  화:'빨갛고 매운 게 유난히 당기는 날이에요.',
-  토:'고구마, 밀가루, 달달한 탄수화물이 위로가 되는 날이에요.',
-  금:'바삭하게 튀긴 거, 뽀얀 국물이 잘 맞는 날이에요.',
-  수:'뜨끈한 국물, 바다에서 온 음식이 끌리는 날이에요.'
+var EL_EMOJI = {목:'🌳', 화:'🔥', 토:'🌾', 금:'✨', 수:'💧'};
+/* 오행 대응: 오미(맛)·오색(색). 메뉴의 오행(el)은 색을 먼저 보고, 색이 애매하면 맛으로 정했어요.
+   각 메뉴의 eb가 그 근거예요(예: '빨간 양념' → 화). */
+var EL_FOOD = {
+  목:{taste:'신맛', color:'푸른색', food:'초록 채소, 새콤한 것'},
+  화:{taste:'쓴맛', color:'빨간색', food:'빨간 양념, 빨간 국물'},
+  토:{taste:'단맛', color:'노란색', food:'노릇하게 구운 것, 달달한 것'},
+  금:{taste:'매운맛', color:'흰색', food:'뽀얀 국물, 두부, 흰 쌀'},
+  수:{taste:'짠맛', color:'검은색', food:'간장·춘장 양념, 짭짤한 국물, 바다 음식'}
 };
+var TASTE_WORD = {spicy:'매운 거', greasy:'기름진 거', sweet:'달달한 거', soup:'국물', light:'가벼운 거'};
+
+/* ================= 내 사주로 보는 입맛 (만세력 근거) =================
+   saju.js 만세력 결과만 써요: 내 일주 간지, 일간 천간·오행, 사주 오행 분포, 오늘 일진 간지.
+   오늘과 나의 관계 = 오늘 천간 vs 내 일간의 생극(Saju.relation)과 십신(Saju.tenGod).
+   생년월일은 계산에만 쓰고 저장하지 않아요. 공유 링크에도 넣지 않아요. */
+var STEM_IMAGE = ['큰 나무', '풀과 덩굴', '태양', '촛불', '큰 산', '논밭', '바위와 무쇠', '보석', '바다와 큰 강', '비와 이슬'];
+var STEM_EAT = [
+  '위로 곧게 뻗는 나무처럼, 먹고 싶은 게 생기면 돌아가지 않고 바로 정하는 쪽으로 봐요.',
+  '덩굴처럼 상황에 맞춰 휘어지는 기운이라, 같이 먹는 사람 취향에 잘 맞춰주는 쪽으로 봐요.',
+  '사방을 비추는 태양처럼 드러나는 기운이라, 먹는 것도 화끈하고 푸짐한 쪽을 반기는 걸로 봐요.',
+  '한 점을 밝히는 촛불 같은 기운이라, 여러 개보다 마음에 드는 한 가지를 제대로 먹는 쪽으로 봐요.',
+  '묵직하게 버티는 산 같은 기운이라, 든든하게 배를 채워야 하루가 끝났다고 느끼는 쪽으로 봐요.',
+  '품고 길러내는 논밭 같은 기운이라, 혼자보다 나눠 먹을 때 더 만족하는 쪽으로 봐요.',
+  '단단한 무쇠 같은 기운이라, 한 번 정한 단골 메뉴를 잘 안 바꾸는 쪽으로 봐요.',
+  '다듬어진 보석 같은 기운이라, 양보다 맛과 모양 같은 디테일을 따지는 쪽으로 봐요.',
+  '넓게 흐르는 큰물 같은 기운이라, 이것저것 조금씩 여러 가지를 먹고 싶어하는 쪽으로 봐요.',
+  '조용히 스며드는 이슬 같은 기운이라, 센 자극보다 은근하게 오래 남는 맛을 좋아하는 쪽으로 봐요.'
+];
+var TEN_GROUP = {same:'비겁', gen:'인성', genBy:'식상', ctrl:'관성', ctrlBy:'재성'};
+var GEN_OF = {목:'화', 화:'토', 토:'금', 금:'수', 수:'목'};
+function motherOf(el){ for(var k in GEN_OF) if(GEN_OF[k] === el) return k; return ''; }
+
+/* ================= 해몽이가 말려줌 ================= */
+var STOP_TALK = [
+  '{menu_eun} 지금 시키면 40분 뒤에 와. 그때쯤이면 배고픔은 지나가 있고 후회만 도착해.',
+  '배고픈 건지 입이 심심한 건지 10분만 기다려봐. 진짜 배고프면 10분 뒤에도 똑같이 땡겨.',
+  '{menu_eun} 도망 안 가. 내일 점심에 먹으면 맛은 같은데 죄책감은 0이야.',
+  '지금 장바구니에 담긴 금액 한 번만 다시 봐. 그 돈이면 내일 커피가 두 잔이야.',
+  '오늘 하루 버틴 것도 대단한데, 이것까지 참으면 오늘의 MVP는 너야.',
+  '양치하면 이상하게 먹고 싶은 마음이 사라져. 속는 셈 치고 지금 양치 한 번만.',
+  '야식은 먹는 10분이 행복하고, 배불러서 뒤척이는 두 시간이 길어. 계산해보면 손해야.',
+  '내일 아침의 너가 지금의 너한테 고마워할 기회야. 이런 기회 자주 안 와.',
+  '진짜 먹고 싶은 건 {menu_iga} 아니라 오늘 고생한 나한테 주는 상일 수도 있어. 상은 내일 낮에 더 크게 줘.'
+];
+var STOP_ALT = [
+  '물 한 컵 원샷하고 10분만 기다리기',
+  '양치하기. 먹고 싶은 마음 리셋 버튼이야',
+  '따뜻한 보리차나 캐모마일 한 잔',
+  '방울토마토 한 줌이나 군고구마 반 개로 타협하기',
+  '배달 앱은 지우지 말고 로그아웃만 하기ㅋㅋ',
+  '샤워하러 가기. 나오면 귀찮아서 안 시켜',
+  '불 끄고 누워서 내일 점심 메뉴 미리 정하기',
+  '지금 먹고 싶은 거 메모해두고 내일 먹기',
+  '냉장고 앞에서 문 열지 말고 스트레칭 1분'
+];
+var STOP_KAKAO = [
+  '나 방금 {menu} 참았다. 칭찬은 아침에 받을게',
+  '야식 참는 중. 지금 말 걸면 흔들림',
+  '오늘 {menu} 참았음. 이 정도면 상 받아야 됨',
+  '야식 유혹 이겼다. 대신 내일 점심은 내가 고름'
+];
 
 var sel = {mood:'', who:'alone', taste:'any'};
-var todayEl = '';
+var todayEl = '', todayDay = null;
 var ranked = [], shownIdx = 0, current = null, shared = false;
+var seen = [];        // 이번에 본 메뉴 id (최근 것이 뒤) — 연타해도 같은 게 바로 다시 안 나오게
+var rerolls = 0;      // '다른 거 추천해줘' 누른 횟수
+var me = null;        // 내 사주 입맛 {r, el, rel, ten, crave[오행], need, miss[], lunar, raw}
+var stopTalkIdx = -1, stopKakaoIdx = -1;
 
 function byId(id){ return MENUS.filter(function(x){ return x.id === id; })[0]; }
 function setText(id, t){ document.getElementById(id).textContent = t; }
+function hide(id, on){ document.getElementById(id).classList.toggle('hidden', on); }
+function hasBat(w){
+  var s = String(w).replace(/[^가-힣]+$/, '');
+  var c = s.charCodeAt(s.length - 1);
+  return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0;
+}
+function eunNeun(w){ return w + (hasBat(w) ? '은' : '는'); }
+function iGa(w){ return w + (hasBat(w) ? '이' : '가'); }
+function iyeyo(w){ return w + (hasBat(w) ? '이에요' : '예요'); }
 function toast(msg){
   var t = document.getElementById('toast');
   t.textContent = msg; t.classList.add('show');
@@ -311,70 +465,278 @@ function copyText(text, msg){
     navigator.clipboard.writeText(text).then(done).catch(function(){ if(legacyCopy(text)) done(); });
   } else if(legacyCopy(text)) done();
 }
+function pickOther(len, prev){
+  if(len < 2) return 0;
+  var i; do { i = Math.floor(Math.random() * len); } while(i === prev);
+  return i;
+}
 
-/* 오늘 일진: 오늘 날짜의 일간 오행 */
+function eulReul(w){ return w + (hasBat(w) ? '을' : '를'); }
+function gwaWa(w){ return w + (hasBat(w) ? '과' : '와'); }
+function iRa(w){ return w + (hasBat(w) ? '이라' : '라'); }
+function pad2(n){ return (n < 10 ? '0' : '') + n; }
+function stemLabel(i){ return Saju.STEMS[i] + '(' + Saju.STEMS_KO[i] + ')'; }
+function elDayText(el){
+  var f = EL_FOOD[el];
+  return eunNeun(el) + ' 맛으로는 ' + f.taste + ', 색으로는 ' + f.color + '과 이어져서, ' + iGa(f.food) + ' 어울리는 날로 봐요.';
+}
+
+/* 오늘 일진: 한국 날짜 기준 오늘의 일주 (만세력) */
 (function(){
   try{
-    var d = new Date();
-    var r = Saju.compute({y:d.getFullYear(), m:d.getMonth() + 1, d:d.getDate(), calendar:'solar'});
-    if(r && !r.error && r.pillars && r.pillars.day) todayEl = r.pillars.day.stemEl;
+    var p = Saju.todayPillar ? Saju.todayPillar() : null;
+    if(!p){
+      var d = new Date();
+      var r = Saju.compute({y:d.getFullYear(), m:d.getMonth() + 1, d:d.getDate(), calendar:'solar'});
+      p = (r && !r.error) ? r.pillars.day : null;
+    }
+    if(p){ todayDay = p; todayEl = p.stemEl; }
   }catch(e){}
   var box = document.getElementById('today-el');
-  if(todayEl && TODAY_EL[todayEl]){
-    box.innerHTML = '오늘 일진은 <b>' + todayEl + '(' + EL_NAME[todayEl] + ')</b> 기운 · ' + TODAY_EL[todayEl];
+  if(todayEl){
+    box.innerHTML = '오늘 일진은 <b>' + todayDay.hanja + '(' + todayDay.ko + ')일</b> · 천간 ' + Saju.STEMS[todayDay.stem] +
+      ' <b>' + todayEl + '(' + EL_NAME[todayEl] + ')</b> 기운. ' + elDayText(todayEl);
   } else {
     box.classList.add('hidden');
   }
 })();
 
+/* ===== 내 생년월일 → 만세력 → 사주 입맛 ===== */
+function formatBirthInput(el){
+  var d = el.value.replace(/[^0-9]/g, '').slice(0, 8);
+  var out = d;
+  if(d.length > 4) out = d.slice(0, 4) + '-' + d.slice(4);
+  if(d.length > 6) out = d.slice(0, 4) + '-' + d.slice(4, 6) + '-' + d.slice(6);
+  el.value = out;
+}
+/* 빈칸이면 null, 잘못 넣었으면 {error}, 맞으면 만세력 결과와 오늘 관계 */
+function readMe(){
+  var s = document.getElementById('my-birth').value.replace(/[^0-9]/g, '');
+  if(!s) return null;
+  if(s.length !== 8) return {error:'생년월일 8자리를 넣어주세요 (예: 1996-07-22)'};
+  var lunar = document.getElementById('my-lunar').checked, r;
+  try{ r = Saju.compute({y:+s.slice(0, 4), m:+s.slice(4, 6), d:+s.slice(6, 8), calendar: lunar ? 'lunar' : 'solar'}); }
+  catch(e){ r = {error:'생년월일을 다시 확인해주세요'}; }
+  if(!r || r.error) return {error: (r && r.error) || '생년월일을 다시 확인해주세요'};
+  var dm = r.dayMaster, el = dm.element;
+  var rel = todayEl ? Saju.relation(todayEl, el) : '';      // 오늘 천간 기준으로 본 나 (same | gen | genBy | ctrl | ctrlBy)
+  var ten = todayDay ? Saju.tenGod(dm.stem, todayDay.stem).name : '';
+  /* 오늘 밤 원하는 기운: 비겁 → 내 오행 / 인성·식상·관성 → 나를 생해주는 오행(인성)과 내 오행 / 재성 → 오늘 오행과 내 오행 */
+  var crave = rel === 'ctrlBy' ? [todayEl, el] : (rel === 'gen' || rel === 'genBy' || rel === 'ctrl') ? [motherOf(el), el] : [el];
+  var miss = r.missing || [];
+  return {r:r, el:el, rel:rel, ten:ten, crave:crave, need: miss[0] || '', miss:miss, lunar:lunar, raw:s};
+}
+function craveIdx(x){ return me ? me.crave.indexOf(x.el) : -1; }
+/* 사주로만 골랐다면 (지금 메뉴 말고) */
+function sajuPick(exceptId){
+  var best = null, bs = -99;
+  MENUS.forEach(function(x){
+    if(x.id === exceptId) return;
+    var ci = craveIdx(x), s = ci === 0 ? 3 : ci > 0 ? 2 : 0;
+    if(me.need && x.el === me.need) s += 1;
+    if(x.m.indexOf(sel.mood) !== -1) s += 1;
+    s += x.w.indexOf(sel.who) !== -1 ? 1 : -2;
+    if(sel.mood === 'snack') s += x.k === 'snack' ? 2 : -2;
+    s += (x.id.charCodeAt(0) % 7) / 100;   // 같은 점수면 매번 같은 걸로
+    if(s > bs){ bs = s; best = x; }
+  });
+  return best;
+}
+function relText(){
+  var T = stemLabel(todayDay.stem), M = stemLabel(me.r.dayMaster.stem), t = todayEl, m = me.el, n = me.ten;
+  switch(me.rel){
+    case 'same': return '오늘 천간 ' + eunNeun(T) + ' 내 일간 ' + gwaWa(M) + ' 같은 ' + m + ' 기운이라 십신으로 ' + iyeyo(n) + '. 나와 같은 기운이 하나 더 들어오는 비겁의 날이라, 평소 입맛과 고집이 더 또렷해지는 날로 봐요.';
+    case 'gen': return '오늘 천간 ' + iGa(T) + ' 내 일간 ' + eulReul(M) + ' 생해줘요(' + t + '생' + m + '). 십신으로 ' + n + ', 나를 도와주는 인성의 날이에요. 기운을 채워 받는 날이라 굳이 센 자극을 찾지 않아도 되는 날로 봐요.';
+    case 'genBy': return '내 일간 ' + iGa(M) + ' 오늘 천간 ' + eulReul(T) + ' 생해요(' + m + '생' + t + '). 십신으로 ' + n + ', 내 기운을 밖으로 쓰는 식상의 날이에요.' +
+      (n === '식신' ? ' 식신은 예부터 먹을 복으로 읽는 자리라, 맛있게 먹기 좋은 날로 봐요.' : ' 하루 동안 기운을 많이 써서 밤에 허기가 더 크게 느껴지는 날로 봐요.');
+    case 'ctrl': return '오늘 천간 ' + iGa(T) + ' 내 일간 ' + eulReul(M) + ' 극해요(' + t + '극' + m + '). 십신으로 ' + n + ', 나를 누르고 다잡는 관성의 날이에요. 긴장하고 눈치 본 하루였다면 이 기운 탓으로 봐요.';
+    case 'ctrlBy': return '내 일간 ' + iGa(M) + ' 오늘 천간 ' + eulReul(T) + ' 극해요(' + m + '극' + t + '). 십신으로 ' + n + ', 내가 다루고 손에 쥐는 재성의 날이에요. 갖고 싶은 것, 먹고 싶은 게 많아지는 날로 봐요. 양은 평소만큼만.';
+  }
+  return '';
+}
+function craveWhy(){
+  var m = me.el, t = todayEl, mo = motherOf(m), F = function(e){ return EL_FOOD[e].food; };
+  switch(me.rel){
+    case 'same': return '같은 기운이 겹치는 날이라, 내 오행인 ' + m + ' 음식(' + F(m) + ')이 그대로 잘 맞는 날로 봐요.';
+    case 'gen': return '나를 생해주는 오늘 기운 ' + t + ' 음식(' + F(t) + ')이 잘 받고, 내 오행 ' + m + ' 음식도 편한 날로 봐요.';
+    case 'genBy': return '내 기운이 흘러 나가는 날이라, 나를 생해주는 ' + mo + ' 기운 음식(' + F(mo) + ')으로 채우는 쪽으로 봐요(' + mo + '생' + m + ').';
+    case 'ctrl': return '나를 누르는 ' + t + ' 기운을 받아서 나에게 넘겨주는 건 ' + mo + ' 기운이에요(' + t + '생' + mo + ', ' + mo + '생' + m + '). 그래서 ' + mo + ' 음식(' + F(mo) + ')을 곁들이는 쪽으로 봐요.';
+    case 'ctrlBy': return '내가 다루는 오늘 기운 ' + t + ' 음식(' + F(t) + ')에 손이 가는 날이에요. 힘을 쓰는 날이라 내 오행 ' + m + ' 음식도 같이 봐요.';
+  }
+  return '오늘 일진을 불러오지 못해서 내 오행 ' + m + ' 음식(' + F(m) + ')을 기준으로 골랐어요.';
+}
+function renderMe(menu){
+  var show = !!me && !shared;
+  hide('sec-me', !show);
+  hide('saju-cta', !!me || shared);
+  if(!show) return;
+  var r = me.r, dm = r.dayMaster, P = r.pillars, E = r.elements;
+  document.getElementById('me-head').innerHTML = P.day.hanja + '(' + P.day.ko + ')일주 · 일간 ' + dm.hanja + ' ' + me.el + '(' + EL_NAME[me.el] + ')' +
+    '<span>' + STEM_IMAGE[dm.stem] + '에 비유되는 일간</span>';
+  /* 만세력 근거 */
+  var b = [];
+  b.push('<p><b>내 사주</b> · 년 ' + P.year.hanja + ' · 월 ' + P.month.hanja + ' · 일 ' + P.day.hanja + (P.hour ? ' · 시 ' + P.hour.hanja : ' · 시 모름') +
+    (me.lunar ? ' (음력 ' + me.raw.slice(0, 4) + '-' + me.raw.slice(4, 6) + '-' + me.raw.slice(6) + ' → 양력 ' + r.solar.y + '-' + pad2(r.solar.m) + '-' + pad2(r.solar.d) + ')' : '') + '</p>');
+  b.push('<p><b>오행 분포</b> · 목 ' + E.목 + ' · 화 ' + E.화 + ' · 토 ' + E.토 + ' · 금 ' + E.금 + ' · 수 ' + E.수 + ' (' + (P.hour ? 8 : 6) + '글자 기준)</p>');
+  if(todayDay){
+    b.push('<p><b>오늘 일진</b> · ' + todayDay.hanja + '(' + todayDay.ko + ')일, 천간 ' + Saju.STEMS[todayDay.stem] + ' ' + todayEl + '</p>');
+    var arrow = me.rel === 'same' ? '같은 ' + me.el + ' 기운' : me.rel === 'gen' ? todayEl + '생' + me.el : me.rel === 'genBy' ? me.el + '생' + todayEl : me.rel === 'ctrl' ? todayEl + '극' + me.el : me.el + '극' + todayEl;
+    b.push('<p><b>오늘과 나</b> · 오늘 천간 ' + Saju.STEMS[todayDay.stem] + ' → 내 일간 ' + dm.hanja + ' : ' + arrow + ', 십신 ' + me.ten + '(' + TEN_GROUP[me.rel] + ')</p>');
+  }
+  b.push('<p class="fine">태어난 시간을 넣지 않아서 일주는 생일 날짜로 계산했어요. 밤 11시 이후에 태어났다면 다음 날 일주일 수 있어요.' +
+    (r.nearTermBoundary ? ' 절기가 바뀌는 날 근처에 태어나서, 년·월주는 태어난 시간에 따라 달라질 수 있어요.' : '') + '</p>');
+  document.getElementById('me-basis').innerHTML = b.join('');
+  /* 일간과 입맛 */
+  var f = EL_FOOD[me.el];
+  document.getElementById('me-type').innerHTML =
+    '<p>일간 ' + eunNeun(stemLabel(dm.stem)) + ' ' + STEM_IMAGE[dm.stem] + '에 비유되는 ' + me.el + ' 기운이에요.</p>' +
+    '<p>' + eunNeun(me.el) + ' 맛으로는 ' + f.taste + ', 색으로는 ' + f.color + '과 이어져요. 그래서 ' + f.food + ' 쪽을 나와 같은 ' + me.el + ' 기운 음식으로 봐요.</p>' +
+    '<p>' + STEM_EAT[dm.stem] + '</p>';
+  setText('me-today', todayDay ? relText() : '오늘 일진을 불러오지 못했어요. 내 일간 기준으로만 볼게요.');
+  document.getElementById('me-crave').innerHTML = me.crave.map(function(e){ return '<span>' + EL_EMOJI[e] + ' ' + e + ' · ' + EL_FOOD[e].food.split(', ')[0] + '</span>'; }).join('');
+  setText('me-crave-why', craveWhy() + (sel.taste === 'any' ? ' 맛을 "아무거나"로 골라서, 이 기운 음식 위주로 골랐어요.' : ''));
+  hide('me-miss-row', !me.miss.length);
+  if(me.miss.length){
+    var total = P.hour ? 8 : 6;
+    document.getElementById('me-miss').innerHTML = me.miss.map(function(e){
+      return '<p>' + e + '(' + EL_NAME[e] + ') 기운이 내 사주 ' + total + '글자 중 0개예요. ' + e + ' 음식(' + EL_FOOD[e].food + ')을 한 가지 곁들이면 비어 있는 기운을 채우는 쪽으로 봐요.</p>';
+    }).join('');
+  }
+  /* 이 메뉴랑 내 사주 */
+  var fit = menu.e + ' ' + eunNeun(menu.n) + ' ' + iRa(menu.eb) + ' ' + menu.el + ' 기운 음식으로 봐요.';
+  if(me.crave.indexOf(menu.el) !== -1){
+    fit += ' 오늘 내 몸이 원하는 ' + me.crave.join('·') + ' 기운 안에 들어가요.';
+  } else {
+    fit += ' 오늘 원하는 ' + me.crave.join('·') + ' 기운과는 달라서, 사주보다는 지금 기분이 고른 메뉴예요.';
+    if(sel.taste !== 'any') fit += ' ' + eulReul('"' + TASTE_WORD[sel.taste] + '"') + ' 골라서 그 맛 안에서 골랐어요.';
+    var alt = sajuPick(menu.id);
+    if(alt) fit += ' 사주로만 고르면 오늘은 ' + alt.e + ' ' + iyeyo(alt.n) + '.';
+  }
+  if(me.miss.indexOf(menu.el) !== -1) fit += ' 내 사주에 없는 ' + menu.el + ' 기운을 채워주는 음식이기도 해요.';
+  setText('me-fit', fit);
+}
+/* 결과 카드의 '오늘의 일진' 줄: 오늘 일진 간지 + 이 메뉴의 오행 근거 */
+function pickElText(menu){
+  if(!todayDay) return eunNeun(menu.n) + ' ' + iRa(menu.eb) + ' ' + menu.el + ' 기운 음식으로 봐요.';
+  var t = todayDay.hanja + '(' + todayDay.ko + ')일 · ' + todayEl + '(' + EL_NAME[todayEl] + ') 기운의 날. ' + eunNeun(menu.n) + ' ' + iRa(menu.eb) + ' ' + menu.el + ' 기운 음식으로 봐요.';
+  var rr = Saju.relation(todayEl, menu.el);
+  if(rr === 'same') t += ' 오늘 일진과 같은 기운이에요.';
+  else if(rr === 'gen') t += ' 오늘 ' + todayEl + ' 기운이 이 음식의 ' + menu.el + ' 기운을 생해줘요(' + todayEl + '생' + menu.el + ').';
+  else if(rr === 'genBy') t += ' 이 음식의 ' + menu.el + ' 기운이 오늘 ' + todayEl + ' 기운을 생해줘요(' + menu.el + '생' + todayEl + ').';
+  return t;
+}
+
+/* ===== 점수 ===== */
+function tasteOk(x){ return sel.taste === 'any' || x.t.indexOf(sel.taste) !== -1; }
 function score(x){
   var s = 0;
-  if(sel.taste === 'any') s += 2; else if(x.t.indexOf(sel.taste) !== -1) s += 6;
   if(x.m.indexOf(sel.mood) !== -1) s += 3;
-  if(x.w.indexOf(sel.who) !== -1) s += 2; else s -= 2;
+  s += x.w.indexOf(sel.who) !== -1 ? 2 : -2;
   if(sel.mood === 'diet' && sel.taste !== 'greasy' && x.t.indexOf('greasy') !== -1) s -= 2;
-  if(todayEl && x.el === todayEl) s += 1;
-  return s + Math.random() * 1.5;
+  if(sel.mood === 'snack') s += x.k === 'snack' ? 3 : -3;          // 입이 심심할 땐 밥 말고 주전부리
+  else if(x.k === 'snack' && x.m.indexOf(sel.mood) === -1) s -= 1;
+  if(todayEl && x.el === todayEl && !me) s += 1;                   // 사주를 넣었으면 아래 '원하는 기운'이 대신해요
+  if(me){
+    var ci = craveIdx(x);
+    if(ci === 0) s += 2; else if(ci > 0) s += 1;
+    if(me.need && x.el === me.need) s += 1;
+  }
+  var at = seen.lastIndexOf(x.id);                                  // 방금 본 건 뒤로
+  if(at !== -1){ var ago = seen.length - at; s -= ago === 1 ? 8 : ago <= 3 ? 5 : 2; }
+  return s + Math.random() * (sel.taste === 'any' ? 3.5 : 2);   // '아무거나'는 더 골고루
 }
+/* 맛을 골랐으면 그 맛 메뉴 안에서만 (맛마다 9개 이상 있어요) */
 function rank(){
-  ranked = MENUS.map(function(x){ return {x:x, s:score(x)}; })
+  ranked = MENUS.filter(tasteOk).map(function(x){ return {x:x, s:score(x)}; })
     .sort(function(a, b){ return b.s - a.s; })
     .slice(0, 9).map(function(o){ return o.x; });
   shownIdx = 0;
 }
+function talkLine(){
+  if(rerolls >= 8) return rerolls + '번째야. 이 정도면 배가 고픈 게 아닐 수도 있어. 고르다 지쳤으면 아래에서 말려줄게.';
+  if(rerolls >= 4) return '벌써 ' + rerolls + '번째 고르는 중이야. 처음 거 기억나? 그게 답이었을 수도 있어.';
+  return MOOD_TALK[sel.mood] || '오늘 밤은 이거 어때? 고민은 짧게, 맛있게 먹는 건 길게.';
+}
+function renderNudge(){
+  var h = new Date().getHours(), t = '';
+  if(!shared){
+    if(h >= 1 && h < 5) t = '지금 새벽 ' + h + '시야. 먹고 바로 누울 거면 한 번만 더 생각해봐. 흔들리면 아래 "말려줘" 눌러.';
+    else if(sel.mood === 'diet') t = '다이어트 중이라며. 진짜 먹을 거면 위에 거, 흔들리는 중이면 아래 "말려줘".';
+    else if(rerolls >= 8) t = '고르다 지쳤으면 말려줄게. 아래 버튼 하나면 돼.';
+  }
+  setText('nudge', t);
+  hide('nudge', !t);
+}
 function show(menu){
   current = menu;
+  if(seen[seen.length - 1] !== menu.id){ seen.push(menu.id); if(seen.length > 12) seen.shift(); }
   setText('pick-emo', menu.e);
   setText('pick-name', menu.n);
-  setText('pick-talk', MOOD_TALK[sel.mood] || '오늘 밤은 이거 어때? 고민은 짧게, 맛있게 먹는 건 길게.');
+  setText('pick-talk', talkLine());
   setText('pick-why', menu.why);
   setText('pick-side', menu.side);
   setText('pick-tip', menu.tip);
-  if(todayEl){
-    setText('pick-el', todayEl + '(' + EL_NAME[todayEl] + ') 기운의 날 · ' + TODAY_EL[todayEl] + (menu.el === todayEl ? ' 오늘 이 메뉴랑 딱 맞아요.' : ''));
-  } else {
-    setText('pick-el', '오늘은 기분 따라 골라도 되는 날이에요.');
-  }
+  setText('pick-el', pickElText(menu));
   setText('line-title', sel.who === 'alone' ? '친구한테 자랑할 카톡' : '같이 먹자고 보낼 카톡');
   setText('pick-line', menu.line);
   var alts = shared ? [] : ranked.filter(function(x){ return x.id !== menu.id; }).slice(0, 2);
   document.getElementById('alts').innerHTML = alts.map(function(x){
     return '<button class="alt" type="button" data-id="' + x.id + '">' + x.e + ' ' + x.n + '</button>';
   }).join('');
-  document.getElementById('alts-title').classList.toggle('hidden', !alts.length);
-  document.getElementById('alts').classList.toggle('hidden', !alts.length);
+  hide('alts-title', !alts.length);
+  hide('alts', !alts.length);
   document.getElementById('btn-reroll').textContent = shared ? '내 기분으로 고르기' : '다른 거 추천해줘';
+  renderMe(menu);
+  renderNudge();
+  if(!document.getElementById('sec-stop').classList.contains('hidden')) fillStop(false);
   document.getElementById('result').classList.remove('hidden');
 }
 function run(){
-  if(!sel.mood){ document.getElementById('err').classList.remove('hidden'); return; }
-  document.getElementById('err').classList.add('hidden');
+  var err = document.getElementById('err');
+  if(!sel.mood){ err.textContent = '지금 기분부터 골라줘'; err.classList.remove('hidden'); return; }
+  var m = readMe();
+  if(m && m.error){ err.textContent = m.error; err.classList.remove('hidden'); document.getElementById('my-birth').focus(); return; }
+  err.classList.add('hidden');
+  me = m;
   shared = false;
-  document.getElementById('shared-banner').classList.add('hidden');
+  rerolls = 0;
+  hide('shared-banner', true);
+  hide('sec-stop', true);
+  document.getElementById('btn-stop').textContent = '참을래, 말려줘 ✋';
   rank();
   show(ranked[0]);
-  if(window.gtag){ gtag('event', 'eat_result', {mood: sel.mood, who: sel.who, taste: sel.taste, menu: ranked[0].id}); }
+  if(window.gtag){ gtag('event', 'eat_result', {mood: sel.mood, who: sel.who, taste: sel.taste, menu: ranked[0].id, saju: me ? 'y' : 'n'}); }
   document.getElementById('result').scrollIntoView({behavior:'smooth', block:'start'});
+}
+function reroll(){
+  rerolls++;
+  shownIdx++;
+  if(shownIdx >= ranked.length){            // 9개 다 봤으면 새로 섞어요 (방금 본 건 뒤로)
+    rank();
+    if(ranked[0] && current && ranked[0].id === current.id) shownIdx = 1;
+  }
+  show(ranked[shownIdx]);
+}
+
+/* ===== 말려줘 ===== */
+function fillStop(newTalk){
+  var name = current ? current.n : '야식';
+  if(newTalk || stopTalkIdx < 0){
+    stopTalkIdx = pickOther(STOP_TALK.length, stopTalkIdx);
+    stopKakaoIdx = pickOther(STOP_KAKAO.length, stopKakaoIdx);
+    var pool = STOP_ALT.slice(), alts = [];
+    while(alts.length < 3 && pool.length){ alts.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]); }
+    document.getElementById('stop-alts').innerHTML = alts.map(function(a){ return '<li>' + a + '</li>'; }).join('');
+  }
+  setText('stop-talk', STOP_TALK[stopTalkIdx].split('{menu_eun}').join(eunNeun(name)).split('{menu_iga}').join(iGa(name)));
+  setText('stop-line', STOP_KAKAO[stopKakaoIdx].split('{menu}').join(name));
+}
+function openStop(){
+  fillStop(true);
+  hide('sec-stop', false);
+  document.getElementById('btn-stop').textContent = '한 번 더 말려줘 ✋';
+  if(window.gtag){ gtag('event', 'eat_stop', {menu: current ? current.id : ''}); }
+  document.getElementById('sec-stop').scrollIntoView({behavior:'smooth', block:'start'});
 }
 
 /* 칩 */
@@ -391,11 +753,15 @@ function bindChips(id, key){
 bindChips('mood-chips', 'mood');
 bindChips('who-chips', 'who');
 bindChips('taste-chips', 'taste');
+(function(){
+  var b = document.getElementById('my-birth');
+  b.addEventListener('input', function(){ formatBirthInput(b); });
+  b.addEventListener('keydown', function(e){ if(e.key === 'Enter') run(); });
+})();
 document.getElementById('btn-go').addEventListener('click', run);
 document.getElementById('btn-reroll').addEventListener('click', function(){
   if(shared){ document.getElementById('input-section').scrollIntoView({behavior:'smooth', block:'start'}); return; }
-  shownIdx = (shownIdx + 1) % ranked.length;
-  show(ranked[shownIdx]);
+  reroll();
   document.getElementById('sec-pick').scrollIntoView({behavior:'smooth', block:'start'});
 });
 document.getElementById('alts').addEventListener('click', function(e){
@@ -406,6 +772,17 @@ document.getElementById('alts').addEventListener('click', function(e){
 });
 document.getElementById('btn-copy-line').addEventListener('click', function(){
   if(current) copyText(current.line, '복사했어요. 카톡에 붙여넣어 봐');
+});
+document.getElementById('btn-stop').addEventListener('click', openStop);
+document.getElementById('btn-stop-again').addEventListener('click', function(){ fillStop(true); });
+document.getElementById('btn-copy-stop').addEventListener('click', function(){
+  copyText(document.getElementById('stop-line').textContent, '복사했어요. 참은 거 자랑해');
+});
+document.getElementById('saju-cta-link').addEventListener('click', function(e){
+  e.preventDefault();
+  var b = document.getElementById('my-birth');
+  b.scrollIntoView({behavior:'smooth', block:'center'});
+  setTimeout(function(){ try{ b.focus({preventScroll:true}); }catch(x){ b.focus(); } }, 350);
 });
 document.getElementById('btn-share').addEventListener('click', function(){
   if(!current) return;
@@ -418,7 +795,7 @@ document.getElementById('btn-share').addEventListener('click', function(){
   }
 });
 
-/* 공유 링크로 들어온 경우 */
+/* 공유 링크로 들어온 경우 (생년월일은 링크에 없어요) */
 (function(){
   try{
     var q = new URLSearchParams(location.search);
@@ -429,7 +806,7 @@ document.getElementById('btn-share').addEventListener('click', function(){
     shared = true;
     ranked = [m];
     show(m);
-    document.getElementById('shared-banner').classList.remove('hidden');
+    hide('shared-banner', false);
     sel.mood = '';   // 내 기분은 내가 다시 골라요
   }catch(e){}
 })();
