@@ -564,11 +564,16 @@ function detectStance(situation, theirMsg, myFeeling){
   }
   if(situation === 'fight'){
     if(has(['미친','너임','변한건','화나','열받','사과해','네잘못','니잘못','어이없','빡쳐','짜증','너때문','네탓','항상','맨날','매번','답답','안해','안하고'])) return 'angry';
+    if(feelingMood(myFeeling) === 'hurt') return 'hurt';
     return null;
+  }
+  if(situation === 'no_reply' || situation === 'awkward'){
+    var mood = feelingMood(myFeeling);
+    if(mood) return mood;
   }
   return null;
 }
-var STANCE_LABEL = {reject:'마음이 없어서 거절하고 싶어', angry:'화가 나서 사과받고 싶어'};
+var STANCE_LABEL = {reject:'마음이 없어서 거절하고 싶어', angry:'화가 나서 사과받고 싶어', hurt:'서운한 마음을 알아줬으면 해', cool:'매달려 보이지 않게, 가볍게'};
 
 /* stance별 무료 초안 — 상황 × stance × 톤 × {c, p} × 2개 변형 */
 var DRAFTS_STANCE = {
@@ -703,35 +708,36 @@ var WHY_DEFER = {
 
 /* stance별 유료 풀버전 — 상황 × stance × 톤 × {c, p} */
 var POLISHED_STANCE = {
+  /* 5차: 무료 초안을 늘인 글이 아니라, 말풍선 단위로 정리한 다듬은 답장 */
   confession: {
     reject: {
       warm: {
-        c:'고백해줘서 정말 고마워. 용기 내서 말해준 마음은 진심으로 고마워. 근데 솔직히 말하면, 나는 너한테 이성적인 마음이 없어. 미안해. 네가 상처받을까 봐 돌려 말하고 싶지는 않아. 솔직하게 말하는 게 너한테도 나한테도 제일 나은 것 같아. 이대로 친구로 지내면 좋겠어.',
-        p:'고백해주셔서 정말 감사해요. 용기 내서 말씀해주신 마음은 진심으로 고마워요. 다만 솔직히 말씀드리면, 저는 이성적인 마음이 없어요. 죄송해요. 상처받으실까 봐 돌려 말씀드리고 싶지는 않아요. 솔직하게 말씀드리는 게 서로에게 제일 나은 것 같아요. 이대로 좋은 친구로 지내면 좋겠어요.'
+        c:'용기 내서 말해줘서 정말 고마워\n근데 솔직히 나는 너한테 그런 마음이 없어. 미안해\n애매하게 두는 것보다 이게 맞는 것 같아서 솔직하게 말해',
+        p:'용기 내서 말씀해주셔서 정말 고마워요\n그런데 솔직히 저는 그런 마음이 없어요. 죄송해요\n애매하게 두는 것보다 솔직한 게 맞는 것 같아서요'
       },
       calm: {
-        c:'고백 고마워. 솔직히 말하면 나는 너한테 이성적인 마음이 없어. 미안해. 네 마음을 가볍게 생각해서가 아니야. 오히려 솔직하게 말하는 게 너를 존중하는 거라고 생각해. 지금은 연애할 마음이 없어. 이해해줘.',
-        p:'고백해주셔서 감사해요. 솔직히 말씀드리면, 저는 이성적인 마음이 없어요. 죄송해요. 마음을 가볍게 생각해서가 아니에요. 오히려 솔직하게 말씀드리는 게 존중이라고 생각해요. 지금은 연애할 마음이 없어요. 이해해주시면 감사하겠습니다.'
+        c:'말해줘서 고마워\n근데 나는 너한테 이성적인 마음이 없어. 미안해',
+        p:'말씀해주셔서 고마워요\n다만 저는 이성적인 마음이 없어요. 죄송해요'
       },
       witty: {
-        c:'헉, 고백이라니ㅋㅋ 솔직히 나는 지금 연애 모드 아니야. 미안해! 네 용기는 정말 고마워. 근데 내 마음은 아직 친구 모드라서, 이대로 편하게 지내면 좋겠어. 상처받지 않았으면 좋겠네.',
-        p:'갑작스러운 고백에 놀랐어요ㅋㅋ 솔직히 말씀드리면, 저는 지금 연애할 마음이 없어요. 죄송해요. 용기는 정말 감사해요. 다만 제 마음은 아직 친구로 지내고 싶어요. 편하게 지내면 좋겠어요.'
+        c:'헉 고백이라니, 용기는 진짜 인정ㅋㅋ\n근데 나는 너랑 친구가 제일 좋아. 미안해!',
+        p:'용기 내주신 건 정말 멋져요\n그런데 저는 지금처럼 편한 사이가 좋아요. 미안해요'
       }
     }
   },
   fight: {
     angry: {
       warm: {
-        c:'아까 네 말, 아직도 마음에 남아. 나도 속상해. 싸우고 나서 계속 생각했는데, 이번 일은 내가 사과할 일이 아니라고 생각해. 네가 먼저 돌아봐줬으면 좋겠어. 네 마음도 듣고 싶어. 우리 얘기 좀 하자.',
-        p:'아까 말씀하신 건 아직도 마음에 남아요. 저도 속상해요. 싸우고 나서 계속 생각했는데, 이번 일은 제가 사과할 일이 아니라고 생각해요. 한 번 더 돌아봐주시면 좋겠어요. 말씀도 듣고 싶어요. 차분히 얘기 나눠요.'
+        c:'아까 네 말, 아직도 마음에 남아\n나도 속상했어\n네가 먼저 한 번만 돌아봐줬으면 좋겠어',
+        p:'아까 하신 말씀이 아직 마음에 남아요\n저도 속상했어요\n한 번만 먼저 돌아봐주셨으면 좋겠어요'
       },
       calm: {
-        c:'아까 일, 나는 네가 잘못했다고 생각해. 감정이 격해진 건 사실이지만, 아까 네 말이 나한테 상처였어. 사과받고 싶어. 이 일로 오래 끌고 가고 싶지 않아. 네가 먼저 말해줘.',
-        p:'아까 일은 제가 보기에 말씀하신 부분이 잘못됐다고 생각해요. 감정이 격해진 건 사실이지만, 아까 말씀은 저에게 상처였어요. 사과를 받고 싶어요. 이 일로 오래 끌고 가고 싶지 않아요. 먼저 말씀해주시면 좋겠어요.'
+        c:'아까 네 말은 나한테 상처였어\n이번엔 사과받고 싶어\n오래 끌고 싶지 않으니까 네가 먼저 말해줘',
+        p:'아까 하신 말씀은 저에게 상처였어요\n이번엔 사과를 받고 싶어요'
       },
       witty: {
-        c:'싸우고 나서 생각해봤는데, 이번엔 내가 먼저 사과할 순 없어ㅋㅋ 네가 먼저야. 치킨으로 달래지 마, 이번엔 말로 풀자. 화 풀리면 내가 치킨 살게.',
-        p:'싸우고 나서 생각해봤는데, 이번에는 제가 먼저 사과하기 어려울 것 같아요ㅋㅋ 먼저 말씀해주시면 좋겠어요. 화가 풀리면 커피는 제가 살게요.'
+        c:'이번엔 내가 먼저 사과 못 해ㅋㅋ\n치킨으로 퉁치지 말고 말로 먼저 해줘\n그럼 치킨은 내가 살게',
+        p:'이번엔 제가 먼저 사과하기 어렵네요ㅎㅎ\n먼저 말씀해주시면 커피는 제가 살게요'
       }
     }
   }
@@ -770,103 +776,106 @@ var POLISHED_REL = {
 /* 미루기 상황 awkward 유료 풀버전 — {chore} 자리에 핵심 단어를 넣어줘요. */
 var POLISHED_DEFER = {
   warm: {
-    c:'{chore}는 나중에 말고 지금 해줘. 미루면 결국 안 하잖아. 약속했으니까. 매번 "나중에"만 하다 보면 결국 아무것도 안 하게 돼. 오늘은 딱 한 번만, 지금 하자. 네가 해주면 나도 기분 좋아질 거야.',
-    p:'{chore}는 나중에 말고 지금 해주시면 안 될까요? 미루면 결국 안 하게 되더라고요. 매번 "나중에"만 하다 보면 결국 아무것도 안 하게 돼요. 오늘은 딱 한 번만 지금 해주세요. 해주시면 저도 정말 고마울 거예요.'
+    c:'{chore} 나중에 말고 지금 해줘\n미루면 결국 안 하잖아\n해주면 나 진짜 기분 좋아질 듯 😊',
+    p:'{chore}는 나중에 말고 지금 해주시면 좋겠어요\n미루면 결국 안 하게 되더라고요'
   },
   calm: {
-    c:'{chore}는 나중에 말고 지금 해줘. 미루면 또 안 하게 되잖아. 나중에 한다고 했는데 계속 미뤄지면 결국 안 하게 되는 거, 너도 알잖아. 지금 하는 게 제일 깔끔해.',
-    p:'{chore}는 나중에 말고 지금 해주시면 좋겠어요. 미루면 또 안 하게 되니까요. 나중에 하신다고 했는데 계속 미뤄지면 결국 안 하게 되는 거, 아시잖아요. 지금 하시는 게 제일 깔끔해요.'
+    c:'{chore}는 지금 하자\n"나중에"가 쌓이면 결국 안 하게 돼',
+    p:'{chore}는 지금 해주시면 좋겠어요\n미루면 또 안 하게 되니까요'
   },
   witty: {
-    c:'"나중에"가 언제야ㅋㅋ {chore}는 지금 바로 고고! 나중에는 내일도 나중에야. 오늘은 딱 한 번만 바로 해줘. 내가 응원할게ㅋㅋ',
-    p:'"나중에"가 언제인지 궁금해요ㅋㅋ {chore}는 지금 바로 하시면 어때요? 나중에는 내일도 나중에예요. 오늘은 딱 한 번만 바로 해주세요. 제가 응원할게요.'
+    c:'"나중에"는 내일도 나중이야ㅋㅋ\n{chore} 지금 바로 고고! 내가 응원함',
+    p:'"나중에"는 내일도 나중이에요ㅋㅋ\n{chore} 지금 해주시면 안 될까요?'
   }
 };
 
 /* 유료 풀버전 — 상황 × 톤 × {c, p}, 무료 초안보다 길고 깊게 다듬은 버전 (36개) */
 var POLISHED = {
+  /* 5차(2026-12-05): 예전 풀버전은 무료 초안에 같은 말을 덧붙여 늘인 글이었어요
+     ("답장은 천천히, 네 시간 될 때 해줘"처럼 오히려 매달리는 말까지). 다듬은 답장은
+     더 길게가 아니라 더 정확하게 — 카톡 말풍선 단위(줄바꿈)로 2~3줄, 같은 말 반복 없이. */
   no_reply: {
     warm: {
-      c:'오늘 하루 어땠어? 답장이 늦어져도 괜찮아, 바쁜 거 알아. 그냥 갑자기 네가 생각나서 연락했어. 오늘 날씨도 좋고, 기분 좋은 일 있으면 나도 알려줘. 답장은 천천히, 네 시간 될 때 해줘 😊',
-      p:'안녕하세요. 답장이 늦어지셔도 괜찮아요, 바쁘신 거 잘 알아요. 그냥 오늘 문득 생각이 나서 연락드렸어요. 요즘 어떻게 지내시는지 궁금하네요. 시간 되실 때 천천히 답장 주시면 돼요 😊'
+      c:'오늘 하루 어땠어?\n갑자기 너 생각나서 연락해봤어 😊\n바쁘면 이따 답해도 돼',
+      p:'요즘 어떻게 지내세요?\n문득 생각나서 연락드렸어요 😊\n바쁘시면 편하실 때 답 주세요'
     },
     calm: {
-      c:'답장이 안 와서 확인차 연락해. 바쁜 거면 천천히 답해도 돼. 급한 일은 아니니까, 시간 될 때 답해줘. 나중에 시간 되면 우리 밥 한 번 먹자. 그동안은 네 일에 집중해.',
-      p:'답장이 오지 않아 확인차 연락드려요. 바쁘시면 천천히 답장 주셔도 괜찮아요. 급한 건 아니니 시간 되실 때 편하게 답해주세요. 나중에 시간 되시면 식사라도 한 번 해요.'
+      c:'바쁜가 보네\n급한 건 아니고, 시간 날 때 연락 줘',
+      p:'바쁘신가 봐요\n급한 건 아니니까 시간 나실 때 연락 주세요'
     },
     witty: {
-      c:'혹시 내 메시지, 카톡 정글 어딘가에 묻힌 거야? 🌿 구조대 출동했어. 잘 지내지? 답장은 천천히 해도 돼, 살아있다는 신호만 줘ㅋㅋ 다음에 시간 되면 우리 밥 먹자, 내가 쏠게!',
-      p:'제 메시지가 어딘가에 숨어버렸나 봐요ㅋㅋ 잘 지내시죠? 답장은 천천히 주셔도 돼요. 살아 계시다는 신호만 보내주세요 😄 나중에 시간 되시면 식사 한 번 해요.'
+      c:'내 카톡 정글에 묻혔나 해서 구조하러 옴 🌿\n잘 지내지?ㅋㅋ',
+      p:'제 카톡이 어디 묻혔나 해서 찾으러 왔어요ㅋㅋ\n잘 지내시죠?'
     }
   },
   fight: {
     warm: {
-      c:'아까는 내가 너무 예민하게 굴었어. 네 말도 끝까지 안 듣고 욱한 것 같아, 미안해. 우리 사이가 싸움 하나로 금 갈 만큼 약하지 않다고 믿어. 오늘 저녁에 시간 되면 얘기 좀 하자. 네 마음도 듣고 싶어 🥺',
-      p:'아까는 제가 너무 예민하게 말씀드렸던 것 같아요. 말씀을 끝까지 듣지 않고 욱했던 점, 사과드려요. 저희 사이가 한 번의 다툼으로 금 갈 만큼 약하지 않다고 생각해요. 시간 되시면 차분히 얘기 나누면 좋겠어요.'
+      c:'아까는 내가 너무 예민했어. 미안해\n네 말 끝까지 안 듣고 욱한 거, 계속 마음에 걸려\n이따 얼굴 보고 얘기하자 🥺',
+      p:'아까는 제가 너무 예민했어요. 죄송해요\n말씀 끝까지 안 듣고 욱한 게 계속 마음에 걸려요\n시간 되실 때 차분히 얘기 나눠요'
     },
     calm: {
-      c:'아까 일은 내가 잘못한 부분은 확실히 사과할게. 미안해. 감정이 격해진 건 둘 다 피곤해서였을 거야. 이 일로 오래 끌고 가고 싶지 않아. 차분하게 다시 얘기해보자. 네 마음도 듣고 싶어.',
-      p:'아까 일은 제가 잘못한 부분에 대해 사과드릴게요. 감정이 격해진 건 서로 피곤해서였을 거예요. 이 일로 오래 끌고 가고 싶지 않아요. 차분히 다시 얘기 나누면 좋겠습니다. 말씀도 듣고 싶어요.'
+      c:'아까 내가 잘못한 부분은 미안해\n감정 가라앉히고 다시 얘기하자',
+      p:'아까 제가 잘못한 부분은 죄송해요\n감정 가라앉히고 다시 얘기 나눴으면 좋겠어요'
     },
     witty: {
-      c:'싸우고 나니까 밥도 안 넘어가네ㅋㅋ 내가 먼저 손 내밀게. 화해하자, 치킨은 내가 쏠게 🍗 화해의 치킨은 못 참지? 오늘 저녁에 시간 되면 보자. 네가 좋아하는 걸로 살게.',
-      p:'싸우고 나니까 밥맛이 없네요ㅋㅋ 제가 먼저 손 내밀게요. 화해하실래요? 커피는 제가 살게요. 화해의 커피, 못 참으시죠? 시간 되시면 한 잔 해요. 제가 쏘는 걸로 해요.'
+      c:'싸우고 나니까 밥이 안 넘어가ㅋㅋ\n화해하자. 치킨은 내가 쏠게 🍗',
+      p:'싸우고 나니까 밥맛이 없네요ㅋㅋ\n화해의 커피, 제가 살게요'
     }
   },
   confession: {
     warm: {
-      c:'용기 내서 고백해줘서 정말 고마워. 네 마음, 진심으로 전해졌어. 사실 나도 네가 신경 쓰이는 건 사실이야. 다만 지금 당장 확답을 하기는 어려워서, 조금만 시간을 줄 수 있어? 네 마음을 가볍게 생각하는 게 절대 아니야. 천천히, 제대로 답하고 싶어 💗',
-      p:'용기 내서 말씀해주셔서 정말 감사해요. 진심이 충분히 전해졌어요. 사실 저도 신경이 쓰이는 건 사실이에요. 다만 지금 당장 확답을 드리기는 어려워서, 조금만 시간 주시면 좋겠어요. 가볍게 생각하는 게 절대 아니에요. 천천히, 제대로 답 드리고 싶어요.'
+      c:'용기 내서 말해줘서 고마워\n나도 네가 신경 쓰였던 건 맞아\n대충 답하고 싶지 않아서 그래, 조금만 시간 줘 💗',
+      p:'용기 내서 말씀해주셔서 고마워요\n저도 신경이 쓰였던 건 맞아요\n대충 답하고 싶지 않아서요, 조금만 시간 주세요'
     },
     calm: {
-      c:'고백해줘서 고마워. 솔직히 말하면, 나는 아직 내 마음을 확신하지 못하겠어. 네 마음이 고마우면서도, 섣불리 답했다가 너를 실망시킬까 봐 조심스러워. 조금만 시간 줄 수 있어? 정리되면 솔직하게 말할게.',
-      p:'고백해주셔서 감사해요. 솔직히 말씀드리면, 저는 아직 제 마음을 확신하지 못했어요. 고마우면서도, 섣불리 답했다가 실망시켜드릴까 봐 조심스러워요. 조금만 시간 주시면, 정리되는 대로 솔직하게 말씀드릴게요.'
+      c:'말해줘서 고마워\n솔직히 아직 내 마음을 잘 모르겠어\n이번 주 안에 꼭 답할게',
+      p:'말씀해주셔서 고마워요\n솔직히 아직 제 마음을 잘 모르겠어요\n이번 주 안에 꼭 답 드릴게요'
     },
     witty: {
-      c:'헉, 이렇게 갑자기 고백받으니까 심장이 좀 놀라긴 했는데ㅋㅋ 기분은 나쁘지 않아. 사실 나도 네가 좀 신경 쓰이긴 했거든. 다만 지금 당장은 확답하기 어려워서, 나도 조금만 생각해볼게. 기다려줄 수 있어?',
-      p:'갑작스러운 고백에 조금 놀라긴 했어요ㅋㅋ 그래도 기분은 나쁘지 않네요. 사실 저도 신경이 쓰이긴 했어요. 다만 지금 당장 확답드리기는 어려워서, 저도 조금만 생각해볼게요. 기다려주실 수 있나요?'
+      c:'헉 심장 좀 놀랐어ㅋㅋ\n근데 기분은 나쁘지 않네\n나도 생각 좀 해볼게, 도망 안 가',
+      p:'심장이 좀 놀랐어요ㅋㅋ\n근데 기분은 나쁘지 않네요\n저도 생각해보고 꼭 답할게요'
     }
   },
   favor: {
     warm: {
-      c:'나한테 부탁해줘서 고마워. 사실 이번에는 상황이 여의치가 않아서 도와주기가 어려울 것 같아. 미안해. 대신 다음에 네가 도움이 필요할 때는 내가 먼저 달려갈게. 이번 일, 다른 방법이 있을지 같이 고민해볼까?',
-      p:'알겠어요. 이번 주말은 일정이 있어 어려울 것 같아요. 다음 기회에 꼭 도와드릴게요. 대신 다음에 도움이 필요하시면 제가 먼저 도와드릴게요. 혹시 다른 방법이 있을지 함께 고민해봐도 좋을 것 같아요.'
+      c:'나한테 부탁해줘서 고마워\n근데 이번엔 진짜 상황이 안 돼서 못 도와줄 것 같아, 미안\n다음엔 내가 먼저 도울게',
+      p:'말씀해주셔서 고마워요\n이번엔 상황이 안 돼서 어려울 것 같아요, 죄송해요\n다음엔 제가 먼저 도울게요'
     },
     calm: {
-      c:'부탁은 잘 들었어. 솔직히 말하면 지금은 내가 도와줄 여유가 없어서 어려울 것 같아. 미안해. 네 부탁을 가볍게 넘기는 게 아니라서, 이렇게 솔직하게 말하는 거야. 이해해줘. 다음에는 내가 먼저 도울게.',
-      p:'알겠어요. 솔직히 말씀드리면 지금은 도와드릴 여유가 없어서 어려울 것 같습니다. 가볍게 넘기는 게 아니라서 솔직하게 말씀드리는 거예요. 이해해주시면 감사하겠습니다. 다음 기회에 꼭 도와드릴게요.'
+      c:'이번엔 내가 도와주기 어려울 것 같아\n미안, 이해해줘',
+      p:'이번엔 제가 도와드리기 어려울 것 같아요\n이해해주시면 감사하겠습니다'
     },
     witty: {
-      c:'내 슈퍼파워가 오늘은 충전 중이라ㅋㅋ 이번엔 좀 어려울 것 같아! 다음에 내 파워 만렙 되면 내가 먼저 도와줄게. 이번 일은 다른 히어로를 찾아보는 게 어때? 😄 미안해!',
-      p:'저도 도와드리고 싶은데, 오늘 제 일정이 이미 만렙이라ㅋㅋ 이번에는 어려울 것 같아요. 다음에 여유 생기면 제가 먼저 도와드릴게요. 이번에는 다른 분께 부탁드리는 게 어떨까요?'
+      c:'내 슈퍼파워가 오늘은 충전 중이라ㅋㅋ\n이번엔 어렵겠어, 다른 히어로 찾아줘 🦸',
+      p:'오늘은 제 슈퍼파워가 충전 중이라ㅋㅋ\n이번엔 어렵겠어요, 미안해요'
     }
   },
   awkward: {
     warm: {
-      c:'요즘 뭐 재밌는 거 있어? 갑자기 네가 생각나서 연락했어. 요즘 어떻게 지내는지 궁금하네. 시간 되면 밥 한 번 먹자. 네 얘기도 듣고 싶어 😊 요즘 재밌는 일 있으면 나도 알려줘.',
-      p:'요즘 어떻게 지내세요? 문득 생각이 나서 연락드렸어요. 요즘 재밌는 일 있으셨나요? 시간 되시면 식사 한 번 해요. 얘기 나누고 싶어요. 요즘 근황도 궁금하네요.'
+      c:'요즘 어떻게 지내?\n문득 네 생각나서 연락했어 😊\n언제 밥 한번 먹자',
+      p:'요즘 어떻게 지내세요?\n문득 생각나서 연락드렸어요 😊\n언제 식사 한번 해요'
     },
     calm: {
-      c:'잘 지내? 오랜만에 연락해본다. 요즘 어떻게 지내는지 궁금해서. 시간 되면 밥 한 번 먹자. 편하게 얘기 나누고 싶어. 요즘 재밌는 일 있으면 나도 알려줘.',
-      p:'잘 지내세요? 오랜만에 연락드립니다. 요즘 어떻게 지내시는지 궁금해서요. 시간 되시면 식사 한 번 해요. 편하게 얘기 나누면 좋겠어요. 요즘 근황도 궁금하네요.'
+      c:'오랜만에 연락해본다. 잘 지내?\n시간 되면 밥 한번 먹자',
+      p:'오랜만에 연락드립니다. 잘 지내시죠?\n시간 되시면 식사 한번 해요'
     },
     witty: {
-      c:'대화가 끊긴 지 100년 된 것 같아서 구조하러 왔어ㅋㅋ 카톡방에 거미줄 칠 뻔했네. 요즘 뭐 해? 재밌는 얘기 있으면 나도 들려줘! 시간 되면 밥도 먹자.',
-      p:'연락이 뜸해서 거미줄 칠 것 같아 연락드렸어요ㅋㅋ 요즘 어떻게 지내세요? 재밌는 일 있으시면 저도 들려주세요. 시간 되시면 식사 한 번 해요. 오랜만에 얼굴도 보고 싶어요.'
+      c:'카톡방에 거미줄 칠 것 같아서 왔어ㅋㅋ\n요즘 뭐 하고 살아?',
+      p:'카톡방에 거미줄 칠 것 같아서 연락드렸어요ㅋㅋ\n요즘 어떻게 지내세요?'
     }
   },
   reject: {
     warm: {
-      c:'제안해줘서 정말 고마워. 나를 생각해줘서 고마운 마음이야. 다만 이번에는 사정이 있어서 함께하기가 어려울 것 같아. 미안해. 다음에 좋은 기회가 있으면 꼭 함께하자 🥺 네 마음은 정말 고마워.',
-      p:'제안해주셔서 정말 감사해요. 저를 생각해주셔서 고마운 마음이에요. 다만 이번에는 사정이 있어서 함께하기가 어려울 것 같아요. 죄송해요. 다음에 좋은 기회가 있으면 꼭 함께해요. 마음은 정말 감사해요.'
+      c:'생각해줘서 고마워\n근데 이번엔 사정이 있어서 못 갈 것 같아, 미안해 🥺\n다음엔 꼭 같이하자',
+      p:'생각해주셔서 고마워요\n이번엔 사정이 있어서 어려울 것 같아요, 죄송해요\n다음엔 꼭 함께해요'
     },
     calm: {
-      c:'제안은 정말 고마워. 근데 이번에는 어렵겠어. 솔직히 말하면 지금 내 상황이 여의치가 않아. 이해해줘. 다음 기회에 꼭 보자. 네 마음은 고마워. 다음에 좋은 일 있으면 내가 먼저 연락할게.',
-      p:'제안해주셔서 감사해요. 다만 이번에는 여의치가 않아서 어렵겠습니다. 솔직히 말씀드리면 지금 제 상황이 여의치가 않아요. 이해해주시면 감사하겠습니다. 다음 기회에 꼭 함께해요.'
+      c:'말해줘서 고마워\n근데 이번엔 어렵겠어. 이해해줘',
+      p:'말씀 감사해요\n다만 이번엔 어렵겠습니다. 양해 부탁드려요'
     },
     witty: {
-      c:'나도 가고 싶지만 내 캘린더가 이미 SOS야ㅋㅋ 일정표가 벌써 만석이라 이번엔 어려울 것 같아! 다음에 시간 되면 내가 먼저 연락할게 😄 이번에는 양해해줘!',
-      p:'저도 함께하고 싶지만 일정이 이미 만석이라ㅋㅋ 이번에는 함께하기 어려울 것 같아요. 다음에 시간 되면 제가 먼저 연락드릴게요. 이번에는 양해해주시면 감사하겠습니다.'
+      c:'내 캘린더가 이미 SOS라ㅋㅋ\n이번엔 패스! 다음엔 내가 먼저 부를게 😄',
+      p:'제 캘린더가 이미 SOS라서요ㅋㅋ\n이번엔 어렵겠어요, 다음엔 꼭 갈게요'
     }
   }
 };
@@ -993,16 +1002,29 @@ var RX_WHY_FALLBACK = {
 };
 /* 가독성: 긴 풀이를 2문장씩 문단으로 나누고 핵심 키워드를 볼드 처리 */
 function fmtPassage(text, keywords){
-  var esc = escapeHtml(text || '');
-  (keywords || []).forEach(function(k){
-    if(!k) return;
-    esc = esc.split(k).join('<b>' + k + '</b>');
-  });
-  var sentences = esc.match(/[^.!?]+[.!?]+["'’”]?/g) || [esc];
-  var out = [], buf = [];
-  sentences.forEach(function(s, i){
-    buf.push(s.trim());
-    if(buf.length >= 2 || i === sentences.length - 1){ out.push('<p>' + buf.join(' ') + '</p>'); buf = []; }
+  /* 5차: 따옴표 안의 마침표("천천히 생각해봐. 나는 기다릴게.")에서 문단이 끊기던 문제 —
+     이스케이프 전에 원문에서 문장을 나누고, 따옴표 안에서는 나누지 않아요. */
+  var src = String(text || ''), sentences = [], buf = '', inQ = false;
+  for(var i = 0; i < src.length; i++){
+    var ch = src.charAt(i);
+    buf += ch;
+    if(ch === '"'){ inQ = !inQ; continue; }
+    if(ch === '“'){ inQ = true; continue; }
+    if(ch === '”'){ inQ = false; continue; }
+    if(!inQ && /[.!?]/.test(ch) && (i + 1 >= src.length || /\s/.test(src.charAt(i + 1)))){
+      sentences.push(buf.trim()); buf = '';
+    }
+  }
+  if(buf.trim()) sentences.push(buf.trim());
+  var out = [], group = [];
+  sentences.forEach(function(sn, k){
+    group.push(sn);
+    if(group.length >= 2 || k === sentences.length - 1){
+      var esc = escapeHtml(group.join(' '));
+      (keywords || []).forEach(function(kw){ if(kw) esc = esc.split(kw).join('<b>' + kw + '</b>'); });
+      out.push('<p>' + esc + '</p>');
+      group = [];
+    }
   });
   return out.join('');
 }
@@ -1060,6 +1082,291 @@ var MIND_SIT_PLAIN = {
 function isPlainContext(){ return isPolite(state.relation) || state.situation === 'fight'; }
 
 
+/* ================= 입력 읽기 + 맞춤 답장 (5차, 2026-12-05) =================
+   실장님 테스트 2건에서 고정 문장이 입력을 무시했어요.
+   ① 썸 · 답장이 안 와 · 받은 톡 "잘자" · 내 마음 "연락하고 싶은데 싸 보이고 싶지 않아"
+      → "답장은 천천히, 네 시간 될 때 해줘"처럼 오히려 매달리는 답장이 나왔어요.
+   ② 가족 · 싸웠어 · 받은 톡 칸 "아무것도 안보냈어" · 내 마음 "서운하고 오빠가 일 바쁜 건 알지만
+      날 좀 더 이해해주고 아빠의 역할을 다해주면 좋겠어" → 존댓말 사과문이 나왔어요.
+   AI가 꺼져 있을 때도 입력을 읽고 맞는 답장을 쓰도록:
+   - 받은 메시지 칸의 "안 보냈어 / 없음" 같은 메모는 받은 메시지 없음으로 봐요.
+   - 받은 톡 종류(잘자 / 단답 / 바빠)에 맞춰 답해요.
+   - 내 마음이 서운함이면 사과문이 아니라 "나는 서운했어 + 바라는 것 하나"로,
+     싸 보이기 싫다면 짧고 기다린 티 안 나는 답장으로 써요.
+   - 내 마음에 적힌 호칭(오빠 등)과 바라는 말을 답장에 그대로 살려요. */
+var NO_MSG_RE = /(안보냈|안보내|아무것도|아무말도|아무말안|연락없|연락이없|답없|답이없|답장없|답장이없|읽씹|안읽씹|안읽음|무응답|보낸거없|보낸게없|온거없|온게없)/;
+function isNoMessageNote(s){
+  var t = String(s || '').replace(/\s+/g, '');
+  if(!t) return true;
+  if(/^(없|없음|없어|없어요|무|x|X|-+|\.+)$/.test(t)) return true;
+  return t.length <= 24 && NO_MSG_RE.test(t);
+}
+function theirMsgNow(){
+  var v = (document.getElementById('their-msg').value || '').trim();
+  return isNoMessageNote(v) ? '' : v;
+}
+function myFeelingNow(){ return (document.getElementById('my-feeling').value || '').trim(); }
+
+/* 받은 톡 종류 */
+function theirKind(m){
+  var t = String(m || '').replace(/\s+/g, '');
+  if(!t) return '';
+  if(/(잘자|굿밤|굿나잇|굿나이트|좋은꿈|잘게|자야겠|자러|먼저잘|잔다|졸려)/.test(t)) return 'night';
+  if(/(바빠|바쁘|바뻐|일하는중|회의|야근|근무중|이따연락|이따가연락|나중에연락|정신없)/.test(t)) return 'busy';
+  if(/^(ㅇ+|ㅇㅋ|ㅇㅇㅋ|응+|웅+|엉+|ㅋ+|ㅎ+|그래|그래요|알겠어|알았어|알겠음|오키|오케이|넵|넹)[.!~ㅋㅎ]*$/.test(t)) return 'dry';
+  return '';
+}
+/* 내 마음의 결: cool(싸 보이기 싫음) / hurt(서운함) */
+function feelingMood(f){
+  var t = String(f || '').replace(/\s+/g, '');
+  if(!t) return '';
+  if(/(싸보|싸게보|쉬워보|쉽게보|없어보|매달|자존심|집착|질척|구질|안달|급해보|티안나|티안내|티내기싫|쿨하게|부담주기싫|가벼워보)/.test(t)) return 'cool';
+  if(/(서운|섭섭|속상|서러|외로|이해해줬|이해해주|알아줬|알아주|챙겨줬|챙겨주|신경써줬|신경써주|관심좀|무심)/.test(t)) return 'hurt';
+  return '';
+}
+function hasBatchim(w){ w = String(w); var c = w.charCodeAt(w.length - 1); return c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 !== 0; }
+function withIga(w){ return w === '너' ? '네가' : w + (hasBatchim(w) ? '이' : '가'); }
+function withRang(w){ return w + (hasBatchim(w) ? '이랑' : '랑'); }
+function withNeun(w){ return w + (hasBatchim(w) ? '은' : '는'); }
+/* 내 마음에서 상대를 부르는 호칭 찾기 ("아빠의 역할"처럼 부르는 말이 아닌 건 빼요) */
+var TITLE_WORDS = ['오빠','언니','누나','형','여보','엄마','아빠'];
+function findTitle(f){
+  var t = ' ' + String(f || '') + ' ';
+  var best = '', bestPos = Infinity;
+  TITLE_WORDS.forEach(function(w){
+    var m = new RegExp('[\\s,.!?~]' + w + '(?=(가|이|는|은|도|한테|랑|이랑|야|아|,|\\.|!|\\?|\\s))').exec(t);
+    if(m && m.index < bestPos){ best = w; bestPos = m.index; }
+  });
+  var mj = /[\s,.!?~]자기(?=(야|,|한테|랑))/.exec(t);
+  if(mj && mj.index < bestPos){ best = '자기'; }
+  return best;
+}
+/* "바쁜 건 알지만" → "일 바쁜 거 알아." */
+function findAck(f, polite){
+  var t = String(f || '').replace(/\s+/g, '');
+  var ackRe = /(알지만|아는데|알겠는데|알긴하는데|알아도|이해하지만|이해는하는데|아니까|바쁜건|바쁜거|바쁜것)/;
+  if(/(바쁜|바빠|바쁘|바뻐)/.test(t) && ackRe.test(t)){
+    if(/(일이바|일바|일때문|회사|야근|일하느라|일하는)/.test(t)) return polite ? '일 바쁘신 거 알아요.' : '일 바쁜 거 알아.';
+    return polite ? '바쁘신 거 알아요.' : '바쁜 거 알아.';
+  }
+  if(/피곤/.test(t) && ackRe.test(t)) return polite ? '피곤하신 거 알아요.' : '피곤한 거 알아.';
+  return '';
+}
+/* 내 마음에서 "바라는 말"을 꺼내 보내는 문장으로 다듬어요.
+   "…알지만 날좀 더 이해해주고 아빠의 역할을 다해주면 좋을것같아"
+   → "날 좀 더 이해해주고, 아빠의 역할을 다해주면 좋겠어." */
+function extractAsk(f, polite){
+  var t = String(f || '').replace(/\s+/g, ' ').trim();
+  if(!t) return '';
+  var m = t.match(/(?:알지만|아는데|알겠는데|알긴 하는데|알긴하는데|이해하지만|이해는 하는데|이해는하는데|알아도|아니까)\s*(.+)$/);
+  var rest = m ? m[1] : t.replace(/^.*?(?:서운하고|섭섭하고|속상하고|서운한데|섭섭한데|속상한데|서운해서|섭섭해서|속상해서|서운해[.,!]?|섭섭해[.,!]?|속상해[.,!]?)\s*/, '');
+  rest = rest.replace(/[.!~…ㅠㅜ]+$/, '').trim();
+  rest = rest.replace(/^(걔가|쟤가|얘가|그 사람이|그사람이)\s*/, '');
+  if(/(걔|쟤|그 사람|그사람)/.test(rest)) return '';
+  if(!/((주면|줬으면|주었으면|했으면|하면|으면|면)\s*(좋겠|좋을\s*것\s*같|해$))|해\s*줘$|해\s*주라$|해\s*줄래$/.test(rest)) return '';
+  rest = rest.replace(/(면)\s*좋을\s*것\s*같(아|애|다|네)?(요)?$/, '$1 좋겠어')
+             .replace(/(면)\s*좋겠(다|네|음)?$/, '$1 좋겠어')
+             .replace(/(면)\s*해$/, '$1 좋겠어');
+  rest = rest.replace(/날좀/g, '날 좀').replace(/나좀/g, '나 좀').replace(/좀더/g, '좀 더').replace(/것같/g, '것 같');
+  rest = rest.replace(/(주고|하고)\s+(?=[가-힣])/, '$1, ');
+  if(rest.length < 4 || rest.length > 70) return '';
+  if(polite){
+    if(/좋겠어$/.test(rest)) rest += '요';
+    else if(/해\s*줘$/.test(rest)) rest = rest.replace(/해\s*줘$/, '해주세요');
+    else if(!/요$/.test(rest)) return '';
+  }
+  return rest + '.';
+}
+function feelWord(f){ var t = String(f || ''); if(/속상/.test(t)) return '속상'; if(/섭섭/.test(t)) return '섭섭'; return '서운'; }
+function mealNow(){ var h = new Date().getHours(); return h < 11 ? '아침' : h < 16 ? '점심' : '저녁'; }
+
+/* 지금 입력이 맞춤 답장으로 쓸 상황인지. 아니면 null(기존 문장 그대로). */
+function smartCtx(situation, relation, theirMsg, myFeeling, polite){
+  if(!situation || relation === 'work') return null;
+  if(situation === 'awkward' && detectDefer(theirMsg, myFeeling)) return null;
+  var stance = detectStance(situation, theirMsg, myFeeling);
+  var contact = (situation === 'no_reply' || situation === 'awkward');
+  var kind = contact ? theirKind(theirMsg) : '';
+  var casual = (relation === 'crush' || relation === 'lover' || relation === 'friend');
+  var ctx = {situation:situation, relation:relation, polite:polite, stance:stance, kind:kind, title:findTitle(myFeeling), feeling:myFeeling, cool:(stance === 'cool')};
+  if(stance === 'hurt' && (situation === 'fight' || contact)){ ctx.mode = 'hurt'; return ctx; }
+  if(casual && kind){ ctx.mode = 'kind'; return ctx; }
+  if(casual && stance === 'cool' && contact){ ctx.mode = 'kind'; ctx.kind = 'none'; return ctx; }
+  return null;
+}
+
+/* 받은 톡 종류별 답장 — c/p: 무료 초안 2개, pc/pp: 다듬은 답장(말풍선 단위 줄바꿈) */
+var KIND_DRAFTS = {
+  night: {
+    warm: {c:['응 너도 잘 자 🌙','응 푹 자 🌙 오늘도 고생했어'], p:['네, 푹 주무세요 🌙','네 잘 자요 🌙 오늘도 고생 많으셨어요'],
+           pc:'응 너도 푹 자 🌙\n오늘도 고생 많았어', pp:'네, 푹 주무세요 🌙\n오늘도 고생 많으셨어요'},
+    calm: {c:['응 잘 자','응 잘 자. 내일 얘기해'], p:['네 잘 자요','네 잘 자요. 내일 얘기해요'],
+           pc:'응 잘 자\n내일 얘기해', pp:'네 잘 자요\n내일 얘기해요'},
+    witty:{c:['벌써 자? 알겠어ㅋㅋ 잘 자','오케이 오늘 영업 종료ㅋㅋ 잘 자'], p:['벌써 주무세요? 알겠어요ㅋㅋ 잘 자요','오늘 영업 종료네요ㅋㅋ 잘 자요'],
+           pc:'벌써 자? 알겠어\n꿈에서 보자는 말은 안 할게ㅋㅋ 잘 자', pp:'벌써 주무세요? 알겠어요\n꿈에서 보자는 말은 안 할게요ㅋㅋ 잘 자요'}
+  },
+  dry: {
+    warm: {c:['ㅎㅎ 오늘도 고생했어','ㅎㅎ 오늘 피곤했나 보다. 푹 쉬어'], p:['ㅎㅎ 오늘도 고생 많으셨어요','ㅎㅎ 오늘 피곤하셨나 봐요. 푹 쉬세요'],
+           pc:'ㅎㅎ 오늘 피곤했나 보다\n푹 쉬어', pp:'ㅎㅎ 오늘 피곤하셨나 봐요\n푹 쉬세요'},
+    calm: {c:['응 쉬어~','ㅇㅋ 쉬어~'], p:['네 쉬세요~','네, 편히 쉬세요'],
+           pc:'응 쉬어~\n나도 할 거 하러 간다', pp:'네 쉬세요~\n저도 할 일 하러 가볼게요'},
+    witty:{c:['ㅋㅋ 오케이 쉬어~','ㅋㅋ 접수 완료. 쉬어~'], p:['ㅋㅋ 알겠어요 쉬세요~','ㅋㅋ 접수 완료예요. 쉬세요~'],
+           pc:'ㅋㅋ 오케이\n나도 이제 내 할 일 하러 감 👋', pp:'ㅋㅋ 알겠어요\n저도 이제 제 할 일 하러 갈게요 👋'}
+  },
+  busy: {
+    warm: {c:['응 일 봐! 너무 무리하지 말고','응 일 봐! 고생해'], p:['네 일 보세요! 너무 무리하지 마시고요','네, 일 보세요! 고생하세요'],
+           pc:'응 일 봐!\n너무 무리하지 말고', pp:'네 일 보세요!\n너무 무리하지 마시고요'},
+    calm: {c:['응 일 봐~','응 알겠어. 일 봐'], p:['네 일 보세요~','네 알겠어요. 일 보세요'],
+           pc:'응 일 봐~\n끝나면 연락해', pp:'네 일 보세요~\n끝나시면 연락 주세요'},
+    witty:{c:['오케이 열일해ㅋㅋ','열일 모드 응원함ㅋㅋ'], p:['열일하세요ㅋㅋ','열일 모드 응원해요ㅋㅋ'],
+           pc:'오케이 열일 모드 응원함ㅋㅋ\n끝나면 생존 신고만', pp:'열일 모드 응원해요ㅋㅋ\n끝나시면 생존 신고만 해주세요'}
+  },
+  /* 받은 톡 없이, 싸 보이지 않게 먼저 연락하고 싶을 때. {meal}은 지금 시간(아침/점심/저녁) */
+  none: {
+    warm: {c:['오늘도 고생했어 🙂','오늘 하루 잘 보냈어? 🙂'], p:['오늘도 고생 많으셨어요 🙂','오늘 하루 잘 보내셨어요? 🙂'],
+           pc:'오늘도 고생 많았어 🙂\n푹 쉬어', pp:'오늘도 고생 많으셨어요 🙂\n푹 쉬세요'},
+    calm: {c:['{meal}은 먹었어?','오늘 하루 어땠어?'], p:['{meal}은 드셨어요?','오늘 하루 어떠셨어요?'],
+           pc:'{meal}은 챙겨 먹었어?\n대충 때우지 말고', pp:'{meal}은 챙겨 드셨어요?\n대충 때우지 마시고요'},
+    witty:{c:['오늘 하루도 무사히 생존?ㅋㅋ','오늘도 퀘스트 클리어?ㅋㅋ'], p:['오늘 하루도 무사히 생존하셨어요?ㅋㅋ','오늘도 퀘스트 클리어하셨어요?ㅋㅋ'],
+           pc:'오늘 하루도 무사히 생존?ㅋㅋ\n나는 겨우 살아남음', pp:'오늘 하루도 무사히 생존하셨어요?ㅋㅋ\n저는 겨우 살아남았어요'}
+  }
+};
+var HURT_DEFAULT_ASK = {
+  fight:{c:'내 마음도 좀 알아줬으면 좋겠어.', p:'제 마음도 조금 알아주셨으면 좋겠어요.'},
+  no_reply:{c:'시간 날 때 짧게라도 연락 줘.', p:'시간 나실 때 짧게라도 연락 주세요.'},
+  awkward:{c:'요즘 우리 좀 어색한 것 같아서 내가 먼저 말 걸어봐.', p:'요즘 좀 어색한 것 같아서 제가 먼저 연락드려요.'}
+};
+function hurtFeel(key, p, w, withAck){
+  if(key === 'warm') return p ? (withAck ? '그래도 요즘 좀 ' : '요즘 좀 ') + w + '했어요.' : (withAck ? '근데 나 요즘 좀 ' : '나 요즘 좀 ') + w + '했어.';
+  if(key === 'calm') return p ? (withAck ? '그래도 솔직히 ' : '솔직히 ') + w + '했어요.' : (withAck ? '그래도 솔직히 ' : '솔직히 나 ') + w + '했어.';
+  return p ? '그래도 ' + w + '한 마음이 좀 쌓였어요ㅎㅎ' : (withAck ? '근데 내 ' : '나 지금 ') + w + '함 게이지가 꽉 찼어ㅋㅋ';
+}
+function hurtClose(sit, key, p, X){
+  if(sit === 'fight'){
+    if(key === 'warm') return p ? '따지려는 게 아니라 잘 지내고 싶어서 드리는 말이에요.' : '싸우자는 거 아니야. ' + withRang(X) + ' 잘 지내고 싶어서 하는 말이야.';
+    if(key === 'calm') return p ? '이따 잠깐 얘기 나눠요.' : '이따 10분만 얘기하자.';
+    return p ? '오늘은 먼저 말 걸어주시면 그걸로 반은 풀릴 것 같아요ㅎㅎ' : '오늘은 ' + withIga(X) + ' 먼저 말 걸어주기, 그걸로 반은 풀릴 듯ㅋㅋ';
+  }
+  if(sit === 'no_reply'){
+    if(key === 'warm') return p ? '따지려는 게 아니라, 그냥 얘기 나누고 싶어서 그래요.' : '따지려는 거 아니야. 그냥 ' + withRang(X) + ' 얘기하고 싶어서 그래.';
+    if(key === 'calm') return '';
+    return p ? '읽으시면 이모티콘 하나라도 보내주세요ㅎㅎ' : '읽었으면 이모티콘 하나라도 보내주기ㅋㅋ';
+  }
+  if(key === 'warm') return p ? '예전처럼 편하게 얘기 나누고 싶어요.' : withRang(X) + ' 예전처럼 편하게 얘기하고 싶어.';
+  if(key === 'calm') return p ? '시간 되시면 이번 주에 얼굴 봬요.' : '시간 되면 이번 주에 얼굴 보자.';
+  return p ? '어색함은 제가 먼저 깼어요ㅎㅎ 이제 답장 차례예요' : '어색한 거 내가 먼저 깼다ㅋㅋ 이제 ' + (X === '너' ? '네' : X) + ' 차례';
+}
+function hurtParts(ctx, key){
+  var p = ctx.polite, w = feelWord(ctx.feeling);
+  var ack = findAck(ctx.feeling, p);
+  var ask = extractAsk(ctx.feeling, p) || HURT_DEFAULT_ASK[ctx.situation][p ? 'p' : 'c'];
+  var X = ctx.title || (p ? '' : '너');
+  return {
+    lead: ctx.title ? ctx.title + ', ' : '',
+    ack: ack,
+    feel: hurtFeel(key, p, w, !!ack),
+    feelNoAck: hurtFeel(key, p, w, false),
+    ask: ask,
+    close: hurtClose(ctx.situation, key, p, X)
+  };
+}
+/* 무료 초안 한 개 (idx: '다른 버전' 누른 횟수) */
+function smartDraft(ctx, key, idx){
+  if(ctx.mode === 'hurt'){
+    var h = hurtParts(ctx, key);
+    if(idx % 2 === 1 || !h.ack) return h.lead + [h.feelNoAck, h.ask, key === 'witty' ? h.close : ''].filter(Boolean).join(' ');
+    return h.lead + [h.ack, h.feel, h.ask].join(' ');
+  }
+  var d = KIND_DRAFTS[ctx.kind][key];
+  var arr = ctx.polite ? d.p : d.c;
+  return arr[idx % arr.length].split('{meal}').join(mealNow());
+}
+/* 다듬은 답장 — 무료 초안을 늘린 게 아니라, 호칭·인정·감정·바람·마무리를 말풍선 단위로 정리한 버전 */
+function smartPolished(ctx, key){
+  if(ctx.mode === 'hurt'){
+    var h = hurtParts(ctx, key);
+    var lines = h.ack ? [h.lead + h.ack, h.feel, h.ask, h.close] : [h.lead + h.feelNoAck, h.ask, h.close];
+    return lines.filter(Boolean).join('\n');
+  }
+  var d = KIND_DRAFTS[ctx.kind][key];
+  return (ctx.polite ? d.pp : d.pc).split('{meal}').join(mealNow());
+}
+var SMART_WHY = {
+  night:{warm:'"잘자"에는 짧게 받아주는 게 제일 자연스러워요. 다정함은 한 방울만.', calm:'가장 짧은 답이 가장 여유 있어 보여요. 대화를 깔끔하게 닫는 거예요.', witty:'가볍게 웃기고 끝내면, 다음 대화를 상대가 먼저 열고 싶어져요.'},
+  dry:{warm:'단답엔 같은 온도로. 길게 답하면 온도 차가 티 나요.', calm:'짧게 받아주고 내 할 일 하러 가는 게 제일 쿨해요.', witty:'웃으며 받아주면 단답에 서운한 티가 안 나요.'},
+  busy:{warm:'바쁘다는 말엔 응원 한마디면 충분해요. 질문을 붙이면 숙제가 돼요.', calm:'"알겠어" 한마디가 제일 배려 있는 답이에요.', witty:'가볍게 응원하면 일 끝나고 먼저 연락하고 싶어져요.'},
+  none:{warm:'기다린 티 없이 하루 안부만. 답이 와도 안 와도 괜찮은 문장이에요.', calm:'짧은 질문 하나면 충분해요. 답하기 쉬우면 답이 와요.', witty:'"답장"이라는 말 없이 웃기기만 하면 싸 보이지 않아요.'},
+  hurt:{warm:'탓하지 않고 "나는 서운했어"로 말하면 상대가 방어하지 않고 들어요.', calm:'감정은 짧게, 바라는 건 분명하게. 싸움이 아니라 부탁으로 들려요.', witty:'무거운 얘기도 웃음 한 스푼이면 상대가 들을 준비를 해요.'}
+};
+var RX_WHY_HURT = {
+  목:'목 기운은 서운함을 오래 담아두는 편이에요. 먼저 솔직하게 꺼내주면 오히려 안심해요.',
+  화:'화 기운은 돌려 말하면 답답해해요. 바라는 걸 분명하게 말하는 게 제일 빨라요.',
+  토:'토 기운은 몰아붙이면 닫혀요. 탓하지 않고 바라는 것 하나만 말하면 천천히 들어줘요.',
+  금:'금 기운은 기준이 분명한 말에 움직여요. 바라는 게 구체적일수록 행동으로 옮겨요.',
+  수:'수 기운은 감정을 쏟아내면 숨어요. 차분한 몇 문장이 깊게 스며들어요.'
+};
+function smartTone(ctx, key, idx, theirEl, myFeeling){
+  var mode = ctx.mode === 'hurt' ? 'hurt' : ctx.kind;
+  var rxWhy = '';
+  if(theirEl){ rxWhy = ctx.mode === 'hurt' ? RX_WHY_HURT[theirEl] : RX_WHY[theirEl][key]; }
+  else if(myFeeling){ rxWhy = '네 마음 "' + truncate(myFeeling, 24) + '"에 맞춰 썼어요.'; }
+  return {key:key, title:TONES[key].title, emoji:TONES[key].emoji, why:SMART_WHY[mode][key], text:smartDraft(ctx, key, idx), rxWhy:rxWhy};
+}
+/* 해몽이의 한마디: 왜 이렇게 보내는지 + 다음 수 */
+function smartTip(ctx){
+  if(ctx.mode === 'hurt'){
+    var main = ctx.polite
+      ? '"맨날", "또"처럼 탓하는 말 대신 "저는 서운했어요"로 시작하면 들려요. 바라는 걸 한 문장으로 콕 집은 게 이 답장의 핵심이에요.'
+      : '서운함은 "' + withNeun(ctx.title || '너') + ' 맨날"처럼 사람을 탓하면 싸움이 되고, "나는 서운했어"로 말하면 들려요. 바라는 걸 한 문장으로 콕 집은 게 이 답장의 핵심이에요.';
+    var next = ctx.situation === 'fight'
+      ? (ctx.polite ? '"알겠어요" 한마디로 와도 서운해하지 말고, 자세한 얘기는 얼굴 보고 나눠요.' : '답이 "알겠어" 한마디로 오면 카톡으로 더 끌지 말고 "이따 얼굴 보고 얘기하자"로 넘겨요. 변명이 길게 오면 반박하지 말고 "무슨 말인지 알아. 대신 이거 하나만 같이 하자"로 정리해요.')
+      : ctx.situation === 'no_reply'
+      ? '답이 오면 고맙다고 짧게 받아주고, 서운했던 얘기는 만나서 한 번 더 해요. 오늘 안에 답이 없으면 더 보내지 않아요.'
+      : '답이 오면 그 얘기에만 반응해주고, 서운했던 일은 다음에 얼굴 볼 때 꺼내요.';
+    return {main:main, next:next};
+  }
+  if(ctx.kind === 'night') return {
+    main: ctx.cool ? '"잘자"는 오늘 대화를 닫는 말이에요. 여기에 질문을 붙이면 붙잡는 느낌이 나요. 짧게 받아주고 끝내는 쪽이 오히려 여유 있어 보여요.' : '"잘자"에는 짧게 받아주는 게 제일 자연스러워요. 길게 쓰면 상대가 다시 답하느라 못 자요ㅎㅎ',
+    next: '내일 먼저 연락하고 싶으면 점심쯤 새 얘기로 열어요. 어젯밤 얘기나 답장 얘기는 꺼내지 않아요. 예) "점심 뭐 먹었어?"'
+  };
+  if(ctx.kind === 'dry') return {
+    main: '"ㅇㅇ" 같은 단답에 길게 답하면 온도 차가 티 나요. 같은 길이로 받아주고, 내 할 일 하러 가는 모습이 오히려 궁금하게 만들어요.',
+    next: '오늘은 여기서 끝. 내일 상대가 먼저 연락이 없으면 새 얘기로 딱 한 번만 먼저 보내요.'
+  };
+  if(ctx.kind === 'busy') return {
+    main: '바쁘다는 말엔 응원 한마디로 끝내요. 이어서 질문하면 상대에게 숙제가 돼요.',
+    next: '일 끝나고 상대가 연락하면 그때 대화를 이어가요. 오늘 안에 연락이 없으면 내일 가볍게 한 번만.'
+  };
+  return {
+    main: '기다린 티가 나는 건 "왜", "바빠?", "답장"이라는 말이에요. 셋 다 빼고 하루 안부처럼 보내면 싸 보이지 않아요.',
+    next: '보내고 나서는 추가로 보내지 않아요. 반나절이 지나도 답이 없으면 그날은 그냥 둬요.'
+  };
+}
+function smartChecks(ctx){
+  if(ctx.mode === 'hurt') return ['"맨날", "또", "항상"처럼 상대 전체를 탓하는 단어는 빼요.', '바라는 건 한 가지만. 여러 개를 한꺼번에 말하면 잔소리로 들려요.', '긴 카톡보다 이 한마디 보내고, 자세한 얘기는 얼굴 보고 해요.'];
+  if(ctx.cool || ctx.kind === 'none') return ['보낸 뒤에 읽었는지 확인하러 계속 들어가지 않기. 답이 늦어도 추가 메시지는 보내지 않아요.', '물음표는 한 개까지만. 질문이 많으면 답장이 숙제처럼 느껴져요.', '"왜", "바빠?", "답장"처럼 기다린 티 나는 말은 빼요.'];
+  return ['상대가 대화를 닫았으면 질문을 붙이지 않아요.', '같은 날 두 번 먼저 보내지 않아요.'];
+}
+/* 받은 톡 종류에 맞는 "그 사람 지금 상황" 한 단락 (기본 상황 풀이 대신) */
+var MIND_SIT_KIND = {
+  night:'"잘자"로 대화를 먼저 닫았다고 마음이 없는 건 아니에요. 피곤했거나, 오늘 대화가 충분히 좋아서 기분 좋게 끝낸 걸 수도 있어요. 누가 대화를 끝냈든, 다음 날 먼저 가볍게 여는 쪽이 분위기를 가져가요.',
+  dry:'단답은 마음이 식었다는 뜻이라기보다 지금 여유가 없다는 신호인 경우가 많아요. 피곤한 날엔 누구나 "ㅇㅇ"이 돼요. 단답 하나로 마음을 결론 내리지 않아도 돼요.',
+  busy:'바쁘다고 먼저 말해준 건, 답이 늦어도 오해하지 말라는 배려예요. 일 끝나고 연락이 오면 그게 진짜 신호예요.'
+};
+/* 맞춤 답장이 아닐 때의 해몽이 한마디 — 상황별 실제 요령 */
+var TIP_SIT = {
+  no_reply:'같은 내용을 두 번 보내지 않는 게 제일 중요해요. 한 번 보내고, 반나절은 기다려요.',
+  fight:'사과든 서운함이든 한 번에 하나만 말해요. 지난 일까지 꺼내면 다시 싸움이 돼요.',
+  confession:'답을 미룰 거면 언제까지 답할지도 같이 말해주는 게 배려예요.',
+  favor:'거절 이유는 한 문장이면 충분해요. 길어질수록 변명처럼 들려요.',
+  awkward:'질문은 하나만, 상대가 대답하기 쉬운 걸로 골라요.',
+  reject:'"다음에"는 진짜 다음이 있을 때만 써요. 빈 약속은 다음 거절을 더 어렵게 해요.'
+};
+var TIP_STANCE = {
+  reject:'마음이 없으면 여지를 남기지 않는 게 서로를 위한 거예요. 짧고 분명하게.',
+  angry:'화가 났을 땐 보내기 전에 10분만 두고 다시 읽어요. "너는"으로 시작하는 문장은 "나는"으로 바꿔요.'
+};
+
 /* ================= 상태 ================= */
 var state = {relation:null, situation:null, paid:false, variantIdx:{warm:0, calm:0, witty:0}, speech:null, speechDetected:false, stance:null};
 var currentTones = [];
@@ -1078,6 +1385,15 @@ function scoreSpeech(text){
   var p = 0, b = 0, m;
   while((m = politeRe.exec(t)) !== null){ p++; }
   while((m = banmalRe.exec(t)) !== null){ b++; }
+  /* 5차: 위 어미 목록에 없는 끝("좋을것같아", "싶지 않아", "잘자")은 문장 끝 글자로 읽어요. */
+  if(p === 0 && b === 0){
+    t.split(/[.!?\n~…]+|[ㅋㅎㅠㅜ]{2,}/).forEach(function(ch){
+      var w = ch.replace(/[^가-힣]+$/, '').trim();
+      if(!w) return;
+      if(/(요|니다|니까)$/.test(w)) p++;
+      else if(/[어아야지해게래까냐자줘봐데걸다]$/.test(w)) b++;
+    });
+  }
   return {polite:p, banmal:b};
 }
 function detectSpeechLevel(theirMsg, myFeeling){
@@ -1167,7 +1483,10 @@ function generateReplies(situation, relation, theirMsg, myFeeling){
   var tones = [];
   /* 상대방 오행이 있으면 각 멘트에 오행 맞춤 한 문장을 붙이고 답장 이유를 달아요. */
   var theirEl = elementFromBirth((document.getElementById('their-birth') || {}).value || '');
+  /* 5차: 받은 톡 종류 · 서운함 · 싸 보이기 싫음을 읽은 맞춤 답장이 있으면 그걸 써요. */
+  var smart = smartCtx(situation, relation, theirMsg, myFeeling, polite);
   ['warm','calm','witty'].forEach(function(key){
+    if(smart){ tones.push(smartTone(smart, key, state.variantIdx[key], theirEl, myFeeling)); return; }
     var arr = polite ? pool[key].p : pool[key].c;
     var idx = state.variantIdx[key] % arr.length;
     var text = arr[idx];
@@ -1186,10 +1505,10 @@ function generateReplies(situation, relation, theirMsg, myFeeling){
         text = text + ' ' + (polite ? EL_TAILOR[theirEl][key].p : EL_TAILOR[theirEl][key].c);
         rxWhy = RX_WHY[theirEl][key];
       } else if(myFeeling){
-        rxWhy = '네 마음 "' + truncate(myFeeling, 20) + '"을 그대로 담았어요. ' + RX_WHY_FALLBACK[key];
+        rxWhy = '네 마음 "' + truncate(myFeeling, 20) + '"에 맞춰 썼어요. ' + RX_WHY_FALLBACK[key];
       }
     } else if(myFeeling){
-      rxWhy = '네 마음 "' + truncate(myFeeling, 20) + '"을 그대로 담았어요. ' + RX_WHY_FALLBACK[key];
+      rxWhy = '네 마음 "' + truncate(myFeeling, 20) + '"에 맞춰 썼어요. ' + RX_WHY_FALLBACK[key];
     }
     tones.push({key:key, title:TONES[key].title, emoji:TONES[key].emoji, why:whyPool[key], text:text, rxWhy:rxWhy});
   });
@@ -1198,6 +1517,7 @@ function generateReplies(situation, relation, theirMsg, myFeeling){
 function buildContextNote(theirMsg, myFeeling){
   var parts = [];
   if(theirMsg){ parts.push('받은 메시지: "' + truncate(theirMsg, 40) + '"'); }
+  else if((document.getElementById('their-msg').value || '').trim()){ parts.push('받은 메시지: 없음'); }
   if(myFeeling){ parts.push('내 마음: "' + myFeeling + '"'); }
   return parts.join(' · ');
 }
@@ -1252,8 +1572,10 @@ function politeNow(){
 function polishedText(key){
   var aiP = aiPolished(key);
   if(aiP) return aiP;
-  var theirMsg = document.getElementById('their-msg').value.trim();
-  var myFeeling = document.getElementById('my-feeling').value.trim();
+  var theirMsg = theirMsgNow();
+  var myFeeling = myFeelingNow();
+  var smart = smartCtx(state.situation, state.relation, theirMsg, myFeeling, politeNow());
+  if(smart) return smartPolished(smart, key);
   var stance = detectStance(state.situation, theirMsg, myFeeling);
   var pool = POLISHED[state.situation];
   if (stance && POLISHED_STANCE[state.situation] && POLISHED_STANCE[state.situation][stance]) {
@@ -1280,8 +1602,8 @@ function polishedText(key){
 }
 function renderPolished(){
   var box = document.getElementById('polished-content');
-  var theirMsg = document.getElementById('their-msg').value.trim();
-  var myFeeling = document.getElementById('my-feeling').value.trim();
+  var theirMsg = theirMsgNow();
+  var myFeeling = myFeelingNow();
   var html = '';
   ['warm','calm','witty'].forEach(function(key){
     html += '<div class="polish-sec">';
@@ -1290,18 +1612,20 @@ function renderPolished(){
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 복사하기</button></div>';
     html += '</div>';
   });
-  var notes = [];
-  if(theirMsg){ notes.push('받은 메시지 <b>"' + escapeHtml(truncate(theirMsg, 40)) + '"</b>도 염두에 두고 다듬었어요.'); }
-  if(myFeeling){ notes.push('당신의 마음 <b>"' + escapeHtml(myFeeling) + '"</b>도 담아 다듬었어요.'); }
-  if(aiFull && aiFull.tip){ notes.unshift(escapeHtml(aiFull.tip)); }
-  notes.push('보내기 전에 한 번 더 소리 내어 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.');
-  html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + notes.join('<br>') + '</div></div>';
+  var smart = smartCtx(state.situation, state.relation, theirMsg, myFeeling, politeNow());
+  var tipHtml = '';
+  if(aiFull && aiFull.tip){ tipHtml += '<p>' + escapeHtml(aiFull.tip) + '</p>'; }
+  else if(smart){ var st = smartTip(smart); tipHtml += '<p>' + escapeHtml(st.main) + '</p><p><b>다음 수</b> · ' + escapeHtml(st.next) + '</p>'; }
+  else { tipHtml += '<p>' + escapeHtml((state.stance && TIP_STANCE[state.stance]) || TIP_SIT[state.situation]) + '</p>'; }
+  tipHtml += '<p style="color:var(--muted)">보내기 전에 소리 내어 한 번 읽어보고, 내 말투에 안 맞는 단어는 바꿔서 보내요.</p>';
+  html += '<div class="polish-sec"><h4>💡 해몽이의 한마디</h4><div class="polish-note">' + tipHtml + '</div></div>';
   html += '<div class="polish-sec"><h4>💭 상대방 마음 읽어주기</h4>';
   var birth = document.getElementById('their-birth').value.trim();
   var el = elementFromBirth(birth);
   var mindHtml = '';
   var plainCtx = isPlainContext();
   var sitText = plainCtx ? (MIND_SIT_PLAIN[state.situation] || MIND_SIT[state.situation]) : MIND_SIT[state.situation];
+  if(smart && smart.mode === 'kind' && MIND_SIT_KIND[smart.kind]) sitText = MIND_SIT_KIND[smart.kind];
   if(aiFull && aiFull.mind && aiFull.mind.read){
     mindHtml += aiMindHtml(el);
   } else if(el){
@@ -1323,7 +1647,7 @@ function renderPolished(){
   html += '<div class="polish-note">' + mindHtml + '</div>';
   html += '<p style="font-size:12px;color:var(--muted);margin:10px 0 0">사주는 재미로 보는 풀이예요. 상대의 마음을 100% 알 수는 없지만, 어떤 말을 건네면 좋을지 참고해보세요.</p></div>';
   html += '<div class="polish-sec"><h4>✅ 보내기 전 체크</h4><ul class="check-list">';
-  aiChecks(CHECKS[state.situation]).forEach(function(c, i){
+  aiChecks(smart ? smartChecks(smart) : CHECKS[state.situation]).forEach(function(c, i){
     html += '<li><b>체크 ' + (i + 1) + '.</b> ' + escapeHtml(c) + '</li>';
   });
   html += '</ul></div>';
@@ -1380,8 +1704,8 @@ function doGenerate(){
   }
   state.variantIdx = {warm:0, calm:0, witty:0};
   resetPaid();
-  var theirMsg = document.getElementById('their-msg').value.trim();
-  var myFeeling = document.getElementById('my-feeling').value.trim();
+  var theirMsg = theirMsgNow();
+  var myFeeling = myFeelingNow();
   currentTones = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
   var ctx = '<b>' + RELATIONS[state.relation] + '</b> · <b>' + SITUATIONS[state.situation] + '</b>';
   var note = buildContextNote(theirMsg, myFeeling);
@@ -1408,7 +1732,7 @@ function toast(msg){
 function copyText(text, noLink){
   var full = noLink ? text : text + '\n👉 ' + location.href;
   if(navigator.clipboard && navigator.clipboard.writeText){
-    navigator.clipboard.writeText(full).then(function(){ toast('복사됐어요! 카톡에 붙여넣어 보내보세요'); }).catch(function(){ toast('복사에 실패했어요'); });
+    navigator.clipboard.writeText(full).then(function(){ toast('복사됐어요! 카톡에 붙여넣어 보내보세요'); }).catch(function(){ if(waLegacyCopy(full)) (function(){ toast('복사됐어요! 카톡에 붙여넣어 보내보세요'); })(); });
   } else {
     var ta = document.createElement('textarea'); ta.value = full; document.body.appendChild(ta); ta.select();
     try{ document.execCommand('copy'); toast('복사됐어요!'); }catch(e){ toast('복사에 실패했어요'); }
@@ -1495,8 +1819,8 @@ function shareText(){
 var aiFull = null;   // 잠금을 풀 때 AI가 쓴 풀버전 (없으면 템플릿 풀버전)
 var aiSeq = 0;       // 늦게 도착한 응답이 새 결과를 덮지 않게
 function aiFields(prev){
-  var theirMsg = document.getElementById('their-msg').value.trim();
-  var myFeeling = document.getElementById('my-feeling').value.trim();
+  var theirMsg = theirMsgNow();
+  var myFeeling = myFeelingNow();
   var f = {'관계': RELATIONS[state.relation], '상황': SITUATIONS[state.situation], '말투': politeNow() ? '존댓말' : '반말'};
   if(theirMsg) f['상대가 보낸 메시지'] = theirMsg;
   if(myFeeling) f['내 마음'] = myFeeling;
@@ -1586,8 +1910,8 @@ document.getElementById('btn-generate').addEventListener('click', doGenerate);
 document.getElementById('btn-regen').addEventListener('click', function(){
   if(!currentTones.length) return;
   ['warm','calm','witty'].forEach(function(k){ state.variantIdx[k]++; });
-  var theirMsg = document.getElementById('their-msg').value.trim();
-  var myFeeling = document.getElementById('my-feeling').value.trim();
+  var theirMsg = theirMsgNow();
+  var myFeeling = myFeelingNow();
   var fresh = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
   aiDraftTones(['warm','calm','witty'], this, fresh, currentTones, '다른 버전으로 다시 써봤어요');
 });
@@ -1601,8 +1925,8 @@ document.getElementById('tone-list').addEventListener('click', function(e){
   if(t.hasAttribute('data-reroll')){
     var key2 = t.getAttribute('data-reroll');
     state.variantIdx[key2]++;
-    var theirMsg = document.getElementById('their-msg').value.trim();
-    var myFeeling = document.getElementById('my-feeling').value.trim();
+    var theirMsg = theirMsgNow();
+    var myFeeling = myFeelingNow();
     var prev = currentTones;
     var freshAll = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
     var fresh = prev.map(function(x){ return x.key === key2 ? (freshAll.filter(function(y){ return y.key === key2; })[0] || x) : x; });
@@ -1647,6 +1971,25 @@ document.getElementById('btn-pdf').addEventListener('click', function(){ window.
 document.querySelectorAll('.modal-back').forEach(function(m){
   m.addEventListener('click', function(e){ if(e.target===m && m.id==='modal-pay') closeModal(m.id); });
 });
+</script>
+<script>
+/* 공유·복사 도우미 (2026-12-05)
+   - waShareUrl: 결과마다 만든 공유 페이지(share/…) 주소. 지금 주소(location.href)를 보내면 받는 사람은 결과가 아니라 첫 화면을 봐요.
+   - waLegacyCopy: 복사 API가 막힌 브라우저(카톡·인스타 인앱 브라우저 등)에서 예전 방식으로 복사하고, 그것도 막히면 직접 복사할 창을 띄워요. */
+function waShareUrl(){
+  try{ if(typeof sharePageUrl === 'function' && typeof shareCurrentKey === 'function' && shareCurrentKey()) return sharePageUrl(); }catch(e){}
+  return location.href;
+}
+function waLegacyCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '0'; ta.style.left = '0'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.focus(); ta.select();
+  try{ ta.setSelectionRange(0, text.length); }catch(e){}
+  var ok = false; try{ ok = document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  if(!ok){ try{ window.prompt('길게 눌러 복사해주세요', text); }catch(e){} }
+  return ok;
+}
 </script>
 </body>
 </html>
