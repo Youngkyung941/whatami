@@ -30,7 +30,43 @@
   function userToken() {
     var W = window.Whatami;
     if (W && W.getAccessToken) return W.getAccessToken().catch(function () { return null; });
-    return Promise.resolve(null);
+    return savedSessionToken();
+  }
+
+  /* auth.js가 없는 페이지(소개글·편지·생일 등)에서도 로그인한 사람은 그 계정으로 AI를 쓰게 해요 (2026-12-06).
+   * 다른 페이지에서 로그인해 둔 세션이 이 브라우저에 있을 때만 Supabase 라이브러리를 불러서
+   * 토큰을 받아요(만료됐으면 라이브러리가 새로 받아요). 손님은 아무것도 불러오지 않아요. */
+  var SESSION_KEY = 'sb-nejcuhgtyjttihqdszjv-auth-token';
+  var SUPABASE_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+  var ownClient = null;
+  function savedSessionToken() {
+    var saved = null;
+    try { saved = localStorage.getItem(SESSION_KEY); } catch (e) {}
+    if (!saved) return Promise.resolve(null);
+    if (!ownClient) {
+      ownClient = new Promise(function (resolve) {
+        function make() {
+          try {
+            resolve(window.supabase.createClient(FN_URL.split('/functions/')[0], anonKey(), {
+              auth: { persistSession: true, autoRefreshToken: false, detectSessionInUrl: false }
+            }));
+          } catch (e) { resolve(null); }
+        }
+        if (window.supabase && window.supabase.createClient) { make(); return; }
+        var s = document.createElement('script');
+        s.src = SUPABASE_CDN; s.async = true;
+        s.onload = function () { if (window.supabase && window.supabase.createClient) make(); else resolve(null); };
+        s.onerror = function () { resolve(null); };
+        document.head.appendChild(s);
+      });
+    }
+    return ownClient.then(function (c) {
+      if (!c) return null;
+      return c.auth.getSession().then(function (res) {
+        var se = res && res.data ? res.data.session : null;
+        return se ? se.access_token : null;
+      });
+    }).catch(function () { return null; });
   }
 
   function post(body, bearer) {
