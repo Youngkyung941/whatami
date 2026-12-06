@@ -860,7 +860,7 @@ function toast(msg){
   setTimeout(function(){ t.classList.remove('show'); }, 2400);
 }
 function copyText(text){
-  text = text + '\n👉 ' + location.href;
+  text = text + '\n👉 ' + waShareUrl();
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(function(){ toast('복사됐어요! 친구에게 붙여넣어 공유해보세요'); }).catch(function(){ if(waLegacyCopy(text)) (function(){ toast('복사됐어요! 친구에게 붙여넣어 공유해보세요'); })(); });
   } else {
@@ -886,7 +886,7 @@ document.getElementById('btn-share').addEventListener('click', function(){
   var f = TODAY_FORTUNE || getFortune();
   var text = '오늘의 운세 · ' + f.pillarLabel + (f.personal ? ' · 나에게 ' + f.sTG.name + '의 날 ' + f.score + '점' : '') + ' 🍀\n' + f.line + '\n너도 확인해봐!';
   if(navigator.share){
-    navigator.share({title:'오늘의 운세', text:text, url:location.href}).catch(function(){});
+    navigator.share({title:'오늘의 운세', text:text, url:waShareUrl()}).catch(function(){});
   } else {
     copyText(text);
   }
@@ -950,7 +950,10 @@ initChat();
    - waLegacyCopy: 복사 API가 막힌 브라우저(카톡·인스타 인앱 브라우저 등)에서 예전 방식으로 복사하고, 그것도 막히면 직접 복사할 창을 띄워요. */
 function waShareUrl(){
   try{ if(typeof sharePageUrl === 'function' && typeof shareCurrentKey === 'function' && shareCurrentKey()) return sharePageUrl(); }catch(e){}
-  return location.href;
+  // 결과 공유 페이지가 없으면 이 페이지의 대표 주소(og:url)를 보내요. 지금 주소(location.href)는 미리보기·파일로 열면
+  // data:·file: 주소가 돼서 카톡에 링크 미리보기·썸네일이 안 떠요.
+  var og = document.querySelector('meta[property="og:url"]');
+  return og && /^https:\/\/whatami\.kr\//.test(og.content) ? og.content : 'https://whatami.kr/';
 }
 function waLegacyCopy(text){
   var ta = document.createElement('textarea');
