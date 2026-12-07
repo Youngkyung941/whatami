@@ -158,7 +158,6 @@
   .lock-overlay{padding:18px 20px 20px;text-align:center;background:var(--card2);border-top:1px solid var(--line)}
   .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
   .unlock-options{display:grid;gap:10px}
-  .btn-ad{background:#111827;color:#fff;border:none;border-radius:14px;font-weight:800;font-size:15px;padding:14px;display:flex;justify-content:center;gap:8px;align-items:center}
     .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
   .free-tag{font-size:11px;background:var(--yellow);color:#5C4300;padding:2px 7px;border-radius:999px;font-weight:900}
   /* 리포트 본문 폰트 통일 (2026-12-01): 모든 섹션 본문 16.5px/2.0 */
@@ -172,13 +171,6 @@
   @media(min-width:640px){.modal-back{place-items:center;padding:20px}.sheet{border-radius:24px}}
   .sheet h3{margin:0 0 8px;font-size:19px}
   .sheet p{color:var(--muted);font-size:14px;margin:0 0 14px}
-  .ad-box{background:#111827;color:#fff;border-radius:16px;padding:22px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-  .ad-box .ad-label{font-size:11px;letter-spacing:.12em;opacity:.6;font-weight:800}
-  .ad-box strong{font-size:20px;line-height:1.35}
-  .ad-box small{opacity:.75}
-  .ad-progress{height:8px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin-top:12px}
-  .ad-progress i{display:block;height:100%;background:#FFD166;width:0%}
-  .countdown{font-weight:900;font-size:14px;margin-top:10px}
   .sheet .row{display:grid;gap:10px;margin-top:14px}
   .close-btn{background:none;border:none;color:var(--muted);font-weight:800;width:100%;padding:12px}
   .pay-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
@@ -318,7 +310,7 @@
   .share-note.hidden{display:none}
   @media print{
     body{background:#fff !important}
-    footer.site,.toast,#modal-share,#modal-ad,#modal-pay,.view:not(#view-result){display:none !important}
+    footer.site,.toast,#modal-share,#modal-pay,.view:not(#view-result){display:none !important}
     #view-result{display:block !important}
     #view-result .more-tests,#view-result .share-row,#view-result .btn-share-modal,#view-result .btn-ghost,#view-result .lock-overlay,#unlocked-banner,#btn-share-pdf{display:none !important}
     .result-card{box-shadow:none !important;border:1px solid #e5e5e5 !important}
@@ -331,6 +323,11 @@
     .print-foot{display:block !important;position:fixed;bottom:0;left:0;right:0;font-size:11px;color:#888;text-align:center}
     @page{size:A4;margin:13mm 13mm 15mm}
   }
+  .reading-list{margin-top:26px;text-align:left;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .reading-list h3{font-size:17px;margin:0;grid-column:1/-1}
+  .reading-list .rl-lead{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--muted);line-height:1.7}
+  .reading-list .rl-all{grid-column:1/-1;margin:2px 0 0;text-align:center;font-size:14px}
+  .reading-list .rl-all a{color:var(--accent);font-weight:800;text-decoration:none}
 </style>
 <style id="light-lock">
 /* ===== layout-lock: 모바일 잘림 방지 (색은 night.css) ===== */
@@ -372,7 +369,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       <img class="ph-hero-char sticker" src="images/char-haemongi-hi.webp" alt="해몽이" width="140" height="226">
       <p class="pen-note ph-hero-pen" aria-hidden="true">오늘은 누구 얘기야?</p>
     </div>
-    <div class="ph-ticket">오늘 무료 1조각 · 자정까지 <span class="loss-cd" id="loss-countdown">--:--:--</span> 남았어요 (안 쓰면 소멸!)<span class="orb-left" id="orb-left"></span></div>
+    <div class="ph-ticket" style="display:none">오늘 무료 1조각 · 자정까지 <span class="loss-cd" id="loss-countdown">--:--:--</span> 남았어요 (안 쓰면 소멸!)<span class="orb-left" id="orb-left"></span></div>
     <!-- 실시간 알림 (실제 정보만 — 이용자 수는 가짜로 만들지 않아요) -->
     <div class="tk-bar" aria-live="polite"><span class="tk-dot" aria-hidden="true"></span><span id="tk-text">'읽씹·단답 답장 비서' — 카톡 답장 10초 만에 완성</span></div>
     <!-- 10초 퀵 풀이: 이름 + 상황만으로 바로 체험 -->
@@ -416,7 +413,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       <p class="kicker">상담 메뉴</p>
       <h2 id="ph-menu-h">지금 바로 쓸 수 있는 풀이</h2>
       <ol class="ph-list">
-        <li><a class="ph-row" href="reply.html"><span class="n">01</span><span class="t"><b>읽씹·단답 답장 비서</b><span>상대 사주 맞춤, 답장 부르는 복붙 카톡 3종</span></span><span class="p">초안 무료<br>풀버전 1조각</span></a></li>
+        <li><a class="ph-row" href="reply.html"><span class="n">01</span><span class="t"><b>읽씹·단답 답장 비서</b><span>상대 사주 맞춤, 답장 부르는 복붙 카톡 3종</span></span><span class="p">미리보기 무료<br>풀버전 490원</span></a></li>
         <li><a class="ph-row" href="xray.html"><span class="n">02</span><span class="t"><b>그 사람 속마음 X-RAY</b><span>오늘 밤 머릿속 1인칭 대사 + 절대 금지어까지</span></span><span class="p">풀버전<br>1복구름</span></a></li>
         <li><button class="ph-row" type="button" id="ph-mbti"><span class="n">03</span><span class="t"><b>내 연애 본캐 진단서</b><span>해몽이가 짚어주는 16가지 실전 연애 사용설명서</span></span><span class="p">무료</span></button></li>
         <li><a class="ph-row" href="match.html" id="ph-match"><span class="n">04</span><span class="t"><b>우리 둘 궁합 + 먹히는 말</b><span>그(그녀)에게 통하는 말투, 나에게 빠지게 하는 3단계</span></span><span class="p">궁합 무료<br>풀버전 1복구름</span></a></li>
@@ -455,7 +452,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <a class="ph-banner" href="reply.html">
       <img class="ph-banner-face" src="images/char-haemongi-night-face.png" alt="" width="52" height="52">
       <span><b>해몽이 야간 상담소</b><span>고민 털어놓고 답장 받아 가기</span></span>
-      <span class="tag-now">1조각</span>
+      <span class="tag-now">490원</span>
     </a>
     <div class="ph-proof">
       <div class="big">14가지 테스트 · 65가지 결과</div>
@@ -631,6 +628,59 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
         <span class="go" aria-hidden="true">›</span>
       </a>
     </div>
+    <div class="reading-list">
+      <h3>해몽이의 읽을거리</h3>
+      <p class="rl-lead">테스트 결과가 왜 그렇게 나왔는지 궁금하다면 읽어 보세요. 사주 기초부터 꿈 해몽, 연애 고민까지 정리했어요.</p>
+      <a class="more-card" href="saju-basics.html">
+        <span class="emoji" aria-hidden="true">📜</span>
+        <span>
+          <h4>사주 기초</h4>
+          <p>네 기둥 여덟 글자 읽는 법</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="saju-ohaeng.html">
+        <span class="emoji" aria-hidden="true">🌿</span>
+        <span>
+          <h4>오행 쉽게 이해하기</h4>
+          <p>목화토금수, 상생과 상극</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="dream-dictionary.html">
+        <span class="emoji" aria-hidden="true">🌙</span>
+        <span>
+          <h4>꿈 해몽 사전</h4>
+          <p>자주 꾸는 꿈 12가지</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="dream-love.html">
+        <span class="emoji" aria-hidden="true">💭</span>
+        <span>
+          <h4>연애 꿈 해몽</h4>
+          <p>전 애인, 짝사랑 꿈 풀이</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="love-read-ignore.html">
+        <span class="emoji" aria-hidden="true">📱</span>
+        <span>
+          <h4>읽씹·안읽씹 심리</h4>
+          <p>답장 없을 때 읽는 법</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="more-card" href="love-reunion.html">
+        <span class="emoji" aria-hidden="true">🔁</span>
+        <span>
+          <h4>재회 연락 전 체크</h4>
+          <p>다시 연락해도 괜찮을까</p>
+        </span>
+        <span class="go" aria-hidden="true">›</span>
+      </a>
+      <p class="rl-all"><a href="column.html">읽을거리 전체 보기 →</a></p>
+    </div>
     <p class="note">재미로 보는 테스트예요. MBTI는 절대적인 성격 판정이 아니며,<br>연애 스타일을 가볍게 돌아보는 용도로 즐겨주세요.</p>
   </section>
 
@@ -781,7 +831,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
           <h4>소개글 써주기</h4>
           <p>결정사·소개팅·어플 소개글, 해몽이가 3가지 분위기로 써줘요</p>
         </span>
-        <span class="tag-now">공짜 🎁</span>
+        <span class="tag-now">990원</span>
       </a>
       <a class="more-card" href="reunion-letter.html">
         <span class="emoji" aria-hidden="true">💔</span>
@@ -1019,6 +1069,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <div class="links">
       <a href="index.html">테스트 홈</a>
       <a href="my-history.html">내 기록</a>
+      <a href="column.html">읽을거리</a>
       <a href="about.html">사이트 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
       <a href="terms.html">이용약관</a>
@@ -1071,7 +1122,6 @@ delete RESULTS.ENTP2;
 var current = 0;
 var answers = [];
 var myType = "";
-var adTimer = null;
 
 function showView(id){
   var views = document.querySelectorAll('.view');
@@ -1345,11 +1395,14 @@ var _pd=document.getElementById('print-date'); if(_pd) _pd.textContent=new Date(
 <script src="orb.js"></script>
 <script>
 (function(){
-  // 이용권 잔여 표시
+  // 오늘 무료 1조각 (광고 1개 보고 받기, orb.js) — 광고 단위가 아직 연결 안 됐으면 무료 1조각 안내를 숨겨요
+  var adOn = !!(window.WhatamiOrb && window.WhatamiOrb.adReady && window.WhatamiOrb.adReady());
+  var ticketEl = document.querySelector('.ph-ticket');
+  if(ticketEl) ticketEl.style.display = adOn ? '' : 'none';
   var orbEl = document.getElementById('orb-left');
-  if(orbEl && window.WhatamiOrb){
+  if(orbEl && adOn){
     var left = window.WhatamiOrb.left();
-    orbEl.textContent = left > 0 ? '오늘 이용권 1장 남았어 🔮 (안 쓰면 밤 12시에 사라져!)' : '오늘 이용권 다 썼어. 내일 밤 12시에 다시 충전돼!';
+    orbEl.textContent = left > 0 ? '광고 하나 보면 바로 받아요 🎬' : '오늘 무료 1조각 다 썼어. 밤 12시에 다시 생겨!';
   }
   // MBTI 카드 / 궁합 카드 → 퀴즈 시작 (궁합은 MBTI 결과의 환상의 짝꿍에서 확인)
   function startQuiz(){ var b = document.getElementById('btn-start'); if(b) b.click(); }
@@ -1359,9 +1412,9 @@ var _pd=document.getElementById('print-date'); if(_pd) _pd.textContent=new Date(
     "'읽씹·단답 답장 비서' — 카톡 답장 10초 만에 완성",
     "사주 명식 타일 — 진짜 간지로 보는 내 사주",
     "14가지 테스트 · 65가지 결과 준비 완료",
-    "오늘의 무료 이용권 1장 — 매일 밤 12시 자동 리필",
     "심층 리포트 1개 = 복구름 1개 (990원)"
   ];
+  if (adOn) TK_ITEMS.splice(3, 0, "광고 하나 보면 오늘 무료 1조각 — 매일 밤 12시 리필");
   var tkEl = document.getElementById('tk-text'), tkIdx = 0;
   if (tkEl) setInterval(function () {
     tkEl.style.opacity = 0;
@@ -1438,9 +1491,9 @@ var _pd=document.getElementById('print-date'); if(_pd) _pd.textContent=new Date(
   function refreshUnlockBtn() {
     if (!qkUnlockBtn || !qkResult || qkResult.classList.contains('hidden')) return;
     if (qkLock.classList.contains('open')) return;
-    if (!qkLoggedIn()) qkUnlockBtn.textContent = '🔑 로그인하고 무료 이용권으로 열기';
-    else if (qkOrbLeft()) qkUnlockBtn.textContent = '🎟️ 오늘 무료 이용권으로 지금 바로 열기';
-    else qkUnlockBtn.textContent = '💠 1조각으로 열기 →';
+    if (!qkOrbLeft()) qkUnlockBtn.textContent = '💌 490원으로 열기 →';
+    else if (!qkLoggedIn()) qkUnlockBtn.textContent = '🔑 로그인하고 광고 보고 무료로 열기';
+    else qkUnlockBtn.textContent = '🎬 광고 보고 무료로 지금 바로 열기';
   }
   document.addEventListener('whatami:auth', refreshUnlockBtn);
   var qkGo = document.getElementById('qk-go');
@@ -1460,22 +1513,30 @@ var _pd=document.getElementById('print-date'); if(_pd) _pd.textContent=new Date(
     qkResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   if (qkUnlockBtn) qkUnlockBtn.addEventListener('click', function () {
+    if (!qkOrbLeft()) {
+      toast(adOn ? '오늘 무료 1조각은 다 썼어요 — 상담실에서 490원으로 열 수 있어요' : '상담실에서 490원으로 열 수 있어요');
+      location.href = 'reply.html';
+      return;
+    }
     if (!qkLoggedIn()) {
       if (window.Whatami && window.Whatami.openLogin) window.Whatami.openLogin();
-      toast('로그인하면 무료 이용권으로 열 수 있어요 🔑');
+      toast('로그인하면 광고 보고 무료로 열 수 있어요 🔑');
       return;
     }
-    if (qkOrbLeft()) {
-      window.WhatamiOrb.use();
-      qkLock.classList.add('open');
-      toast('🎟️ 오늘 무료 이용권으로 열었어요!');
-      if (window.Whatami && window.Whatami.recordTest) window.Whatami.recordTest('quick_prescription', qkSit);
-      var orbEl2 = document.getElementById('orb-left');
-      if (orbEl2) orbEl2.textContent = '오늘 이용권 다 썼어. 내일 밤 12시에 다시 충전돼!';
-      return;
-    }
-    toast('오늘 무료 이용권은 다 썼어요 — 상담실에서 1조각으로 열 수 있어요');
-    location.href = 'reply.html';
+    // 광고 1개를 끝까지 보면 오늘 무료 1조각으로 열어요 (orb.js)
+    window.WhatamiOrb.claim({ what: '핵심 풀이' }).then(function (st) {
+      if (st === 'viewed') {
+        qkLock.classList.add('open');
+        toast('🎬 오늘 무료 1조각으로 열었어요!');
+        if (window.Whatami && window.Whatami.recordTest) window.Whatami.recordTest('quick_prescription', qkSit);
+        var orbEl2 = document.getElementById('orb-left');
+        if (orbEl2) orbEl2.textContent = '오늘 무료 1조각 다 썼어. 밤 12시에 다시 생겨!';
+        return;
+      }
+      if (st === 'dismissed') toast('광고를 끝까지 봐야 무료 1조각을 받을 수 있어요');
+      else if (st === 'error') toast('광고를 보여주지 못했어요. 잠시 뒤 다시 해주세요');
+      refreshUnlockBtn();
+    });
   });
 })();
 </script>

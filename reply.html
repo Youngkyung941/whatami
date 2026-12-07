@@ -101,7 +101,7 @@
   .btn-share{background:var(--ink);color:var(--bg);border:none}
   .btn-copy{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
 
-  /* POLISH (LOCKED, 330원) */
+  /* POLISH (LOCKED, 490원) */
   .report{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .report-head{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:center}
   .report-head h3{margin:0;font-size:17px}
@@ -173,6 +173,7 @@
   .paywall-cta p{margin:0 0 12px;font-size:13px;color:var(--muted)}
   .paywall-perks{list-style:none;margin:0 0 14px;padding:12px 14px;background:rgba(255,255,255,.8);border-radius:12px;text-align:left;font-size:13px;line-height:1.9;color:var(--ink)}
   .paywall-cta .btn-pay{width:100%;background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px rgba(255,107,139,.35)}
+  .paywall-cta .btn-ad{width:100%;margin-top:8px;background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:14px;font-weight:800;font-size:14px;padding:12px;cursor:pointer}
   /* 절대 금지 박스 (상담소) */
   .forbidden-box{background:#FFF0F3;border:1px solid #FFC9D4;border-radius:16px;padding:12px 14px;margin-top:8px}
   .forbidden-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
@@ -251,6 +252,11 @@
     #polished-content{display:block !important}
     #polished-content.hidden{display:none !important}
   }
+  .tool-guide{margin-top:26px;text-align:left}
+  .tool-guide h3{font-size:17px;margin:0 0 8px}
+  .tool-guide p{font-size:14.5px;color:var(--muted);margin:0 0 10px;line-height:1.8}
+  .tool-guide p b{color:var(--ink)}
+  .tool-guide a{color:var(--accent);font-weight:800;text-decoration:none}
 </style>
 <style id="light-lock">
 /* ===== layout-lock: 모바일 잘림 방지 (색은 night.css) ===== */
@@ -328,39 +334,35 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
   <div id="result-section" class="hidden">
     <div class="result-card">
       <div class="mwhattae-sm"><img src="images/mascot-haetae-heart.webp" alt="해몽이"></div>
-      <h3>해몽이가 써준 답장이에요</h3>
+      <h3>해몽이가 답장을 다 써놨어요</h3>
       <p class="context-line" id="result-context"></p>
       <div id="chemi-card" class="hidden"></div>
-      <div id="tone-list"></div>
-      <div class="no-print" style="display:grid;gap:10px;margin-top:14px">
-        <button class="btn-ghost" id="btn-regen">🔄 다시 써줘</button>
-      </div>
       <div class="share-row no-print">
         <button class="btn-share" id="btn-share">공유하기</button>
         <button class="btn-copy" id="btn-copy">링크 복사</button>
       </div>
     </div>
 
-    <!-- POLISH (LOCKED, 330원) -->
+    <!-- POLISH (LOCKED, 490원) — 첫머리 몇 줄만 보여주고 나머지는 잠가요 -->
     <div class="report" id="polish-lock">
-      <div class="report-head"><h3>💎 기깔나게 다듬기</h3><span class="price-badge">💠 1조각</span></div>
+      <div class="report-head"><h3>💎 기깔나게 다듬기</h3><span class="price-badge">490원</span></div>
       <div id="polished-teaser" class="hidden"></div>
       <div id="polished-blur" class="blur-wrap hidden"><div id="polished-blur-content" aria-hidden="true"></div><div class="blur-fade"></div></div>
       <div id="polished-content" class="hidden"></div>
       <div class="lock-overlay" id="polish-lock-overlay">
         <div class="paywall-cta">
           <img src="images/char-haemongi-shh.png" alt="해몽이 쉿" onerror="this.style.display='none'">
-          <h4>가려진 진짜 속마음, 마저 다 알려줄까?</h4>
-          <p>쉿, 여기부턴 우리 둘만의 비밀 답장이야 🤫</p>
+          <h4>더 여시겠습니까?</h4>
+          <p>여기까지가 첫머리예요. 나머지는 우리 둘만의 비밀 답장이에요 🤫</p>
           <ul class="paywall-perks">
             <li>✅ 상대방 머릿속 속마음 풀이 + 지금 이 상황 해석</li>
             <li>✅ 행동 속뜻 해석표 · 마음 신호 · 답장 해석</li>
             <li>✅ 지금 통하는 말 + 절대 피해야 할 말</li>
             <li>✅ 보내기 전·보낸 뒤 체크리스트</li>
           </ul>
-          <button class="btn-pay" id="btn-pay-unlock">🔓 💠 1조각으로 가려진 내용 전부 열기</button>
+          <button class="btn-pay" id="btn-pay-unlock">🔓 490원으로 전부 열기</button>
         </div>
-        <p style="margin-top:12px;font-size:12px">다듬은 답장 3종 + 상대방 마음 읽어주기 + 보내기 전·후 체크리스트 + PDF 저장까지. 가격은 이 1조각(330원)이 전부, 숨은 가격 없어요.</p>
+        <p style="margin-top:12px;font-size:12px">다듬은 답장 3종 + 상대방 마음 읽어주기 + 보내기 전·후 체크리스트 + PDF 저장까지. 가격은 490원이 전부, 숨은 가격 없어요.</p>
       </div>
       <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">💎 기깔나게 다듬기가 열렸어요! 아래 내용을 확인해보세요.</p>
@@ -386,8 +388,15 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
   <div class="info">
     <h3>해몽이가 답장 써주는 법 🦁💌</h3>
     <p>나한테 너희 사이랑 지금 상황만 살짝 귀띔해 줘! 내가 <b>따뜻하게 / 담백하게 / 위트있게</b> 3가지 느낌으로 딱 맞는 답장을 골라줄게. 말투 하나만 바뀌어도 상대방 마음이 사르르 열릴 수 있거든. 맘에 드는 걸 콕 눌러서 카톡에 붙여넣기만 해!</p>
-    <p>지금은 내가 기본 상황만 보고 후다닥 적어준 가벼운 추천 멘트야. 네가 적어준 반말·존댓말 톤에 맞췄지만, 전송 누르기 전에 한 번만 쓱 읽어봐 줘! 두 사람 사주랑 속마음까지 탈탈 털어 넣은 해몽이의 찐 심층 분석은 <b>💠 1조각</b>에 바로 열어줄게!</p>
+    <p>첫머리 몇 줄은 바로 보여줄게. 다듬은 답장 3종 전체랑 두 사람 사주, 속마음까지 탈탈 털어 넣은 해몽이의 찐 심층 분석은 <b>490원</b>에 바로 열어줄게! 네가 적어준 반말·존댓말 톤에 맞췄지만, 전송 누르기 전에 한 번만 쓱 읽어봐 줘!</p>
   </div>
+
+  <section class="info tool-guide" aria-label="답장을 보내기 전에 한 번 더 볼 것">
+    <h3>답장을 보내기 전에 한 번 더 볼 것</h3>
+    <p>받은 메시지에 바로 답하고 싶을 때일수록 세 가지만 확인해 보세요. 첫째, 상대가 질문을 했다면 그 질문에 먼저 답했는지. 둘째, 상대의 말투와 길이에 비슷하게 맞췄는지. 짧게 온 메시지에 긴 답장을 보내면 상대가 부담을 느낄 수 있어요. 셋째, 서운한 마음이 섞였다면 탓하는 말 대신 <b>내 기분</b>으로 말했는지예요.</p>
+    <p>해몽이는 두 사람의 관계와 지금 상황을 보고 답장의 순서를 잡아요. 사과가 필요할 땐 사과부터, 마음을 전할 땐 상대의 사정까지 헤아린 다음 제안하는 순서예요. 반말과 존댓말도 적어 준 대로 맞춰요.</p>
+    <p>답장이 오지 않아 고민이라면 <a href="love-read-ignore.html">「읽씹·안읽씹, 그 사람 마음은?」</a>에서 더 자세히 다뤄요.</p>
+  </section>
 
   <div class="more-tests">
     <h3>해몽이의 다른 점괘도 구경할래? 🔮</h3>
@@ -417,14 +426,14 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <div class="sheet-head">
       <img src="images/mascot-haetae.webp" alt="해몽이" onerror="this.style.display='none'">
       <div class="t"><small>결제 즉시 잠금 해제 · 내 기록 영구 저장</small><b>해몽이의 기깔나게 다듬기</b></div>
-      <span class="price">💠 1조각</span>
+      <span class="price">490원</span>
     </div>
     <p>결제하면 3가지 톤으로 다듬은 답장 + 상대방 마음 읽어주기(사주) + 보내기 전·후 체크리스트를 바로 확인할 수 있어요. PDF로 저장해서 손에 쥐고 보낼 수도 있어요.</p>
     <p style="color:var(--accent-dark);font-weight:800">다듬은 답장 3종 + 상대방 마음 읽어주기 + 보내기 전·후 체크리스트 + PDF 저장</p>
-    <!-- 로그인 필요: 무료 체험은 로그인 없이, 다듬기(1조각)는 로그인 후 -->
+    <!-- 로그인 필요: 첫머리 미리보기는 로그인 없이, 다듬기(490원)는 로그인 후 -->
     <div id="pay-login" class="hidden">
       <p style="font-weight:800">다듬기를 열려면 먼저 로그인해주세요.</p>
-      <p style="font-size:13px">로그인하면 구매 기록이 내 계정에 저장돼요. 무료 체험은 로그인 없이 그대로 쓸 수 있어요.</p>
+      <p style="font-size:13px">로그인하면 구매 기록이 내 계정에 저장돼요. 첫머리 미리보기는 로그인 없이 볼 수 있어요.</p>
       <div style="display:grid;gap:8px;margin-top:10px">
         <button class="btn-primary" data-login="google">Google로 로그인</button>
         <button class="btn-primary" data-login="custom:naver" style="background:#03C75A;background-image:linear-gradient(180deg,#03C75A,#03C75A)">네이버로 로그인</button>
@@ -432,11 +441,11 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       </div>
     </div>
     <div id="pay-body">
-      <div class="pay-row"><span>카톡 답장 기깔나게 다듬기</span><b>💠 1조각</b></div>
+      <div class="pay-row"><span>카톡 답장 기깔나게 다듬기</span><b>💠 1조각 (490원)</b></div>
       <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">다듬은 답장 3종 · 마음 읽어주기 · 보내기 전·후 체크리스트 · PDF 저장</span></div>
-      <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">💠 1조각</b></div>
+      <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">490원</b></div>
       <div class="row">
-        <button class="btn-primary" id="btn-pay-confirm">💠 1조각으로 열기</button>
+        <button class="btn-primary" id="btn-pay-confirm">490원으로 열기</button>
       </div>
       <p style="font-size:12px;text-align:center;margin-top:6px">지금은 오픈 기념 무료 체험 기간이에요. 실제 결제는 토스페이먼츠 연결이 끝나면 시작돼요.</p>
     </div>
@@ -450,6 +459,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 <footer class="site">
   <div class="links">
     <a href="index.html">테스트 홈</a>
+    <a href="column.html">읽을거리</a>
     <a href="about.html">사이트 소개</a>
     <a href="privacy.html">개인정보처리방침</a>
     <a href="terms.html">이용약관</a>
@@ -2336,20 +2346,6 @@ function renderChemi(){
 }
 
 /* ================= 렌더링 ================= */
-function renderTones(){
-  var list = document.getElementById('tone-list');
-  var html = '';
-  currentTones.forEach(function(t){
-    html += '<div class="tone-card">';
-    html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span>' + (t.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
-    html += '<p class="tone-why">' + escapeHtml(t.why) + '</p>';
-    html += '<div class="draft-box">' + escapeHtml(t.text) + '</div>';
-    if(t.rxWhy){ html += '<div class="rx-why">💡 왜 이 답장이 통하는지: ' + escapeHtml(t.rxWhy) + '</div>'; }
-    html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy="' + t.key + '">📋 복사하기</button><button class="btn-reroll-sm" data-reroll="' + t.key + '">↻ 다른 버전</button></div>';
-    html += '</div>';
-  });
-  list.innerHTML = html;
-}
 /* 지금 말투 — 감지된 말투가 있으면 그걸, 없으면 관계 기본값을 써요. */
 function politeNow(){
   return state.speech ? state.speech === 'jondaet' : isPolite(state.relation);
@@ -2552,11 +2548,21 @@ document.addEventListener('change', function(e){
   var t = e.target;
   if(t && t.closest && t.closest('#polished-content .ck-item')) updateChecklist();
 });
-/* Paywall 미리보기: 티저 1~2줄 선명 노출 + 나머지 블러 */
+/* 잠금 미리보기: 따뜻하게 답장의 첫머리만 선명하게 + 나머지는 흐리게.
+   답장이 짧아서 미리보기로 다 보이지 않게, 말풍선이 4줄 이상이면 2줄·2~3줄이면 1줄·1줄이면 앞 절반만 (90자까지) */
+function teaserHead(text){
+  var all = String(text || '').trim();
+  var lines = all.split('\n').filter(function(l){ return l.trim(); });
+  var head = lines.length >= 4 ? lines.slice(0, 2).join('\n')
+           : lines.length >= 2 ? lines[0]
+           : all.slice(0, Math.max(12, Math.min(40, Math.floor(all.length / 2))));
+  if(head.length > 90) head = head.slice(0, 90);
+  return head.trim() + '…';
+}
 function renderPaywallPreview(){
   renderPolished();
   var warm = polishedText('warm');
-  document.getElementById('polished-teaser').innerHTML = '<h4>💗 따뜻하게 — 다듬은 답장</h4><div class="draft-box">' + escapeHtml(truncate(warm, 80)) + '</div>';
+  document.getElementById('polished-teaser').innerHTML = '<h4>💗 따뜻하게 — 첫머리 미리보기</h4><div class="draft-box">' + escapeHtml(teaserHead(warm)) + '</div>';
   document.getElementById('polished-blur-content').innerHTML = document.getElementById('polished-content').innerHTML;
   document.getElementById('polished-teaser').classList.remove('hidden');
   document.getElementById('polished-blur').classList.remove('hidden');
@@ -2586,15 +2592,35 @@ function fillReceipt(){
   var el = elementFromBirth(birth);
   document.getElementById('receipt-element').textContent = el ? (ELEMENT_EMOJI[el] + ' ' + el + '의 기운') : '생년월일 미입력';
 }
-/* 무료 이용권(오브) 상태에 따라 잠금 버튼 문구 바꾸기 */
+/* 오늘 무료 1조각(광고 보고 받기)이 남아 있을 때만 '광고 보고 무료로 열기' 버튼을 만들어 보여줘요.
+   보상형 광고 단위(orb.js REWARDED_SLOT)가 없으면 버튼 자체를 만들지 않아요. */
 function refreshOrbButton(){
-  var b = document.getElementById('btn-pay-unlock');
-  if(!b) return;
-  if(window.WhatamiOrb && window.WhatamiOrb.left() > 0){
-    b.textContent = '🎟️ 오늘 무료 다듬기권으로 열기';
-  } else {
-    b.textContent = '🔓 💠 1조각으로 가려진 내용 전부 열기';
+  var on = !!(window.WhatamiOrb && window.WhatamiOrb.left() > 0);
+  var a = document.getElementById('btn-ad-unlock');
+  if(!on){ if(a) a.classList.add('hidden'); return; }
+  if(!a){
+    var pay = document.getElementById('btn-pay-unlock');
+    if(!pay) return;
+    a = document.createElement('button');
+    a.type = 'button';
+    a.className = 'btn-ad';
+    a.id = 'btn-ad-unlock';
+    a.textContent = '🎬 광고 보고 오늘 무료 1조각으로 열기';
+    a.addEventListener('click', onOrbUnlock);
+    pay.parentNode.insertBefore(a, pay.nextSibling);
   }
+  a.classList.remove('hidden');
+}
+// 광고 1개를 끝까지 보면 오늘 무료 1조각으로 로그인 없이 열어요 (orb.js)
+function onOrbUnlock(){
+  var btn = this;
+  if(!window.WhatamiOrb || !window.WhatamiOrb.claim) return;
+  window.WhatamiOrb.claim({what:'다듬은 답장 전체'}).then(function(st){
+    refreshOrbButton();
+    if(st === 'viewed'){ aiUnlock('orb', btn); return; }
+    if(st === 'dismissed') toast('광고를 끝까지 봐야 무료 1조각을 받을 수 있어요');
+    else if(st === 'error') toast('광고를 보여주지 못했어요. 잠시 뒤 다시 해주세요');
+  });
 }
 function doGenerate(){
   if(!state.relation || !state.situation){
@@ -2605,6 +2631,7 @@ function doGenerate(){
   resetPaid();
   var theirMsg = theirMsgNow();
   var myFeeling = myFeelingNow();
+  /* 무료 초안은 없어요. 말투·태도 감지(state.speech·stance)에 쓰려고 템플릿 답장만 만들어 둬요(AI 호출 없음). */
   currentTones = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
   var ctx = '<b>' + RELATIONS[state.relation] + '</b> · <b>' + SITUATIONS[state.situation] + '</b>';
   var note = buildContextNote(theirMsg, myFeeling);
@@ -2615,7 +2642,6 @@ function doGenerate(){
   if(isCrisis(theirMsg, myFeeling)){ ctx += '<br>🫂 마음이 많이 힘들다는 말이 보여서 덧붙여요. 상대든 나든 혼자 감당하기 어려우면 자살예방 상담전화 <b>109</b>, 정신건강위기상담전화 <b>1577-0199</b>(둘 다 24시간)에 연락할 수 있어요. 지금 위험한 상황이면 112·119에 바로 연락하세요.'; }
   document.getElementById('result-context').innerHTML = ctx;
   renderChemi();
-  aiDraftTones(['warm','calm','witty'], document.getElementById('btn-generate'), currentTones);
   renderPaywallPreview();
   fillReceipt();
   document.getElementById('receipt-row').classList.remove('hidden');
@@ -2663,7 +2689,7 @@ function unlockReport(paid){
 }
 
 /* ================= 로그인 + 결제 연결 =================
- * 무료 체험(초안 3종)은 로그인 없이 사용. 다듬기(1조각)는 로그인 필요.
+ * 첫머리 미리보기는 로그인 없이 보여요. 다듬기(490원)는 로그인 필요.
  * 로그인하면 구매 기록이 계정에 저장돼요 (내 기록에서 확인).
  * 로그인 후에는 원래 페이지(여기)로 돌아와 결제창이 다시 열려요. */
 var PENDING_POLISH_KEY = 'whatami_pending_polish';
@@ -2705,20 +2731,15 @@ document.addEventListener('whatami:auth', function(){
     openModal('modal-pay');
   }
 });
+/* 공유는 짧은 한마디 + 링크만. 답장 본문은 개인 대화라 공유에 넣지 않아요. */
 function shareText(){
-  var lines = ['해몽이가 써준 카톡 답장이에요 💌'];
-  currentTones.forEach(function(t){
-    lines.push('[' + t.title + '] ' + t.text);
-  });
-  lines.push('너도 곤란한 답장, 해몽이에게 맡겨봐!');
-  return lines.join('\n');
+  return '해몽이가 곤란한 카톡 답장을 써줬어요 💌\n너도 곤란한 답장, 해몽이에게 맡겨봐!';
 }
 
 /* ================= 해몽이 AI 연결 (ai.js) =================
-   템플릿으로 톤 카드를 먼저 만들어 두고, AI가 쓴 문장이 오면 덮어써요.
-   AI가 바쁘거나 실패하면(키 없음·한도·오류) 템플릿 그대로 보여줘요. */
+   잠금을 풀 때만 AI를 불러요(무료 초안 없음). AI가 쓴 풀버전이 오면 템플릿 대신 보여주고,
+   AI가 못 쓰면(결제 전 체험·키 없음·한도·오류) 템플릿 풀버전 그대로 보여줘요. */
 var aiFull = null;   // 잠금을 풀 때 AI가 쓴 풀버전 (없으면 템플릿 풀버전)
-var aiSeq = 0;       // 늦게 도착한 응답이 새 결과를 덮지 않게
 function aiFields(prev){
   var theirMsg = theirMsgNow();
   var myFeeling = myFeelingNow();
@@ -2734,27 +2755,6 @@ function aiFields(prev){
   }
   if(prev) f['방금 초안(이와 다르게)'] = prev;
   return f;
-}
-/* fresh: 템플릿으로 새로 만든 카드(AI가 실패하면 이걸 보여줘요)
-   prevTones: '다시 쓰기'일 때 지금 화면의 카드(AI가 쓰는 동안 그대로 둬요) */
-function aiDraftTones(keys, btn, fresh, prevTones, doneMsg){
-  if(!window.WhatamiAI || WhatamiAI.isOffline()){
-    currentTones = fresh; renderTones(); if(doneMsg) toast(doneMsg); return;
-  }
-  var seq = ++aiSeq;
-  var list = document.getElementById('tone-list');
-  if(prevTones){ currentTones = prevTones; renderTones(); } else { list.innerHTML = ''; }
-  var stop = WhatamiAI.writing(list, prevTones ? '해몽이가 다른 버전을 쓰는 중이에요…' : null);
-  WhatamiAI.busy(btn, true);
-  var prevText = prevTones ? prevTones.filter(function(t){ return keys.indexOf(t.key) >= 0; }).map(function(t){ return t.text; }).join('\n---\n') : '';
-  WhatamiAI.draft('reply', aiFields(prevText), keys).then(function(res){
-    stop(); WhatamiAI.busy(btn, false);
-    if(seq !== aiSeq) return;
-    currentTones = fresh;
-    if(res.ok){ WhatamiAI.mergeDrafts(currentTones, res.data.drafts); }
-    renderTones();
-    if(doneMsg) toast(doneMsg);
-  });
 }
 function aiUnlock(via, btn){
   if(!window.WhatamiAI){ unlockReport(via === 'confirm'); return; }
@@ -2800,32 +2800,6 @@ try {
   }
 } catch (e) {}
 document.getElementById('btn-generate').addEventListener('click', doGenerate);
-document.getElementById('btn-regen').addEventListener('click', function(){
-  if(!currentTones.length) return;
-  ['warm','calm','witty'].forEach(function(k){ state.variantIdx[k]++; });
-  var theirMsg = theirMsgNow();
-  var myFeeling = myFeelingNow();
-  var fresh = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
-  aiDraftTones(['warm','calm','witty'], this, fresh, currentTones, '다른 버전으로 다시 써봤어요');
-});
-document.getElementById('tone-list').addEventListener('click', function(e){
-  var t = e.target;
-  if(t.hasAttribute('data-copy')){
-    var key = t.getAttribute('data-copy');
-    var tone = currentTones.filter(function(x){ return x.key === key; })[0];
-    if(tone){ copyText(tone.text, true); }
-  }
-  if(t.hasAttribute('data-reroll')){
-    var key2 = t.getAttribute('data-reroll');
-    state.variantIdx[key2]++;
-    var theirMsg = theirMsgNow();
-    var myFeeling = myFeelingNow();
-    var prev = currentTones;
-    var freshAll = generateReplies(state.situation, state.relation, theirMsg, myFeeling);
-    var fresh = prev.map(function(x){ return x.key === key2 ? (freshAll.filter(function(y){ return y.key === key2; })[0] || x) : x; });
-    aiDraftTones([key2], null, fresh, prev);
-  }
-});
 document.getElementById('polished-content').addEventListener('click', function(e){
   var t = e.target;
   if(t.hasAttribute('data-copy-polished')){
@@ -2845,13 +2819,6 @@ document.getElementById('btn-copy').addEventListener('click', function(){
   copyText('곤란한 카톡 답장, 해몽이가 대신 써줘요 💌');
 });
 document.getElementById('btn-pay-unlock').addEventListener('click', function(){
-  // 오늘 무료 이용권이 있으면 로그인 없이 바로 열기
-  if(window.WhatamiOrb && window.WhatamiOrb.left() > 0){
-    window.WhatamiOrb.use();
-    refreshOrbButton();
-    aiUnlock('orb', this);
-    return;
-  }
   if(!waLoggedIn()) waSetPending(); openPayModal();
 });
 document.getElementById('btn-receipt').addEventListener('click', function(){

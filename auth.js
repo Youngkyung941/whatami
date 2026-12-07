@@ -21,7 +21,7 @@
   var SUPABASE_URL = 'https://nejcuhgtyjttihqdszjv.supabase.co';
   var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5lamN1aGd0eWp0dGlocWRzemp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMTk1MDAsImV4cCI6MjExMTU5NTUwMH0.8B70tSd4dpzIy66JhxMWC0r_UYF1TuOCxECGrsi4oYA';
 
-  /* 가입 보너스 (복구름 단위). 1복구름 = 990원, 1조각 = 330원, 1복구름 = 3조각.
+  /* 가입 보너스 (복구름 단위). 1복구름 = 990원, 1조각 = 490원, 1복구름 = 2조각.
    * 작은 단위 '구름조각'은 충전 패키지 보너스 + 교환용. wallets.fragments 컬럼에
    * 저장되며, 컬럼이 아직 없으면(마이그레이션 전) 조각 잔액은 0으로 표시된다.
    * SIGNUP_BONUS_CLOUDS: 신규 가입자에게 주는 보너스.

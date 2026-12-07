@@ -17,7 +17,7 @@
 <meta name="supported-color-schemes" content="dark" />
 <link rel="icon" href="data:," />
 <title>일상 메시지 써주기 — 해몽이가 대신 써줄게</title>
-<meta name="description" content="매일 보내는 아침 인사, 잘 자, 밥 먹었어? 해몽이가 따뜻하게·담백하게·위트있게 써줘요. 1조각(330원), 회원가입 없음." />
+<meta name="description" content="매일 보내는 아침 인사, 잘 자, 밥 먹었어? 해몽이가 따뜻하게·담백하게·위트있게 써줘요. 1조각(490원), 회원가입 없음." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="whatami.kr" />
 <meta property="og:locale" content="ko_KR" />
@@ -100,7 +100,7 @@
   .btn-share{background:var(--ink);color:var(--bg);border:none}
   .btn-copy{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
 
-  /* POLISH (LOCKED, 330원) */
+  /* POLISH (LOCKED, 490원) */
   .report{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .report-head{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:center}
   .report-head h3{margin:0;font-size:17px}
@@ -157,6 +157,11 @@
     #polished-content{display:block !important}
     #polished-content.hidden{display:none !important}
   }
+  .tool-guide{margin-top:26px;text-align:left}
+  .tool-guide h3{font-size:17px;margin:0 0 8px}
+  .tool-guide p{font-size:14.5px;color:var(--muted);margin:0 0 10px;line-height:1.8}
+  .tool-guide p b{color:var(--ink)}
+  .tool-guide a{color:var(--accent);font-weight:800;text-decoration:none}
 </style>
 <style id="light-lock">
 /* ===== layout-lock: 모바일 잘림 방지 (색은 night.css) ===== */
@@ -236,7 +241,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       </div>
     </div>
 
-    <!-- POLISH (LOCKED, 330원) -->
+    <!-- POLISH (LOCKED, 490원) -->
     <div class="report" id="polish-lock">
       <div class="report-head"><h3>💎 기깔나게 다듬기</h3><span class="price-badge">💠 1조각</span></div>
       <div id="polished-content" class="hidden"></div>
@@ -245,7 +250,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
         <div class="unlock-options">
           <button class="btn-pay" id="btn-pay-unlock">💠 1조각으로 다듬기 열기</button>
         </div>
-        <p style="margin-top:12px;font-size:12px">풀버전 3종 + 보내기 전 체크 + PDF 저장까지. 가격은 이 1조각(330원)이 전부, 숨은 가격 없어요.</p>
+        <p style="margin-top:12px;font-size:12px">풀버전 3종 + 보내기 전 체크 + PDF 저장까지. 가격은 이 1조각(490원)이 전부, 숨은 가격 없어요.</p>
       </div>
       <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">💎 기깔나게 다듬기가 열렸어요! 아래 내용을 확인해보세요.</p>
@@ -261,6 +266,13 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <p>카테고리와 톤을 고르면, <b>해몽이(생성형 AI)가 고른 상황에 맞춰 메시지 초안</b>을 고른 톤으로 하나 써줘요. <b>따뜻하게 / 담백하게 / 위트있게</b> — 같은 인사라도 톤마다 전해지는 느낌이 달라요. 마음에 드는 걸 골라 복사해서 카톡에 붙여넣으면 끝이에요.</p>
     <p>해몽이(<b>생성형 AI</b>)가 당신이 적은 상황을 읽고 쓴 초안이에요. 연결이 바쁠 때는 미리 준비해 둔 문장으로 대신 보여드려요. 그래서 보내기 전에 한 번 더 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요. 더 길고 당신에게 맞게 다듬은 풀버전은 <b>💠 1조각</b>으로 열 수 있어요.</p>
   </div>
+
+  <section class="info tool-guide" aria-label="매일 하는 인사가 지루해지지 않으려면">
+    <h3>매일 하는 인사가 지루해지지 않으려면</h3>
+    <p>"잘 자" "밥 먹었어?" 같은 일상 메시지는 짧아서 쉬워 보이지만, 매일 같은 말이 오가면 금방 습관처럼 느껴져요. 작은 변화 하나면 충분해요. 오늘 있었던 일 하나를 붙이거나("오늘 점심에 네가 좋아하는 돈가스 나왔어"), 상대의 하루를 기억해서 물어봐 주세요("오늘 발표 어땠어?").</p>
+    <p>아침 인사는 짧고 밝게, 밤 인사는 하루를 마무리해 주는 한마디가 좋아요. 상대가 바쁜 날엔 답장을 기대하지 않는 말이 더 다정하게 들려요. "답장 안 해도 돼, 그냥 생각나서" 같은 말이요.</p>
+    <p>일상 메시지가 부쩍 줄어든 게 마음에 걸린다면 <a href="love-boredom.html">「권태기 신호와 넘기는 법」</a>도 읽어 보세요.</p>
+  </section>
 
   <div class="more-tests">
     <h3>다른 테스트도 해보기</h3>
@@ -304,6 +316,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 <footer class="site">
   <div class="links">
     <a href="index.html">테스트 홈</a>
+    <a href="column.html">읽을거리</a>
     <a href="about.html">사이트 소개</a>
     <a href="privacy.html">개인정보처리방침</a>
     <a href="terms.html">이용약관</a>

@@ -6,9 +6,11 @@
 //   - 이름이 '비공개 메모'인 칸은 상황 이해에만 쓰고, 결과 문장에는 넣지 않아요.
 //   - mode 'full' + pay 'wallet': 로그인한 사람의 지갑에서 값을 내고 풀버전을 써요 (실패하면 돌려줘요).
 //   - mode 'full' + pay 'orb'   : 오늘 무료 이용권으로 여는 풀버전 — 무료 횟수에서 빠져요.
+//   - PAY_ONLY 도구(소개글·답장)는 값을 낸 풀버전(pay 'wallet')에만 AI를 써요. 무료 초안·무료 이용권·A/S는
+//     관리자만 받고, 나머지는 pay_only로 거절해요(페이지는 템플릿 풀버전으로 보여줘요). 2026-12-07 비용 줄이기.
 // 응답
 //   { ok: true, data, left? }  |  { ok: false, error, ... }
-//   error: not_configured · bad_request · limit · login · insufficient · refusal · truncated · upstream
+//   error: not_configured · bad_request · pay_only · limit · login · insufficient · refusal · truncated · upstream
 //   ok:false 일 때 페이지는 원래 있던 템플릿 문장으로 보여줘요.
 //
 // 설정 (Supabase → Edge Functions → Secrets)
@@ -35,6 +37,8 @@ const PAID_PER_DAY = num(Deno.env.get("AI_PAID_PER_DAY"), 40);
 const SALT = Deno.env.get("AI_IP_SALT") || "whatami-ai-salt";
 // Haiku 5.5는 서버 측 fallbacks를 받지 않아요 (보내면 400).
 const USE_FALLBACKS = !/haiku/i.test(MODEL);
+// 값을 낸 풀버전에만 AI를 쓰는 도구 (무료 초안·무료 이용권·A/S는 관리자만)
+const PAY_ONLY = new Set(["profile", "reply"]);
 
 /* ---------------- CORS ---------------- */
 const ALLOWED_ORIGINS = [
@@ -116,18 +120,18 @@ const REPLY_RULES = `'내 마음'과 '내 태도'를 따라:
 "~구나요"처럼 어색한 어미 없이, 실제로 보내도 맞춤법이 자연스러운 문장으로 써.`;
 /* 소개글 원칙 — 2026-12-06 사용자가 준 13가지 규칙 (사주·직업·MBTI·나이 직접 언급 없이 장점으로, 부정 표현 없이, 부드러운 말투, 이모지, 미래 준비, 따뜻한 집 그림, 커피 한 잔으로 끝) */
 const PROFILE_RULES = `소개팅 어플 자기소개글이야. 읽는 사람은 사주를 모르는 소개팅 상대이고, 읽고 나서 한 번 만나보고 싶다, 이런 사람과 결혼하고 싶다는 마음이 들게 써. 아래 규칙을 꼭 지켜.
-1. 사주는 직접 말하지 마. 사주·오행·일간·십신·기운·목화토금수·재물복·인복·궁합 같은 말을 절대 쓰지 마. '사주 풀이' 칸의 오행·성향은 장점으로 풀어서 써. 예) 수가 많으면 유연함·적응력·포용력, 토가 많으면 안정감·믿음. 재성이 강하면 운이 따라 감사한 일이 많았다, 인성이 강하면 좋은 사람들을 많이 만났다처럼 살아온 모습으로. 일지(배우자 자리)는 연애할 때 모습으로.
-2. 직업 이름은 쓰지 마. 그 직업이 가질 만한 장점만 써. 예) 은행원이면 꼼꼼함·약속을 잘 지킴·돈 관리.
+1. 사주는 직접 말하지 마. 사주·오행·일간·십신·기운·목화토금수·재물복·인복·궁합 같은 말을 비유로도 절대 쓰지 마(수다 궁합 같은 말도 안 돼). 기운이라는 낱말도 쓰지 마(밝은 기운 대신 밝은 에너지). '사주 풀이' 칸의 오행·성향은 장점으로 풀어서 써. 예) 수가 많으면 유연함·적응력·포용력, 토가 많으면 안정감·믿음. 재성이 강하면 운이 따라 감사한 일이 많았다, 인성이 강하면 좋은 사람들을 많이 만났다처럼 살아온 모습으로. 일지(배우자 자리)는 연애할 때 모습으로.
+2. 직업 이름은 쓰지 마. 그 직업이 가질 만한 장점만 써. 예) 은행원이면 꼼꼼함·약속을 잘 지킴·돈 관리. 직업을 짐작하게 하는 말(일하며 만나는 사람·일하는 곳·하는 일, 예: 교사면 아이들·학생·수업·눈높이, 간호사면 환자·병원, 개발자면 코드·프로그램, 은행원이면 고객·숫자, 승무원이면 비행·승객)도 쓰지 말고, 어느 직업에나 어울리는 말로 일하는 모습을 그려.
 3. MBTI도 이름(예: ENFP)과 MBTI라는 말을 쓰지 말고 장점만 풀어서 써. 예) ENFP면 호기심, 새로운 사람 알아가는 걸 좋아함.
 4. 나이는 쓰지 마.
-5. 부정적인 표현은 일절 쓰지 마. 단점·걱정·실패·씨름한다·용납이 안 된다 같은 말, ~하지 않는다·못한다 같은 부정문도 피하고, 장점은 긍정적으로만 풀어.
-6. 단정적인 말투로 저는 ~입니다/~해요를 나열하지 마. ~좋아해요, ~하는 편이에요, ~인 것 같아요, ~하곤 해요처럼 부드럽고 완곡하게, 어미가 한 가지로 반복되지 않게 섞어 써. 특히 ~편이에요·~편이라는 글 하나에 두 번까지만 써. ~답니다·~랍니다 어미는 쓰지 마.
-7. 물결표(~)는 쓰지 마. 8. 따옴표는 쓰지 마.
+5. 부정적인 표현은 일절 쓰지 마. 않·못·없·모르·아니가 들어간 말은 관용구까지 하나도 쓰지 마(아낌없이, 끊임없이, 끝도 없이, 더할 나위 없이, 부담 없이, 놓치지 않고, 가보지 않은, 저도 모르게, 시간 가는 줄 모르고, 뿐만 아니라 같은 말도 안 돼). 단점·걱정·실패·힘들다·지치다·아프다·외롭다·불안·스트레스·피곤 같은 낱말도 쓰지 마. 같은 뜻을 긍정으로 바꿔 써(예: 표현을 아끼지 않아요 대신 듬뿍 표현해요, 놓치지 않고 잡았어요 대신 꼭 붙잡았어요, 부담 없이 대신 편하게, 지쳐 보이면 대신 쉬어 가고 싶어 보이면).
+6. 단정적인 말투로 저는 ~입니다/~해요를 나열하지 마. ~좋아해요, ~하는 편이에요, ~인 것 같아요, ~하곤 해요처럼 부드럽고 완곡하게, 어미가 한 가지로 반복되지 않게 섞어 써. 특히 ~편이에요·~편이라·~편이고는 글 전체에서 두 번까지만 써. 입력 칸에 ~하는 편이라고 적혀 있어도 그대로 옮기지 말고 다른 어미로 바꿔. ~답니다·~랍니다 어미는 쓰지 마.
+7. 물결표(~)는 쓰지 마. 8. 따옴표와 영어 알파벳은 쓰지 마.
 9. 줄바꿈은 문단 사이에만 해(문단 사이 빈 줄). 문장마다 줄을 나누지 마.
 10. 웃는 얼굴 이모지(😊 ☺️)와 내용에 맞는 소품 이모지(🏠 🍳 💛 ☕ 💰 같은 것)를 문단마다 하나쯤 중간중간 넣어 읽기 좋게 해.
-11. 미래를 어떻게 준비하는지 넣어: 돈 관리·저축, 건강 챙기기, 결혼 준비.
-12. 퇴근하고 들어오면 따뜻한 밥이 기다리는 집 같은 그림을 선명하게 그리고, 마지막 문장은 커피 한 잔 하면서 만나자는 말로 끝내.
-13. 전체적으로 자연스럽게 풀어서 써. 고른 답(성격·주말·취미·연애 스타일·만나고 싶은 사람)은 눈에 그려지는 장면으로. 숫자·지명·가게 이름·구체적인 사건은 지어내지 말고, 광고 문구나 AI 말투 없이.`;
+11. 미래를 어떻게 준비하는지 넣어: 돈 관리·저축, 건강 챙기기, 결혼 준비. 결혼이라는 단어를 꼭 한 번 넣어서, 결혼을 생각하며 무엇을 준비하고 있는지 한 문장으로 써. 든든한 바탕·기반 같은 뭉뚱그린 말 대신 손에 잡히는 말로, 이 사람의 성격·취미와 이어서 써(예: 꼼꼼하면 둘의 생활비 계획, 요리를 좋아하면 살림 솜씨 늘리기, 운동을 좋아하면 오래 같이 걸을 체력). 예시 문장을 그대로 따라 쓰지 말고 이 사람에게 맞는 말로.
+12. 퇴근하고 들어오면 따뜻한 밥이 기다리는 집 같은 그림을 선명하게 그려. 이 사람의 취미·주말과 이어서 이 사람만의 저녁 장면으로 그리고(예: 요리가 취미면 함께 장 본 재료로 차린 저녁, 영화를 좋아하면 저녁 먹고 나란히 앉아 보는 영화 한 편), 퇴근하고 문을 열면 따뜻한 밥 냄새가 반겨준다는 문장은 그대로 쓰지 마. 마지막 문장은 커피 한 잔 하면서 만나자는 말로 끝내.
+13. 전체적으로 자연스럽게 풀어서 써. 고른 답(성격·주말·취미·연애 스타일·만나고 싶은 사람)은 눈에 그려지는 장면으로. 숫자·지명·가게 이름·음식 이름·구체적인 사건은 지어내지 말고, 광고 문구나 AI 말투 없이. 주변에서 나를 뭐라고 부른다는 별명(예: 걸어 다니는 햇살)도 지어내지 마. ~라는 말을 자주 듣는다처럼 남의 말을 빌리는 문장은 글 하나에 한 번까지만 써. 돌아보면, 천천히 읽어주세요 같은 말버릇을 공식처럼 쓰지 마. 다 쓴 뒤 한 번 더 읽고 어색한 비유나 꾸밈말이 겹치는 곳(예: 편안한 깔끔한 만남)을 자연스럽게 고쳐.`;
 /* A/S — 열린 풀버전이 마음에 안 들어서 한 번 더 쓸 때 (모든 도구 공통) */
 const AS_RULE = `[A/S 요청] 사용자가 방금 받은 풀버전이 마음에 들지 않았어. '마음에 안 든 풀버전' 칸의 글과 첫 문장·표현·순서가 겹치지 않게 처음부터 새로 써.
 각 글은 앞의 풀버전보다 확실히 더 길게(1.5배쯤), 더 구체적인 장면과 마음을 담아 써.`;
@@ -296,20 +300,20 @@ sections에 항목마다 하나씩: section(영어 이름), polished(톤마다 7
   profile: {
     name: "사주로 쓰는 소개글",
     keys: ["serious", "warm", "witty"],
-    price: { currency: "fragments", amount: 1 },
+    price: { currency: "clouds", amount: 1 }, // 990원 = 1복구름
     free: {
       shape: "drafts",
       prompt: `소개팅·데이팅 앱 프로필 소개글을 요청한 톤(원하는 분위기)으로 하나 써. 12~15문장, 문단 5~6개(문단 사이 빈 줄).
-흐름: 인사 → 나는 이런 사람(성격·장점) → 장점과 살아온 모습 한 가지 → 일하는 모습과 주말·취미 → 미래 준비와 함께 그리는 집 → 연애할 때 나, 만나고 싶은 사람, 커피 한 잔 하자는 말.
+흐름: 인사 → 나는 이런 사람(성격·장점) → 장점과 살아온 모습 한 가지 → 일하는 모습(직업이 드러나지 않게)과 주말·취미 → 미래 준비(돈 관리·저축·건강·결혼 준비)와 함께 그리는 집 → 연애할 때 나, 만나고 싶은 사람, 커피 한 잔 하자는 말.
 ${PROFILE_RULES}
 why는 이 톤이 왜 통하는지 한 문장.`,
       maxTokens: 6000,
     },
     full: {
       shape: "polished",
-      prompt: `풀버전을 써. polished: 톤마다 소개글 하나씩(18~22문장, 문단 7개 안팎, 문단 사이 빈 줄). A/S로 다시 쓸 때는 톤마다 26~30문장까지.
-첫 문장은 인사 대신 스크롤을 멈추게 하는 한 줄로 시작해: 이 사람만의 구체적이고 기분 좋은 모습 한마디.
-흐름: 첫 줄 → 나는 이런 사람(성격·장점) → 장점과 살아온 모습 두 가지 → 일하는 모습(직업 이름 없이 장점으로)과 쉬는 날 → 미래 준비(돈 관리·저축·건강·결혼 준비) → 연애할 때 나와 따뜻한 밥이 기다리는 집 그림 → 첫 대화 제안, 마지막 줄은 커피 한 잔 하면서 만나자는 말.
+      prompt: `풀버전을 써. polished: 톤마다 소개글 하나씩(18~22문장, 문단 7개 안팎, 문단 사이 빈 줄). 문단마다 2~3문장씩 채워서 무료 초안보다 확실히 길고 풍성하게, 톤마다 700자 넘게 써. A/S로 다시 쓸 때는 톤마다 26~30문장까지.
+첫 문장은 인사 대신 스크롤을 멈추게 하는 한 줄로 시작해: 고른 답(성격·주말·취미)에서 나온, 이 사람만의 구체적이고 기분 좋은 장면 한마디. 지어낸 별명이나 남의 말로 시작하지 마.
+흐름: 첫 줄 → 나는 이런 사람(성격·장점) → 장점과 살아온 모습 두 가지 → 일하는 모습(직업이 드러나지 않게 장점으로)과 쉬는 날 → 미래 준비(돈 관리·저축·건강·결혼 준비) → 연애할 때 나와 따뜻한 밥이 기다리는 집 그림 → 첫 대화 제안, 마지막 줄은 커피 한 잔 하면서 만나자는 말.
 ${PROFILE_RULES}
 tip은 프로필 사진·첫 메시지와 어울리게 쓰는 요령 한두 문장. ${CHECKS_RULE}`,
       maxTokens: 10000,
@@ -483,6 +487,209 @@ function isEmpty(shape: Shape, d: any) {
   return !d.mind;
 }
 
+/* ---------------- 소개글 검사·고치기 (profile만) ---------------- */
+// 규칙을 프롬프트에만 맡기면 백 편에 몇 편은 한두 군데가 새어 나와요. 보내기 전에 여기서 한 번 더 보고,
+// 걸린 글만 고칠 점을 짚어 다시 쓰게 해요. 시간이 모자라면 뜻이 바뀌지 않는 것만 직접 바꿔요.
+type Issue = { code: string; fix: string };
+const SAJU_WORDS = /사주|오행|(?<!주)일간|십신|기운|목화토금수|재물복|인복|궁합|MBTI|처방|진단|복용|조제|치료/;
+const NEG_WORDS = /않|못|없|모르|몰라|몰랐|아니|걱정|실패|단점|힘들|힘든|힘겨|지친|지쳐|지치|아프(?!리카)|아픈|아파(?!트)|외롭|외로|불안|스트레스|피곤|짜증|우울|슬프|슬픈|싫|(?:^|\s)안\s/;
+const HEARSAY = /말을[^.!?\n]{0,8}듣|라고들|라고 (?:불러|부르)|부르곤|소리를[^.!?\n]{0,8}듣/;
+// 직업 칸 → 그 직업을 짐작하게 하는 말
+const JOB_HINTS: [RegExp, RegExp][] = [
+  [/교사|선생|강사|교수|학원/, /아이들|학생|수업|교실|학교|눈높이|가르치|교육/],
+  [/간호|의사|한의|약사|치료사|병원|의료|조무사/, /환자|병원|진료|간호|병동|의료|약국|복약/],
+  [/은행|금융|회계|세무|보험/, /은행|고객|창구|금융|회계|숫자|장부|세금/],
+  [/개발|프로그래머|엔지니어/, /개발|코드|코딩|프로그램|버그|서버/],
+  [/디자이너|디자인/, /디자인|시안|클라이언트|작업물/],
+  [/승무원|항공/, /비행|기내|승객|공항/],
+  [/군인|군무원/, /부대|훈련|군복|작전/],
+  [/경찰/, /순찰|출동|제복|사건/],
+  [/소방/, /출동|화재|구조/],
+  [/변호사|법무|판사|검사/, /법률|법정|재판|의뢰인|소송/],
+  [/요리사|셰프|조리/, /주방|손님|메뉴 개발|레시피 개발/],
+  [/미용|헤어|네일/, /헤어|손님|시술|스타일링/],
+  [/공무원/, /민원|시민|공공|관공서/],
+  [/영업|마케/, /고객|매출|실적|캠페인|거래처/],
+  [/영상|편집|PD|피디/, /영상|편집|촬영/],
+  [/사장|자영업|창업|가게/, /가게|손님|매장|창업|사장/],
+  [/번역/, /번역|외국어|원문/],
+  [/대학원|연구/, /연구|논문|실험|학위/],
+];
+// 뜻은 그대로인 긍정 표현으로 바로 바꿀 수 있는 관용구
+const NEG_SWAP: [RegExp, string][] = [
+  [/끝도 없이|끝없이|끊임없이/g, "계속"], [/아낌없이/g, "듬뿍"], [/부담 ?없이|스스럼 ?없이|어색함 ?없이/g, "편하게"],
+  [/망설임 ?없이|주저 ?없이/g, "선뜻"], [/빠짐 ?없이/g, "하나하나"], [/어김 ?없이/g, "늘"], [/변함 ?없이/g, "한결같이"],
+  [/틀림 ?없이/g, "분명"], [/거침 ?없이/g, "시원시원하게"], [/쉴 새 없이|쉼 ?없이/g, "꾸준히"], [/더할 나위 없이/g, "정말"],
+  [/한없이/g, "참"], [/남김 ?없이/g, "싹"], [/가감 ?없이/g, "있는 그대로"], [/저도 모르게/g, "어느새"],
+  [/시간 가는 줄 모르고/g, "푹 빠져서"],
+];
+const EMOJI_TAIL = /[\s\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]+$/u;
+const uniqHits = (re: RegExp, t: string) =>
+  [...new Set((t.match(new RegExp(re.source, "g")) ?? []).map((s) => s.trim()))];
+const countHits = (re: RegExp, t: string) => (t.match(new RegExp(re.source, "g")) ?? []).length;
+const sentencesOf = (t: string) =>
+  t.split(/\n+/).flatMap((p) => p.split(/(?<=[.!?])\s+/)).map((s) => s.trim()).filter(Boolean);
+const lastSentence = (t: string) => {
+  const parts = t.trim().replace(EMOJI_TAIL, "").split(/(?<=[.!?])\s+/);
+  return parts[parts.length - 1] || "";
+};
+const paragraphsOf = (t: string) => t.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+// ~ㅂ니다로 끝나는 딱딱한 어미(입니다·습니다·합니다·됩니다…)를 세요. 답니다·랍니다는 따로 봐요.
+const formalCount = (t: string) =>
+  (t.match(/[가-힣]니다/g) ?? []).filter((m) => (m.charCodeAt(0) - 0xac00) % 28 === 17 && !/^[답랍]/.test(m)).length;
+
+// 물결·따옴표 빼기, 문단 안 줄바꿈 잇기, 부정 관용구 바꾸기 — 뜻이 바뀌지 않는 정리만 해요.
+function tidyProfileText(t: string): string {
+  let s = t.replace(/\r\n?/g, "\n").replace(/[~～〜]+/g, "").replace(/["'“”‘’「」『』]/g, "");
+  for (const [re, to] of NEG_SWAP) s = s.replace(re, to);
+  return paragraphsOf(s).map((p) => p.replace(/[ \t]*\n[ \t]*/g, " ").replace(/[ \t]{2,}/g, " ")).join("\n\n");
+}
+
+function checkProfile(t: string, job: string, minLen: number): Issue[] {
+  const res: Issue[] = [];
+  const sents = sentencesOf(t);
+  const where = (re: RegExp) => sents.filter((s) => new RegExp(re.source).test(s)).slice(0, 5).join(" / ");
+  let w: string[];
+  if ((w = uniqHits(/[A-Za-z]+/, t)).length) res.push({ code: "영어", fix: `영어 알파벳(${w.join(", ")})을 빼고 한국어로 풀어 써. 해당 문장: ${where(/[A-Za-z]/)}` });
+  if ((w = uniqHits(SAJU_WORDS, t)).length) res.push({ code: "금지어", fix: `${w.join(", ")}라는 낱말을 비유로도 쓰지 말고 다른 말로 바꿔. 해당 문장: ${where(SAJU_WORDS)}` });
+  if ((w = uniqHits(NEG_WORDS, t)).length) res.push({ code: "부정", fix: `${w.join(", ")}이(가) 들어간 말을 같은 뜻의 긍정 표현으로 바꿔(예: 끝도 없이 → 계속, 가보지 않은 곳 → 처음 가 보는 곳, A뿐만 아니라 B도 → A도 B도, 집 안 가득 → 집 가득). 해당 문장: ${where(NEG_WORDS)}` });
+  if (/답니다|랍니다/.test(t)) res.push({ code: "답니다", fix: `~답니다·~랍니다 어미를 ~해요, ~좋아해요, ~하곤 해요 같은 어미로 바꿔. 해당 문장: ${where(/답니다|랍니다/)}` });
+  if (formalCount(t) > 1) res.push({ code: "입니다체", fix: `~입니다·~습니다·~합니다 어미를 부드러운 ~해요체로 바꿔(글 전체에서 한 번까지만). 해당 문장: ${sents.filter((s) => formalCount(s) > 0).slice(0, 5).join(" / ")}` });
+  if (countHits(/편이/, t) > 2) res.push({ code: "편이", fix: `~편이 표현이 ${countHits(/편이/, t)}번 나와. 두 번까지만 남기고 나머지는 ~하곤 해요, ~좋아해요, ~인 것 같아요 같은 다른 어미로 바꿔. 해당 문장: ${where(/편이/)}` });
+  if (/나이|\d+\s*(?:살|세)/.test(t)) res.push({ code: "나이", fix: `나이 이야기를 빼. 해당 문장: ${where(/나이|\d+\s*(?:살|세)/)}` });
+  if (/\d/.test(t)) res.push({ code: "숫자", fix: `숫자를 빼고 숫자 없이 말로 풀어 써. 해당 문장: ${where(/\d/)}` });
+  if (/[~～〜]/.test(t)) res.push({ code: "물결", fix: "물결표를 빼." });
+  if (/["'“”‘’]/.test(t)) res.push({ code: "따옴표", fix: "따옴표를 빼." });
+  if (countHits(HEARSAY, t) > 1) res.push({ code: "남의말", fix: `남의 말을 빌린 문장(~라는 말을 듣는다, ~라고 부른다)이 여러 번이야. 하나만 남기고 나머지는 내 말로 바꿔. 해당 문장: ${where(HEARSAY)}` });
+  if (!/결혼/.test(t)) res.push({ code: "결혼", fix: "결혼이라는 낱말을 넣어서, 결혼을 생각하며 무엇을 준비하고 있는지 손에 잡히는 한 문장을 미래 준비 이야기에 더해." });
+  if (!/커피/.test(lastSentence(t))) res.push({ code: "커피끝", fix: "글의 맨 마지막 문장을 커피 한 잔 하면서 만나자는 말로 끝내고, 그 뒤에는 다른 문장을 두지 마." });
+  if (!/😊|☺/.test(t)) res.push({ code: "웃는이모지", fix: "웃는 얼굴 이모지(😊)를 한 군데 넣어." });
+  const paras = paragraphsOf(t);
+  if (paras.some((p) => p.includes("\n"))) res.push({ code: "줄바꿈", fix: "문장마다 줄을 나누지 말고 문단 사이에만 빈 줄을 둬." });
+  if (paras.length < 4) res.push({ code: "문단", fix: "내용 흐름에 맞춰 문단을 4개 이상으로 나눠(문단 사이 빈 줄)." });
+  if (t.length < minLen) res.push({ code: "짧음", fix: `글이 짧아. 문단마다 이 사람다운 장면을 한두 문장씩 더해서 ${minLen}자 넘게 써.` });
+  const j = job.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim();
+  if (j) {
+    const words = j.split(" ");
+    const names = [...new Set([j, words[words.length - 1]])].filter((x) => x.length >= 2 && t.includes(x));
+    if (names.length) res.push({ code: "직업이름", fix: `직업 이름(${names.join(", ")})을 빼고 어느 직업에나 어울리는 말로 바꿔. 해당 문장: ${sents.filter((s) => names.some((n) => s.includes(n))).slice(0, 4).join(" / ")}` });
+    for (const [jobRe, hintRe] of JOB_HINTS) {
+      if (!jobRe.test(j)) continue;
+      if ((w = uniqHits(hintRe, t)).length) res.push({ code: "직업힌트", fix: `직업을 짐작하게 하는 말(${w.join(", ")})을 어느 직업에나 어울리는 말로 바꿔. 해당 문장: ${where(hintRe)}` });
+    }
+  }
+  return res;
+}
+
+// 고쳐 쓰기도 다 못 했을 때, 뜻을 해치지 않고 직접 채울 수 있는 것만 채워요.
+const MARRY_LINES = [
+  "결혼을 생각하며 둘이 함께 꾸릴 살림 계획도 하나씩 적어 두고 있어요 🏠",
+  "결혼을 떠올리며 매달 조금씩 모아 가는 재미를 키우고 있어요 💰",
+  "결혼하고도 오래 함께 걸을 수 있게 몸 관리도 꾸준히 하고 있어요 💪",
+];
+function lastResortProfile(t: string): string {
+  const paras = paragraphsOf(t);
+  if (!paras.length) return t;
+  const endWith = (p: string, add: string) => (/[가-힣]$/.test(p) ? p + "." : p) + " " + add;
+  if (!/결혼/.test(t)) {
+    let i = paras.findIndex((p, k) => k > 0 && k < paras.length - 1 && /저축|모으|모아|돈|건강|준비|미래|살림|체력/.test(p));
+    if (i < 0) i = Math.max(0, paras.length - 2);
+    paras[i] = endWith(paras[i], MARRY_LINES[t.length % MARRY_LINES.length]);
+  }
+  if (!/😊|☺/.test(paras.join(" "))) {
+    paras[0] = EMOJI_TAIL.test(paras[0]) && /[.!?]\s/.test(paras[0])
+      ? paras[0].replace(/([.!?])(\s)/, "$1 😊$2")
+      : paras[0].replace(/\s+$/, "") + " 😊";
+  }
+  const last = paras.length - 1;
+  if (!/커피/.test(lastSentence(paras[last]))) {
+    const parts = paras[last].split(/(?<=[.!?])\s+/);
+    const k = parts.length >= 2 && /커피/.test(parts[parts.length - 2]) ? parts.length - 2 : -1;
+    if (k >= 0) {
+      const tail = parts.pop()!;
+      const coffee = parts.pop()!;
+      paras[last] = [...parts, /[.!?]$/.test(tail.replace(EMOJI_TAIL, "")) ? tail : endWith(tail, "").trim(), coffee].join(" ");
+    } else {
+      paras[last] = endWith(paras[last], "편하게 커피 한 잔 하면서 이야기 나눠요 ☕");
+    }
+  }
+  return paras.join("\n\n");
+}
+
+const REPAIR_RULE = `[고쳐 쓰기] <draft>는 방금 쓴 소개글이야. <fix>에 적힌 문제만 고치고, 나머지 문장·순서·문단·이모지는 그대로 둔 소개글 전체를 text에 써. 고치면서 새로운 규칙 위반을 만들지 말고, 글 길이를 줄이지 마. 문단 사이에는 빈 줄을 둬.`;
+function repairInput(r: Req, key: string, draft: string, issues: Issue[]): string {
+  const lines = [`[톤] ${TONE[key] ?? key}`, "<user_input>"];
+  for (const [k, v] of r.fields) {
+    if (/^방금 초안|^마음에 안 든/.test(k)) continue;
+    lines.push(`${escapeTags(k)}: ${escapeTags(v)}`);
+  }
+  lines.push("</user_input>", "<draft>", escapeTags(draft), "</draft>", "<fix>");
+  issues.forEach((x, i) => lines.push(`${i + 1}. ${x.fix}`));
+  lines.push("</fix>");
+  return lines.join("\n");
+}
+async function repairProfile(anthropic: Anthropic, r: Req, key: string, draft: string, issues: Issue[], timeout: number) {
+  const params: Record<string, unknown> = {
+    model: MODEL,
+    max_tokens: 8000,
+    system: [
+      { type: "text", text: BRAND, cache_control: { type: "ephemeral" } },
+      { type: "text", text: PROFILE_RULES },
+      { type: "text", text: REPAIR_RULE },
+    ],
+    messages: [{ role: "user", content: repairInput(r, key, draft, issues) }],
+    output_config: { effort: EFFORT, format: { type: "json_schema", schema: obj({ text: str }) } },
+  };
+  const opts = { timeout, maxRetries: 0 };
+  try {
+    const res: any = USE_FALLBACKS
+      ? await anthropic.beta.messages.create({ ...params, betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" } as any, opts)
+      : await anthropic.messages.create(params as any, opts);
+    if (res.stop_reason !== "end_turn") return { text: "", usage: res.usage };
+    const blocks: any[] = Array.isArray(res.content) ? res.content : [];
+    let start = 0;
+    blocks.forEach((b, i) => { if (b?.type === "fallback") start = i + 1; });
+    const raw = blocks.slice(start).filter((b) => b?.type === "text").map((b) => b.text).join("");
+    return { text: tidyProfileText(out(JSON.parse(raw)?.text, 3000)), usage: res.usage };
+  } catch {
+    return null;
+  }
+}
+const addUsage = (acc: any, u: any) => {
+  for (const k of ["input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"]) {
+    acc[k] = (acc[k] ?? 0) + (u?.[k] ?? 0);
+  }
+};
+// 소개글을 검사하고, 걸린 글만 시간 안에서 최대 두 번 고쳐 써요. items의 text를 그 자리에서 바꿔요.
+async function guardProfile(anthropic: Anthropic, r: Req, items: { key: string; text: string }[], started: number, usage: any) {
+  const job = r.fields.find(([k]) => k.startsWith("직업"))?.[1] ?? "";
+  const minLen = r.mode === "full" ? (r.as ? 900 : 700) : 450;
+  const deadline = r.mode === "full" ? 128_000 : 52_000;   // 요청을 받은 때부터, ai.js가 기다리는 시간 안쪽
+  const minCall = r.mode === "full" ? 15_000 : 10_000;
+  const firstCodes = items.map((it) => { it.text = tidyProfileText(it.text); return checkProfile(it.text, job, minLen).map((x) => x.code); });
+  let repairs = 0;
+  for (let round = 0; round < 2; round++) {
+    const bad = items.map((it) => ({ it, issues: checkProfile(it.text, job, minLen) })).filter((x) => x.issues.length);
+    if (!bad.length) break;
+    const left = deadline - (Date.now() - started);
+    if (left < minCall) break;
+    const timeout = Math.min(left - 1_000, r.mode === "full" ? 45_000 : 30_000);
+    await Promise.all(bad.map(async ({ it, issues }) => {
+      repairs++;
+      const got = await repairProfile(anthropic, r, it.key, it.text, issues, timeout);
+      if (!got) return;
+      addUsage(usage, got.usage);
+      if (!got.text || got.text.length < it.text.length * 0.8) return;
+      if (checkProfile(got.text, job, minLen).length < issues.length) it.text = got.text;
+    }));
+  }
+  const lastCodes = items.map((it) => {
+    if (checkProfile(it.text, job, minLen).length) it.text = lastResortProfile(it.text);
+    return checkProfile(it.text, job, minLen).map((x) => x.code);
+  });
+  console.log("profile_guard", JSON.stringify({ mode: r.mode, as: r.as, first: firstCodes, last: lastCodes, repairs, ms: Date.now() - started }));
+}
+
 /* ---------------- 요청한 사람 ---------------- */
 // verify_jwt가 켜져 있어서, 여기 도착한 토큰은 Supabase가 이미 서명을 확인한 거예요.
 function userFromAuth(req: Request): string | null {
@@ -509,6 +716,7 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
 });
 
 Deno.serve(async (req) => {
+  const started = Date.now();
   const origin = req.headers.get("origin");
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders(origin) });
   if (req.method !== "POST") return reply({ ok: false, error: "bad_request" }, 405, origin);
@@ -529,6 +737,13 @@ Deno.serve(async (req) => {
   const userId = userFromAuth(req);
   const paid = r.mode === "full" && r.pay === "wallet";
   if (paid && !userId) return reply({ ok: false, error: "login" }, 401, origin);
+  // 값을 내야만 AI를 쓰는 도구: 관리자(테스트 계정)가 아니면 기록도 남기지 않고 바로 거절해요.
+  if (PAY_ONLY.has(r.tool) && !paid) {
+    const { data: adm } = userId
+      ? await db.from("ai_admins").select("user_id").eq("user_id", userId).maybeSingle()
+      : { data: null };
+    if (!adm) return reply({ ok: false, error: "pay_only" }, 402, origin);
+  }
   const who = userId ? `u:${userId}` : await ipKey(req);
 
   // 1) 오늘 쓸 자리 잡기 (한도 검사)
@@ -620,6 +835,14 @@ Deno.serve(async (req) => {
     await finish("bad_output", res.usage); await refund();  // 토큰은 나갔으니 횟수에는 세요
     return reply({ ok: false, error: "upstream", detail: "parse" }, 502, origin);
   }
-  await finish("ok", { ...res.usage, model: res.model });
+  const usage: any = { ...res.usage };
+  if (r.tool === "profile") {
+    try {
+      await guardProfile(anthropic, r, spec.shape === "drafts" ? data.drafts : data.polished, started, usage);
+    } catch (e) {
+      console.error("profile_guard error", (e as any)?.message);
+    }
+  }
+  await finish("ok", { ...usage, model: res.model });
   return reply({ ok: true, data, left: paid ? undefined : seat.left, model: res.model }, 200, origin);
 });

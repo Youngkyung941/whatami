@@ -124,7 +124,6 @@
   .lock-overlay{padding:18px 20px 20px;text-align:center;background:var(--card2);border-top:1px solid var(--line)}
   .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
   .unlock-options{display:grid;gap:10px}
-  .btn-ad{background:#111827;color:#fff;border:none;border-radius:14px;font-weight:800;font-size:15px;padding:14px;display:flex;justify-content:center;gap:8px;align-items:center}
     .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
   .free-tag{font-size:11px;background:var(--yellow);color:#5C4300;padding:2px 7px;border-radius:999px;font-weight:900}
   /* 리포트 본문 폰트 통일 (2026-12-01): 모든 섹션 본문 16.5px/2.0 */
@@ -139,13 +138,6 @@
   @media(min-width:640px){.modal-back{place-items:center;padding:20px}.sheet{border-radius:24px}}
   .sheet h3{margin:0 0 8px;font-size:19px}
   .sheet p{color:var(--muted);font-size:14px;margin:0 0 14px}
-  .ad-box{background:#111827;color:#fff;border-radius:16px;padding:22px;text-align:center;min-height:180px;display:flex;flex-direction:column;justify-content:center;gap:8px}
-  .ad-box .ad-label{font-size:11px;letter-spacing:.12em;opacity:.6;font-weight:800}
-  .ad-box strong{font-size:20px;line-height:1.35}
-  .ad-box small{opacity:.75}
-  .ad-progress{height:8px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin-top:12px}
-  .ad-progress i{display:block;height:100%;background:#FFD166;width:0%}
-  .countdown{font-weight:900;font-size:14px;margin-top:10px}
   .sheet .row{display:grid;gap:10px;margin-top:14px}
   .close-btn{background:none;border:none;color:var(--muted);font-weight:800;width:100%;padding:12px}
   .pay-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed var(--line);font-size:14px}
@@ -208,7 +200,7 @@
   .share-note.hidden{display:none}
   @media print{
     body{background:#fff !important}
-    footer.site,.toast,#modal-share,#modal-ad,#modal-pay,.view:not(#view-result){display:none !important}
+    footer.site,.toast,#modal-share,#modal-pay,.view:not(#view-result){display:none !important}
     #view-result{display:block !important}
     #view-result .more-tests,#view-result .share-row,#view-result .btn-share-modal,#view-result .btn-ghost,#view-result .lock-overlay,#unlocked-banner,#btn-share-pdf{display:none !important}
     .result-card{box-shadow:none !important;border:1px solid #e5e5e5 !important}
@@ -666,6 +658,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 <footer class="site">
   <div class="links">
     <a href="index.html">테스트 홈</a>
+    <a href="column.html">읽을거리</a>
     <a href="about.html">사이트 소개</a>
     <a href="privacy.html">개인정보처리방침</a>
       <a href="terms.html">이용약관</a>
@@ -701,7 +694,6 @@ var RESULTS = {
 var current = 0;
 var answers = [];
 var myKey = "";
-var adTimer = null;
 var _pd=document.getElementById('print-date'); if(_pd) _pd.textContent=new Date().toLocaleDateString('ko-KR');
 function showView(id){
   var views = document.querySelectorAll('.view');

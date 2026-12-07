@@ -17,7 +17,7 @@
 <meta name="supported-color-schemes" content="dark" />
 <link rel="icon" href="data:," />
 <title>사주 기반 소개글 써주기 — 결정사·소개팅·데이팅 어플 | 해몽이가 써줄게</title>
-<meta name="description" content="생년월일, MBTI, 객관식 6문항만 고르면, 해몽이가 당신의 사주 기운을 담은 소개글을 진지하게·따뜻하게·위트있게 써줘요. 무료 체험 가능, 회원가입 없음." />
+<meta name="description" content="생년월일, MBTI, 객관식 6문항만 고르면, 해몽이가 당신의 사주 기운을 담은 소개글을 진지하게·따뜻하게·위트있게 써줘요. 첫머리는 바로 보고, 전체는 990원. 회원가입 없음." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="whatami.kr" />
 <meta property="og:locale" content="ko_KR" />
@@ -117,7 +117,7 @@
   .profile-body{font-size:15.5px;line-height:1.95;white-space:pre-wrap;word-break:keep-all}
   .profile-sign{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);text-align:right}
 
-  /* POLISH (LOCKED, 330원) */
+  /* POLISH (LOCKED, 990원) — 첫머리 몇 줄만 보여주고 나머지는 잠가요 */
   .report{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
   .report-head{padding:18px 20px 6px;display:flex;justify-content:space-between;align-items:center}
   .report-head h3{margin:0;font-size:17px}
@@ -133,6 +133,13 @@
   .lock-overlay p{margin:0 0 12px;font-size:14px;color:var(--muted)}
   .unlock-options{display:grid;gap:10px}
   .btn-pay{background:var(--card);border:1.5px solid var(--accent);color:var(--accent-dark);border-radius:14px;font-weight:800;font-size:15px;padding:14px}
+  .teaser{padding:4px 20px 18px}
+  .teaser .tone-why{margin:6px 0 0}
+  .teaser-label{display:inline-block;font-size:12px;font-weight:800;color:var(--muted);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .teaser .profile-paper{position:relative;overflow:hidden}
+  .teaser-rest{margin-top:2px;max-height:110px;overflow:hidden;filter:blur(5px);user-select:none;-webkit-user-select:none;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 20%,transparent);mask-image:linear-gradient(180deg,#000 20%,transparent)}
+  .lock-overlay h4{margin:0 0 6px;font-size:17px;color:var(--ink)}
+  .lock-overlay .btn-pay{width:100%;background:var(--accent);border-color:var(--accent);color:#fff}
 
   /* MORE TESTS */
   .more-tests{margin-top:26px;text-align:left}
@@ -214,7 +221,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <div class="mhaetae"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"><p>안녕, 나는 해몽이야! 행운을 가져다줄게 🍀</p></div>
     <h1>사주로 알아보는 나,<br><em>소개글로 전하기</em></h1>
     <p>생년월일, MBTI, 객관식 6문항만 고르면, 해몽이가 당신의 사주 기운을 담은 소개글을 써줘요</p>
-    <div class="meta-row"><span>무료 체험</span><span>회원가입 없음</span><span>복사·PDF 저장 가능</span></div>
+    <div class="meta-row"><span>첫머리 미리보기</span><span>회원가입 없음</span><span>복사·PDF 저장 가능</span></div>
   </div>
 
   <!-- INPUT -->
@@ -332,28 +339,26 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
   <div id="result-section" class="hidden">
     <div class="result-card">
       <div class="mhaetae-sm"><img src="images/mascot-haetae-heart.webp" alt="해몽이"></div>
-      <h3>해몽이가 써준 소개글이에요</h3>
+      <h3>해몽이가 소개글을 다 써놨어요</h3>
       <p class="context-line" id="result-context"></p>
-      <div id="profile-wrap"></div>
-      <div class="no-print" style="display:grid;gap:10px;margin-top:14px">
-        <button class="btn-ghost" id="btn-regen">🔄 다시 써줘</button>
-      </div>
       <div class="share-row no-print">
         <button class="btn-share" id="btn-share">공유하기</button>
         <button class="btn-copy" id="btn-copy">링크 복사</button>
       </div>
     </div>
 
-    <!-- POLISH (LOCKED, 330원) -->
+    <!-- POLISH (LOCKED, 990원) -->
     <div class="report" id="polish-lock">
-      <div class="report-head"><h3>💎 기깔나게 다듬기</h3><span class="price-badge">💠 1조각</span></div>
+      <div class="report-head"><h3>💎 기깔나게 다듬기</h3><span class="price-badge">990원</span></div>
+      <div id="polished-teaser" class="teaser"></div>
       <div id="polished-content" class="hidden"></div>
       <div class="lock-overlay" id="polish-lock-overlay">
-        <p>여기까지가 무료 초안이에요.<br>3가지 분위기를 더 길고, 더 당신답게 다듬은 풀버전 + 보내기 전 체크는 1조각으로 열 수 있어요.</p>
+        <h4>더 여시겠습니까?</h4>
+        <p>여기까지가 첫머리예요.<br>나머지 이야기와 진지하게·따뜻하게·위트있게 3가지 분위기 전체, 보내기 전 체크까지 한 번에 열려요.</p>
         <div class="unlock-options">
-          <button class="btn-pay" id="btn-pay-unlock">💠 1조각으로 다듬기 열기</button>
+          <button class="btn-pay" id="btn-pay-unlock">🔓 990원으로 전부 열기</button>
         </div>
-        <p style="margin-top:12px;font-size:12px">풀버전 3종 + 보내기 전 체크 + PDF 저장까지. 가격은 이 1조각(330원)이 전부, 숨은 가격 없어요.</p>
+        <p style="margin-top:12px;font-size:12px">풀버전 3종 + 보내기 전 체크 + PDF 저장까지. 가격은 990원이 전부, 숨은 가격 없어요.</p>
       </div>
       <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">💎 기깔나게 다듬기가 열렸어요! 아래 내용을 확인해보세요.</p>
@@ -368,7 +373,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <h3>해몽이의 소개글은 어떻게 만들어지나요?</h3>
     <p>생년월일, MBTI, 객관식 6문항, 원하는 분위기를 고르면 <b>해몽이가 사주 기운과 당신의 답을 조합해 소개글을 써줘요</b>. <b>진지하게 / 따뜻하게 / 위트있게</b> — 같은 내용이라도 분위기마다 전해지는 느낌이 달라요. 마음에 드는 걸 골라 복사해서 쓰면 끝이에요.</p>
     <p>생년월일로 <b>만세력 사주(년·월·일주)</b>를 계산해서, 나를 대표하는 일간과 사주에 많은 기운(십신)을 읽어요. 소개글을 읽는 사람은 사주를 모르니까, 본문에는 사주 말 대신 <b>"운이 따르는 편이라 감사한 일이 많았어요"</b>처럼 살아온 모습으로 풀어 써요. 어떤 글자를 어떻게 풀었는지는 결과 위에 따로 보여드려요.</p>
-    <p>해몽이(<b>생성형 AI</b>)가 당신이 적은 상황을 읽고 쓴 초안이에요. 연결이 바쁠 때는 미리 준비해 둔 문장으로 대신 보여드려요. 그래서 쓰기 전에 한 번 더 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요. 더 길고 당신에게 맞게 다듬은 풀버전은 <b>💠 1조각</b>으로 열 수 있어요.</p>
+    <p>고른 분위기의 첫머리 몇 줄은 바로 보여드려요. 3가지 분위기의 풀버전 전체와 보내기 전 체크는 <b>990원</b>으로 열 수 있어요. 결제가 열리면 해몽이(<b>생성형 AI</b>)가 당신의 답을 읽고 새로 써요. 연결이 바쁠 때나 지금 같은 오픈 체험 기간에는 미리 준비해 둔 문장으로 보여드려요. 쓰기 전에 한 번 더 읽어보고, 당신의 말투에 맞게 고쳐 쓰는 게 좋아요.</p>
     <div class="faq">
       <h3>자주 묻는 질문</h3>
       <details>
@@ -402,7 +407,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
         <h4>곤란한 카톡 답장 써주기</h4>
         <p>이 답장, 뭐라고 보낼까? 해몽이가 3가지 톤으로 써줘요</p>
       </span>
-      <span class="tag-now">무료 체험</span>
+      <span class="tag-now">490원</span>
     </a>
     <a class="more-card" href="letter.html">
       <span class="emoji" aria-hidden="true">💌</span>
@@ -429,11 +434,11 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <h3>기깔나게 다듬기 열기</h3>
     <p>결제하면 3가지 분위기의 풀버전 소개글 + 보내기 전 체크를 바로 확인할 수 있어요. PDF로 저장해서 결정사·소개팅·어플에 바로 쓸 수 있어요.</p>
     <p style="color:var(--accent-dark);font-weight:800">풀버전 3종 + 보내기 전 체크 + PDF 저장</p>
-    <div class="pay-row"><span>소개글 기깔나게 다듬기</span><b>💠 1조각</b></div>
+    <div class="pay-row"><span>소개글 기깔나게 다듬기</span><b>☁️ 1복구름 (990원)</b></div>
     <div class="pay-row"><span>포함 내용</span><span style="color:var(--muted)">풀버전 3종 · 보내기 전 체크 · PDF 저장</span></div>
-    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">💠 1조각</b></div>
+    <div class="pay-row" style="border:none"><span>합계</span><b style="color:var(--accent-dark);font-size:17px">990원</b></div>
     <div class="row">
-      <button class="btn-primary" id="btn-pay-confirm">💠 1조각으로 열기</button>
+      <button class="btn-primary" id="btn-pay-confirm">990원으로 열기</button>
       <button class="close-btn" id="pay-close">닫기</button>
     </div>
     <p style="font-size:12px;text-align:center;margin-top:6px">지금은 오픈 기념 무료 체험 기간이에요. 실제 결제는 토스페이먼츠 연결이 끝나면 시작돼요.</p>
@@ -444,6 +449,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 <footer class="site">
   <div class="links">
     <a href="index.html">테스트 홈</a>
+    <a href="column.html">읽을거리</a>
     <a href="about.html">사이트 소개</a>
     <a href="privacy.html">개인정보처리방침</a>
     <a href="terms.html">이용약관</a>
@@ -669,15 +675,6 @@ var HOOK = {
 };
 var HOOK_FALLBACK = {serious:'천천히, 그리고 진심으로 알아갈 분을 찾고 있어요 😊', warm:'좋은 사람을 만나면 더 좋은 사람이 되고 싶어지는 편이에요 😊', witty:'스크롤을 멈춰주셔서 반가워요 😊 정성껏 적은 소개, 시작할게요.'};
 
-/* 인사말 — 분위기별 2개씩 (무료 초안) */
-var OPEN = {
-  serious:['안녕하세요, 프로필 봐주셔서 감사해요 😊','안녕하세요. 진심을 담아 소개를 적어볼게요 😊'],
-  warm:['안녕하세요, 반가워요 😊 이야기 조금 들려드릴게요.','안녕하세요, 여기까지 와주셔서 고마워요 ☺️'],
-  witty:['안녕하세요! 스크롤 멈춰주셔서 반가워요 😊','안녕하세요! 정성껏 적은 소개, 가볍게 읽어주세요 😊']
-};
-/* A/S 버전 인사 — 첫 줄 다음에 와요 */
-var OPEN_AS = {serious:'이야기를 조금 길게 적어볼게요.', warm:'천천히 이야기를 들려드릴게요 ☺️', witty:'이번엔 조금 더 길게, 제대로 소개해 볼게요.'};
-
 /* 문항 선택지 가져오기 — 성격·연애는 사주 오행별, 나머지는 공통 */
 function getOptions(key){
   if(key === 'personality') return PERSONALITY_OPTS[state.element] || [];
@@ -778,10 +775,9 @@ var CHECKS = [
 ];
 
 /* ================= 상태 ================= */
-var state = {birth:{y:0, m:0, d:0}, timeIdx:0, answers:{}, hobbyText:'', tone:null, element:'', birthSum:0, mbti:null, mbtiSkipped:false, paid:false, variantIdx:0, asUsed:false, asMode:false};
+var state = {birth:{y:0, m:0, d:0}, timeIdx:0, answers:{}, hobbyText:'', tone:null, element:'', birthSum:0, mbti:null, mbtiSkipped:false, paid:false};
 var miniAnswers = {};
 var miniResultType = '';
-var currentProfile = null;
 
 function escapeHtml(s){
   return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -902,7 +898,7 @@ function updateElementPreview(){
 
 /* ================= 소개글 생성 (규칙 기반 조합) =================
    사주는 만세력(saju.js)으로 계산하고, 본문에는 사주 말 없이 장점과 살아온 모습으로만 써요.
-   무료 초안 < 풀버전(첫 줄 후킹, 미래 준비·함께 그리는 집까지) < A/S 버전(첫 줄·순서를 바꿔 더 길게)
+   풀버전(첫 줄 후킹, 미래 준비·함께 그리는 집까지) 하나만 있어요. 잠금 전에는 고른 분위기의 첫머리만 보여줘요.
    모든 버전의 마지막 줄은 커피 한 잔 하자는 말이에요. */
 var POS = [ /* [이름, 기둥, 천간/지지, 무게] — 월지가 가장 힘이 세고, 일지는 배우자 자리 */
   ['년간','year','stem',1], ['년지','year','branch',1], ['월간','month','stem',1.1], ['월지','month','branch',1.5], ['일지','day','branch',1.2]
@@ -972,23 +968,8 @@ function introBits(tone){
 function joinPara(list){ return list.filter(function(p){ return p && p.trim(); }).join('\n\n'); }
 function sent(){ return Array.prototype.slice.call(arguments).filter(Boolean).join(' '); }
 
-/* 무료 초안 — 다시 쓰기를 누르면 인사·성격 문장·살아온 이야기·집·마무리가 돌아가며 바뀌어요 */
-function composeIntro(tone, variant){
-  var b = introBits(tone);
-  var openIdx = variant % 2, twoIdx = Math.floor(variant / 2) % 2;
-  var lifeIdx = (Math.floor(variant / 4) % 2) && b.lives.length > 1 ? 1 : 0;
-  return joinPara([
-    OPEN[tone][openIdx],
-    sent(b.pers, b.self[twoIdx], b.mbti),
-    sent(b.el, b.lives[lifeIdx]),
-    sent(b.job[0], b.weekend, b.hobby),
-    sent(b.money, b.health, b.prep),
-    sent(b.love, b.home(twoIdx), b.close(twoIdx))
-  ]);
-}
 /* 풀버전 — 첫 줄 후킹 → 나는 이런 사람 → 장점과 살아온 이야기 → 일하는 모습·주말 → 미래 준비 → 연애와 함께 그리는 집 → 첫 대화 + 커피 */
 function composePolished(tone){
-  if(state.asMode) return composeAs(tone);
   var b = introBits(tone);
   var hook = b.sr && b.sr.order.length ? HOOK[b.sr.order[0].group][tone] : HOOK_FALLBACK[tone];
   return joinPara([
@@ -999,22 +980,6 @@ function composePolished(tone){
     sent(b.money, b.health, b.prep),
     sent(b.love, b.spouse, b.home(0)),
     sent(b.convo, b.close(0))
-  ]);
-}
-/* A/S 버전 — 풀버전과 첫 줄·순서를 바꾸고, 살아온 이야기 하나와 같이 해보고 싶은 것을 더해 더 길게 */
-function composeAs(tone){
-  var b = introBits(tone);
-  var hook = b.sr ? b.sr.info.hook : HOOK_FALLBACK[tone];
-  return joinPara([
-    hook,
-    OPEN_AS[tone],
-    sent(b.mbti, b.pers, b.self[0], b.self[1]),
-    sent(b.lives[0], b.lives[1], b.lives[2], b.el),
-    sent(b.weekend, b.hobby, b.date),
-    sent(b.job[0], b.job[1]),
-    sent(b.money2, b.health, b.prep),
-    sent(b.spouse, b.love, b.home(1)),
-    sent(b.convo, b.close(1))
   ]);
 }
 /* 사주를 어떻게 풀었는지 — 소개글 본문이 아니라 결과 위 메모에만 보여줘요 (만세력 근거) */
@@ -1053,36 +1018,44 @@ function buildContextNote(){
 }
 
 /* ================= 렌더링 ================= */
-function renderFree(){
-  var wrap = document.getElementById('profile-wrap');
-  var t = currentProfile;
-  var html = '<div class="tone-card">';
-  html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + t.emoji + '</span><h4>' + t.title + '</h4><span class="tone-tag">무료 초안</span>' + (t.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
-  html += '<p class="tone-why">' + escapeHtml(t.why) + '</p>';
-  html += '<div class="profile-paper"><div class="profile-body">' + escapeHtml(t.text) + '</div><div class="profile-sign">— 해몽이가 대신 써준 소개글 ✍️</div></div>';
-  html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy="free">📋 소개글 복사하기</button><button class="btn-reroll-sm" data-reroll="free">↻ 다른 버전</button></div>';
+/* 잠금 미리보기 — 고른 분위기 풀버전의 첫머리 몇 줄만 선명하게, 바로 뒤 몇 줄은 흐리게 보여줘요.
+   문장 끝(마침표·물음표·느낌표, 또는 문장 끝 이모지) 중 70자를 넘는 첫 자리에서 끊어요. */
+function teaserSplit(text){
+  var t = String(text || '');
+  var re = /(?:[.!?]|[☀-➿️]|[\uD800-\uDBFF][\uDC00-\uDFFF])(?=\s|$)/g, m, cut = -1;
+  while((m = re.exec(t))){
+    if(m.index >= 70){ cut = m.index + m[0].length; break; }
+  }
+  if(cut < 0 || cut > 180) cut = Math.min(t.length, 100);
+  return {head: t.slice(0, cut).trim(), rest: t.slice(cut).trim().slice(0, 160)};
+}
+function polishOrder(){
+  var keys = ['serious','warm','witty'];
+  return state.tone ? [state.tone].concat(keys.filter(function(k){ return k !== state.tone; })) : keys;
+}
+function renderTeaser(){
+  var key = state.tone || 'warm';
+  var sp = teaserSplit(composePolished(key));
+  var html = '<span class="teaser-label">' + TONES[key].emoji + ' ' + TONES[key].title + ' 풀버전 · 첫머리 미리보기</span>';
+  html += '<div class="profile-paper"><div class="profile-body">' + escapeHtml(sp.head) + '</div>';
+  if(sp.rest){ html += '<div class="profile-body teaser-rest" aria-hidden="true">' + escapeHtml(sp.rest) + '</div>'; }
   html += '</div>';
-  wrap.innerHTML = html;
+  var box = document.getElementById('polished-teaser');
+  box.innerHTML = html;
+  box.classList.remove('hidden');
 }
 function renderPolished(){
   var box = document.getElementById('polished-content');
   var html = '';
-  ['serious','warm','witty'].forEach(function(key){
+  polishOrder().forEach(function(key){
     var text = (aiPolished(key) || composePolished(key));
     html += '<div class="polish-sec">';
-    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + (state.asMode ? ' — A/S 버전' : ' — 풀버전') + (aiPolished(key) && window.WhatamiAI ? WhatamiAI.badge() : '') + '</h4>';
+    html += '<h4>' + TONES[key].emoji + ' ' + TONES[key].title + ' — 풀버전' + (aiPolished(key) && window.WhatamiAI ? WhatamiAI.badge() : '') + '</h4>';
     html += '<p class="tone-why">' + escapeHtml(WHY[key]) + '</p>';
     html += '<div class="profile-paper"><div class="profile-body">' + escapeHtml(text) + '</div><div class="profile-sign">— 해몽이가 대신 써준 소개글 ✍️</div></div>';
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 소개글 복사하기</button></div>';
     html += '</div>';
   });
-  /* A/S 받기 — 풀버전이 마음에 안 들면 1번, 처음부터 더 길게 다시 써요 */
-  if(state.asMode){
-    html += '<div class="polish-sec no-print"><div class="polish-note">🛠 A/S로 다시 쓴 버전이에요. 첫 줄과 순서를 바꾸고, 살아온 이야기와 같이 해보고 싶은 것까지 더 길게 담았어요.</div></div>';
-  } else if(!state.asUsed){
-    html += '<div class="polish-sec no-print"><h4>🛠 마음에 안 드세요?</h4><div class="polish-note">A/S 받기를 누르면 해몽이가 첫 줄부터 새로, 더 길게 다시 써드려요. 한 번 무료예요.</div>'
-         + '<div style="margin-top:10px"><button class="btn-ghost" id="btn-as" type="button">🛠 A/S 받기 — 더 길게 다시 쓰기</button></div></div>';
-  }
   var notes = [];
   var basis = basisText(true);
   if(basis){ notes.push('📜 <b>사주를 이렇게 풀었어요</b> — ' + escapeHtml(basis) + '. 소개글에는 사주 말 대신 장점과 살아온 모습으로, 직업과 MBTI도 이름 대신 장점으로 풀어 썼어요.'); }
@@ -1101,8 +1074,6 @@ function renderPolished(){
 }
 function resetPaid(){
   state.paid = false;
-  state.asUsed = false;
-  state.asMode = false;
   aiFull = null;
   document.getElementById('polished-content').classList.add('hidden');
   document.getElementById('polished-content').innerHTML = '';
@@ -1138,16 +1109,14 @@ function doGenerate(){
     document.getElementById('tone-chips').scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
-  state.variantIdx = 0;
   resetPaid();
-  currentProfile = {key:state.tone, title:TONES[state.tone].title, emoji:TONES[state.tone].emoji, why:WHY[state.tone], text:composeIntro(state.tone, state.variantIdx)};
   var sr = sajuRead();
   var ctx = '<b>' + ELEMENT_EMOJI[state.element] + ' ' + (sr ? sr.info.ko + '(' + sr.info.hj + ')' : state.element + '의 기운') + '</b> · <b>' + TONES[state.tone].title + '</b>';
   ctx += '<br>' + escapeHtml(buildContextNote());
   var basis = basisText(false);
   if(basis){ ctx += '<br>📜 ' + escapeHtml(basis) + ' — 소개글엔 사주 말 없이 장점과 살아온 모습으로 풀었어요.'; }
   document.getElementById('result-context').innerHTML = ctx;
-  aiDraftProfile(document.getElementById('btn-generate'), currentProfile);
+  renderTeaser();
   document.getElementById('result-section').classList.remove('hidden');
   document.getElementById('result-section').scrollIntoView({behavior:'smooth', block:'start'});
 }
@@ -1173,6 +1142,7 @@ function closeModal(id){ document.getElementById(id).classList.remove('open'); }
 function unlockReport(paid){
   state.paid = true;
   renderPolished();
+  document.getElementById('polished-teaser').classList.add('hidden');
   document.getElementById('polish-lock-overlay').classList.add('hidden');
   document.getElementById('polished-content').classList.remove('hidden');
   document.getElementById('polish-unlocked-banner').classList.remove('hidden');
@@ -1187,13 +1157,9 @@ function shareText(){
 }
 
 /* ================= 해몽이 AI 연결 (ai.js) =================
-   템플릿 소개글을 먼저 만들어 두고, AI가 쓴 소개글이 오면 덮어써요.
-   AI가 바쁘거나 실패하면(키 없음·한도·오류) 템플릿 소개글 그대로 보여줘요. */
+   잠금을 풀 때만 AI를 불러요(무료 초안·A/S 없음). AI가 쓴 풀버전이 오면 템플릿 풀버전 대신 보여주고,
+   AI가 못 쓰면(결제 전 체험·키 없음·한도·오류) 템플릿 풀버전 그대로 보여줘요. */
 var aiFull = null;
-var aiSeq = 0;
-function profileCard(text){
-  return {key:state.tone, title:TONES[state.tone].title, emoji:TONES[state.tone].emoji, why:WHY[state.tone], text:text};
-}
 function aiFields(prev){
   var a = state.answers;
   var birth = '' + state.birth.y + pad2(state.birth.m) + pad2(state.birth.d);
@@ -1212,31 +1178,13 @@ function aiFields(prev){
   if(prev) f['방금 초안(이와 다르게)'] = prev;
   return f;
 }
-function aiDraftProfile(btn, fresh, prev, doneMsg){
-  if(!window.WhatamiAI || WhatamiAI.isOffline()){
-    currentProfile = fresh; renderFree(); if(doneMsg) toast(doneMsg); return;
-  }
-  var seq = ++aiSeq;
-  var wrap = document.getElementById('profile-wrap');
-  if(prev){ currentProfile = prev; renderFree(); } else { wrap.innerHTML = ''; }
-  var stop = WhatamiAI.writing(wrap, prev ? '해몽이가 다른 버전을 쓰는 중이에요…' : null);
-  WhatamiAI.busy(btn, true);
-  WhatamiAI.draft('profile', aiFields(prev ? prev.text : ''), [fresh.key]).then(function(res){
-    stop(); WhatamiAI.busy(btn, false);
-    if(seq !== aiSeq) return;
-    currentProfile = fresh;
-    if(res.ok){ WhatamiAI.mergeDrafts([currentProfile], res.data.drafts); }
-    renderFree();
-    if(doneMsg) toast(doneMsg);
-  });
-}
 function aiUnlock(via, btn){
   if(!window.WhatamiAI){ unlockReport(via === 'confirm'); return; }
   WhatamiAI.busy(btn, true, '해몽이가 풀버전을 쓰는 중…');
   WhatamiAI.unlock({tool:'profile', fields: aiFields(), keys:['serious','warm','witty'], via: via,
-    price:{currency:'fragments', amount:1}, reason:'profile_polish'}).then(function(r){
+    price:{currency:'clouds', amount:1}, reason:'profile_polish'}).then(function(r){
     WhatamiAI.busy(btn, false);
-    if(!r.ok){ toast(r.error === 'insufficient' ? '💠 조각이 모자라요. 충전하고 다시 열어주세요' : '지금은 열 수 없어요. 잠시 뒤 다시 해주세요'); return; }
+    if(!r.ok){ toast(r.error === 'insufficient' ? '복구름이 모자라요. 충전하고 다시 열어주세요' : '지금은 열 수 없어요. 잠시 뒤 다시 해주세요'); return; }
     aiFull = r.data;
     unlockReport(via === 'confirm');
   });
@@ -1247,28 +1195,6 @@ function aiPolished(key){
   return p ? p.text : '';
 }
 function aiChecks(list){ return (aiFull && aiFull.checks && aiFull.checks.length) ? aiFull.checks : list; }
-/* A/S 받기 — 열린 풀버전이 마음에 안 들 때 1번. 방금 글과 겹치지 않게, 더 길게 다시 써요.
-   AI가 못 쓰면(횟수·오류) 템플릿 A/S 버전(첫 줄·순서를 바꾸고 더 긴 글)으로 보여줘요. */
-function aiAs(btn){
-  if(state.asUsed || !state.paid) return;
-  state.asUsed = true;
-  var keys = ['serious','warm','witty'];
-  var f = aiFields();
-  keys.forEach(function(k){ f['마음에 안 든 풀버전(' + TONES[k].title + ')'] = String(aiPolished(k) || composePolished(k)).slice(0, 700); });
-  var done = function(data){
-    state.asMode = true;
-    aiFull = data;
-    renderPolished();
-    toast('A/S 버전이 도착했어요 🛠');
-    document.getElementById('polished-content').scrollIntoView({behavior:'smooth', block:'start'});
-  };
-  if(!window.WhatamiAI || !WhatamiAI.redo || WhatamiAI.isOffline()){ done(null); return; }
-  WhatamiAI.busy(btn, true, '해몽이가 더 길게 다시 쓰는 중…');
-  WhatamiAI.redo({tool:'profile', fields:f, keys:keys}).then(function(r){
-    WhatamiAI.busy(btn, false);
-    done(r && r.ok && r.data && r.data.polished && r.data.polished.length ? r.data : null);
-  });
-}
 
 /* ================= 이벤트 ================= */
 fillYearMonth();
@@ -1433,27 +1359,8 @@ document.getElementById('btn-mini-retake').addEventListener('click', function(){
   document.getElementById('btn-mini-retake').classList.add('hidden');
 });
 renderMiniTest();
-document.getElementById('btn-regen').addEventListener('click', function(){
-  if(!currentProfile) return;
-  state.variantIdx++;
-  var fresh = profileCard(composeIntro(state.tone, state.variantIdx));
-  aiDraftProfile(this, fresh, currentProfile, '다른 버전으로 다시 써봤어요');
-});
-document.getElementById('profile-wrap').addEventListener('click', function(e){
-  var t = e.target;
-  if(t.hasAttribute('data-copy')){
-    if(currentProfile){ copyText(currentProfile.text, true); }
-  }
-  if(t.hasAttribute('data-reroll')){
-    if(!currentProfile) return;
-    state.variantIdx++;
-    var fresh = profileCard(composeIntro(state.tone, state.variantIdx));
-    aiDraftProfile(null, fresh, currentProfile);
-  }
-});
 document.getElementById('polished-content').addEventListener('click', function(e){
   var t = e.target;
-  if(t.id === 'btn-as'){ aiAs(t); return; }
   if(t.hasAttribute('data-copy-polished')){
     var key = t.getAttribute('data-copy-polished');
     copyText((aiPolished(key) || composePolished(key)), true);

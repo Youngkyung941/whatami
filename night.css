@@ -210,9 +210,6 @@ input.field:focus,textarea.field:focus,select.field:focus{border-color:var(--emp
 .sheet h3{color:var(--head)}
 .sheet p{color:var(--muted)}
 .pay-row{border-bottom-color:var(--line)}
-.ad-box{background:var(--n-deep);border:1px solid var(--n-line);border-radius:4px;color:var(--n-cream)}
-.ad-progress{background:rgba(239,228,203,.15);background-image:none}
-.ad-progress i{background:var(--n-gold-hi)}
 .toast{background:var(--n-cream-hi);color:var(--p-ink-hi);border-radius:4px;box-shadow:0 10px 24px rgba(0,0,0,.45)}
 .share-preview,.thumb-opt{background:var(--n-surface2);border-color:var(--n-line)}
 .thumb-opt.sel{border-color:var(--n-gold-hi)}
