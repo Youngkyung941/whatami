@@ -111,6 +111,16 @@
   footer .links a{display:inline-block;padding:10px 16px;min-height:44px;border:1.5px solid var(--line);background:var(--card);border-radius:999px;font-size:14px;font-weight:800;text-decoration:none}
   footer .links a.primary{background:var(--accent);border-color:var(--accent);color:#fff}
   footer p{font-size:12.5px;color:var(--muted);margin:4px 0}
+  /* 다른 테스트도 해보기 (2026-12-08: 이 페이지에만 빠져 있던 모양) */
+  .more-tests{margin-top:28px;text-align:left}
+  .more-tests h3{font-size:17px;margin:0 0 10px}
+  .more-card{display:flex;color:var(--ink);gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:8px;text-decoration:none}
+  .more-card .emoji{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;font-size:20px}
+  .more-card h4{margin:0 0 2px;font-size:15px}
+  .more-card p{margin:0;color:var(--muted);font-size:13px}
+  .more-card .go{margin-left:auto;color:var(--accent);font-weight:900;font-size:18px}
+  .more-card .tag-now,.more-card .tag-soon{margin-left:auto;flex:0 0 auto;font-size:11.5px;font-weight:800;padding:5px 9px;border-radius:999px;border:1px solid var(--line)}
+  .more-group{font-size:14px;font-weight:900;color:var(--accent);margin:18px 0 2px}
 </style>
 <style id="light-lock">
 /* ===== layout-lock: 모바일 잘림 방지 (색은 night.css) ===== */
@@ -146,7 +156,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <div class="hearts" aria-hidden="true">💌</div>
     <p class="domain">WHATAMI.KR</p>
     <h1>문의하기</h1>
-    <p>whatami.kr에 대한 문의, 오류 신고, 새로운 테스트 아이디어는 이메일 <a href="mailto:export@goodpro.co.kr">export@goodpro.co.kr</a> 또는 인스타그램 DM으로 보내주세요. 전화 상담은 제공하지 않습니다.</p>
+    <p>whatami.kr에 대한 문의, 오류 신고, 새로운 테스트 아이디어는 이메일 <a href="mailto:export@goodpro.co.kr">export@goodpro.co.kr</a> , 전화 010-2248-0385, 인스타그램 DM으로 보내주세요. 결제 문의도 같은 곳에서 받고, 환불 신청은 이메일로만 받아요.</p>
   </div>
 
   <section class="block" aria-labelledby="h-how-contact">
@@ -173,8 +183,10 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       <p>네, 이메일이나 DM으로 아이디어를 보내주세요. 재미있고 많은 분들이 즐길 수 있는 테스트부터 하나씩 만들어볼게요.</p>
       <h3>테스트 결과가 이상해요.</h3>
       <p>어떤 테스트인지, 어떤 질문에 어떻게 답했는지 이메일이나 DM으로 알려주세요. 확인하고 고칠게요.</p>
-      <h3>결제에 대해 문의하고 싶어요.</h3>
-      <p>자세한 리포트는 지금 오픈 기념 무료 체험 중이라 결제 없이 열려요. 관련 문의도 이메일이나 DM으로 보내주세요.</p>
+      <h3>전화로 문의할 수 있나요?</h3>
+      <p>네, 010-2248-0385로 전화하거나 문자를 남겨 주세요. 다만 환불 신청은 전화로 받지 않으니 이메일로 보내 주세요.</p>
+      <h3>환불은 어떻게 신청하나요?</h3>
+      <p>환불은 이메일(<a href="mailto:export@goodpro.co.kr">export@goodpro.co.kr</a>)로만 신청할 수 있어요. 로그인한 계정, 결제일, 결제 금액을 적어 보내 주세요. 결제 후 7일 안의 환불은 3영업일, 그 밖의 환불은 7영업일 안에 처리해요. 환불 기준은 <a href="terms.html#refund">환불 정책</a>에서 볼 수 있어요.</p>
     </div>
   </section>
     <div class="more-tests">
@@ -295,13 +307,14 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       <a href="privacy.html">개인정보처리방침</a>
       <a href="terms.html">이용약관</a>
       <a href="contact.html">문의하기</a>
-      <a href="terms.html">환불 정책</a>
+      <a href="terms.html#refund">환불 정책</a>
     </div>
     <p>whatami.kr — 해몽이네 심야 연애 상담소</p>
     <p>문의: <a href="mailto:export@goodpro.co.kr">export@goodpro.co.kr</a></p>
     <p>© 2026 whatami.kr</p>
     <p>호스팅서비스 제공자 : Google LLC (Google Cloud)</p>
-    <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, B동 1106-605호 | 통신판매업 신고번호: 제2026-서울강동-1918호 | 문의: 010-2248-0385 · export@goodpro.co.kr</p>
+    <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, 힐스테이트 천호역 젠트리스 B동 1106-605호 (성내동) | 통신판매업 신고번호: 제2026-서울강동-1918호 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=7208101970" target="_blank" rel="noopener">사업자정보확인</a> | 문의: 010-2248-0385 · export@goodpro.co.kr</p>
+    <p>이 사이트에 게시된 이메일 주소와 전화번호를 자동 수집 프로그램이나 그 밖의 기술적 장치로 무단 수집하는 것을 거부합니다.</p>
   </footer>
 </div>
 </body>
