@@ -60,11 +60,11 @@ EDITS = {
     ],
     "contact.html": [
         ("whatami.kr 문의는 이메일 또는 인스타그램 @seoulskinnotes_kr DM으로 보내주세요.",
-         "whatami.kr 문의는 이메일(chung.avy@goodpro.co.kr)로 보내주세요.", 2),
+         "whatami.kr 문의는 이메일(export@goodpro.co.kr)로 보내주세요.", 2),
         ("로 문의 내용을 보내주세요. 인스타그램 <b>@seoulskinnotes_kr</b> DM으로도 보낼 수 있어요.</p>",
          "로 문의 내용을 보내주세요. 보통 1~2일 안에 답장드려요.</p>", 1),
         ("<p>문의: 인스타그램 @seoulskinnotes_kr DM</p>",
-         "<p>문의: <a href=\"mailto:chung.avy@goodpro.co.kr\">chung.avy@goodpro.co.kr</a></p>", 1),
+         "<p>문의: <a href=\"mailto:export@goodpro.co.kr\">export@goodpro.co.kr</a></p>", 1),
     ],
     "profile.html": [
         # MBTI 유형은 모두 '피/제이'(모음)로 끝나서 '로'가 맞아요
