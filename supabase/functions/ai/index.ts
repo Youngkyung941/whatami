@@ -164,12 +164,15 @@ why는 이 톤이 이 상황에서 왜 통하는지 한 문장.`,
     full: {
       shape: "polished_mind",
       prompt: `풀버전을 써. polished: 톤마다 더 섬세하게 다듬은 답장 1개씩(3~6문장). 상대 메시지의 표현을 짚고, 내 마음을 정확히 담아.
+letter: 짧은 답장 아래에 붙는 편지 버전 1통. 카톡 한 줄이 아니라, 내 마음을 길게 풀어 상대에게 그대로 복사해 보낼 수 있는 편지처럼 써(8~12문장, 문단 3~4개, 문단 사이 빈 줄).
+  순서: ① 상대 말을 읽고 든 마음과 고마움/미안함 ② 내 마음과 그 이유를 솔직하게 ③ 그래서 내가 바라는 다음 모습이나 대안 ④ 상대가 부담 없이 답할 수 있게 여지를 남기는 마무리.
+  짧은 답장 3종과 결론·범위가 같아야 해(거절이면 싫은 부분만, 괜찮은 부분은 대안으로). 입력에 없는 사실·추억·약속은 지어내지 마. 관계와 말투(반말/존댓말)를 끝까지 지켜. 제목·해설 없이 편지 본문만 써.
 ${REPLY_RULES}
 ${SCOPE_RULES}
 mind: 상대의 사주 정보(오행·일간)가 있으면 그 기운을 참고하고, 없으면 상황만으로 풀어.
   read = 상대 속마음 풀이 2~3문장, say = 이럴 때 통하는 말 1~2문장, avoid = 절대 보내면 안 되는 지뢰 멘트 예시 하나와 이유, golden = 답장 보내기 좋은 타이밍 한 문장.
 tip은 해몽이의 한마디 한두 문장. ${CHECKS_RULE}`,
-      maxTokens: 6000,
+      maxTokens: 7000,
     },
   },
   noreply: {
@@ -384,7 +387,7 @@ function schemaFor(shape: Shape, keys: string[]) {
     case "drafts": return obj({ drafts: arr(obj({ key, why: str, text: str })) });
     case "polished": return obj({ polished: arr(obj({ key, text: str })), tip: str, checks: arr(str) });
     case "polished_mind": return obj({
-      polished: arr(obj({ key, text: str })), tip: str, checks: arr(str),
+      polished: arr(obj({ key, text: str })), letter: str, tip: str, checks: arr(str),
       mind: obj({ read: str, say: str, avoid: str, golden: str }),
     });
     case "intro": return obj({ text: str, point: str });
@@ -475,7 +478,7 @@ function tidy(shape: Shape, data: any, keys: string[]) {
     case "drafts": return { drafts: pickKeyed(data?.drafts, true) };
     case "polished": return { polished: pickKeyed(data?.polished, false), tip: out(data?.tip, 400), checks: list(data?.checks, 5) };
     case "polished_mind": return {
-      polished: pickKeyed(data?.polished, false), tip: out(data?.tip, 400), checks: list(data?.checks, 5),
+      polished: pickKeyed(data?.polished, false), letter: out(data?.letter, 3000), tip: out(data?.tip, 400), checks: list(data?.checks, 5),
       mind: { read: out(data?.mind?.read, 600), say: out(data?.mind?.say, 400), avoid: out(data?.mind?.avoid, 400), golden: out(data?.mind?.golden, 300) },
     };
     case "intro": return { text: out(data?.text, 3000), point: out(data?.point, 400) };

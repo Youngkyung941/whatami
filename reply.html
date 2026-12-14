@@ -110,6 +110,8 @@
   .polish-sec h4{margin:0 0 8px;font-size:16px}
   .polish-note{font-size:13px;color:var(--muted);background:var(--card2);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;margin-top:12px;line-height:1.7}
   .polish-note b{color:var(--ink)}
+  .letter-box{background:linear-gradient(180deg,#FFF7FA,var(--card2));border:1px solid var(--accent-soft);border-radius:14px;padding:20px;margin-top:12px;font-family:Georgia,'Noto Serif KR',serif;font-size:15.5px;line-height:1.95;white-space:pre-wrap;word-break:keep-all}
+  .letter-lead{font-size:13px;color:var(--muted);margin:0;line-height:1.7}
   .check-list{margin:12px 0 0;padding:0;list-style:none}
   .check-list li{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.7;margin-top:8px}
   .check-list li b{color:var(--accent-dark)}
@@ -355,6 +357,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
           <h4>더 여시겠습니까?</h4>
           <p>여기까지가 첫머리예요. 나머지는 우리 둘만의 비밀 답장이에요 🤫</p>
           <ul class="paywall-perks">
+            <li>✅ 편지처럼 길게 내 마음을 풀어주는 편지 버전</li>
             <li>✅ 상대방 머릿속 속마음 풀이 + 지금 이 상황 해석</li>
             <li>✅ 행동 속뜻 해석표 · 마음 신호 · 답장 해석</li>
             <li>✅ 지금 통하는 말 + 절대 피해야 할 말</li>
@@ -362,7 +365,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
           </ul>
           <button class="btn-pay" id="btn-pay-unlock">🔓 490원으로 전부 열기</button>
         </div>
-        <p style="margin-top:12px;font-size:12px">다듬은 답장 3종 + 상대방 마음 읽어주기 + 보내기 전·후 체크리스트 + PDF 저장까지. 가격은 490원이 전부, 숨은 가격 없어요.</p>
+        <p style="margin-top:12px;font-size:12px">다듬은 답장 3종 + 편지 버전 + 상대방 마음 읽어주기 + 보내기 전·후 체크리스트 + PDF 저장까지. 가격은 490원이 전부, 숨은 가격 없어요.</p>
       </div>
       <div class="lock-overlay hidden" id="polish-unlocked-banner" style="background:#EAFBF4;background-image:linear-gradient(180deg,#EAFBF4,#EAFBF4)">
         <p style="color:#166B4A;font-weight:800;margin:0">💎 기깔나게 다듬기가 열렸어요! 아래 내용을 확인해보세요.</p>
@@ -374,7 +377,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <div id="receipt-row" class="hidden no-print">
       <div class="receipt" id="receipt-card">
         <div class="receipt-head">🧾 해몽이의 핑크 연애 상담소</div>
-        <div class="receipt-line"><span>답장명</span><b>카톡 답장 3종 세트</b></div>
+        <div class="receipt-line"><span>답장명</span><b>카톡 답장 3종 + 편지 버전</b></div>
         <div class="receipt-line"><span>주문번호</span><b id="receipt-no">-</b></div>
         <div class="receipt-line"><span>작성일</span><b id="receipt-date">-</b></div>
         <div class="receipt-line"><span>오행 케미</span><b id="receipt-element">-</b></div>
@@ -388,7 +391,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
   <div class="info">
     <h3>해몽이가 답장 써주는 법 🦁💌</h3>
     <p>나한테 너희 사이랑 지금 상황만 살짝 귀띔해 줘! 내가 <b>따뜻하게 / 담백하게 / 위트있게</b> 3가지 느낌으로 딱 맞는 답장을 골라줄게. 말투 하나만 바뀌어도 상대방 마음이 사르르 열릴 수 있거든. 맘에 드는 걸 콕 눌러서 카톡에 붙여넣기만 해!</p>
-    <p>첫머리 몇 줄은 바로 보여줄게. 다듬은 답장 3종 전체랑 두 사람 사주, 속마음까지 탈탈 털어 넣은 해몽이의 찐 심층 분석은 <b>490원</b>에 바로 열어줄게! 네가 적어준 반말·존댓말 톤에 맞췄지만, 전송 누르기 전에 한 번만 쓱 읽어봐 줘!</p>
+    <p>첫머리 몇 줄은 바로 보여줄게. 다듬은 답장 3종이랑 편지처럼 길게 마음을 풀어주는 버전, 두 사람 사주, 속마음까지 탈탈 털어 넣은 해몽이의 찐 심층 분석은 <b>490원</b>에 바로 열어줄게! 네가 적어준 반말·존댓말 톤에 맞췄지만, 전송 누르기 전에 한 번만 쓱 읽어봐 줘!</p>
   </div>
 
   <section class="info tool-guide" aria-label="답장을 보내기 전에 한 번 더 볼 것">
@@ -429,7 +432,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       <span class="price">490원</span>
     </div>
     <p>결제하면 3가지 톤으로 다듬은 답장 + 상대방 마음 읽어주기(사주) + 보내기 전·후 체크리스트를 바로 확인할 수 있어요. PDF로 저장해서 손에 쥐고 보낼 수도 있어요.</p>
-    <p style="color:var(--accent-dark);font-weight:800">다듬은 답장 3종 + 상대방 마음 읽어주기 + 보내기 전·후 체크리스트 + PDF 저장</p>
+    <p style="color:var(--accent-dark);font-weight:800">다듬은 답장 3종 + 편지 버전 + 상대방 마음 읽어주기 + 보내기 전·후 체크리스트 + PDF 저장</p>
     <!-- 로그인 필요: 첫머리 미리보기는 로그인 없이, 다듬기(490원)는 로그인 후 -->
     <div id="pay-login" class="hidden">
       <p style="font-weight:800">다듬기를 열려면 먼저 로그인해주세요.</p>
@@ -2569,6 +2572,10 @@ function renderPolished(){
     html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-polished="' + key + '">📋 복사하기</button></div>';
     html += '</div>';
   });
+  html += '<div class="polish-sec"><h4>💌 편지처럼 길게 — 내 마음 버전' + (aiLetter() && window.WhatamiAI ? WhatamiAI.badge() : '') + '</h4>';
+  html += '<p class="letter-lead">짧은 답장으로 마음이 다 안 담길 때, 길게 풀어서 보내는 버전이에요.</p>';
+  html += '<div class="letter-box">' + escapeHtml(letterText()) + '</div>';
+  html += '<div class="draft-actions no-print"><button class="btn-copy-sm" data-copy-letter="1">📋 편지 복사하기</button></div></div>';
   var smart = smartCtx(state.situation, state.relation, theirMsg, myFeeling, politeNow());
   var tipHtml = '';
   if(aiFull && aiFull.tip){ tipHtml += '<p>' + escapeHtml(aiFull.tip) + '</p>'; }
@@ -2932,6 +2939,27 @@ function aiPolished(key){
   var p = aiFull.polished.filter(function(x){ return x.key === key; })[0];
   return p ? p.text : '';
 }
+/* 편지 버전 — AI가 쓴 letter가 있으면 그걸, 없으면(템플릿 풀버전) 따뜻하게 답장을 뼈대로
+   내 마음을 길게 풀어주는 편지를 만들어요. 입력에 없는 사실은 넣지 않아요. */
+function aiLetter(){ return (aiFull && aiFull.letter) ? aiFull.letter : ''; }
+function letterText(){
+  if(aiLetter()) return aiLetter();
+  var polite = politeNow();
+  var feeling = myFeelingNow().trim();
+  var core = polishedText('warm').trim();
+  var open = polite
+    ? '메시지를 읽고 한참 생각했어요. 짧게 답하면 제 마음이 다 전해지지 않을 것 같아서, 이렇게 길게 적어 보내요.'
+    : '네 메시지를 읽고 한참 생각했어. 짧게 답하면 내 마음이 다 전해지지 않을 것 같아서, 이렇게 길게 적어 보내.';
+  var heart = feeling
+    ? (polite ? '솔직히 제 마음은 이래요. ' + feeling + ' 이 마음을 숨기고 대충 답하고 싶지는 않았어요.'
+              : '솔직히 내 마음은 이래. ' + feeling + ' 이 마음을 숨기고 대충 답하고 싶지는 않았어.')
+    : (polite ? '솔직히 어떻게 말해야 제 마음이 오해 없이 닿을지 고민이 많았어요. 그래도 숨기지 않고 전하는 게 맞다고 생각했어요.'
+              : '솔직히 어떻게 말해야 내 마음이 오해 없이 닿을지 고민이 많았어. 그래도 숨기지 않고 전하는 게 맞다고 생각했어.');
+  var close = polite
+    ? '급하게 답하지 않으셔도 돼요. 천천히 읽어보시고, 편할 때 답 주세요. 제 마음이 조금이라도 닿았으면 좋겠어요.'
+    : '급하게 답하지 않아도 돼. 천천히 읽어보고, 편할 때 답 줘. 내 마음이 조금이라도 닿았으면 좋겠어.';
+  return [open, heart, core, close].join('\n\n');
+}
 /* AI가 써준 맞춤 체크 — 템플릿 체크리스트 앞에 붙여요(덮어쓰지 않아요) */
 function aiChecks(){ return (aiFull && aiFull.checks && aiFull.checks.length) ? aiFull.checks : []; }
 
@@ -2965,6 +2993,9 @@ document.getElementById('polished-content').addEventListener('click', function(e
   if(t.hasAttribute('data-copy-polished')){
     var key = t.getAttribute('data-copy-polished');
     copyText(polishedText(key), true);
+  }
+  if(t.hasAttribute('data-copy-letter')){
+    copyText(letterText(), true);
   }
 });
 document.getElementById('btn-share').addEventListener('click', function(){
