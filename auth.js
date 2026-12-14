@@ -29,8 +29,8 @@
    * "신규 1 + 추천인 1" 분배는 사용자에게 제안만 된 상태로, 아직 확정되지 않음
    * (UNCONFIRMED split). 확정되면 이 상수만 바꾸면 됩니다. 실제 지급은
    * 서버 쪽 grant_signup_bonus() RPC가 수행하고, 여기는 표시용 상수입니다. */
-  var SIGNUP_BONUS_CLOUDS = 1;    // UNCONFIRMED split
-  var REFERRER_BONUS_CLOUDS = 1;  // UNCONFIRMED split
+  var SIGNUP_BONUS_CLOUDS = 0;    // 2026-12-14 보너스 중단 (비용 차단)
+  var REFERRER_BONUS_CLOUDS = 0;  // 2026-12-14 보너스 중단
 
   var REF_STORAGE_KEY = 'whatami_ref';          // localStorage: 가입 완료까지 유지
   var BONUS_FLAG_PREFIX = 'whatami_bonus_done_'; // sessionStorage: 세션당 1회 가드
@@ -208,7 +208,7 @@
     var b = document.createElement('b');
     b.textContent = '로그인하기';
     var p = document.createElement('p');
-    p.textContent = '로그인하면 기록이 저장돼요. 가입하면 1복구름 ☁️';
+    p.textContent = '로그인하면 기록이 저장돼요.';
     titles.appendChild(b);
     titles.appendChild(p);
     head.appendChild(titles);

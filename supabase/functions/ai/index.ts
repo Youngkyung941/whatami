@@ -5,9 +5,8 @@
 //   - fields: 사람이 읽는 한국어 라벨과 값. 예) { "관계": "연인", "상황": "싸웠어" }
 //   - 이름이 '비공개 메모'인 칸은 상황 이해에만 쓰고, 결과 문장에는 넣지 않아요.
 //   - mode 'full' + pay 'wallet': 로그인한 사람의 지갑에서 값을 내고 풀버전을 써요 (실패하면 돌려줘요).
-//   - mode 'full' + pay 'orb'   : 오늘 무료 이용권으로 여는 풀버전 — 무료 횟수에서 빠져요.
-//   - PAY_ONLY 도구(소개글·답장)는 값을 낸 풀버전(pay 'wallet')에만 AI를 써요. 무료 초안·무료 이용권·A/S는
-//     관리자만 받고, 나머지는 pay_only로 거절해요(페이지는 템플릿 풀버전으로 보여줘요). 2026-12-07 비용 줄이기.
+//   - 모든 도구는 값을 낸 풀버전(pay 'wallet')에만 AI를 써요. 무료 초안·무료 이용권(orb)·A/S는
+//     관리자만 받고, 나머지는 pay_only/teaser_only로 거절해요. 2026-12-14 공짜 풀버전 차단.
 // 응답
 //   { ok: true, data, left? }  |  { ok: false, error, ... }
 //   error: not_configured · bad_request · pay_only · limit · login · insufficient · refusal · truncated · upstream
@@ -38,7 +37,7 @@ const SALT = Deno.env.get("AI_IP_SALT") || "whatami-ai-salt";
 // Haiku 5.5는 서버 측 fallbacks를 받지 않아요 (보내면 400).
 const USE_FALLBACKS = !/haiku/i.test(MODEL);
 // 값을 낸 풀버전에만 AI를 쓰는 도구 (무료 초안·무료 이용권·A/S는 관리자만)
-const PAY_ONLY = new Set(["profile", "reply"]);
+// 2026-12-14: 전 도구 유료 전용 (공짜 풀버전·orb·A/S 차단, 관리자만 예외)
 
 /* ---------------- CORS ---------------- */
 const ALLOWED_ORIGINS = [
@@ -761,7 +760,7 @@ Deno.serve(async (req) => {
   const paid = r.mode === "full" && r.pay === "wallet";
   if (paid && !userId) return reply({ ok: false, error: "login" }, 401, origin);
   // 값을 내야만 AI를 쓰는 도구: 관리자(테스트 계정)가 아니면 기록도 남기지 않고 바로 거절해요.
-  if (PAY_ONLY.has(r.tool) && !paid) {
+  if (!paid && r.mode === "full") {
     const { data: adm } = userId
       ? await db.from("ai_admins").select("user_id").eq("user_id", userId).maybeSingle()
       : { data: null };

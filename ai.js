@@ -5,7 +5,7 @@
  * 서버: Supabase Edge Function 'ai'  (supabase/functions/ai/index.ts)
  *
  * 결제 스위치: PAYMENTS_LIVE
- *   false (지금) — '오픈 기념 무료 체험'. 풀버전도 하루 무료 AI 횟수로 열어요.
+ *   false (지금) — 결제 연결 중. 무료 풀버전은 열지 않아요 (티저만). 지갑 잔액으로만 열어요.
  *   true         — 토스 결제가 열리면 바꿔요. 풀버전은 로그인한 사람의 복구름·조각에서
  *                  서버가 직접 차감하고, AI가 실패하면 서버가 돌려줘요.
  */
@@ -123,7 +123,9 @@
   }
   // 풀버전 (pay: 'orb' = 무료 이용권/체험, 'wallet' = 지갑 차감)
   function full(tool, fields, keys, pay) {
-    return call({ tool: tool, mode: 'full', fields: fields, keys: keys, pay: pay || 'orb' });
+    // 공짜 풀버전 차단 (2026-12-14): 지갑 차감(wallet)이 아니면 AI를 부르지 않아요.
+    if (pay !== 'wallet') return Promise.resolve({ ok: false, error: 'teaser_only', teaser: true });
+    return call({ tool: tool, mode: 'full', fields: fields, keys: keys, pay: 'wallet' });
   }
   // 해몽이 상담. history: [{ role: 'user'|'assistant', text }]
   function chat(text, history) {
@@ -135,10 +137,10 @@
    *   data가 있으면 AI가 쓴 풀버전, null이면 페이지의 템플릿 풀버전으로 열어요.
    *   o = { tool, fields, keys, via: 'orb'|'confirm', price: { currency, amount }, reason } */
   function unlock(o) {
-    var useWallet = PAYMENTS_LIVE && o.via === 'confirm';
+    var useWallet = o.via === 'confirm';
+    if (!useWallet) return Promise.resolve({ ok: false, error: 'teaser_only', teaser: true });
     return full(o.tool, o.fields, o.keys, useWallet ? 'wallet' : 'orb').then(function (res) {
       if (res.ok) return { ok: true, data: res.data };
-      if (!useWallet) return { ok: true, data: null };
       if (res.error === 'insufficient' || res.error === 'login') return { ok: false, error: res.error };
       // 연결이 끊긴 경우: 서버가 이미 값을 받았을 수 있어서 다시 받지 않고 템플릿 풀버전으로 열어요
       if (res.error === 'network') return { ok: true, data: null };
@@ -157,9 +159,8 @@
    *   o = { tool, fields(마음에 안 든 풀버전 칸 포함), keys }
    *   결과: { ok: true, data | null } — null이면 페이지의 템플릿 A/S 버전으로 보여줘요. */
   function redo(o) {
-    return call({ tool: o.tool, mode: 'full', fields: o.fields, keys: o.keys, pay: 'orb', as: true }).then(function (res) {
-      return { ok: true, data: res.ok ? res.data : null };
-    });
+    // A/S 공짜 AI 차단 (2026-12-14): 템플릿 A/S 버전으로만 보여줘요.
+    return Promise.resolve({ ok: true, data: null });
   }
 
   /* 템플릿 톤 카드 배열에 AI 초안을 덮어써요. 바뀐 개수를 돌려줘요.
