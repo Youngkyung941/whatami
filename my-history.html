@@ -11,8 +11,8 @@
   gtag('config', 'G-JYW2H5B3SR');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<meta name="supported-color-schemes" content="dark" />
+<meta name="color-scheme" content="light" />
+<meta name="supported-color-schemes" content="light" />
 <link rel="icon" href="data:," />
 <title>내 기록 — whatami.kr</title>
 <meta name="description" content="내 복구름 잔액, 친구 초대 링크, 테스트 기록을 확인하세요." />
@@ -93,7 +93,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 .modal-back{z-index:120}
 
 </style>
-<meta name="theme-color" content="#12141f" />
+<meta name="theme-color" content="#ff2e7e" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Nanum+Pen+Script&display=swap" />
@@ -142,7 +142,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 
     <div class="card" id="library-card">
       <h3>🗂️ 보관함</h3>
-      <p id="history-note">카테고리별로 모았어요. 안 해본 건 회색으로 보여요.</p>
+      <p id="history-note">카테고리별로 모았어요. 기록을 누르면 다시 볼 수 있고, 삭제도 할 수 있어요.</p>
       <div id="library"></div>
       <p class="empty hidden" id="history-error">기록을 불러오지 못했어요. 잠시 뒤 다시 시도해주세요.</p>
     </div>
@@ -160,7 +160,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       <a href="contact.html">문의하기</a>
       <a href="terms.html#refund">환불 정책</a>
     </div>
-    <p>whatami.kr — 해몽이네 심야 연애 상담소</p>
+    <p>whatami.kr — 해몽이의 핑크 연애 상담소</p>
     <p>© 2026 whatami.kr</p>
     <p>호스팅서비스 제공자 : Google LLC (Google Cloud)</p>
     <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, 힐스테이트 천호역 젠트리스 B동 1106-605호 (성내동) | 통신판매업 신고번호: 제2026-서울강동-1918호 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=7208101970" target="_blank" rel="noopener">사업자정보확인</a> | 문의: 010-2248-0385 · export@goodpro.co.kr</p>
@@ -233,7 +233,10 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     { name: '재미 테스트', icon: '🎲', slugs: ['university', 'dream', 'salary', 'blood-type'], href: 'index.html' }
   ];
 
+  var currentRows = [];
+  var currentUser = null;
   function renderHistory(rows) {
+    currentRows = rows || [];
     var lib = $('library');
     lib.innerHTML = '';
     var bySlug = {};
@@ -275,31 +278,53 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     if (mine.length) {
       var ul = document.createElement('ul');
       ul.className = 'lib-list';
-      mine.slice(0, 3).forEach(function (row) {
+      mine.forEach(function (row) {
         var li = document.createElement('li');
-        var left = document.createElement('span');
+        li.style.flexWrap = 'wrap';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lib-item-btn';
+        btn.style.flex = '1';
+        btn.setAttribute('aria-label', '다시 보기');
         var nm = document.createElement('span');
         nm.className = 'h-test';
         nm.textContent = TEST_NAMES[row.test_slug] || row.test_slug;
         var key = document.createElement('span');
         key.className = 'h-key';
         key.textContent = ' · ' + row.result_key;
-        left.appendChild(nm);
-        left.appendChild(key);
         var date = document.createElement('span');
         date.className = 'h-date';
-        date.textContent = fmtDate(row.created_at);
-        li.appendChild(left);
-        li.appendChild(date);
+        date.textContent = ' ' + fmtDate(row.created_at);
+        btn.appendChild(nm); btn.appendChild(key); btn.appendChild(date);
+        var del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'lib-del';
+        del.textContent = '삭제';
+        var detail = document.createElement('div');
+        detail.className = 'lib-detail hidden';
+        detail.style.flexBasis = '100%';
+        detail.textContent = (TEST_NAMES[row.test_slug] || row.test_slug) + ' · ' + row.result_key + ' · ' + fmtDate(row.created_at);
+        btn.addEventListener('click', function () { detail.classList.toggle('hidden'); });
+        del.addEventListener('click', function () {
+          if (!window.confirm('이 기록을 삭제할까요?')) return;
+          var sb = window.Whatami && window.Whatami.supabase;
+          if (!sb || !currentUser || !row.id) { toast('삭제할 수 없어요. 잠시 뒤 다시 해주세요'); return; }
+          del.disabled = true;
+          sb.from('test_history').delete().eq('id', row.id).eq('user_id', currentUser.id)
+            .then(function (res) {
+              if (res.error) { del.disabled = false; toast('삭제에 실패했어요. 잠시 뒤 다시 해주세요'); return; }
+              toast('삭제했어요');
+              renderHistory(currentRows.filter(function (r) { return r.id !== row.id; }));
+            })
+            .catch(function () { del.disabled = false; toast('삭제에 실패했어요. 잠시 뒤 다시 해주세요'); });
+        });
+        li.appendChild(btn);
+        li.appendChild(del);
+        li.appendChild(detail);
         ul.appendChild(li);
       });
       box.appendChild(ul);
-      if (mine.length > 3) {
-        var more = document.createElement('p');
-        more.className = 'empty';
-        more.textContent = '외 ' + (mine.length - 3) + '개 더 있어요.';
-        box.appendChild(more);
-      }
+
     } else {
       var go = document.createElement('a');
       go.className = 'lib-go';
@@ -311,6 +336,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
   }
 
   function renderMember(user) {
+    currentUser = user;
     $('guest-card').classList.add('hidden');
     $('member-area').classList.remove('hidden');
 
@@ -340,7 +366,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
       })
       .catch(function () { $('fragments-value').textContent = '0'; });
 
-    sb.from('test_history').select('test_slug, result_key, created_at')
+    sb.from('test_history').select('id, test_slug, result_key, created_at')
       .eq('user_id', user.id).order('created_at', { ascending: false }).limit(100)
       .then(function (res) {
         if (res.error) { $('history-error').classList.remove('hidden'); return; }

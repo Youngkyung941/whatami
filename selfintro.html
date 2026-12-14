@@ -13,8 +13,8 @@
   gtag('config', 'G-JYW2H5B3SR');
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
-<meta name="supported-color-schemes" content="dark" />
+<meta name="color-scheme" content="light" />
+<meta name="supported-color-schemes" content="light" />
 <link rel="icon" href="data:," />
 <title>자기소개서 기깔나게 작성하기 — 해몽이가 다듬어줄게</title>
 <meta name="description" content="네 얘기를 기깔나게 다듬어주는 도구야. 대필이 아니라 다듬기야. 지원동기·성격의 장단점·입사 후 포부, 초안만 적으면 해몽이가 다듬어줘요. 무료 체험 가능, 회원가입 없음." />
@@ -200,7 +200,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 .modal-back{z-index:120}
 
 </style>
-<meta name="theme-color" content="#12141f" />
+<meta name="theme-color" content="#ff2e7e" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Nanum+Pen+Script&display=swap" />
@@ -208,7 +208,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
 </head>
 <body>
 <div class="wrap">
-<header class="site-head"><a class="wa-brand" href="index.html"><b>whatami</b><span>해몽이네 심야 연애 상담소</span></a></header>
+<header class="site-head"><a class="wa-brand" href="index.html"><b>whatami</b><span>해몽이의 핑크 연애 상담소</span></a></header>
   <div class="hero">
     <div class="hearts" aria-hidden="true">💼 ✨ 🍀</div>
     <div class="mwhattae"><img src="images/mascot-haetae.webp" alt="해몽이 마스코트"><p>안녕, 나는 해몽이야! 네 얘기를 기깔나게 다듬어줄게 🍀</p></div>
@@ -364,7 +364,7 @@ input.field,textarea.field,.field{width:100%;max-width:100%;min-width:0}
     <a href="contact.html">문의하기</a>
     <a href="terms.html#refund">환불 정책</a>
   </div>
-  <p>whatami.kr — 해몽이네 심야 연애 상담소</p>
+  <p>whatami.kr — 해몽이의 핑크 연애 상담소</p>
   <p>© 2026 whatami.kr</p>
   <p>호스팅서비스 제공자 : Google LLC (Google Cloud)</p>
   <p>상호: 주식회사 굿프로 | 대표자: 정영경 | 사업자등록번호: 720-81-01970 | 사업장 주소: 서울특별시 강동구 천호대로 1024, 힐스테이트 천호역 젠트리스 B동 1106-605호 (성내동) | 통신판매업 신고번호: 제2026-서울강동-1918호 <a href="https://www.ftc.go.kr/bizCommPop.do?wrkr_no=7208101970" target="_blank" rel="noopener">사업자정보확인</a> | 문의: 010-2248-0385 · export@goodpro.co.kr</p>
@@ -597,7 +597,8 @@ function buildChecks(section){
   if(draft.trim() && draft.trim().length < 30){
     checks.push('<b>초안이 너무 짧아요.</b> 구체적인 경험 한 줄만 더하면 설득력이 확 올라가요. "언제, 무엇을, 어떻게" 중 하나만 넣어도 달라져요.');
   }
-  if(draft.trim().length >= 60 && !/\d/.test(draft)){
+  var allDrafts = [state.drafts.motive, state.drafts.trait, state.drafts.vision].join(' ');
+  if(draft.trim().length >= 60 && !/[0-9０-９]/.test(allDrafts)){
     checks.push('<b>숫자가 하나도 없어요.</b> 기간·규모·결과 중 숫자 하나만 넣어도 신뢰도가 올라가요. (예: 3개월, 5명, 20% 등)');
   }
   if(polished.length > 700){
@@ -628,9 +629,9 @@ function renderFree(){
   var wrap = document.getElementById('free-wrap');
   var res = currentFree;
   var sec = SECTIONS[res.section];
-  var html = '<h3 class="sec-title">' + sec.emoji + ' ' + sec.title + ' — 무료 맛보기</h3>';
+  var html = '<h3 class="sec-title">' + sec.emoji + ' ' + sec.title + ' — 미리보기</h3>';
   html += '<div class="tone-card">';
-  html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + TONES[res.tone].emoji + '</span><h4>' + TONES[res.tone].title + '</h4><span class="tone-tag">무료 맛보기</span>' + (res.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
+  html += '<div class="tone-head"><span style="font-size:20px" aria-hidden="true">' + TONES[res.tone].emoji + '</span><h4>' + TONES[res.tone].title + '</h4><span class="tone-tag">미리보기</span>' + (res.ai && window.WhatamiAI ? WhatamiAI.badge() : '') + '</div>';
   html += '<p class="tone-why">' + escapeHtml(WHY[res.section][res.tone]) + '</p>';
   html += sectionBodyHtml(res);
   if(res.point){ html += '<p class="tone-why">💡 ' + escapeHtml(res.point) + '</p>'; }

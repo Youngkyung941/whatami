@@ -1,6 +1,6 @@
 /* whatami.kr — 해몽이 AI 연결 (모든 도구 페이지 공용)
  *
- * 페이지는 WhatamiAI.draft / full / chat / unlock 을 부르고,
+ * 페이지는 WhatamiAI.draft(티저, AI 호출 없음) / full / chat(템플릿) / unlock 을 부르고,
  * 결과가 ok가 아니면 원래 있던 템플릿 문장으로 그대로 보여줘요.
  * 서버: Supabase Edge Function 'ai'  (supabase/functions/ai/index.ts)
  *
@@ -116,9 +116,10 @@
 
   /* ---------- 공개 함수 ---------- */
 
-  // 무료 초안. fields: { '관계': '연인', ... }  keys: ['warm','calm','witty']
+  // 무료 초안 삭제 (2026-12-14): AI를 부르지 않아요. 페이지는 템플릿 앞부분만 티저로 보여주고,
+  // 다 보기는 유료 풀버전(unlock)으로만 열어요. fields/keys는 호환용으로 받기만 해요.
   function draft(tool, fields, keys) {
-    return call({ tool: tool, mode: 'free', fields: fields, keys: keys });
+    return Promise.resolve({ ok: false, error: 'teaser_only', teaser: true });
   }
   // 풀버전 (pay: 'orb' = 무료 이용권/체험, 'wallet' = 지갑 차감)
   function full(tool, fields, keys, pay) {
@@ -126,7 +127,8 @@
   }
   // 해몽이 상담. history: [{ role: 'user'|'assistant', text }]
   function chat(text, history) {
-    return call({ tool: 'chat', mode: 'free', fields: { '고민': text }, history: history || [] });
+    // 무료 상담도 AI 호출 없이 페이지 템플릿 답장으로 (2026-12-14 비용 차단)
+    return Promise.resolve({ ok: false, error: 'teaser_only', teaser: true });
   }
 
   /* 잠금 풀기 — 결과: { ok: true, data | null } 또는 { ok: false, error }
